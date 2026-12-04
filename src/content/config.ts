@@ -4,6 +4,7 @@ const postSchema = z.object({
   title: z.string(),
   description: z.string(),
   date: z.coerce.date(),
+  updated: z.coerce.date().optional(),
   image: z.string().optional(),
   author: z.string().default('Xpress Entertainment'),
   tag: z.string().default('Wedding Tips'),

@@ -1,6 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { translated, withTrailingSlash } from '../i18n/ui';
+import {
+  blogLastmod,
+  isGitHistoryAvailable,
+  staticPageLastmod,
+} from '../../lib/sitemap-lastmod.js';
 
 const SITE = 'https://xpressdjs.com';
 
@@ -13,10 +18,40 @@ const enOnly = ['/lgbtq-wedding-dj-south-florida', '/keychain-photo-booth-statio
 
 const loc = (path: string) => SITE + withTrailingSlash(path);
 
+const BLOG_EN = /^\/wedding-blog\/([^/]+)\/$/;
+const BLOG_ES = /^\/es\/wedding-blog\/([^/]+)\/$/;
+
 export const GET: APIRoute = async () => {
   const routes = Array.from(translated).filter((r) => !exclude.has(r));
   const emitted = new Set<string>();
   const blocks: string[] = [];
+
+  const blogDates = new Map<string, string>();
+  for (const post of await getCollection('blog')) {
+    const lm = blogLastmod(post.data);
+    if (lm) blogDates.set(post.slug, lm);
+  }
+  const blogEsDates = new Map<string, string>();
+  for (const post of await getCollection('blogEs')) {
+    const lm = blogLastmod(post.data);
+    if (lm) blogEsDates.set(post.slug, lm);
+  }
+
+  const gitOk = isGitHistoryAvailable();
+
+  const lastmodFor = (url: string): string | null => {
+    const path = url.slice(SITE.length);
+    const enBlog = path.match(BLOG_EN);
+    if (enBlog) return blogDates.get(enBlog[1]) ?? null;
+    const esBlog = path.match(BLOG_ES);
+    if (esBlog) return blogEsDates.get(esBlog[1]) ?? null;
+    return staticPageLastmod(path, { available: gitOk });
+  };
+
+  const lastmodTag = (url: string) => {
+    const lm = lastmodFor(url);
+    return lm ? `<lastmod>${lm}</lastmod>` : '';
+  };
 
   const altBlock = (en: string, es: string) =>
     `<xhtml:link rel="alternate" hreflang="en" href="${en}"/>` +
@@ -26,7 +61,7 @@ export const GET: APIRoute = async () => {
   const addEnOnly = (url: string) => {
     if (emitted.has(url)) return;
     emitted.add(url);
-    blocks.push(`<url><loc>${url}</loc></url>`);
+    blocks.push(`<url><loc>${url}</loc>${lastmodTag(url)}</url>`);
   };
 
   const addPair = (en: string, es: string) => {
@@ -34,8 +69,8 @@ export const GET: APIRoute = async () => {
     emitted.add(en);
     emitted.add(es);
     const alts = altBlock(en, es);
-    blocks.push(`<url><loc>${en}</loc>${alts}</url>`);
-    blocks.push(`<url><loc>${es}</loc>${alts}</url>`);
+    blocks.push(`<url><loc>${en}</loc>${lastmodTag(en)}${alts}</url>`);
+    blocks.push(`<url><loc>${es}</loc>${lastmodTag(es)}${alts}</url>`);
   };
 
   for (const r of enOnly) addEnOnly(loc(r));
