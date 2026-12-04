@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import CTA from '../../components/CTA.astro';
+import { localize } from '../../i18n/ui';
+const L = (p) => localize(p, 'es');
+
+const djs = [
+  {
+    href: L('/dj-drew-segura'),
+    img: '/images/djs/drew-segura-headshot.png',
+    alt: 'Drew Segura, DJ y MC de bodas',
+    name: 'Drew Segura',
+    tag: 'Bilingüe',
+  },
+  {
+    href: L('/djphil'),
+    img: '/images/djs/dj-phil-headshot.jpg',
+    alt: 'DJ Phil, DJ y MC de bodas',
+    name: 'DJ Phil',
+    tag: 'Trilingüe',
+  },
+  {
+    href: L('/djrere'),
+    img: '/images/djs/dj-rere-headshot.jpg',
+    alt: 'DJ ReRe, DJ y MC de bodas',
+    name: 'DJ ReRe',
+  },
+  {
+    href: L('/djatomic'),
+    img: '/images/djs/dj-atomic-headshot.jpg',
+    alt: 'DJ Atomic, DJ y MC de bodas',
+    name: 'DJ Atomic',
+  },
+  {
+    href: L('/djnaqeeb'),
+    img: '/images/djs/naqeeb-mohamed-headshot.jpg',
+    alt: 'DJ Naqeeb, DJ de bodas',
+    name: 'DJ Naqeeb',
+  },
+];
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': 'https://xpressdjs.com/es/our-djs/#page',
+  name: 'Nuestros DJs | Xpress Entertainment',
+  description: 'Conoce a los DJs de bodas de Xpress Entertainment en el sur de Florida. Drew Segura, DJ Phil, DJ ReRe, DJ Atomic y DJ Naqeeb.',
+  url: 'https://xpressdjs.com/es/our-djs/',
+  inLanguage: 'es',
+  isPartOf: { '@id': 'https://xpressdjs.com/#business' },
+  about: { '@id': 'https://xpressdjs.com/#business' },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: djs.map((dj, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://xpressdjs.com${dj.href}`,
+      name: dj.name,
+      item: {
+        '@type': 'Person',
+        name: dj.name,
+        url: `https://xpressdjs.com${dj.href}`,
+        image: `https://xpressdjs.com${dj.img}`,
+        worksFor: { '@id': 'https://xpressdjs.com/#business' },
+      },
+    })),
+  },
+};
+---
+<Base
+  title="Nuestros DJs | DJs de Bodas en el Sur de Florida | Xpress Entertainment"
+  description="Conoce a los DJs de bodas de Xpress Entertainment. Drew Segura y DJ Phil son MC en inglés y en español. Elige un DJ y consulta disponibilidad."
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(pageSchema)} />
+
+  <Hero
+    size="mid"
+    eyebrow="Xpress Entertainment"
+    titleHtml={`Nuestros DJs`}
+    sub="La Máxima Experiencia de Bodas. Conoce a los DJs detrás de la cabina en bodas de Miami, Fort Lauderdale y Palm Beach."
+    image="/images/heroes/dj-services-hero.jpg"
+    alt="Invitados de una boda bailando en una pista repleta en el sur de Florida"
+    ctaText="Consulta Disponibilidad"
+    ctaHref={L('/check-availability')}
+    creditName="Romina Raggio Photography"
+    creditHref="https://rominaraggio.com/"
+  />
+
+  <section class="pad bg-ink">
+    <div class="wrap" style="max-width:880px;">
+      <p class="lead reveal">Cada DJ de nuestro equipo tiene su propio estilo. Toca un nombre para ver su página y luego consulta la disponibilidad de tu fecha. Drew Segura y DJ Phil son MC en inglés y en español cuando tu público necesita los dos idiomas.</p>
+    </div>
+  </section>
+
+  <section class="pad bg-deep">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow light">El equipo</span>
+        <h2 class="h-xl">Elige tu DJ.</h2>
+      </div>
+      <div class="cards roster-grid">
+        {djs.map((dj, i) => (
+          <a
+            class={`card reveal ${i ? `d${Math.min(i, 3)}` : ''}`}
+            href={dj.href}
+            aria-label={`Perfil de ${dj.name}`}
+          >
+            <img src={dj.img} alt={dj.alt} width="640" height="854" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h3 style="font-size:1.5rem;">{dj.name}{dj.tag && <span class="lang-tag">{dj.tag}</span>}</h3>
+              <p style="max-height:none; opacity:1;">Ver perfil →</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA eyebrow="Listo para reservar" titleHtml={`Consulta tu<br>fecha.`} ctaHref={L('/check-availability')} />
+</Base>
+
+<style>
+  .roster-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+  @media (max-width: 600px) {
+    .roster-grid {
+      grid-template-columns: 1fr;
+      max-width: 360px;
+    }
+  }
+</style>
