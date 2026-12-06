@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Credit from '../components/Credit.astro';
+---
+<Base title="Delete Xpress DJs App Account | Xpress Entertainment" description="How to delete your Xpress DJs app account with Xpress Entertainment, what is removed, and what booking records we keep.">
+
+  <header class="hero" style="min-height:46svh;">
+    <div class="hero-bg">
+      <picture>
+        <source type="image/webp" srcset="/images/heroes/dj-services-hero-1280.webp 1280w, /images/heroes/dj-services-hero.webp 2560w" sizes="100vw" />
+        <img src="/images/heroes/dj-services-hero.jpg" alt="Wedding dance floor background" decoding="async" />
+      </picture>
+    </div>
+    <Credit variant="overlay" name="Romina Raggio Photography" href="https://rominaraggio.com/" />
+    <div class="wrap">
+      <span class="eyebrow light reveal">Legal</span>
+      <h1 class="h-xl reveal d1" style="margin-top:14px;">Delete Xpress DJs App Account</h1>
+    </div>
+  </header>
+
+  <section class="pad bg-ink">
+    <div class="wrap legal" style="max-width:780px;">
+      <p><strong>Last Updated:</strong> December 6, 2026</p>
+      <p>This page explains how to delete your account for the <strong>Xpress DJs</strong> mobile app, published by <strong>Xpress Entertainment</strong> (Xpress Entertainment Corp). It covers app login access only. It does not cancel a booked event or change what you owe under your booking agreement.</p>
+
+      <h2>How to Request Deletion</h2>
+      <p><strong>In the app:</strong> Open the My Event tab and tap Delete account. Confirm when asked. This removes your login right away.</p>
+      <p><strong>By email:</strong> Send a message to <a href="mailto:events@xpressdjs.com?subject=Delete%20my%20Xpress%20app%20account">events@xpressdjs.com</a> from the email address on your Xpress DJs account. Use the subject line <strong>Delete my Xpress app account</strong>. Include the name on the booking if you have one, so we can find the right record.</p>
+      <p>You can also call <a href="tel:9548331196">954-833-1196</a>. We may ask you to confirm the request by email.</p>
+
+      <h2>What Gets Deleted</h2>
+      <p>When we process your request, we delete:</p>
+      <p>Your app login and authentication credentials, your app account record, your membership links that let that login open events in the app, and device records used for push notifications (including Expo push tokens stored for your account). If you used Sign in with Apple, we also ask Apple to revoke the app's access when we can.</p>
+
+      <h2>What We Keep</h2>
+      <p>Booking and event records stay with your event so we can perform the services you booked and meet legal requirements. That includes contracts, invoices, payment records, guest list information, and planning details (answers, songs, notes, timeline, cover photo, and planner files) associated with the event.</p>
+      <p>We keep event planning content for <strong>7 years</strong> after the event date, then delete it. We keep contracts, invoices, and payment records as required for tax and legal purposes for at least <strong>7 years</strong>, and may keep them longer when the law or a dispute requires it. Deleting your app account does not remove those booking records or cancel what you owe.</p>
+
+      <h2>Response Time</h2>
+      <p>In-app deletion removes your login immediately. Email requests are completed within <strong>30 days</strong> after we confirm the request. Related sign-in and backup copies may take up to 30 days to clear fully.</p>
+
+      <h2>Questions</h2>
+      <p>Email <a href="mailto:events@xpressdjs.com">events@xpressdjs.com</a> or call <a href="tel:9548331196">954-833-1196</a>. See also our <a href="/privacy-policy">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+  <style>
+    .legal :global(h2) { font-family: var(--serif); font-size: 1.7rem; color: #fff; margin: 34px 0 12px; }
+    .legal :global(p) { color: var(--muted); line-height: 1.85; margin-bottom: 16px; }
+    .legal :global(strong) { color: #fff; }
+    .legal :global(a) { color: var(--red); text-decoration: underline; }
+  </style>
+</Base>
