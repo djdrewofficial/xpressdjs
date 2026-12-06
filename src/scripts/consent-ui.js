@@ -135,6 +135,16 @@ function focusWithoutScroll(node) {
   try { node.focus({ preventScroll: true }); } catch { try { node.focus(); } catch { /* ignore */ } }
 }
 
+function scrollToY(y) {
+  // CSS uses scroll-behavior: smooth. behavior:"auto" still follows that CSS
+  // value in Chromium, so use "instant" for an immediate jump after reload.
+  try {
+    window.scrollTo({ top: y, left: 0, behavior: "instant" });
+  } catch {
+    window.scrollTo(0, y);
+  }
+}
+
 function reloadKeepingPlace() {
   try { sessionStorage.setItem("xe-scroll", String(window.scrollY || 0)); } catch { /* ignore */ }
   location.reload();
@@ -146,8 +156,11 @@ function restoreScroll() {
   if (raw == null) return;
   try { sessionStorage.removeItem("xe-scroll"); } catch { /* ignore */ }
   const y = Number(raw);
-  if (!y) return;
-  window.scrollTo(0, y);
+  if (!Number.isFinite(y) || y <= 0) return;
+  const apply = () => scrollToY(y);
+  apply();
+  requestAnimationFrame(apply);
+  window.addEventListener("load", apply, { once: true });
 }
 
 export function bootConsent() {

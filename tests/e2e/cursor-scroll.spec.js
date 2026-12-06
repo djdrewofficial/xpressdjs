@@ -12,6 +12,18 @@ async function scrollY(page) {
   return page.evaluate(() => window.scrollY);
 }
 
+async function jumpTo(page, y) {
+  // Site CSS sets scroll-behavior: smooth; "auto" still honors that, so use
+  // "instant" (with a positional fallback) for stable scroll assertions.
+  await page.evaluate((top) => {
+    try {
+      window.scrollTo({ top, left: 0, behavior: "instant" });
+    } catch {
+      window.scrollTo(0, top);
+    }
+  }, y);
+}
+
 async function settle() {
   await new Promise((resolve) => setTimeout(resolve, 700));
 }
@@ -28,7 +40,7 @@ test("fine pointer does not add a decorative cursor ring", async ({ page }) => {
 
 test("banner Allow, Don't allow, customize, save, and close keep the viewport", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => window.scrollTo(0, 1100));
+  await jumpTo(page, 1100);
   const start = await scrollY(page);
   expect(start).toBeGreaterThan(800);
   await shot(page, "scroll-before-allow");
@@ -42,7 +54,7 @@ test("banner Allow, Don't allow, customize, save, and close keep the viewport", 
 
   await page.evaluate(() => localStorage.removeItem("xe-consent"));
   await page.reload();
-  await page.evaluate(() => window.scrollTo(0, 1100));
+  await jumpTo(page, 1100);
   const mid = await scrollY(page);
   await page.evaluate(() => document.querySelector("[data-consent-reject]").click());
   await settle();
@@ -50,7 +62,7 @@ test("banner Allow, Don't allow, customize, save, and close keep the viewport", 
 
   await page.evaluate(() => localStorage.removeItem("xe-consent"));
   await page.reload();
-  await page.evaluate(() => window.scrollTo(0, 1100));
+  await jumpTo(page, 1100);
   const beforeCustom = await scrollY(page);
   await page.evaluate(() => document.querySelector("[data-consent-customize]").click());
   await settle();
@@ -68,7 +80,7 @@ test("banner Allow, Don't allow, customize, save, and close keep the viewport", 
 
 test("keyboard banner choice and footer preferences do not jump the page", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => window.scrollTo(0, 1100));
+  await jumpTo(page, 1100);
   const start = await scrollY(page);
   await page.evaluate(() => document.querySelector("[data-consent-accept]").focus({ preventScroll: true }));
   await page.keyboard.press("Enter");
@@ -78,7 +90,14 @@ test("keyboard banner choice and footer preferences do not jump the page", async
 
   await page.evaluate(() => localStorage.removeItem("xe-consent"));
   await page.reload();
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.evaluate(() => {
+    const y = document.documentElement.scrollHeight;
+    try {
+      window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    } catch {
+      window.scrollTo(0, y);
+    }
+  });
   const bottom = await scrollY(page);
   const opener = page.getByRole("button", { name: "Privacy choices" });
   await opener.focus();
@@ -98,13 +117,16 @@ test("revocation reload restores the scroll position", async ({ page }) => {
   });
   await page.route(/googletagmanager|google-analytics|promptwatch|clarity\.ms/, (route) => route.abort());
   await page.goto("/");
-  await page.evaluate(() => window.scrollTo(0, 1100));
+  await jumpTo(page, 1100);
   await page.evaluate(() => document.querySelector("[data-consent-open]").click());
-  await page.evaluate(() => window.scrollTo(0, 1100));
+  await jumpTo(page, 1100);
   const start = await scrollY(page);
+  expect(start).toBeGreaterThan(800);
+  expect(start).toBeLessThan(1400);
   await page.locator("[data-consent-analytics]").evaluate((box) => { box.checked = false; });
-  await page.evaluate(() => document.querySelector("[data-consent-save]").click());
-  await page.waitForLoadState("load");
-  await page.waitForTimeout(100);
-  expect(Math.abs((await scrollY(page)) - start)).toBeLessThan(80);
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: "load" }),
+    page.evaluate(() => document.querySelector("[data-consent-save]").click()),
+  ]);
+  await expect.poll(async () => Math.abs((await scrollY(page)) - start), { timeout: 3000 }).toBeLessThan(80);
 });
