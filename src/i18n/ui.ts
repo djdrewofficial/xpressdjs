@@ -36,6 +36,7 @@ export const translated = new Set<string>([
   '/reviews',
   '/careers',
   '/privacy-policy',
+  '/delete-account',
   '/terms-of-service',
   '/wedding-blog',
   '/wedding-blog/how-to-choose-the-perfect-dj-for-your-wedding',
@@ -101,7 +102,7 @@ type FootDict = {
   contentCreator: string; viboPlanning: string; contact: string;
   ftlWedding: string; miamiWedding: string; serviceArea: string;
   checkAvailability: string; rightsSuffix: string; tagline2: string;
-  legal: string; privacy: string; terms: string; privacyChoices: string;
+  legal: string; privacy: string; deleteAccount: string; terms: string; privacyChoices: string;
 };
 
 export const ui: Record<Locale, { nav: NavDict; foot: FootDict; toggle: string }> = {
@@ -123,8 +124,8 @@ export const ui: Record<Locale, { nav: NavDict; foot: FootDict; toggle: string }
       serviceArea: 'Serving Miami-Dade, Broward & Palm Beach',
       checkAvailability: 'Check Availability', rightsSuffix: 'All rights reserved.',
       tagline2: 'The Ultimate Wedding Experience.',
-      legal: 'Legal', privacy: 'Privacy Policy', terms: 'Terms of Service',
-      privacyChoices: 'Privacy choices',
+      legal: 'Legal', privacy: 'Privacy Policy', deleteAccount: 'Delete Account',
+      terms: 'Terms of Service', privacyChoices: 'Privacy choices',
     },
     toggle: '¿Prefieres en español?',
   },
@@ -146,8 +147,8 @@ export const ui: Record<Locale, { nav: NavDict; foot: FootDict; toggle: string }
       serviceArea: 'Servimos Miami-Dade, Broward y Palm Beach',
       checkAvailability: 'Consulta Disponibilidad', rightsSuffix: 'Todos los derechos reservados.',
       tagline2: 'La Máxima Experiencia de Bodas.',
-      legal: 'Legal', privacy: 'Política de Privacidad', terms: 'Términos de Servicio',
-      privacyChoices: 'Opciones de privacidad',
+      legal: 'Legal', privacy: 'Política de Privacidad', deleteAccount: 'Eliminar cuenta',
+      terms: 'Términos de Servicio', privacyChoices: 'Opciones de privacidad',
     },
     toggle: 'View in English',
   },
