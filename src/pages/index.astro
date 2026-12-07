@@ -6,6 +6,7 @@ import Credit from '../components/Credit.astro';
 import SocialFollow from '../components/SocialFollow.astro';
 import FaqSchema from '../components/FaqSchema.astro';
 import { socials } from '../lib/socials';
+import { site } from '../lib/site';
 
 const faqs = [
   { q: 'How early should we book our wedding DJ?', a: ['We recommend booking your wedding DJ at least 9 to 18 months in advance—especially if your wedding falls during peak season (Spring or Fall in South Florida). Xpress Entertainment DJs often book up quickly because we only take on a limited number of weddings each weekend to ensure each event gets the attention it deserves. Booking early gives you the best chance to secure your preferred DJ and allows more time for personalized planning using our exclusive app, Vibo DJ.'] },
@@ -184,4 +185,8 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: [...f.a, ...(f.list || []), f.not
     .reason p { color: var(--muted); line-height: 1.8; }
     .reason strong { color: #fff; }
   </style>
+
+  <!-- Time-machine Easter egg: config + tiny boot only. Retro UI is lazy-loaded client-side. -->
+  <script type="application/json" id="xe-tm-config" is:inline set:html={JSON.stringify(site)}></script>
+  <script is:inline type="module" src="/js/xe-time-machine-boot.js"></script>
 </Base>
