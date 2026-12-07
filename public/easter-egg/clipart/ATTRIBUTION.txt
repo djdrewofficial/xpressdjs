@@ -1,0 +1,20 @@
+Xpress Entertainment — time-machine Easter egg clip art
+=======================================================
+
+All SVG files in this directory were created for this project (2026)
+and are dedicated to the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/).
+
+Files:
+  under-construction.svg  — animated construction worker + barrier sign
+  globe.svg               — blue globe with meridians
+  email.svg               — yellow envelope with @ badge
+  new-burst.svg           — orange starburst "NEW!" badge
+  disco-ball.svg          — silver disco ball
+  notes.svg               — dancing musical notes
+  boombox.svg             — black boombox / ghetto blaster
+  wedding-rings.svg       — interlocking gold/silver rings with gem
+  flame.svg               — flame divider strip
+  star.svg                — yellow sparkle star (cursor trail)
+
+No third-party clip-art libraries or hotlinked assets are used.

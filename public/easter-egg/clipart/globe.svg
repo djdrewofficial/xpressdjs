@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Spinning globe">
+  <!-- Original SVG clip art by Xpress Entertainment (2026). CC0. -->
+  <circle cx="32" cy="32" r="28" fill="#3399ff" stroke="#003366" stroke-width="2"/>
+  <ellipse cx="32" cy="32" rx="12" ry="28" fill="none" stroke="#fff" stroke-width="2" opacity="0.85"/>
+  <ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="#fff" stroke-width="2" opacity="0.85"/>
+  <path d="M8 24c8-6 40-6 48 0" fill="none" stroke="#66ff99" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <path d="M10 42c10 5 34 5 44 0" fill="none" stroke="#66ff99" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="22" cy="28" r="3" fill="#66ff99"/>
+  <circle cx="40" cy="38" r="2.5" fill="#66ff99"/>
+</svg>
