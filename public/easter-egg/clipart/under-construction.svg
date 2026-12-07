@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120" role="img" aria-label="Under construction">
+  <!-- Original pixel-ish clip art by Xpress Entertainment (2026). CC0 / public domain dedication for this SVG. -->
+  <defs>
+    <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="7" height="14" fill="#000"/>
+    </pattern>
+    <clipPath id="signClip">
+      <rect x="12" y="80" width="216" height="28" rx="2"/>
+    </clipPath>
+  </defs>
+  <!-- barrier body -->
+  <rect x="12" y="80" width="216" height="28" rx="2" fill="#ffcc00" stroke="#000" stroke-width="2"/>
+  <rect x="12" y="80" width="216" height="28" fill="url(#stripes)" opacity="0.9" clip-path="url(#signClip)"/>
+  <!-- solid label plate so text never spills past the sign -->
+  <rect x="36" y="85" width="168" height="18" rx="1" fill="#ffcc00" stroke="#000" stroke-width="1"/>
+  <text x="120" y="98" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-size="9" font-weight="900" fill="#000">UNDER CONSTRUCTION</text>
+  <!-- worker -->
+  <g transform="translate(95,16)">
+    <ellipse cx="28" cy="14" rx="16" ry="8" fill="#ff6600" stroke="#000" stroke-width="1.5"/>
+    <circle cx="28" cy="26" r="10" fill="#ffcc99" stroke="#000" stroke-width="1.5"/>
+    <rect x="18" y="36" width="20" height="22" rx="2" fill="#3366cc" stroke="#000" stroke-width="1.5"/>
+    <rect x="14" y="36" width="8" height="18" fill="#3366cc" stroke="#000" stroke-width="1"/>
+    <rect x="34" y="36" width="8" height="18" fill="#3366cc" stroke="#000" stroke-width="1"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-25 42 40;35 42 40;-25 42 40" dur="0.8s" repeatCount="indefinite"/>
+      <line x1="42" y1="40" x2="58" y2="22" stroke="#663300" stroke-width="3" stroke-linecap="round"/>
+      <rect x="54" y="16" width="12" height="8" rx="1" fill="#888" stroke="#000" stroke-width="1"/>
+    </g>
+    <rect x="20" y="56" width="7" height="16" fill="#222" stroke="#000" stroke-width="1"/>
+    <rect x="29" y="56" width="7" height="16" fill="#222" stroke="#000" stroke-width="1"/>
+  </g>
+</svg>

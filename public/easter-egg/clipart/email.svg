@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 56" width="72" height="56" role="img" aria-label="Email envelope">
+  <!-- Original SVG clip art by Xpress Entertainment (2026). CC0. -->
+  <rect x="4" y="8" width="64" height="40" rx="3" fill="#ffffcc" stroke="#000" stroke-width="2"/>
+  <path d="M4 12 L36 34 L68 12" fill="none" stroke="#cc0000" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M4 48 L28 28" fill="none" stroke="#000" stroke-width="1.5" opacity="0.4"/>
+  <path d="M68 48 L44 28" fill="none" stroke="#000" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="58" cy="18" r="8" fill="#ff0000" stroke="#000" stroke-width="1.5"/>
+  <text x="58" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">@</text>
+</svg>
