@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import CTA from '../components/CTA.astro';
+
+const djs = [
+  {
+    href: '/dj-drew-segura/',
+    img: '/images/djs/drew-segura-headshot.png',
+    alt: 'Drew Segura, wedding DJ and MC',
+    name: 'Drew Segura',
+    tag: 'Bilingual',
+  },
+  {
+    href: '/djphil/',
+    img: '/images/djs/dj-phil-headshot.jpg',
+    alt: 'DJ Phil, wedding DJ and MC',
+    name: 'DJ Phil',
+    tag: 'Trilingual',
+  },
+  {
+    href: '/djrere/',
+    img: '/images/djs/dj-rere-headshot.jpg',
+    alt: 'DJ ReRe, wedding DJ and MC',
+    name: 'DJ ReRe',
+  },
+  {
+    href: '/djatomic/',
+    img: '/images/djs/dj-atomic-headshot.jpg',
+    alt: 'DJ Atomic, wedding DJ and MC',
+    name: 'DJ Atomic',
+  },
+  {
+    href: '/djnaqeeb/',
+    img: '/images/djs/naqeeb-mohamed-headshot.jpg',
+    alt: 'DJ Naqeeb, wedding DJ',
+    name: 'DJ Naqeeb',
+  },
+];
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': 'https://xpressdjs.com/our-djs/#page',
+  name: 'Our DJs | Xpress Entertainment',
+  description: 'Meet the wedding DJs at Xpress Entertainment in South Florida. Drew Segura, DJ Phil, DJ ReRe, DJ Atomic, and DJ Naqeeb.',
+  url: 'https://xpressdjs.com/our-djs/',
+  isPartOf: { '@id': 'https://xpressdjs.com/#business' },
+  about: { '@id': 'https://xpressdjs.com/#business' },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: djs.map((dj, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://xpressdjs.com${dj.href}`,
+      name: dj.name,
+      item: {
+        '@type': 'Person',
+        name: dj.name,
+        url: `https://xpressdjs.com${dj.href}`,
+        image: `https://xpressdjs.com${dj.img}`,
+        worksFor: { '@id': 'https://xpressdjs.com/#business' },
+      },
+    })),
+  },
+};
+---
+<Base
+  title="Our DJs | South Florida Wedding DJs | Xpress Entertainment"
+  description="Meet the Xpress Entertainment wedding DJs. Drew Segura and DJ Phil MC in English and Spanish. Tap a DJ to learn more, then check availability."
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(pageSchema)} />
+
+  <Hero
+    size="mid"
+    eyebrow="Xpress Entertainment"
+    titleHtml={`Our DJs`}
+    sub="The Ultimate Wedding Experience. Meet the DJs behind the booth at weddings across Miami, Fort Lauderdale, and Palm Beach."
+    image="/images/heroes/dj-services-hero.jpg"
+    alt="Wedding guests dancing on a packed South Florida dance floor"
+    ctaText="Check Availability"
+    creditName="Romina Raggio Photography"
+    creditHref="https://rominaraggio.com/"
+  />
+
+  <section class="pad bg-ink">
+    <div class="wrap" style="max-width:880px;">
+      <p class="lead reveal">Every DJ on our team has their own style. Tap a name to see their page, then check availability for your date. Drew Segura and DJ Phil MC in English and Spanish when your crowd needs both.</p>
+    </div>
+  </section>
+
+  <section class="pad bg-deep">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow light">The roster</span>
+        <h2 class="h-xl">Choose your DJ.</h2>
+      </div>
+      <div class="cards roster-grid">
+        {djs.map((dj, i) => (
+          <a
+            class={`card reveal ${i ? `d${Math.min(i, 3)}` : ''}`}
+            href={dj.href}
+            aria-label={`${dj.name} profile`}
+          >
+            <img src={dj.img} alt={dj.alt} width="640" height="854" loading="lazy" decoding="async" />
+            <div class="card-body">
+              <h3 style="font-size:1.5rem;">{dj.name}{dj.tag && <span class="lang-tag">{dj.tag}</span>}</h3>
+              <p style="max-height:none; opacity:1;">View profile →</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA eyebrow="Ready to book" titleHtml={`Check your<br>date.`} />
+</Base>
+
+<style>
+  .roster-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+  @media (max-width: 600px) {
+    .roster-grid {
+      grid-template-columns: 1fr;
+      max-width: 360px;
+    }
+  }
+</style>

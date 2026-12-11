@@ -15,14 +15,14 @@ const n = t(locale).nav;
     <a href={L('/the-experience')} class={isActive('/the-experience') ? 'active' : ''}>{n.experience}</a>
 
     <div class="nav-item">
-      <a href={L('/services/djs')} class="dd-toggle" aria-haspopup="true" aria-expanded="false">{n.djs} <span class="car" aria-hidden="true">▾</span></a>
+      <a href={L('/our-djs')} class={`dd-toggle ${isActive('/our-djs') || isActive('/dj-drew-segura') || isActive('/djatomic') || isActive('/djphil') || isActive('/djrere') || isActive('/djnaqeeb') ? 'active' : ''}`} aria-haspopup="true" aria-expanded="false">{n.djs} <span class="car" aria-hidden="true">▾</span></a>
       <div class="dropdown"><div class="dropdown-inner">
         <a href={L('/dj-drew-segura')}>{n.djDrew}<span class="lang-tag lang-tag-sm">{locale === 'es' ? 'Bilingüe' : 'Bilingual'}</span></a>
         <a href={L('/djatomic')}>{n.djAtomic}</a>
         <a href={L('/djphil')}>{n.djPhil}<span class="lang-tag lang-tag-sm">{locale === 'es' ? 'Trilingüe' : 'Trilingual'}</span></a>
         <a href={L('/djrere')}>{n.djReRe}</a>
         <a href={L('/djnaqeeb')}>{n.djNaqeeb}</a>
-        <a href={L('/services/djs')}>{n.allDjs}</a>
+        <a href={L('/our-djs')}>{n.allDjs}</a>
       </div></div>
     </div>
 
