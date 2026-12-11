@@ -47,7 +47,7 @@ const faqSchema = faqItems.length
   {faqSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />}
 
   <header class="hero" style="min-height:58svh;">
-    <div class="hero-bg"><img src={d.image} alt={d.title} /></div>
+    <div class="hero-bg"><img src={d.image} alt={d.imageAlt || d.title} /></div>
     {creditFor(d.image) && <Credit variant="overlay" name={creditFor(d.image).name} href={creditFor(d.image).href} />}
     <div class="wrap">
       <span class="eyebrow light hero-in">{d.tag} · {fmt}</span>
