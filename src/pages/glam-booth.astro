@@ -9,7 +9,7 @@ const gallery = [1, 2, 3, 4, 5, 6].map((n) => ({
   alt: `Black and white glam portrait from the Xpress Entertainment Glam Booth at a South Florida wedding (${n} of 6)`,
 }));
 
-// Three step "how it works" beats — match what top glam booth providers
+// Three step "how it works" beats, match what top glam booth providers
 // emphasize: pose, ai beauty, instant share.
 const steps = [
   ['01 · Step in', "Studio-grade lighting, a clean editorial backdrop, and a few seconds to give us your best face. That's it."],
@@ -17,7 +17,7 @@ const steps = [
   ['03 · Instant share', "Tap a phone or scan a QR and the photo lands in your camera roll seconds later. Ready for the story."],
 ];
 
-// Features grid — synthesized from what's selling on top glam booth pages
+// Features grid, synthesized from what's selling on top glam booth pages
 // (high-fashion lighting, AI beauty, b/w editorial, instant share, custom
 // branding, attended).
 const features = [
@@ -40,7 +40,7 @@ const faqs = [
 const faqItems = faqs.map((f) => ({ q: f.q, a: f.a }));
 ---
 <Base
-  title="Glam Booth | Black & White Glam Photo Booth — Xpress Entertainment"
+  title="Glam Booth | Black & White Glam Photo Booth, Xpress Entertainment"
   description="The Glam Booth from Xpress Entertainment: editorial black-and-white glam portraits with high-fashion studio lighting and AI skin-smoothing for weddings and events across South Florida.">
 
   <div class="glam-page">
@@ -182,7 +182,7 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: f.a }));
 <style is:global>
   /* The drain. On load the page is faintly tinted, then saturation falls to
      zero over ~3.6s while a colored "wave" line slides from the top of the
-     viewport to the bottom. After it settles, the page lives in monochrome —
+     viewport to the bottom. After it settles, the page lives in monochrome  - 
      fitting for the Glam Booth product. */
   .glam-page { animation: glam-saturate 3.6s cubic-bezier(.7,.05,.4,1) 0.3s forwards; }
   @keyframes glam-saturate {
@@ -223,7 +223,7 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: f.a }));
   @media (max-width: 860px) { .glam-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 480px) { .glam-grid { grid-template-columns: 1fr; } }
 
-  /* Camera flash pops — one random image at a time (see inline script) */
+  /* Camera flash pops, one random image at a time (see inline script) */
   .cam-flash {
     position: absolute; width: 92px; height: 92px; border-radius: 50%;
     pointer-events: none; opacity: 0; z-index: 3; mix-blend-mode: screen;

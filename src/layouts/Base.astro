@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import LangToggle from '../components/LangToggle.astro';
+import MobileBookingBar from '../components/MobileBookingBar.astro';
 import { getLocale, toEnPath, hasES, withTrailingSlash } from '../i18n/ui';
 
 const {
@@ -42,7 +43,7 @@ const CLARITY_ID = import.meta.env.PUBLIC_CLARITY_ID || 'y4xq7tf2or';
 const consentCopy = locale === 'es'
   ? {
       bannerTitle: 'Cookies del sitio',
-      bannerBody: 'Usamos cookies de analítica, grabación de sesiones y chat para entender las visitas y ayudarte. Elige Aceptar para permitirlas, Personalizar o Rechazar.',
+      bannerBody: 'Usamos cookies de analítica, grabación de sesiones y chat. Elige Aceptar, Personalizar o Rechazar.',
       accept: 'Aceptar',
       reject: 'Rechazar',
       customize: 'Personalizar',
@@ -62,7 +63,7 @@ const consentCopy = locale === 'es'
     }
   : {
       bannerTitle: 'Site cookies',
-      bannerBody: 'We use analytics, session replay, and chat cookies to understand visits and help you. Choose Agree to allow them, Customize, or Decline.',
+      bannerBody: 'We use analytics, session replay, and chat cookies. Choose Agree, Customize, or Decline.',
       accept: 'Agree',
       reject: 'Decline',
       customize: 'Customize',
@@ -222,6 +223,7 @@ const businessSchema = {
     <slot />
   </main>
   <Footer />
+  <MobileBookingBar />
   <LangToggle />
   <script>
     import { bootConsent } from '../scripts/consent-ui.js';

@@ -1,6 +1,6 @@
 ---
 title: Planning a Destination Wedding in South Florida
-description: Plan a destination wedding in South Florida — choosing locations, securing accommodations, hiring local vendors, prepping for weather, and embracing local culture.
+description: Plan a destination wedding in South Florida, choosing locations, securing accommodations, hiring local vendors, prepping for weather, and embracing local culture.
 date: 2024-05-15
 tag: Planning
 image: /images/heroes/experience-hero.jpg

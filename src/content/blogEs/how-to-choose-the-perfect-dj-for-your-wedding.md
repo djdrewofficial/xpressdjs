@@ -19,7 +19,7 @@ La mayor diferencia entre un DJ promedio y uno excelente es saber leer a la mult
 
 ## 3. Alcance bilingüe y multicultural
 
-Si tu lista de invitados abarca culturas y generaciones, querrás un DJ que pueda hablarles — y mezclar — para todos. Para las bodas del sur de Florida, conducir de forma bilingüe suele ser indispensable.
+Si tu lista de invitados abarca culturas y generaciones, querrás un DJ que pueda hablarles, y mezclar, para todos. Para las bodas del sur de Florida, conducir de forma bilingüe suele ser indispensable.
 
 ## 4. Un verdadero proceso de planeación
 
@@ -27,6 +27,6 @@ Los buenos DJs no improvisan. Planeamos cada canción y cada momento contigo en 
 
 ## 5. Reseñas y consistencia
 
-Busca un largo historial de reseñas de cinco estrellas — y un equipo que nunca haya faltado a un evento.
+Busca un largo historial de reseñas de cinco estrellas, y un equipo que nunca haya faltado a un evento.
 
 ¿Listo para encontrar tu DJ? [Conoce a nuestro equipo](/es/services/djs) o [consulta tu fecha](/es/check-availability).

@@ -32,7 +32,16 @@ const ariaLang = locale === 'en' ? 'es' : 'en';
   }
   .lang-toggle:hover { background: #e11d2e; border-color: transparent; transform: translateY(-2px); }
   .lang-toggle-globe { font-size: 1rem; line-height: 1; }
-  @media (max-width: 600px) {
-    .lang-toggle { left: 12px; bottom: 12px; padding: 8px 13px; font-size: 0.78rem; }
+  @media (max-width: 720px) {
+    /* Sit above the sticky booking bar; never near the logo. */
+    .lang-toggle {
+      left: 12px;
+      right: auto;
+      top: auto;
+      bottom: calc(var(--mobile-booking-h, 64px) + 12px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      z-index: 950;
+    }
   }
 </style>

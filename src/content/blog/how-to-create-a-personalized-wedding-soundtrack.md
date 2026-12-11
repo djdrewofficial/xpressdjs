@@ -1,6 +1,6 @@
 ---
 title: How to Create a Personalized Wedding Soundtrack
-description: Work with your DJ to build a personalized wedding soundtrack that tells your love story — from the ceremony and first dance to the final song of the night.
+description: Work with your DJ to build a personalized wedding soundtrack that tells your love story, from the ceremony and first dance to the final song of the night.
 date: 2024-12-04
 tag: Music Tips
 image: /images/heroes/pricing-hero.jpg
@@ -15,7 +15,7 @@ The ceremony music sets the tone for your day. Choose meaningful songs for key m
 
 ## 2. First Dance and Special Dances
 
-Your first dance song should be one that holds significance for you and your partner. Consider songs that remind you of your first date, your favorite concerts, or a special moment in your relationship. The same goes for father-daughter and mother-son dances—choose songs that resonate emotionally.
+Your first dance song should be one that holds significance for you and your partner. Consider songs that remind you of your first date, your favorite concerts, or a special moment in your relationship. The same goes for father-daughter and mother-son dances - choose songs that resonate emotionally.
 
 ## 3. Work with Your DJ on Transitions
 
@@ -31,4 +31,4 @@ The final song of the night is your chance to leave a lasting impression. Choose
 
 ## Conclusion
 
-- Creating a personalized wedding soundtrack is about more than just choosing songs—it's about telling your love story through music. With the help of your DJ, you can craft a musical journey that makes your wedding day uniquely yours.
+- Creating a personalized wedding soundtrack is about more than just choosing songs - it's about telling your love story through music. With the help of your DJ, you can craft a musical journey that makes your wedding day uniquely yours.

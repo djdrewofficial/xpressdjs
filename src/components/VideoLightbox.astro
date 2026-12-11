@@ -3,13 +3,13 @@
   Click-to-play video facade (lite-embed pattern).
   Renders a lightweight thumbnail + play button. The real <iframe> is only
   injected on click (see public/js/main.js), so the heavy YouTube/Vimeo
-  player never loads until the visitor actually wants to watch — great for
+  player never loads until the visitor actually wants to watch, great for
   page-speed / Core Web Vitals / SEO.
 
   Props:
     provider  'youtube' | 'vimeo'   (default youtube)
     id        the video id, e.g. 'IfiDx2t5OZI'
-    thumb     poster image url (optional — auto-derived from YouTube if absent)
+    thumb     poster image url (optional, auto-derived from YouTube if absent)
     label     overlay/aria label text
     eyebrow   small kicker shown above the label
     ratio     CSS aspect-ratio (default '16/9')

@@ -1,0 +1,16 @@
+---
+import { getLocale, localize, t } from '../i18n/ui';
+import { site } from '../lib/site';
+
+const locale = getLocale(Astro.url);
+const L = (p) => localize(p, locale);
+const checkLabel = t(locale).nav.checkDate;
+const callLabel = locale === 'es' ? 'Llamar' : 'Call';
+const textLabel = locale === 'es' ? 'Texto' : 'Text';
+const aria = locale === 'es' ? 'Reservar por teléfono o mensaje' : 'Book by phone or text';
+---
+<nav class="mobile-booking-bar" aria-label={aria}>
+  <a class="mbb-btn mbb-outline" href={`tel:${site.phoneTel}`}>{callLabel}</a>
+  <a class="mbb-btn mbb-outline" href={`sms:${site.phoneTel}`}>{textLabel}</a>
+  <a class="mbb-btn mbb-primary" href={L('/check-availability')}>{checkLabel}</a>
+</nav>

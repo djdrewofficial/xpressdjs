@@ -9,20 +9,25 @@ import { socials } from '../lib/socials';
 import { site } from '../lib/site';
 
 const faqs = [
-  { q: 'How early should we book our wedding DJ?', a: ['We recommend booking your wedding DJ at least 9 to 18 months in advance—especially if your wedding falls during peak season (Spring or Fall in South Florida). Xpress Entertainment DJs often book up quickly because we only take on a limited number of weddings each weekend to ensure each event gets the attention it deserves. Booking early gives you the best chance to secure your preferred DJ and allows more time for personalized planning using our exclusive app, Vibo DJ.'] },
+  { q: 'How early should we book our wedding DJ?', a: ['We recommend booking your wedding DJ at least 9 to 18 months in advance, especially if your wedding falls during peak season (Spring or Fall in South Florida). Xpress Entertainment DJs often book up quickly because we only take on a limited number of weddings each weekend to ensure each event gets the attention it deserves. Booking early gives you the best chance to secure your preferred DJ and allows more time for personalized planning using our exclusive app, Vibo DJ.'] },
   { q: "What's included in your standard DJ package (music, lighting, MC services)?", a: ['Our most popular package is the Express Package, which includes:'], list: ['A professional DJ/MC for up to 6 hours', 'Full sound system for the ceremony, cocktail hour, and reception', 'Wireless microphone for the officiant and toasts', 'MC services for all major moments (introductions, first dance, speeches, etc.)'], note: 'One note: DJ Naqeeb DJs only, so if you book him, you bring your own MC or add one from our team for the announcements.', after: 'We also offer upgraded packages like the Xperience and Xperience Plus, which include enhancements like lighting, photo booths, Dancing on the Clouds, and Cold Spark machines. Every couple gets access to our planning app where they can create playlists, schedule key moments, and collaborate with their DJ.' },
   { q: "Can we provide a 'must-play' and 'do-not-play' list?", a: ['Absolutely! One of our core values at Xpress Entertainment is personalization. Through our Vibo DJ planning app, you’ll be able to add your must-play songs, do-not-play list, and vibe preferences for each part of your wedding. You can even involve your guests in the process with our song request feature. This helps us curate a soundtrack that reflects your personality and keeps the dance floor packed.'] },
   { q: 'Will the DJ serve as an emcee (MC) for announcements and the schedule?', a: ['Yes, with most of our DJs. They’re experienced MCs and handle every announcement, from your grand entrance to the cake cutting and last dance. DJ Naqeeb is the exception. He DJs only, so couples who book him bring their own MC or add one from our team. Either way, we work closely with your planner, coordinator or venue team to keep everything on time, so you can focus on enjoying the night.'] },
   { q: "Do you carry backup equipment and what's the contingency plan?", a: ['100%. We take reliability seriously. Every DJ brings backup gear, including microphones, speakers and laptops, so your event never misses a beat. We also keep a roster of professional DJs ready to step in if an emergency ever comes up. We’ve been doing weddings since 2016 and have never missed one, and we plan to keep it that way.'] },
-  { q: 'How long do you need for setup, soundcheck, and teardown?', a: ['We typically arrive 1.5 to 2 hours before the scheduled start time to allow plenty of time for setup, soundcheck, and coordination with your venue and vendors. Teardown is always done quietly and professionally after your event ends and is included in all of our packages—no surprise fees.'] },
+  { q: 'How long do you need for setup, soundcheck, and teardown?', a: ['We typically arrive 1.5 to 2 hours before the scheduled start time to allow plenty of time for setup, soundcheck, and coordination with your venue and vendors. Teardown is always done quietly and professionally after your event ends and is included in all of our packages, no surprise fees.'] },
   { q: "Are you insured and what's your cancellation/refund policy?", a: ['Yes, Xpress Entertainment is fully insured and can provide a Certificate of Insurance (COI) to your venue upon request. As for cancellations, we require a signed agreement and a non-refundable deposit to secure your date. If your plans change, we’re happy to work with you to reschedule or transfer your package to a new date based on availability.'] },
   { q: 'How much experience do your DJs have with weddings and local venues?', a: ['Our DJs play 150+ weddings a year and have worked at nearly every major venue in South Florida, from ballrooms in Miami and Fort Lauderdale to beachside resorts in Miami Beach and Palm Beach. We know how to read mixed crowds, build multicultural playlists and handle the logistics. For Latin, Caribbean and blended weddings, Drew Segura and DJ Phil can MC in English and Spanish.'] },
-  { q: 'Do you take song requests from guests during the event?', a: ['Yes—but only if you want us to. Some couples love when guests make requests, while others prefer to stick to a curated vibe. We follow your lead and use our judgment to keep the energy right. Through our app, you can allow or restrict guest requests in advance, and we’ll filter them live to make sure nothing sneaks in from your do-not-play list.'] },
+  { q: 'Do you take song requests from guests during the event?', a: ['Yes, but only if you want us to. Some couples love when guests make requests, while others prefer to stick to a curated vibe. We follow your lead and use our judgment to keep the energy right. Through our app, you can allow or restrict guest requests in advance, and we’ll filter them live to make sure nothing sneaks in from your do-not-play list.'] },
   { q: 'What lighting and speaker upgrades do you offer?', a: ['Xpress Entertainment offers a variety of epic add-ons to elevate your wedding atmosphere, including:'], list: ['Wireless uplighting to transform your reception space', 'Dance floor lighting for that club-style experience', 'Monogram projection with your names or logo', 'Cold Spark machines (indoor fireworks!)', 'Dancing on the Clouds effect', 'Photo booths'], after: "We’ll guide you through which enhancements will best match your venue, vision, and budget." },
 ];
 const faqItems = faqs.map((f) => ({ q: f.q, a: [...f.a, ...(f.list || []), f.note, f.after].filter(Boolean).join(' ') }));
+
+const homeReviews = [
+  { quote: "If you need a DJ for your wedding, don't look anywhere else! DJ Drew and his team were extremely professional from the start. On our wedding day he was the hype man, the MC, and even grabbed me a chair so I could sit by the AC between songs.", name: 'Diana Rendon', source: 'Google' },
+  { quote: "We just had our wedding last weekend, and DJ Drew was absolutely amazing. He knew exactly how to keep the crowd engaged all night and was incredibly professional throughout the entire process. 10/10 experience.", name: 'Steven Vidal', source: 'Google' },
+];
 ---
-<Base title="Xpress Entertainment | The Ultimate Wedding Experience — South Florida Wedding DJs" description="With over 150 weddings a year across South Florida, Xpress Entertainment is the go-to choice for couples seeking a top-tier, award-winning Wedding DJ. WeddingWire Best of Weddings.">
+<Base title="Xpress Entertainment | The Ultimate Wedding Experience, South Florida Wedding DJs" description="With over 150 weddings a year across South Florida, Xpress Entertainment is the go-to choice for couples seeking a top-tier, award-winning Wedding DJ. WeddingWire Best of Weddings.">
 
   <Hero
     size="full"
@@ -31,28 +36,43 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: [...f.a, ...(f.list || []), f.not
     image="/images/heroes/homepage-hero.jpg"
     alt="Miami bride and groom having fun on the wedding dance floor"
     imgFocus="30% 50%"
-    ctaText="View Prices & Packages"
-    ctaHref="/pricing"
-    ctaText2="Check Out Reviews"
-    ctaHref2="#reviews"
+    ctaText="Check Your Date"
+    ctaHref="/check-availability/"
+    ctaText2="View Prices"
+    ctaHref2="/pricing/"
     creditName="E + B Photography and Film Co."
     creditHref="https://www.ebphotographyandfilmco.com/"
   />
 
   <Marquee items={["Wedding DJs","Master of Ceremonies","Photo Booths","Cold Sparks","Dancing on the Clouds","Uplighting"]} />
 
-  <!-- WHY CHOOSE -->
-  <section class="pad bg-ink">
+  <!-- SOCIAL PROOF (high) -->
+  <section class="pad bg-ink" id="reviews">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Why choose us</span>
-        <h2 class="h-xl">Why Choose Xpress Entertainment?</h2>
-        <p class="lead">With over 150 weddings celebrated each year across South Florida, Xpress Entertainment stands as the go-to choice for couples seeking a top-tier Wedding DJ. We take pride in our award-winning service, having earned WeddingWire's Best of Weddings award two years in a row. The decor will be stunning, the catering delicious, and together we'll set the dance floor on fire! Our experienced DJs know how to read the crowd, keeping the energy high and the dance floor packed all night long.</p>
+      <div class="sec-head center reveal">
+        <span class="eyebrow">South Florida weddings</span>
+        <h2 class="h-xl">Couples trust us with the dance floor.</h2>
+        <p class="lead" style="margin-inline:auto;">We play 150+ weddings a year across Miami, Fort Lauderdale and Palm Beach, and WeddingWire named us Best of Weddings two years in a row. Here's what that looks like in real numbers and real words.</p>
       </div>
       <div class="stats" style="grid-template-columns:repeat(3,1fr);">
         <div class="stat reveal"><div class="num" data-count="150" data-suffix="+">0</div><div class="label">Weddings per year</div></div>
-        <div class="stat reveal d1"><div class="num" data-count="3000" data-suffix="+">0</div><div class="label">Dancing Humans</div></div>
+        <div class="stat reveal d1"><div class="num" data-count="3000" data-suffix="+">0</div><div class="label">Dancing humans</div></div>
         <div class="stat reveal d2"><div class="num" data-count="100" data-suffix="+">0</div><div class="label">Positive reviews</div></div>
+      </div>
+      <div class="home-reviews">
+        {homeReviews.map((r, i) => (
+          <blockquote class={`home-review reveal ${i ? 'd1' : ''}`}>
+            <p>"{r.quote}"</p>
+            <footer>
+              <strong>{r.name}</strong>
+              <span>{r.source}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+      <div class="home-proof-cta reveal">
+        <a href="/check-availability/" class="btn"><span>Check Your Date</span> <span class="arrow">↗</span></a>
+        <a href="/reviews/" class="btn ghost"><span>View More Reviews</span></a>
       </div>
     </div>
   </section>
@@ -62,21 +82,21 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: [...f.a, ...(f.list || []), f.not
     <div class="wrap">
       <div class="sec-head center reveal">
         <span class="eyebrow light">What makes us different</span>
-        <h2 class="h-xl">✨ What Makes Xpress Entertainment Different ✨</h2>
-        <p class="lead" style="margin-inline:auto;">Your wedding entertainment should feel just as unforgettable as your love story. Here's how we make it happen.</p>
+        <h2 class="h-xl">What Makes Xpress Entertainment Different</h2>
+        <p class="lead" style="margin-inline:auto;">Your wedding entertainment should feel like you, not like a template. Here's how we actually work.</p>
       </div>
       <div class="values">
         <div class="value reveal" style="border-color:rgba(255,255,255,0.14); color:#fff;">
-          <h3>💍 Starts With Your <span class="serif-accent" style="font-style:italic">Love Story</span></h3>
-          <p style="color:#d9d0ec;">As your trusted South Florida wedding DJ, we take the time to get to know you — your music style, your energy, and your love story. Whether you're planning a luxury wedding, a backyard celebration, or a multicultural event, we design a personalized wedding experience that reflects who you are as a couple from the very first song to the last dance.</p>
+          <h3>Starts With Your <span class="serif-accent" style="font-style:italic">Love Story</span></h3>
+          <p style="color:#d9d0ec;">As your South Florida wedding DJ, we learn how you dance, what your people respond to, and which songs matter. Luxury ballroom, backyard, or a multicultural celebration: we build the night around you, from the first song to the last dance.</p>
         </div>
         <div class="value reveal d1" style="border-color:rgba(255,255,255,0.14); color:#fff;">
-          <h3>🤝 Built on <span class="serif-accent" style="font-style:italic">Trust & Intention</span></h3>
-          <p style="color:#d9d0ec;">With 100s of weddings under our belt, we know how to make your day run smoothly and stress-free. But we never treat any event like "just another wedding." From custom timelines to on-cue announcements, our team brings professionalism, passion and a genuine love for what we do. For bilingual crowds, Drew Segura and DJ Phil MC in English and Spanish, so both sides of the family follow every moment.</p>
+          <h3>Built on <span class="serif-accent" style="font-style:italic">Trust & Intention</span></h3>
+          <p style="color:#d9d0ec;">With hundreds of weddings behind us, we know how to keep the day on schedule without making it feel stiff. Custom timelines, on-cue announcements, and a team that still treats your wedding like the only one that night. For bilingual crowds, Drew Segura and DJ Phil MC in English and Spanish so both sides of the family catch every toast.</p>
         </div>
         <div class="value reveal d2" style="border-color:rgba(255,255,255,0.14); color:#fff;">
-          <h3>💫 Designed to Be <span class="serif-accent" style="font-style:italic">Unforgettable</span></h3>
-          <p style="color:#d9d0ec;">We don't just provide music — we create unforgettable wedding entertainment. Whether it's with cold sparks, uplighting, dancing on the clouds, or just the perfect remix at the right time, we're here to create moments that people will talk about long after the bouquet toss. If you're looking for a wedding DJ in South Florida who brings the party and the polish — you've found your team.</p>
+          <h3>Designed to Be <span class="serif-accent" style="font-style:italic">Unforgettable</span></h3>
+          <p style="color:#d9d0ec;">Music is the base. Cold sparks, uplighting, dancing on the clouds, or the right remix at the right second are how we make the room react. If you want a wedding DJ in South Florida who can throw a party and still run a polished reception, you're in the right place.</p>
         </div>
       </div>
       <div style="text-align:center; margin-top:50px;" class="reveal">
@@ -90,44 +110,9 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: [...f.a, ...(f.list || []), f.not
     <img src="/images/vibing-on-the-dance-floor.webp" loading="lazy" decoding="async" alt="Miami couple enjoying family on their dance floor" />
     <Credit variant="overlay" name="The Schau Photography" href="https://theschau.com/" />
     <div class="wrap" style="max-width:900px;">
-      <blockquote class="reveal" style="max-width:none;">We set the vibe — you bring it to life. ✨</blockquote>
-      <p class="lead reveal d1" style="color:#e9e2f5; margin:24px auto 30px; text-align:center;">At Xpress, we don't just show up and press play. We create a vibe, keep your people dancing, and make sure every single moment feels like you. From the first song to the final send-off, we've got you. Whether you're planning a beachside wedding in Miami or a chic indoor celebration in Boca, we'll make sure your day is seamless, joyful, and totally unforgettable.</p>
-      <div class="reveal d2" style="text-align:center;"><a href="/check-availability" class="btn"><span>Check Availability</span> <span class="arrow">↗</span></a></div>
-    </div>
-  </section>
-
-  <!-- REVIEWS CALLOUT -->
-  <section class="pad bg-ink" id="reviews">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <span class="eyebrow">Real people, real parties</span>
-        <h2 class="h-lg">Don't just take it from us …</h2>
-        <p class="lead" style="margin-inline:auto;">Real People, Real Parties, No Lies. Check out these video recaps from other amazing party people that had an amazing time with our Team.</p>
-        <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:36px;">
-          <a href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2" target="_blank" rel="noopener" class="btn"><span>View More Reviews</span> <span class="arrow">↗</span></a>
-          <a href="/check-availability" class="btn ghost"><span>Check Availability</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIBO -->
-  <section class="pad bg-deep">
-    <div class="wrap">
-      <div class="split">
-        <div class="media reveal"><img src="/images/vibo-timeline-iphone.webp" loading="lazy" decoding="async" alt="Vibo DJ — music planning app for weddings" /></div>
-        <div class="reveal d1">
-          <span class="eyebrow light">Planning made easy</span>
-          <h2 class="h-lg" style="margin:14px 0 18px;">🎵 Curate Your Soundtrack with Vibo DJ</h2>
-          <p class="lead">We make planning easy — and actually fun — with the Vibo DJ app, your personal hub for everything music.</p>
-          <ul style="list-style:none; margin:24px 0; display:flex; flex-direction:column; gap:14px;">
-            <li class="lead" style="margin:0;">✨ Build your playlist — add songs, share with guests, and mark your must-plays</li>
-            <li class="lead" style="margin:0;">💌 Stay in sync — chat with your DJ, send updates, and feel confident</li>
-            <li class="lead" style="margin:0;">🎶 Organize your day — from the ceremony to the last dance, every song in its place</li>
-          </ul>
-          <a href="/vibo" class="btn"><span>Start Building Your Playlist</span> <span class="arrow">↗</span></a>
-        </div>
-      </div>
+      <blockquote class="reveal" style="max-width:none;">We read the room. You enjoy the night.</blockquote>
+      <p class="lead reveal d1" style="color:#e9e2f5; margin:24px auto 30px; text-align:center;">At Xpress, we show up ready to run the night with you. We set the energy, keep your people dancing, and make sure the soundtrack still sounds like your wedding. Beachside in Miami or indoors in Boca, we stay locked in from the first song to the send-off.</p>
+      <div class="reveal d2" style="text-align:center;"><a href="/check-availability/" class="btn"><span>Check Your Date</span> <span class="arrow">↗</span></a></div>
     </div>
   </section>
 
@@ -156,15 +141,15 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: [...f.a, ...(f.list || []), f.not
   <!-- 5 REASONS -->
   <section class="pad bg-ink">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow">Why couples trust us</span><h2 class="h-xl">💍 5 Reasons Why Couples Trust Xpress Entertainment</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">Why couples trust us</span><h2 class="h-xl">5 Reasons Couples Book Xpress Entertainment</h2></div>
       <div style="max-width:880px; display:flex; flex-direction:column; gap:4px;">
-        <div class="reason reveal"><span class="rn">1</span><p><strong>Miami wedding vibes? We've got you.</strong> We know how to bring the party to South Florida weddings — from Brickell rooftops to beachside receptions.</p></div>
-        <div class="reason reveal"><span class="rn">2</span><p><strong>Full wedding entertainment, start to finish.</strong> From ceremony mics to cocktail hour playlists and epic dance floors, we handle it all.</p></div>
-        <div class="reason reveal"><span class="rn">3</span><p><strong>We're pros at wedding receptions.</strong> Our DJs know how to read the room, hype up your guests, and keep the energy flowing all night.</p></div>
+        <div class="reason reveal"><span class="rn">1</span><p><strong>We know South Florida weddings.</strong> From Brickell rooftops to beachside receptions, we've worked the rooms your guests already know.</p></div>
+        <div class="reason reveal"><span class="rn">2</span><p><strong>Full wedding entertainment, start to finish.</strong> Ceremony mics, cocktail hour playlists, reception hosting and the dance floor: one team covers it.</p></div>
+        <div class="reason reveal"><span class="rn">3</span><p><strong>We run a reception, not just a playlist.</strong> Our DJs read the room, hype the right moments, and keep the energy moving without losing the timeline.</p></div>
         <div class="reason reveal"><span class="rn">4</span><p><strong>A bilingual MC keeps everyone in it.</strong> Drew Segura and DJ Phil host in English and Spanish, so abuela and your college friends catch every toast.</p></div>
-        <div class="reason reveal"><span class="rn">5</span><p><strong>One team, one mission: your best night ever.</strong> With top-tier DJ and MC services for weddings, we make your love story sound amazing — literally.</p></div>
+        <div class="reason reveal"><span class="rn">5</span><p><strong>One crew focused on your night.</strong> Top-tier DJ and MC services for weddings, with the polish to match the party.</p></div>
       </div>
-      <div style="margin-top:46px;" class="reveal"><a href="/check-availability" class="btn"><span>Check Availability</span> <span class="arrow">↗</span></a></div>
+      <div style="margin-top:46px;" class="reveal"><a href="/check-availability/" class="btn"><span>Check Your Date</span> <span class="arrow">↗</span></a></div>
     </div>
   </section>
 
@@ -184,6 +169,46 @@ const faqItems = faqs.map((f) => ({ q: f.q, a: [...f.a, ...(f.list || []), f.not
     .reason .rn { font-family: var(--serif); font-size: 2rem; color: var(--red); line-height: 1; min-width: 40px; }
     .reason p { color: var(--muted); line-height: 1.8; }
     .reason strong { color: #fff; }
+    .home-reviews {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 48px;
+    }
+    .home-review {
+      margin: 0;
+      padding: 28px 26px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.03);
+    }
+    .home-review p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: #fff;
+    }
+    .home-review footer {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      color: var(--lavender);
+      font-size: 0.9rem;
+    }
+    .home-review footer span { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.04em; }
+    .home-proof-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    @media (max-width: 720px) {
+      .home-reviews { grid-template-columns: 1fr; }
+    }
   </style>
 
   <!-- Time-machine Easter egg: config + tiny boot only. Retro UI is lazy-loaded client-side. -->
