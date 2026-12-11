@@ -19,7 +19,7 @@ The single biggest difference between an average DJ and a great one is crowd-rea
 
 ## 3. Bilingual & multicultural range
 
-If your guest list spans cultures and generations, you want a DJ who can speak — and spin — to all of them. For South Florida weddings, bilingual hosting is often a must.
+If your guest list spans cultures and generations, you want a DJ who can speak, and spin, to all of them. For South Florida weddings, bilingual hosting is often a must.
 
 ## 4. A real planning process
 
@@ -27,6 +27,6 @@ Great DJs don't wing it. We plan every song and moment with you in the **Vibo ap
 
 ## 5. Reviews and consistency
 
-Look for a long track record of five-star reviews — and a team that has never missed an event.
+Look for a long track record of five-star reviews, and a team that has never missed an event.
 
 Ready to find your DJ? [Meet our team](/services/djs) or [check your date](/check-availability).

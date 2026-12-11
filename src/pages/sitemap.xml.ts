@@ -12,7 +12,7 @@ const SITE = 'https://xpressdjs.com';
 // Unlisted/private pages to keep out of the sitemap.
 const exclude = new Set(['/photobooth-templates']);
 
-// Indexable English-only pages (no Spanish translation) — emitted without
+// Indexable English-only pages (no Spanish translation), emitted without
 // hreflang alternates so we never point search engines at a missing /es page.
 const enOnly = ['/lgbtq-wedding-dj-south-florida', '/keychain-photo-booth-station'];
 

@@ -61,14 +61,14 @@ const leadCfg = {
   },
 };
 ---
-<Base title="Check Availability | Xpress Entertainment — South Florida Wedding DJs" description="So, you want to know if we're free on your date? Fill out the form and a team member will reach out to see if Xpress Entertainment is available for your celebration." hideChat noReplay>
+<Base title="Check Availability | Xpress Entertainment, South Florida Wedding DJs" description="So, you want to know if we're free on your date? Fill out the form and a team member will reach out to see if Xpress Entertainment is available for your celebration." hideChat noReplay>
 
   <header class="hero" style="min-height:62svh;">
     <div class="hero-bg"><img src="/images/heroes/check-availability-hero.jpg" alt="Wedding guests enjoying themselves on the dance floor" /></div>
     <Credit variant="overlay" name="Leo Photographer" href="https://leophotographer.com" />
     <div class="wrap">
       <span class="eyebrow light hero-in">Check Xpress Entertainment Availability</span>
-      <h1 class="h-xl hero-in" style="margin:14px 0 18px;">So, you want to know if we're free on your date? 😏</h1>
+      <h1 class="h-xl hero-in" style="margin:14px 0 18px;">So, you want to know if we're free on your date?</h1>
       <p class="lead hero-in">Want to know if Xpress Entertainment is available? Unfortunately unlike other singles we arent on Tinder. However, you can slide in our DMs or fill out the form on this page to have a team member reach out and see if we are available on your date.</p>
     </div>
   </header>
@@ -77,7 +77,7 @@ const leadCfg = {
     <div class="wrap">
       <div class="contact-grid">
         <div class="reveal">
-          <span class="eyebrow">Check Availability ⬇️</span>
+          <span class="eyebrow">Check Your Date</span>
           <h2 class="h-lg" style="margin:14px 0 24px;">Tell us about your day.</h2>
 
           <div class="stepper" id="lead-stepper" role="list" aria-label="Inquiry steps">
@@ -92,7 +92,7 @@ const leadCfg = {
               <label>Company<input type="text" id="company" name="company" tabindex="-1" autocomplete="off" /></label>
             </div>
 
-            <!-- STEP 1 — Client info -->
+            <!-- STEP 1, Client info -->
             <div class="form-step" data-step="1">
               <div class="field-row">
                 <div class="field"><label for="firstName">First Name *</label><input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required /></div>
@@ -125,7 +125,7 @@ const leadCfg = {
               <p class="consent-legal">By submitting this form you agree to our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms of Service</a>. Message frequency varies and message &amp; data rates may apply. Reply STOP to opt out or HELP for help.</p>
             </div>
 
-            <!-- STEP 2 — Event info -->
+            <!-- STEP 2, Event info -->
             <div class="form-step" data-step="2" hidden>
               <div class="field"><label for="eventType">What type of event are you planning? *</label>
                 <select id="eventType" name="eventType" required>
@@ -147,7 +147,7 @@ const leadCfg = {
               <div class="field"><label for="eventDate">Date of event *</label><input type="date" id="eventDate" name="eventDate" required /></div>
 
               <div class="field-row">
-                <div class="field"><label for="guests">Estimated # of guests *</label><input type="number" min="1" max="5000" inputmode="numeric" id="guests" name="guests" required /><small class="hint">No final headcount needed — just a ballpark.</small></div>
+                <div class="field"><label for="guests">Estimated # of guests *</label><input type="number" min="1" max="5000" inputmode="numeric" id="guests" name="guests" required /><small class="hint">No final headcount needed, just a ballpark.</small></div>
                 <div class="field"><label for="startTime">Estimated start time *</label><input type="text" id="startTime" name="startTime" placeholder="e.g. 6:00 PM" required /></div>
               </div>
               <div class="field"><label for="endTime">Estimated end time *</label><input type="text" id="endTime" name="endTime" placeholder="e.g. 11:00 PM" required /></div>
@@ -165,17 +165,17 @@ const leadCfg = {
               <!-- shows once a relation is chosen -->
               <div id="grp-partners" hidden>
                 <div class="field-row">
-                  <div class="field"><label for="partner1First">Partner 1 — First name *</label><input type="text" id="partner1First" name="partner1First" disabled /></div>
-                  <div class="field"><label for="partner1Last">Partner 1 — Last name *</label><input type="text" id="partner1Last" name="partner1Last" disabled /></div>
+                  <div class="field"><label for="partner1First">Partner 1, First name *</label><input type="text" id="partner1First" name="partner1First" disabled /></div>
+                  <div class="field"><label for="partner1Last">Partner 1, Last name *</label><input type="text" id="partner1Last" name="partner1Last" disabled /></div>
                 </div>
                 <div class="field-row">
-                  <div class="field"><label for="partner2First">Partner 2 — First name *</label><input type="text" id="partner2First" name="partner2First" disabled /></div>
-                  <div class="field"><label for="partner2Last">Partner 2 — Last name *</label><input type="text" id="partner2Last" name="partner2Last" disabled /></div>
+                  <div class="field"><label for="partner2First">Partner 2, First name *</label><input type="text" id="partner2First" name="partner2First" disabled /></div>
+                  <div class="field"><label for="partner2Last">Partner 2, Last name *</label><input type="text" id="partner2Last" name="partner2Last" disabled /></div>
                 </div>
               </div>
             </div>
 
-            <!-- STEP 3 — Venue & notes -->
+            <!-- STEP 3, Venue & notes -->
             <div class="form-step" data-step="3" hidden>
               <div class="field-row">
                 <div class="field"><label for="venueName">Name of venue *</label><input type="text" id="venueName" name="venueName" maxlength="200" required /></div>
@@ -231,7 +231,7 @@ const leadCfg = {
           <a class="info-card" href="tel:9548331196" style="display:block;"><div class="k">Call or Text</div><div class="v">954 · 833 · 1196</div></a>
           <a class="info-card" href="mailto:events@xpressdjs.com" style="display:block;"><div class="k">Email</div><div class="v">events@xpressdjs.com</div></a>
           <div class="info-card"><div class="k">Service Area</div><div class="v" style="font-size:1.25rem;">Miami · Fort Lauderdale · Palm Beach · The Keys</div></div>
-          <blockquote style="font-family:var(--serif); font-size:1.4rem; color:var(--lavender); border-left:3px solid var(--red); padding-left:20px; margin-top:24px; line-height:1.4;">“Oh, I wanna dance with somebody, I wanna feel the heat with somebody, Yeah! I wanna dance with somebody — with somebody who loves me.”</blockquote>
+          <blockquote style="font-family:var(--serif); font-size:1.4rem; color:var(--lavender); border-left:3px solid var(--red); padding-left:20px; margin-top:24px; line-height:1.4;">“Oh, I wanna dance with somebody, I wanna feel the heat with somebody, Yeah! I wanna dance with somebody, with somebody who loves me.”</blockquote>
         </div>
       </div>
     </div>

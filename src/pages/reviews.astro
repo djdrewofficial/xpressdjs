@@ -5,7 +5,7 @@ import CTA from '../components/CTA.astro';
 import VideoLightbox from '../components/VideoLightbox.astro';
 
 // Featured testimonials. (A live Google reviews widget will be embedded in the
-// section below — see the GOOGLE REVIEWS WIDGET slot in the markup.)
+// section below, see the GOOGLE REVIEWS WIDGET slot in the markup.)
 const reviews = [
   { quote: "If you need a DJ for your wedding, don't look anywhere else! DJ Drew and his team were extremely professional from the start, sending payment reminders, booking our Zoom call, and coordinating with our wedding planners. On our wedding day he was the hype man, the MC, and even grabbed me a chair so I could sit by the AC between songs. We had a mixed wedding (Mexican/Puerto Rican/American) with different traditions and he handled it like a pro, keeping the dance floor live all night.", name: 'Diana Rendon', event: 'Wedding', source: 'Google' },
   { quote: "We just had our wedding last weekend, and DJ Drew was absolutely amazing. He knew exactly how to keep the crowd engaged all night and was incredibly professional throughout the entire process. I'd highly recommend him to anyone looking for a DJ. 10/10 experience.", name: 'Steven Vidal', event: 'Wedding', source: 'Google' },
@@ -34,7 +34,7 @@ const vlogs = [
 ];
 ---
 <Base
-  title="Reviews | Xpress Entertainment — Real Couples, Real Weddings"
+  title="Reviews | Xpress Entertainment, Real Couples, Real Weddings"
   description="See what couples are saying about Xpress Entertainment on Google and Zola, plus real wedding vlog highlights from across South Florida.">
 
   <Hero
@@ -69,7 +69,7 @@ const vlogs = [
   <!-- PLATFORM HUB -->
   <section class="pad bg-deep">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow light">⭐ Verified reviews</span><h2 class="h-xl">Read every review on every platform.</h2><p class="lead">We're proud of every dance floor. See verified couple reviews wherever you trust them most.</p></div>
+      <div class="sec-head center reveal"><span class="eyebrow light">Verified reviews</span><h2 class="h-xl">Read every review on every platform.</h2><p class="lead">We're proud of every dance floor. See verified couple reviews wherever you trust them most.</p></div>
 
       <div class="platforms-grid">
         {platforms.map((p, i) => (

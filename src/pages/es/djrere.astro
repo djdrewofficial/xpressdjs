@@ -17,21 +17,21 @@ const socials = [
 const why = [
   ['🎧 DJ y MC de formato abierto', 'Desde las vibras lounge de la hora del cóctel hasta la energía total de la pista, ReRe mezcla Top 40, Hip-Hop, R&B, Pop, EDM, House, Latin, Reggaetón, Dembow, Afrobeat y throwbacks para cualquier público.'],
   ['🎤 Fuerte presencia como MC y anfitriona', 'Cálida, segura y cautivadora en el micrófono. Un título en Periodismo de Iowa State University respalda su talento natural como anfitriona y oradora.'],
-  ['✨ Alta energía pero pulida', 'Hype real con un toque profesional y elegante — ideal para bodas, eventos corporativos y quinces selectos que quieren personalidad sin nada genérico.'],
-  ['🎚️ Experta en leer el ambiente', 'Enérgica, dinámica y versátil, ReRe adapta cada momento a tu público — desde la cena y los sets lounge hasta la última canción de la noche.'],
+  ['✨ Alta energía pero pulida', 'Hype real con un toque profesional y elegante, ideal para bodas, eventos corporativos y quinces selectos que quieren personalidad sin nada genérico.'],
+  ['🎚️ Experta en leer el ambiente', 'Enérgica, dinámica y versátil, ReRe adapta cada momento a tu público, desde la cena y los sets lounge hasta la última canción de la noche.'],
 ];
 ---
 <Base
-  title="DJ ReRe | DJ de Bodas y Eventos de Formato Abierto, Premiada — Xpress Entertainment"
-  description="DJ ReRe — DJ y MC internacional de formato abierto, premiada y con base en el sur de Florida. Más de 15 años en bodas, eventos corporativos y celebraciones privadas. Alta energía, pulida y con personalidad.">
+  title="DJ ReRe | DJ de Bodas y Eventos de Formato Abierto, Premiada, Xpress Entertainment"
+  description="DJ ReRe, DJ y MC internacional de formato abierto, premiada y con base en el sur de Florida. Más de 15 años en bodas, eventos corporativos y celebraciones privadas. Alta energía, pulida y con personalidad.">
 
   <Hero
     eyebrow="DJ y MC Internacional Premiada"
     titleHtml={`DJ ReRe`}
-    sub="Una DJ y MC de formato abierto con gran personalidad y habilidades de anfitriona pulidas — moviéndose sin esfuerzo entre momentos lounge elegantes y la energía total de la pista en bodas, eventos corporativos y celebraciones privadas en el sur de Florida."
+    sub="Una DJ y MC de formato abierto con gran personalidad y habilidades de anfitriona pulidas, moviéndose sin esfuerzo entre momentos lounge elegantes y la energía total de la pista en bodas, eventos corporativos y celebraciones privadas en el sur de Florida."
     image="/images/heroes/dj-services-hero.jpg"
     alt="Una pista de baile llena en una boda del sur de Florida"
-    ctaText="Consulta Disponibilidad"
+    ctaText="Consulta tu Fecha"
     ctaHref={L('/check-availability')}
     creditName="Romina Raggio Photography"
     creditHref="https://rominaraggio.com/"
@@ -40,11 +40,11 @@ const why = [
   <section class="pad bg-ink">
     <div class="wrap">
       <div class="split">
-        <div class="media reveal" style="background:var(--ink-2);"><img src="/images/djs/dj-rere-headshot.jpg" alt="DJ ReRe — DJ internacional de formato abierto para bodas y eventos" style="aspect-ratio:1; object-fit:cover; width:100%; height:100%;" /></div>
+        <div class="media reveal" style="background:var(--ink-2);"><img src="/images/djs/dj-rere-headshot.jpg" alt="DJ ReRe, DJ internacional de formato abierto para bodas y eventos" style="aspect-ratio:1; object-fit:cover; width:100%; height:100%;" /></div>
         <div class="reveal d1">
-          <span class="eyebrow">🎤 DJ y MC Internacional de Formato Abierto · Sur de Florida</span>
+          <span class="eyebrow">DJ y MC Internacional de Formato Abierto · Sur de Florida</span>
           <h2 class="h-lg" style="margin:14px 0 18px;">Más de 15 años de personalidad, estilo y energía</h2>
-          <p class="lead">DJ ReRe es una DJ y MC internacional de formato abierto, premiada y con base en el sur de Florida. Con más de 15 años tras las tornamesas, ha llevado su energía a bodas, eventos corporativos, activaciones de marcas de lujo, vida nocturna y grandes escenarios — y sabe exactamente cómo leer el ambiente y crear una verdadera vibra.</p>
+          <p class="lead">DJ ReRe es una DJ y MC internacional de formato abierto, premiada y con base en el sur de Florida. Con más de 15 años tras las tornamesas, ha llevado su energía a bodas, eventos corporativos, activaciones de marcas de lujo, vida nocturna y grandes escenarios, y sabe exactamente cómo leer el ambiente y crear una verdadera vibra.</p>
           <p class="lead" style="margin-top:14px;">Pulida pero llena de energía, ReRe es la DJ para parejas y planificadores que quieren personalidad y estilo sin nada genérico. Mantiene a los invitados activos, la pista llena y toda la noche se siente divertida y sin esfuerzo.</p>
           <a href="https://djrere.com/" target="_blank" rel="noopener noreferrer" class="textlink" style="margin-top:16px; display:inline-block;">Más en djrere.com ↗</a>
         </div>
@@ -54,7 +54,7 @@ const why = [
 
   <section class="pad bg-deep">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow light">🔥 Por qué reservan a DJ ReRe</span><h2 class="h-xl">Personalidad, estilo y energía.</h2></div>
+      <div class="sec-head center reveal"><span class="eyebrow light">Por qué reservan a DJ ReRe</span><h2 class="h-xl">Personalidad, estilo y energía.</h2></div>
       <div class="values" style="grid-template-columns:repeat(2,1fr);">
         {why.map(([t, d], i) => (
           <div class={`value reveal ${i % 2 ? 'd1' : ''}`} style="border-color:rgba(255,255,255,0.14); color:#fff;"><h3>{t}</h3><p style="color:#d9d0ec;">{d}</p></div>
@@ -66,7 +66,7 @@ const why = [
 
   <section class="pad bg-deep">
     <div class="wrap" style="max-width:900px;">
-      <blockquote class="reveal" style="font-family:var(--serif); font-size:clamp(1.4rem,3vw,2.4rem); color:var(--lavender); text-align:center; max-width:none; line-height:1.4;">Desde momentos lounge elegantes hasta una pista de baile llena — Top 40, Hip-Hop, R&B, Latin, Afrobeat, House y throwbacks, todo a la medida de tu público.</blockquote>
+      <blockquote class="reveal" style="font-family:var(--serif); font-size:clamp(1.4rem,3vw,2.4rem); color:var(--lavender); text-align:center; max-width:none; line-height:1.4;">Desde momentos lounge elegantes hasta una pista de baile llena, Top 40, Hip-Hop, R&B, Latin, Afrobeat, House y throwbacks, todo a la medida de tu público.</blockquote>
     </div>
   </section>
 
@@ -81,5 +81,5 @@ const why = [
 
   <SocialFollow name="DJ ReRe" links={socials} />
 
-  <CTA eyebrow="Reserva a DJ ReRe" titleHtml={`Trae la<br>energía.`} ctaText="Consulta Disponibilidad" ctaHref={L('/check-availability')} />
+  <CTA eyebrow="Reserva a DJ ReRe" titleHtml={`Trae la<br>energía.`} ctaText="Consulta tu Fecha" ctaHref={L('/check-availability')} />
 </Base>

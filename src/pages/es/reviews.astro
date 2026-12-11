@@ -7,7 +7,7 @@ import { localize } from '../../i18n/ui';
 const L = (p) => localize(p, 'es');
 
 // Testimonios destacados. (Abajo se incrustará un widget de reseñas de Google
-// en vivo — ver el espacio GOOGLE REVIEWS WIDGET en el marcado.)
+// en vivo, ver el espacio GOOGLE REVIEWS WIDGET en el marcado.)
 const reviews = [
   { quote: '¡Si necesitas un DJ para tu boda, no busques en ningún otro lado! DJ Drew y su equipo fueron súper profesionales desde el inicio: recordatorios de pago, nuestra llamada por Zoom y coordinación con nuestros planificadores. El día de la boda fue el animador, el MC, e incluso me trajo una silla para sentarme cerca del aire entre canciones. Tuvimos una boda mixta (mexicana/puertorriqueña/estadounidense) con distintas tradiciones y la manejó como todo un profesional, manteniendo la pista llena toda la noche.', name: 'Diana Rendon', event: 'Boda', source: 'Google' },
   { quote: 'Acabamos de tener nuestra boda el fin de semana pasado y DJ Drew estuvo increíble. Supo exactamente cómo mantener a la gente activa toda la noche y fue muy profesional durante todo el proceso. Lo recomiendo totalmente a quien busque un DJ. Experiencia 10/10.', name: 'Steven Vidal', event: 'Boda', source: 'Google' },
@@ -33,7 +33,7 @@ const vlogs = [
 ];
 ---
 <Base
-  title="Reseñas | Xpress Entertainment — Parejas Reales, Bodas Reales"
+  title="Reseñas | Xpress Entertainment, Parejas Reales, Bodas Reales"
   description="Mira lo que las parejas dicen de Xpress Entertainment en Google y Zola, y disfruta los videos reales de las bodas que hicimos vibrar en el sur de Florida.">
 
   <Hero
@@ -67,7 +67,7 @@ const vlogs = [
 
   <section class="pad bg-deep">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow light">⭐ Reseñas verificadas</span><h2 class="h-xl">Léenos en cada plataforma.</h2><p class="lead">Estamos orgullosos de cada pista de baile. Mira las reseñas verificadas de parejas en la plataforma que más te guste.</p></div>
+      <div class="sec-head center reveal"><span class="eyebrow light">Reseñas verificadas</span><h2 class="h-xl">Léenos en cada plataforma.</h2><p class="lead">Estamos orgullosos de cada pista de baile. Mira las reseñas verificadas de parejas en la plataforma que más te guste.</p></div>
 
       <div class="platforms-grid">
         {platforms.map((p, i) => (

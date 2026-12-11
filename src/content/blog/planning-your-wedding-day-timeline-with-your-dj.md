@@ -1,6 +1,6 @@
 ---
 title: Planning Your Wedding Day Timeline with Your DJ
-description: Plan a seamless wedding day timeline with your DJ — from pre-ceremony music to the grand exit — so every key moment flows effortlessly.
+description: Plan a seamless wedding day timeline with your DJ, from pre-ceremony music to the grand exit, so every key moment flows effortlessly.
 date: 2024-10-23
 tag: Planning
 image: /images/drew-newlyweds-dance-floor.jpg

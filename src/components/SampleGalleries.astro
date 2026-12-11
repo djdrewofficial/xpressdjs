@@ -1,6 +1,6 @@
 ---
 /*
-  Sample galleries — a row of cover cards; each opens a popup (lightbox)
+  Sample galleries, a row of cover cards; each opens a popup (lightbox)
   with ~10 sample images. Until real photos arrive, every slot renders a
   labeled placeholder showing the exact filename + pixel size the graphics
   person should supply. Swapping later = drop a file at that path and set
@@ -55,7 +55,7 @@ const altOf = (x: Img | undefined, fallback: string) =>
     </div>
   </div>
 
-  {/* Hidden image sources — cloned into the modal on click */}
+  {/* Hidden image sources, cloned into the modal on click */}
   {galleries.map((g) => (
     <div class="gallery-source" id={`gsrc-${g.id}`} hidden>
       {Array.from({ length: g.count }).map((_, i) => (

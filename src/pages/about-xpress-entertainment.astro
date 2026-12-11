@@ -16,12 +16,12 @@ const team = [
 ];
 
 const reasons = [
-  { t: '🎧 Custom Music Vibes', d: 'No generic playlists — we tailor every moment to your taste and your guests’ energy.' },
-  { t: '🕺 Packed Dance Floors, Always', d: 'We read the crowd and keep the party going — from your tío to your college crew.' },
+  { t: 'Custom Music Vibes', d: 'No generic playlists. We tailor every moment to your taste and your guests’ energy.' },
+  { t: 'Packed Dance Floors, Always', d: 'We read the crowd and keep the party going, from your tío to your college crew.' },
   { t: 'Multicultural DJs, Bilingual MC', d: 'We specialize in multicultural weddings, and Drew Segura and DJ Phil MC in English and Spanish.' },
   { t: 'Professional Hosts for Your Night', d: 'Your MC guides the timeline: entrances, toasts, dances and everything in between. Most of our DJs MC their own nights. DJ Naqeeb DJs only, so couples who book him bring their own MC or add one from our team.' },
-  { t: '✨ Our Magical Epic Extras', d: 'From photo booths to cold sparks and uplighting — we bring all the fun.' },
-  { t: '📍 South Florida Wedding Pros', d: 'We know the venues, the vendors, and how to make your Miami-area celebration flawless.' },
+  { t: 'Our Epic Extras', d: 'From photo booths to cold sparks and uplighting, we bring the production upgrades that make the room react.' },
+  { t: 'South Florida Wedding Pros', d: 'We know the venues, the vendors, and how to make your Miami-area celebration run clean.' },
 ];
 ---
 <Base title="About Xpress Entertainment | South Florida Wedding DJs" description="From one DJ in 2016 to 150+ weddings a year. Meet the multicultural team behind Xpress Entertainment, South Florida wedding DJs and MCs.">
@@ -34,12 +34,12 @@ const reasons = [
     alt="Newlyweds kissing in the middle of the dance floor surrounded by their loved ones"
     creditName="Cassandra Trcka Photography"
     creditHref="https://www.cassandratrckaphotography.com/"
-    ctaText="Check Availability"
+    ctaText="Check Your Date"
   />
 
   <section class="pad bg-ink">
     <div class="wrap" style="max-width:880px;">
-      <p class="lead reveal">Hey there! We’re Xpress Entertainment, your go-to wedding DJ team in South Florida. We’re not just here to play music — we’re here to bring the vibe, guide the flow, and keep your party lit from the “I do” to the last dance. From romantic backyard weddings to luxury venues in Miami and Fort Lauderdale, we specialize in creating unforgettable moments through music, lighting, and crowd connection.</p>
+      <p class="lead reveal">Hey there! We’re Xpress Entertainment, a South Florida wedding DJ team. We bring the vibe, guide the flow, and keep your party moving from the “I do” to the last dance. From backyard weddings to luxury venues in Miami and Fort Lauderdale, we specialize in music, lighting, and reading the room.</p>
     </div>
   </section>
 
@@ -52,7 +52,7 @@ const reasons = [
           <span class="eyebrow light">From a dream…</span>
           <h2 class="h-lg" style="margin:14px 0 18px;">…to 150+ weddings a year.</h2>
           <p class="lead">Xpress Entertainment began in 2016 when Drew Segura, a passionate bilingual DJ, took his love for music and turned it into a one-man show at a Pompano Beach wedding venue.</p>
-          <p class="lead" style="margin-top:14px;">What started small quickly evolved into one of the most loved wedding entertainment companies in South Florida — known for our personalized approach, multicultural flair, and unmatched crowd-reading skills.</p>
+          <p class="lead" style="margin-top:14px;">What started small quickly evolved into one of the most loved wedding entertainment companies in South Florida, known for a personalized approach, multicultural flair, and real crowd-reading skills.</p>
           <p class="lead" style="margin-top:14px;">Now we’re a full team playing 150+ weddings a year, plus corporate events and private parties across <a class="inline-link" href="/wedding-dj-miami/">Miami</a>, <a class="inline-link" href="/services/fort-lauderdale-wedding-dj/">Fort Lauderdale</a>, Weston and beyond.</p>
         </div>
       </div>
@@ -62,7 +62,7 @@ const reasons = [
   <!-- TEAM -->
   <section class="pad bg-ink">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow">The team bringing the magic ✨</span><h2 class="h-xl">Meet the crew.</h2><p class="lead" style="margin-inline:auto;">Behind every epic reception is a team that gets it. We’re more than DJs — we’re hosts, music curators, and party facilitators. And yeah, we kinda love what we do.</p></div>
+      <div class="sec-head center reveal"><span class="eyebrow">The team behind the night</span><h2 class="h-xl">Meet the crew.</h2><p class="lead" style="margin-inline:auto;">Behind every packed reception is a team that gets it. We’re DJs, hosts, and music curators. And yeah, we kinda love what we do.</p></div>
       <div class="cards team-grid">
         {team.map((m, i) => (
           <div class={`card reveal ${i ? 'd' + i : ''}`} style="aspect-ratio:3/4;">
@@ -77,7 +77,7 @@ const reasons = [
   <!-- WHY BRIDES CHOOSE -->
   <section class="pad bg-light">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow">Why brides choose Xpress 💖</span><h2 class="h-xl">6 Reasons We Might Be Your Perfect Wedding Team</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">Why couples choose Xpress</span><h2 class="h-xl">6 Reasons We Might Be Your Perfect Wedding Team</h2></div>
       <div class="values">
         {reasons.map((r, i) => (
           <div class={`value reveal ${i % 3 === 1 ? 'd1' : i % 3 === 2 ? 'd2' : ''}`}><h3>{r.t}</h3><p>{r.d}</p></div>
@@ -94,7 +94,7 @@ const reasons = [
       <span class="eyebrow light reveal">Let's talk</span>
       <h2 class="display reveal d1">Ready to Make Your Event Unforgettable?</h2>
       <p class="lead reveal d2" style="margin:24px auto 0; text-align:center; color:#e9e2f5;">We’re excited to work with you! Whether you’re planning a wedding, corporate event, or party, Xpress Entertainment is here to bring your vision to life. Contact us today to learn more about our services or to schedule a consultation.</p>
-      <div class="reveal d3" style="margin-top:36px;"><a href="/check-availability" class="btn"><span>Check Availability</span> <span class="arrow">↗</span></a></div>
+      <div class="reveal d3" style="margin-top:36px;"><a href="/check-availability" class="btn"><span>Check Your Date</span> <span class="arrow">↗</span></a></div>
     </div>
   </section>
 </Base>
