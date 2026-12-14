@@ -12,6 +12,10 @@
 /privacy/                                             /privacy-policy/                                301
 /djdelfibiedma/                                       /services/djs/                                  301
 
+# --- Blog index aliases (old /blog URLs 404 without these) ---
+/blog                                                 /wedding-blog/                                  301
+/blog/                                                /wedding-blog/                                  301
+
 # --- Blog posts now under /wedding-blog/ (already on the new site) ---
 /how-to-choose-the-perfect-dj-for-your-wedding/       /wedding-blog/how-to-choose-the-perfect-dj-for-your-wedding/  301
 /how-to-keep-the-dance-floor-packed-all-night/        /wedding-blog/how-to-keep-the-dance-floor-packed-all-night/   301
