@@ -417,7 +417,10 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 22px; min-inline-size: 0; }
   background: radial-gradient(120% 120% at 50% 0%, var(--purple) 0%, var(--purple-deep) 45%, var(--ink) 100%);
 }
 .cta h2 { margin-bottom: 26px; }
-footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); padding: 70px var(--gutter) calc(40px + var(--mobile-booking-h)); }
+/* Scope to the site chrome footer only — bare `footer` selectors also match
+   semantic cite footers inside blockquotes (e.g. review cards) and blow them
+   up into tall empty dark boxes. */
+footer.site-footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); padding: 70px var(--gutter) calc(40px + var(--mobile-booking-h)); }
 .foot-grid { max-width: var(--maxw); margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .foot-grid h3 { font-size: 2rem; margin-bottom: 14px; }
 .foot-col h2.foot-label {

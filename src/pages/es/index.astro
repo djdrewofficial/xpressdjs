@@ -5,6 +5,7 @@ import Marquee from '../../components/Marquee.astro';
 import Credit from '../../components/Credit.astro';
 import SocialFollow from '../../components/SocialFollow.astro';
 import FaqSchema from '../../components/FaqSchema.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
 import { socials } from '../../lib/socials';
 import { localize } from '../../i18n/ui';
 const L = (p) => localize(p, 'es');
@@ -62,13 +63,12 @@ const homeReviews = [
       </div>
       <div class="home-reviews">
         {homeReviews.map((r, i) => (
-          <blockquote class={`home-review reveal ${i ? 'd1' : ''}`}>
-            <p>"{r.quote}"</p>
-            <footer>
-              <strong>{r.name}</strong>
-              <span>{r.source}</span>
-            </footer>
-          </blockquote>
+          <ReviewCard
+            quote={r.quote}
+            name={r.name}
+            source={r.source}
+            class={`reveal ${i ? 'd1' : ''}`}
+          />
         ))}
       </div>
       <div class="home-proof-cta reveal">
@@ -176,30 +176,6 @@ const homeReviews = [
       gap: 22px;
       margin-top: 48px;
     }
-    .home-review {
-      margin: 0;
-      padding: 28px 26px;
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,0.03);
-    }
-    .home-review p {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.15rem;
-      line-height: 1.5;
-      color: #fff;
-    }
-    .home-review footer {
-      margin-top: 18px;
-      display: flex;
-      gap: 10px;
-      align-items: baseline;
-      flex-wrap: wrap;
-      color: var(--lavender);
-      font-size: 0.9rem;
-    }
-    .home-review footer span { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.04em; }
     .home-proof-cta {
       display: flex;
       gap: 16px;

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CTA from '../components/CTA.astro';
 import VideoLightbox from '../components/VideoLightbox.astro';
+import ReviewCard from '../components/ReviewCard.astro';
 
 // Featured testimonials. (A live Google reviews widget will be embedded in the
 // section below, see the GOOGLE REVIEWS WIDGET slot in the markup.)
@@ -12,12 +13,6 @@ const reviews = [
   { quote: "BEST DJ EVER! Communication was quick and easy, and he gets back to you within minutes. Day of, he showed up 3 hours early and was so professional. His mixes kept people on the floor all night and I got SO many compliments on my DJ/MC and his lighting. We added uplighting and a saxophonist who played alongside DJ Drew, and it kept people dancing all night!", name: 'Gabriella S.', event: 'Wedding', source: 'Zola' },
   { quote: "Drew was absolutely amazing! He kept the energy high all night and really knew how to read the room. Anytime I went up to the booth with a request, he played it immediately. He made us feel like the priority all night and kept the dance floor packed. If you want a DJ who actually listens and keeps the party moving, Drew is your guy!", name: 'Sara M.', event: 'Wedding', source: 'Zola' },
 ];
-
-// Platform icon shown on each review card (by source).
-const sourceIcon = {
-  Google: '/images/google-review-icon.png',
-  Zola: '/images/best-of-zola-2025.png',
-};
 
 const platforms = [
   { name: 'Google',  icon: '/images/google-review-icon.png', rating: '5.0', count: '100+ reviews', url: 'https://g.page/r/xpressdjs/review',                                  accent: '#4285F4' },
@@ -53,14 +48,16 @@ const vlogs = [
   <section class="pad bg-ink">
     <div class="wrap">
       <div class="sec-head center reveal"><span class="eyebrow">From real weddings</span><h2 class="h-xl">What couples are saying.</h2></div>
-      <div class="values" style="grid-template-columns:repeat(2,1fr);">
+      <div class="reviews-grid">
         {reviews.map((r, i) => (
-          <div class={`value reveal ${i % 2 ? 'd1' : ''}`} style="border-color:rgba(255,255,255,0.14); color:#fff;">
-            <img src={sourceIcon[r.source]} alt={`${r.source} review`} class="review-source-icon" loading="lazy" />
-            <p style="font-family:var(--serif); font-style:italic; font-size:1.15rem; color:#fff; line-height:1.5;">"{r.quote}"</p>
-            <p style="margin-top:18px; color:var(--lavender); font-weight:600;">{r.name}</p>
-            <p style="color:var(--muted); font-size:0.85rem; letter-spacing:0.04em;">{r.event}</p>
-          </div>
+          <ReviewCard
+            quote={r.quote}
+            name={r.name}
+            source={r.source}
+            event={r.event}
+            showSourceIcon
+            class={`reveal ${i % 2 ? 'd1' : ''}`}
+          />
         ))}
       </div>
     </div>
@@ -124,8 +121,12 @@ const vlogs = [
 </Base>
 
 <style>
-  /* Per-review platform icon */
-  .review-source-icon { height: 30px; width: auto; display: block; margin: 0 0 16px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 720px) { .reviews-grid { grid-template-columns: 1fr; } }
 
   /* Platform hub */
   .platforms-grid {

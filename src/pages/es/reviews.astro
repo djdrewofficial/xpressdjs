@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import CTA from '../../components/CTA.astro';
 import VideoLightbox from '../../components/VideoLightbox.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
 import { localize } from '../../i18n/ui';
 const L = (p) => localize(p, 'es');
 
@@ -14,11 +15,6 @@ const reviews = [
   { quote: '¡EL MEJOR DJ! La comunicación fue rápida y fácil, te responde en minutos. El día del evento llegó 3 horas antes y fue muy profesional. Sus mezclas mantuvieron a todos en la pista toda la noche y recibí muchísimos cumplidos por mi DJ/MC y su iluminación. Agregamos uplighting y un saxofonista que tocó junto a DJ Drew, ¡y mantuvo a todos bailando toda la noche!', name: 'Gabriella S.', event: 'Boda', source: 'Zola' },
   { quote: '¡Drew estuvo increíble! Mantuvo la energía alta toda la noche y de verdad supo leer el ambiente. Cada vez que me acercaba a la cabina con una canción, la ponía de inmediato. Nos hizo sentir la prioridad toda la noche y mantuvo la pista llena. Si quieres un DJ que de verdad te escucha y mantiene la fiesta, Drew es tu DJ.', name: 'Sara M.', event: 'Boda', source: 'Zola' },
 ];
-
-const sourceIcon = {
-  Google: '/images/google-review-icon.png',
-  Zola: '/images/best-of-zola-2025.png',
-};
 
 const platforms = [
   { name: 'Google',  icon: '/images/google-review-icon.png', rating: '5.0', count: '100+ reseñas', url: 'https://g.page/r/xpressdjs/review',                                  accent: '#4285F4' },
@@ -52,14 +48,16 @@ const vlogs = [
   <section class="pad bg-ink">
     <div class="wrap">
       <div class="sec-head center reveal"><span class="eyebrow">De bodas reales</span><h2 class="h-xl">Lo que dicen las parejas.</h2></div>
-      <div class="values" style="grid-template-columns:repeat(2,1fr);">
+      <div class="reviews-grid">
         {reviews.map((r, i) => (
-          <div class={`value reveal ${i % 2 ? 'd1' : ''}`} style="border-color:rgba(255,255,255,0.14); color:#fff;">
-            <img src={sourceIcon[r.source]} alt={`Reseña de ${r.source}`} class="review-source-icon" loading="lazy" />
-            <p style="font-family:var(--serif); font-style:italic; font-size:1.15rem; color:#fff; line-height:1.5;">"{r.quote}"</p>
-            <p style="margin-top:18px; color:var(--lavender); font-weight:600;">{r.name}</p>
-            <p style="color:var(--muted); font-size:0.85rem; letter-spacing:0.04em;">{r.event}</p>
-          </div>
+          <ReviewCard
+            quote={r.quote}
+            name={r.name}
+            source={r.source}
+            event={r.event}
+            showSourceIcon
+            class={`reveal ${i % 2 ? 'd1' : ''}`}
+          />
         ))}
       </div>
     </div>
@@ -113,7 +111,12 @@ const vlogs = [
 </Base>
 
 <style>
-  .review-source-icon { height: 30px; width: auto; display: block; margin: 0 0 16px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 720px) { .reviews-grid { grid-template-columns: 1fr; } }
   .platforms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 28px auto 0; max-width: 640px; }
   @media (max-width: 480px) { .platforms-grid { grid-template-columns: 1fr; } }
 

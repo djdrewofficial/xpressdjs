@@ -1,0 +1,105 @@
+---
+/**
+ * Shared review / testimonial card.
+ * Avoid bare <footer> for attribution — global site-footer styles used to leak
+ * onto cite footers and produce a tall empty dark box under the quote.
+ */
+const {
+  quote,
+  name,
+  source,
+  event,
+  class: className = '',
+  showSourceIcon = false,
+} = Astro.props;
+
+const sourceIcon = {
+  Google: '/images/google-review-icon.png',
+  Zola: '/images/best-of-zola-2025.png',
+};
+
+const initial = String(name || '?').trim().charAt(0).toUpperCase() || '?';
+const icon = source && sourceIcon[source] ? sourceIcon[source] : null;
+---
+<blockquote class:list={['review-card', className]}>
+  {showSourceIcon && icon && (
+    <img src={icon} alt={`${source} review`} class="review-card-source-icon" loading="lazy" width="120" height="40" />
+  )}
+  <p class="review-card-quote">"{quote}"</p>
+  <div class="review-card-author">
+    <span class="review-card-avatar" aria-hidden="true">{initial}</span>
+    <div class="review-card-meta">
+      <strong class="review-card-name">{name}</strong>
+      {(event || source) && (
+        <span class="review-card-sub">{event || source}</span>
+      )}
+    </div>
+  </div>
+</blockquote>
+
+<style>
+  .review-card {
+    margin: 0;
+    padding: 28px 26px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+  }
+  .review-card-source-icon {
+    height: 30px;
+    width: auto;
+    display: block;
+    margin: 0 0 16px;
+  }
+  .review-card-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #fff;
+    margin: 0;
+  }
+  .review-card-author {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+  }
+  .review-card-avatar {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    color: #fff;
+    background: linear-gradient(145deg, var(--red), #a8182a 70%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+  }
+  .review-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .review-card-name {
+    color: var(--lavender);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .review-card-sub {
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+</style>
