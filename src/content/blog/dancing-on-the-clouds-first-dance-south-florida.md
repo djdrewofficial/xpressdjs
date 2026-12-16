@@ -72,7 +72,7 @@ The peak window (roughly 3 to 5 minutes) requires coordination between the techn
 
 For larger ballrooms, two units positioned at opposite sides of the dance floor produce more even coverage than a single unit attempting to fill a wide space.
 
-The [Vibo DJ app](https://xpressdjs.com/vibo) that Xpress Entertainment uses for wedding timeline management is particularly useful here. Couples can specify song choices and mark the first-dance moment precisely in the app, and the DJ uses that timeline during the event to cue the technician with no guesswork involved.
+The [Xpress DJs App](https://xpressdjs.com/vibo) that Xpress Entertainment uses for wedding timeline management is particularly useful here. Couples can specify song choices and mark the first-dance moment precisely in the app, and the DJ uses that timeline during the event to cue the technician with no guesswork involved.
 
 ## How to make the effect look right on camera
 
@@ -100,7 +100,7 @@ A vendor who can't answer questions 2 and 3 clearly is a practical risk at your 
 
 Xpress Entertainment serves couples across South Florida, including Miami-Dade, Broward and Palm Beach counties, and plays 150+ weddings a year. The dancing on the clouds effect is part of the company's [epic extras suite](https://xpressdjs.com/epic-extras-1), alongside cold spark machines, wireless uplighting, and photo booth options.
 
-The practical advantage is integration. The DJ, MC, and effects technician are coordinated through one team rather than separate vendors operating on independent timelines. The Vibo app lets couples mark the exact first-dance song and flag key moments weeks before the event, so the timeline on the night is confirmed, not improvised.
+The practical advantage is integration. The DJ, MC, and effects technician are coordinated through one team rather than separate vendors operating on independent timelines. The Xpress DJs App lets couples mark the exact first-dance song and flag key moments weeks before the event, so the timeline on the night is confirmed, not improvised.
 
 Xpress Entertainment is also fully insured and travels with backup equipment as standard practice. For a South Florida wedding, where venue contracts often require proof of liability coverage before approving special effects, having that documentation ready is a meaningful logistical advantage.
 

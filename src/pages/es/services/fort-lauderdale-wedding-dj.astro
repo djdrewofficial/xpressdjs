@@ -12,7 +12,7 @@ const why = [
   ['Equipo Profesional', 'Desde sistemas de sonido de alta calidad hasta iluminación impactante, traemos el equipo que marca la diferencia.'],
   ['MCs Interactivos', 'Un MC mantiene la noche en movimiento con energía, humor y buen ritmo. La mayoría de nuestros DJs también son el MC de sus bodas. DJ Naqeeb trabaja solo como DJ, así que las parejas que lo reservan traen su propio MC o suman uno de nuestro equipo.'],
 ];
-const vibo = ['Organiza y gestiona los detalles de la boda con eficiencia', 'Configura el cronograma de tu boda y tus preferencias musicales', 'Brinda a tu DJ la información esencial del evento', 'Permite que los invitados aporten sugerencias de canciones', 'Personaliza distintas secciones de tu cronograma', 'Importa listas de reproducción desde plataformas como Spotify, Apple Music y otras'];
+const appFeatures = ['Organiza y gestiona los detalles de la boda con eficiencia', 'Configura el cronograma de tu boda y tus preferencias musicales', 'Brinda a tu DJ la información esencial del evento', 'Permite que los invitados aporten sugerencias de canciones', 'Personaliza distintas secciones de tu cronograma', 'Importa listas de reproducción desde plataformas como Spotify, Apple Music y otras'];
 ---
 <Base title="DJ y MC de Bodas en Fort Lauderdale | Xpress Entertainment" description="Xpress Entertainment: DJ y MC de bodas en Fort Lauderdale. Más de 150 bodas al año en el sur de Florida desde 2016, con Drew y Phil como MCs bilingües.">
 
@@ -39,12 +39,12 @@ const vibo = ['Organiza y gestiona los detalles de la boda con eficiencia', 'Con
     </div>
   </section>
 
-  <!-- VIBO -->
+  <!-- XPRESS DJS APP -->
   <section class="pad bg-deep">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow light">La comunicación es clave</span><h2 class="h-xl">Te Presentamos la App de DJ Vibo</h2><p class="lead">En Xpress Entertainment, elevamos tu experiencia de planeación de boda a través de nuestra app personalizada de gestión de eventos. Esta herramienta fácil de usar está creada para agilizar tus selecciones musicales y el cronograma de tu boda, dándote el control total del proceso.</p></div>
+      <div class="sec-head reveal"><span class="eyebrow light">La comunicación es clave</span><h2 class="h-xl">Conoce la Xpress DJs App</h2><p class="lead">Después de reservar, la planeación vive en nuestra propia app. Mantiene tus selecciones musicales y tu cronograma claros, para que lleves el control sin tanto ida y vuelta.</p></div>
       <ul style="max-width:760px; columns:2; gap:30px; color:#d9d0ec; line-height:2; list-style:none; padding:0;">
-        {vibo.map((v) => <li>✦ {v}</li>)}
+        {appFeatures.map((v) => <li>✦ {v}</li>)}
       </ul>
     </div>
   </section>

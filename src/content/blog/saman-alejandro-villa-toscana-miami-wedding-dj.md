@@ -36,7 +36,7 @@ Cocktail hour was at the Laguna. When guests moved to the lawn for the reception
 ![Villa Toscana Miami mansion lit pink at dusk behind reception tables on the lawn with string lights overhead](/images/blog/saman-alejandro-villa-toscana/03-mansion-lawn-744.webp)
 *Photo: GC Media Miami*
 
-Our setup sat beside the reception tables, with the couple's S and A monogram on the screen. If you are curious how we plan the music side of a night like this, [Drew's page](https://xpressdjs.com/dj-drew-segura/) explains how he works with couples, and our [Vibo planning tool](https://xpressdjs.com/vibo/) is where couples choose songs and mark key moments.
+Our setup sat beside the reception tables, with the couple's S and A monogram on the screen. If you are curious how we plan the music side of a night like this, [Drew's page](https://xpressdjs.com/dj-drew-segura/) explains how he works with couples, and the [Xpress DJs App](https://xpressdjs.com/vibo/) is where couples choose songs and mark key moments.
 
 ![DJ speaking into a microphone beside the Xpress setup, with the couple's S and A monogram on the screen](/images/blog/saman-alejandro-villa-toscana/04-dj-setup-monogram-748.webp)
 *Photo: GC Media Miami*

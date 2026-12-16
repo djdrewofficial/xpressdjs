@@ -23,7 +23,7 @@ If your guest list spans cultures and generations, you want a DJ who can speak, 
 
 ## 4. A real planning process
 
-Great DJs don't wing it. We plan every song and moment with you in the **Vibo app**, so your must-plays, do-not-plays, and timeline are locked in long before the big day.
+Great DJs don't wing it. We plan every song and moment with you in the **Xpress DJs App**, so your must-plays, do-not-plays, and timeline are locked in long before the big day.
 
 ## 5. Reviews and consistency
 

@@ -72,7 +72,7 @@ La ventana máxima (aproximadamente de 3 a 5 minutos) requiere coordinación ent
 
 Para salones más grandes, dos unidades colocadas en lados opuestos de la pista de baile producen una cobertura más uniforme que una sola unidad intentando llenar un espacio amplio.
 
-La [app Vibo](https://xpressdjs.com/es/vibo) que Xpress Entertainment usa para gestionar el cronograma de la boda es particularmente útil aquí. Las parejas pueden especificar las canciones y marcar el momento del primer baile con precisión en la app, y el DJ usa ese cronograma durante el evento para dar la señal al técnico sin adivinanzas.
+La [Xpress DJs App](https://xpressdjs.com/es/vibo) que Xpress Entertainment usa para gestionar el cronograma de la boda es particularmente útil aquí. Las parejas pueden especificar las canciones y marcar el momento del primer baile con precisión en la app, y el DJ usa ese cronograma durante el evento para dar la señal al técnico sin adivinanzas.
 
 ## Cómo lograr que el efecto se vea bien en cámara
 
@@ -100,7 +100,7 @@ Un proveedor que no pueda responder con claridad las preguntas 2 y 3 es un riesg
 
 Xpress Entertainment presta servicio a parejas en todo el sur de Florida, incluyendo los condados de Miami-Dade, Broward y Palm Beach, y realiza más de 150 bodas al año. El efecto de bailando en las nubes es parte de la suite de [extras épicos](https://xpressdjs.com/es/epic-extras-1) de la empresa, junto con las máquinas de chispas frías, la iluminación inalámbrica y las opciones de cabina de fotos.
 
-La ventaja práctica es la integración. El DJ, el MC y el técnico de efectos se coordinan a través de un solo equipo en lugar de proveedores separados operando en cronogramas independientes. La app Vibo permite a las parejas marcar la canción exacta del primer baile y señalar los momentos clave semanas antes del evento, así el cronograma de la noche está confirmado, no improvisado.
+La ventaja práctica es la integración. El DJ, el MC y el técnico de efectos se coordinan a través de un solo equipo en lugar de proveedores separados operando en cronogramas independientes. La Xpress DJs App permite a las parejas marcar la canción exacta del primer baile y señalar los momentos clave semanas antes del evento, así el cronograma de la noche está confirmado, no improvisado.
 
 Xpress Entertainment también cuenta con seguro completo y viaja con equipo de respaldo como práctica estándar. Para una boda del sur de Florida, donde los contratos de los salones a menudo exigen comprobante de cobertura de responsabilidad civil antes de aprobar efectos especiales, tener esa documentación lista es una ventaja logística importante.
 

@@ -1,6 +1,6 @@
 ---
 title: "Multicultural Wedding DJ in South Florida: 2027 Wedding Guide"
-description: "How to plan entertainment for a multicultural wedding in South Florida: bilingual MC, set strategy, Vibo planning, what drives cost, and local logistics."
+description: "How to plan entertainment for a multicultural wedding in South Florida: bilingual MC, set strategy, Xpress DJs App planning, what drives cost, and local logistics."
 date: 2026-08-05
 tag: Music Tips
 author: Xpress Entertainment
@@ -38,11 +38,11 @@ The fix isn't complicated, but it requires intention. Bilingual MCs need to read
 
 At Xpress Entertainment, our bilingual MCs are genuinely fluent, not working from a Spanish cheat sheet. [Drew Segura](https://xpressdjs.com/dj-drew-segura) is bilingual in English and Spanish and has spent years performing open-format sets that move between reggaeton, Latin pop, and Top 40 without losing the floor. That's a skill set that takes years to develop, and it's something you should specifically vet when interviewing any DJ for a culturally mixed event.
 
-## How we build your multicultural wedding music plan using the Vibo DJ app
+## How we build your multicultural wedding music plan using the Xpress DJs App
 
 Most couples don't realize how much pre-event coordination goes into a smooth multicultural reception. It's not enough to text your DJ a Spotify playlist two weeks before the wedding. You need a structured planning process that ties each song to a specific moment in the timeline.
 
-The [Vibo DJ planning app](https://xpressdjs.com/vibo) makes that process genuinely collaborative. Here's how it works in practice:
+The [Xpress DJs App](https://xpressdjs.com/vibo) makes that process genuinely collaborative. Here's how it works in practice:
 
 You and your partner log in and start building your event timeline moment by moment: ceremony processional, cocktail hour background, grand entrance, first dance, parent dances, cake cutting, hora loca, open dancing, last dance. Under each moment, you pin specific songs, mark which tracks are must-plays versus do-not-plays, and flag any cultural traditions the DJ needs to be aware of.
 
@@ -106,7 +106,7 @@ Xpress Entertainment serves Miami-Dade, Broward and Palm Beach counties and play
 
 Every multicultural wedding is built differently, so the honest answer on cost comes from a short consultation, not a chart. What moves the number: how many hours you need, whether the ceremony needs its own sound, lighting and uplighting, special effects like Dancing on the Clouds or cold sparks, a photo booth, and whether you want a bilingual MC.
 
-If you want it all from one team, we can put the DJ, MC, ceremony audio, lighting and effects into one package, planned on one timeline in the Vibo app. [Check your date](https://xpressdjs.com/check-availability) and we’ll walk you through the options.
+If you want it all from one team, we can put the DJ, MC, ceremony audio, lighting and effects into one package, planned on one timeline in the Xpress DJs App. [Check your date](https://xpressdjs.com/check-availability) and we’ll walk you through the options.
 
 **Questions you should ask any DJ before booking:**
 
@@ -136,7 +136,7 @@ Yes. Ceremony audio is a separate setup from the reception, and any DJ you hire 
 
 **What if we need last-minute cultural additions to the playlist?**
 
-Using the Vibo DJ app, you can make additions right up to the event. The DJ sees changes in real time and can flag anything that might conflict with the existing timeline. Day-of requests are handled at the DJ's discretion to protect the flow you've planned together.
+Using the Xpress DJs App, you can make additions right up to the event. The DJ sees changes in real time and can flag anything that might conflict with the existing timeline. Day-of requests are handled at the DJ's discretion to protect the flow you've planned together.
 
 **Do you have backup equipment?**
 
@@ -152,7 +152,7 @@ Xpress Entertainment covers Miami, Fort Lauderdale, Broward County, and Palm Bea
 
 ## What it looks like in practice
 
-No two multicultural weddings we play look the same, because no two families do. We start with you: whose traditions are in the room, the songs each side can't go without, and the moments that belong to each family. In the Vibo app you mark those songs and moments, and we build your night around them, giving cumbia, compas, soca, bachata or whatever your families love its own time on the floor before blending it with Top 40 and hip hop. Your MC handles the announcements, and Drew Segura and DJ Phil can host in English and Spanish when you need both. Your DJ goes over any song with cultural weight with you before the wedding.
+No two multicultural weddings we play look the same, because no two families do. We start with you: whose traditions are in the room, the songs each side can't go without, and the moments that belong to each family. In the Xpress DJs App you mark those songs and moments, and we build your night around them, giving cumbia, compas, soca, bachata or whatever your families love its own time on the floor before blending it with Top 40 and hip hop. Your MC handles the announcements, and Drew Segura and DJ Phil can host in English and Spanish when you need both. Your DJ goes over any song with cultural weight with you before the wedding.
 
 Read what South Florida couples say about us on our [reviews page](https://xpressdjs.com/reviews).
 
@@ -160,6 +160,6 @@ Read what South Florida couples say about us on our [reviews page](https://xpres
 
 The music at your wedding is the one element that affects every single guest, all night. Getting it right for a multicultural crowd means planning deliberately, not just hoping the DJ figures it out when the moment comes.
 
-If you're planning a wedding in Miami, Fort Lauderdale, Broward, or Palm Beach and you want to work with a DJ who actually has a process for this, [check Xpress Entertainment's availability](https://xpressdjs.com/check-availability) for your date. We'll start with a consultation, walk you through the Vibo app, and build a multicultural timeline that makes both families feel at home on the same dance floor.
+If you're planning a wedding in Miami, Fort Lauderdale, Broward, or Palm Beach and you want to work with a DJ who actually has a process for this, [check Xpress Entertainment's availability](https://xpressdjs.com/check-availability) for your date. We'll start with a consultation, walk you through the Xpress DJs App, and build a multicultural timeline that makes both families feel at home on the same dance floor.
 
 That's the goal. One night. Every culture welcome.

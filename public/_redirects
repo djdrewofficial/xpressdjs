@@ -55,6 +55,7 @@
 /category/*                                           /wedding-blog/                                  301
 /tag/*                                                /wedding-blog/                                  301
 
-# --- Vibo app-store vanity links (shared with couples after booking) ---
-/viboapple                                            https://apps.apple.com/us/app/vibo-2-0/id1523045467               302
-/vibogoogle                                           https://play.google.com/store/apps/details?id=com.vibodj&hl=en_US 302
+# --- App-store vanity links (old /vibo* paths kept for texts & emails) ---
+# 302: store URLs can change; temporary status avoids sticky browser caches.
+/viboapple                                            https://apps.apple.com/us/app/xpress-entertainment/id6788780432  302
+/vibogoogle                                           https://play.google.com/store/apps/details?id=com.xpressentertainment.client 302

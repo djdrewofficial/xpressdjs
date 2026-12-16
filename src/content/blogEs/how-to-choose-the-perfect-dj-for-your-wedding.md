@@ -23,7 +23,7 @@ Si tu lista de invitados abarca culturas y generaciones, querrás un DJ que pued
 
 ## 4. Un verdadero proceso de planeación
 
-Los buenos DJs no improvisan. Planeamos cada canción y cada momento contigo en la **app Vibo**, para que tus imprescindibles, tus prohibidas y tu cronograma queden definidos mucho antes del gran día.
+Los buenos DJs no improvisan. Planeamos cada canción y cada momento contigo en la **Xpress DJs App**, para que tus imprescindibles, tus prohibidas y tu cronograma queden definidos mucho antes del gran día.
 
 ## 5. Reseñas y consistencia
 
