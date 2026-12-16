@@ -3,45 +3,65 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CTA from '../components/CTA.astro';
 
+const APP_STORE = 'https://apps.apple.com/us/app/xpress-entertainment/id6788780432';
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.xpressentertainment.client';
+const WEB_PORTAL = 'https://xos.xpressdjs.com/portal';
+
 const love = [
-  ['Stress-Free Communication', 'Your DJ will have all music preferences locked in, ensuring a flawless event.'],
-  ['Collaborate with Your DJ & Guests', 'Get input from your fiancé(e), wedding party, or family.'],
-  ['Organized Wedding Timeline', 'Plan every key moment, from your ceremony entrance to the last dance.'],
-  ['Song Suggestions & Playlists', 'Need inspiration? Browse curated playlists for every part of your wedding.'],
+  ['Clear communication', 'Your DJ sees your music preferences in one place, so the night runs on what you chose.'],
+  ['Collaborate with your people', 'Invite your partner, wedding party, or family to add songs and ideas.'],
+  ['A timeline you can shape', 'Map ceremony, first dance, reception, and the last song before the day arrives.'],
+  ['Song ideas when you need them', 'Browse curated playlists for each part of the wedding when you want a spark.'],
 ];
 const steps = [
-  ['Download the App', 'We’ll send you a private link to access your wedding planning hub.'],
-  ['Select & Organize Songs', 'Choose music for your ceremony, first dance, reception, and more.'],
-  ['Get Friends & Family Involved', 'Allow guests to make requests before the wedding.'],
-  ['Finalize with Your DJ', 'We review your selections, fine-tune your timeline, and get ready to rock your night!'],
+  ['Get the app', 'Download Xpress DJs App, or open the web portal if you prefer a browser.'],
+  ['Select and organize songs', 'Choose music for your ceremony, first dance, reception, and more.'],
+  ['Invite friends and family', 'Let guests send requests before the wedding when you want that.'],
+  ['Finalize with your DJ', 'We review your picks, fine-tune the timeline, and show up ready for your night.'],
 ];
 ---
-<Base title="Vibo DJ: Wedding Music Planning App | Xpress Entertainment" description="Take your wedding music planning to the next level with Vibo DJ, customize every song and moment of your big day from your phone, and collaborate with your DJ in real time.">
+<Base title="Xpress DJs App | Wedding Music Planning | Xpress Entertainment" description="Plan your wedding music in the Xpress DJs App. Pick songs, shape your timeline, and collaborate with your DJ from your phone or on the web.">
 
   <Hero
     size="mid"
-    eyebrow="The Plan"
-    titleHtml={`Plan your music<br>with <span class="serif-accent" style="font-style:italic">Vibo DJ.</span>`}
-    sub="At Xpress Entertainment, we believe planning your wedding music should be fun, easy, and stress-free. That’s why we use Vibo DJ, a cutting-edge music planning app that lets you customize every song and moment of your big day, all from your phone."
+    eyebrow="For our couples"
+    titleHtml={`Plan your music<br>in the <span class="serif-accent" style="font-style:italic">Xpress DJs App.</span>`}
+    sub="After you book, your planning hub lives in our own app. Choose songs, map your timeline, and invite the people who matter to chime in, from your phone or on the web."
     image="/images/heroes/vibo-hero.jpg"
     alt="Couple looking at a laptop on the couch while planning their wedding music"
-    ctaText="Check Your Date"
+    ctaText="App Store"
+    ctaHref={APP_STORE}
+    ctaText2="Google Play"
+    ctaHref2={PLAY_STORE}
   />
 
-  <section class="pad bg-ink">
-    <div class="wrap">
-      <div class="split">
-        <div class="media reveal"><img src="/images/vibo-timeline-iphone.webp" loading="lazy" decoding="async" alt="Vibo DJ, music planning app for weddings" /></div>
-        <div class="reveal d1">
-          <p class="lead">With Vibo DJ, you and your partner can collaborate in real-time, invite friends and family to suggest songs, and ensure your wedding playlist reflects your unique style. Whether you want to create a high-energy dance party or a romantic, intimate ambiance, Vibo DJ makes it simple and interactive.</p>
-        </div>
+  <section class="pad bg-ink" id="get-the-app">
+    <div class="wrap" style="max-width:840px; text-align:center;">
+      <span class="eyebrow reveal">Get started</span>
+      <h2 class="h-lg reveal d1" style="margin:14px 0 18px;">Phone or browser. Your call.</h2>
+      <p class="lead reveal d2" style="margin-inline:auto;">Download Xpress DJs App, or plan in the browser if that fits your day better.</p>
+      <div class="hero-cta reveal d2" style="justify-content:center; margin-top:28px; flex-wrap:wrap;">
+        <a href={APP_STORE} class="btn" target="_blank" rel="noopener noreferrer"><span>App Store</span> <span class="arrow">↗</span></a>
+        <a href={PLAY_STORE} class="btn ghost" target="_blank" rel="noopener noreferrer"><span>Google Play</span></a>
+        <a href={WEB_PORTAL} class="btn ghost" target="_blank" rel="noopener noreferrer"><span>Plan on the web</span></a>
       </div>
     </div>
   </section>
 
   <section class="pad bg-deep">
     <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow light">Why Couples Love Vibo DJ</span><h2 class="h-xl">Your soundtrack, sorted.</h2></div>
+      <div class="split">
+        <div class="media reveal"><img src="/images/vibo-timeline-iphone.webp" loading="lazy" decoding="async" alt="Xpress DJs App timeline on a phone" /></div>
+        <div class="reveal d1">
+          <p class="lead">You and your partner can collaborate in real time, invite friends and family to suggest songs, and keep a playlist that sounds like you. High-energy dance floor or soft and intimate, the app keeps it simple and shared.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad bg-ink">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow light">Why couples use it</span><h2 class="h-xl">Your soundtrack, sorted.</h2></div>
       <div class="values" style="grid-template-columns:repeat(2,1fr);">
         {love.map(([t, d], i) => (
           <div class={`value reveal ${i % 2 ? 'd1' : ''}`} style="border-color:rgba(255,255,255,0.14); color:#fff;"><h3>{t}</h3><p style="color:#d9d0ec;">{d}</p></div>
@@ -52,7 +72,7 @@ const steps = [
 
   <section class="pad bg-light">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="eyebrow">How Vibo DJ Works</span><h2 class="h-xl">Four simple steps.</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">How it works</span><h2 class="h-xl">Four simple steps.</h2></div>
       <div class="steps" style="grid-template-columns:repeat(4,1fr);">
         {steps.map(([t, d], i) => (
           <div class={`step reveal ${i ? 'd' + i : ''}`}><div class="sn">{i + 1}</div><h3>{t}</h3><p>{d}</p></div>
@@ -63,9 +83,9 @@ const steps = [
 
   <section class="pad bg-ink">
     <div class="wrap" style="max-width:840px; text-align:center;">
-      <span class="eyebrow reveal">Experience the Xpress Entertainment Difference</span>
+      <span class="eyebrow reveal">The Xpress Entertainment difference</span>
       <h2 class="h-lg reveal d1" style="margin:14px 0 18px;">More than just DJs.</h2>
-      <p class="lead reveal d2" style="margin-inline:auto;">We’re wedding music experts dedicated to making your celebration unforgettable. With Vibo DJ, we ensure your playlist is personalized, perfectly timed, and packed with your favorite songs.</p>
+      <p class="lead reveal d2" style="margin-inline:auto;">We are wedding music people who care about your night. In the Xpress DJs App, your playlist stays personal, timed, and full of the songs you actually want.</p>
     </div>
   </section>
 

@@ -92,14 +92,14 @@ type NavDict = {
   experience: string; djs: string; services: string; epicExtras: string;
   pricing: string; blog: string; about: string; reviews: string; checkDate: string;
   djDrew: string; djAtomic: string; djPhil: string; djReRe: string; djNaqeeb: string; allDjs: string;
-  allServices: string; avRentals: string; photoBooths: string; glamBooth: string; photoTemplates: string; contentCreator: string; vibo: string;
+  allServices: string; avRentals: string; photoBooths: string; glamBooth: string; photoTemplates: string; contentCreator: string; planningApp: string;
   overview: string; clouds: string; coldSparks: string; lighting: string;
 };
 type FootDict = {
   tagline: string; explore: string; home: string; theExperience: string;
   services: string; pricing: string; weddingBlog: string; about: string;
   servicesHead: string; weddingDjs: string; avRentals: string; photoBooths: string; epicExtras: string;
-  contentCreator: string; viboPlanning: string; contact: string;
+  contentCreator: string; planningApp: string; contact: string;
   ftlWedding: string; miamiWedding: string; serviceArea: string;
   checkAvailability: string; rightsSuffix: string; tagline2: string;
   legal: string; privacy: string; deleteAccount: string; terms: string; privacyChoices: string;
@@ -111,7 +111,7 @@ export const ui: Record<Locale, { nav: NavDict; foot: FootDict; toggle: string }
       experience: 'Experience', djs: 'DJs', services: 'Services', epicExtras: 'Epic Extras',
       pricing: 'Pricing', blog: 'Blog', about: 'About', reviews: 'Reviews', checkDate: 'Check Your Date',
       djDrew: 'Drew Segura', djAtomic: 'DJ Atomic', djPhil: 'DJ Phil', djReRe: 'DJ ReRe', djNaqeeb: 'DJ Naqeeb', allDjs: 'All DJs →',
-      allServices: 'All Services', avRentals: 'A/V Rentals', photoBooths: 'Photo Booths', glamBooth: 'Glam Booth', photoTemplates: 'Photo Booth Templates', contentCreator: 'Content Creator', vibo: 'Vibo Planning App',
+      allServices: 'All Services', avRentals: 'A/V Rentals', photoBooths: 'Photo Booths', glamBooth: 'Glam Booth', photoTemplates: 'Photo Booth Templates', contentCreator: 'Content Creator', planningApp: 'Xpress DJs App',
       overview: 'Overview', clouds: 'Dancing on the Clouds', coldSparks: 'Cold Sparks', lighting: 'Lighting & Monogram',
     },
     foot: {
@@ -119,7 +119,7 @@ export const ui: Record<Locale, { nav: NavDict; foot: FootDict; toggle: string }
       explore: 'Explore', home: 'Home', theExperience: 'The Experience', services: 'Services',
       pricing: 'Pricing', weddingBlog: 'Wedding Blog', about: 'About',
       servicesHead: 'Services', weddingDjs: 'Wedding DJs', avRentals: 'A/V Rentals', photoBooths: 'Photo Booths', epicExtras: 'Epic Extras',
-      contentCreator: 'Content Creator', viboPlanning: 'Vibo Planning', contact: 'Contact',
+      contentCreator: 'Content Creator', planningApp: 'Xpress DJs App', contact: 'Contact',
       ftlWedding: 'Fort Lauderdale Wedding DJ', miamiWedding: 'Miami Wedding DJ',
       serviceArea: 'Serving Miami-Dade, Broward & Palm Beach',
       checkAvailability: 'Check Your Date', rightsSuffix: 'All rights reserved.',
@@ -134,7 +134,7 @@ export const ui: Record<Locale, { nav: NavDict; foot: FootDict; toggle: string }
       experience: 'Experiencia', djs: 'DJs', services: 'Servicios', epicExtras: 'Extras Épicos',
       pricing: 'Precios', blog: 'Blog', about: 'Nosotros', reviews: 'Reseñas', checkDate: 'Consulta tu Fecha',
       djDrew: 'Drew Segura', djAtomic: 'DJ Atomic', djPhil: 'DJ Phil', djReRe: 'DJ ReRe', djNaqeeb: 'DJ Naqeeb', allDjs: 'Todos los DJs →',
-      allServices: 'Todos los Servicios', avRentals: 'Renta de Audio y Video', photoBooths: 'Cabinas de Fotos', glamBooth: 'Glam Booth', photoTemplates: 'Plantillas de Cabina', contentCreator: 'Creador de Contenido', vibo: 'App de Planeación Vibo',
+      allServices: 'Todos los Servicios', avRentals: 'Renta de Audio y Video', photoBooths: 'Cabinas de Fotos', glamBooth: 'Glam Booth', photoTemplates: 'Plantillas de Cabina', contentCreator: 'Creador de Contenido', planningApp: 'Xpress DJs App',
       overview: 'Resumen', clouds: 'Bailando en las Nubes', coldSparks: 'Chispas Frías', lighting: 'Iluminación y Monograma',
     },
     foot: {
@@ -142,7 +142,7 @@ export const ui: Record<Locale, { nav: NavDict; foot: FootDict; toggle: string }
       explore: 'Explorar', home: 'Inicio', theExperience: 'La Experiencia', services: 'Servicios',
       pricing: 'Precios', weddingBlog: 'Blog de Bodas', about: 'Nosotros',
       servicesHead: 'Servicios', weddingDjs: 'DJs de Bodas', avRentals: 'Renta de Audio y Video', photoBooths: 'Cabinas de Fotos', epicExtras: 'Extras Épicos',
-      contentCreator: 'Creador de Contenido', viboPlanning: 'Planeación Vibo', contact: 'Contacto',
+      contentCreator: 'Creador de Contenido', planningApp: 'Xpress DJs App', contact: 'Contacto',
       ftlWedding: 'DJ de Bodas en Fort Lauderdale', miamiWedding: 'DJ de Bodas en Miami',
       serviceArea: 'Servimos Miami-Dade, Broward y Palm Beach',
       checkAvailability: 'Consulta tu Fecha', rightsSuffix: 'Todos los derechos reservados.',
