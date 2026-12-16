@@ -375,13 +375,15 @@
     var pauseLabel = root.getAttribute("data-pause-label") || "Pause scrolling banner";
     var playLabel = root.getAttribute("data-play-label") || "Play scrolling banner";
     var text = btn.querySelector(".marquee-toggle-text");
-    var icon = btn.querySelector(".marquee-toggle-icon");
+    var pauseIcon = btn.querySelector('[data-icon="pause"]');
+    var playIcon = btn.querySelector('[data-icon="play"]');
     function setPaused(paused) {
       root.classList.toggle("is-paused", paused);
       btn.setAttribute("aria-pressed", paused ? "true" : "false");
       btn.setAttribute("aria-label", paused ? playLabel : pauseLabel);
       if (text) text.textContent = paused ? playLabel : pauseLabel;
-      if (icon) icon.textContent = paused ? "▶" : "❚❚";
+      if (pauseIcon) pauseIcon.hidden = !!paused;
+      if (playIcon) playIcon.hidden = !paused;
     }
     btn.addEventListener("click", function () {
       setPaused(!root.classList.contains("is-paused"));
