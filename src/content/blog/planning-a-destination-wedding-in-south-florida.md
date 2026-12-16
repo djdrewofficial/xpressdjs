@@ -21,7 +21,7 @@ Ensure your guests have a comfortable stay by arranging accommodations well in a
 
 Familiarize yourself with the legal requirements for getting married in Florida, including obtaining a marriage license and any necessary permits for your ceremony location. Local wedding planners can provide invaluable assistance in navigating these processes.
 
-_Read more about this in our other blog post [HERE](/wedding-blog/legal-requirements-for-getting-married-in-florida/)._
+_Read more about this in our other blog post on [legal requirements for getting married in Florida](/wedding-blog/legal-requirements-for-getting-married-in-florida/)._
 
 ## Hiring Local Vendors
 

@@ -58,7 +58,7 @@ const steps = [
       <div class="sec-head reveal"><span class="eyebrow">Cómo funciona Vibo DJ</span><h2 class="h-xl">Cuatro pasos sencillos.</h2></div>
       <div class="steps" style="grid-template-columns:repeat(4,1fr);">
         {steps.map(([t, d], i) => (
-          <div class={`step reveal ${i ? 'd' + i : ''}`}><div class="sn">{i + 1}</div><h4>{t}</h4><p>{d}</p></div>
+          <div class={`step reveal ${i ? 'd' + i : ''}`}><div class="sn">{i + 1}</div><h3>{t}</h3><p>{d}</p></div>
         ))}
       </div>
     </div>

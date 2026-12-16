@@ -69,7 +69,7 @@ const leadCfg = {
   },
 };
 ---
-<Base title="Consulta Disponibilidad | Xpress Entertainment, DJs de Bodas en el Sur de Florida" description="¿Quieres saber si estamos libres en tu fecha? Llena el formulario y un miembro del equipo se comunicará contigo para ver si Xpress Entertainment está disponible para tu celebración." hideChat noReplay>
+<Base title="Consulta Disponibilidad | Xpress Entertainment, DJs de Bodas en el Sur de Florida" description="¿Quieres saber si estamos libres en tu fecha? Llena el formulario y un miembro del equipo se comunicará contigo para ver si Xpress Entertainment está disponible para tu celebración." noReplay>
 
   <header class="hero" style="min-height:62svh;">
     <div class="hero-bg"><img src="/images/heroes/check-availability-hero.jpg" alt="Invitados de boda disfrutando en la pista de baile" /></div>
@@ -194,7 +194,7 @@ const leadCfg = {
               {TURNSTILE_SITE_KEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" style="margin:6px 0 18px;"></div>}
             </div>
 
-            <p id="form-error" class="form-error"></p>
+            <p id="form-error" class="form-error" aria-live="polite"></p>
             <div class="form-nav">
               <button type="button" class="btn ghost" data-nav="back" hidden><span>← Atrás</span></button>
               <button type="submit" class="btn" data-nav="next"><span class="btn-label">Siguiente</span> <span class="arrow">↗</span></button>
