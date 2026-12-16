@@ -8,6 +8,11 @@ const pauseLabel = locale === 'es' ? 'Pausar el banner' : 'Pause scrolling banne
 const playLabel = locale === 'es' ? 'Reanudar el banner' : 'Play scrolling banner';
 ---
 <div class={`marquee ${variant}`} data-marquee data-pause-label={pauseLabel} data-play-label={playLabel}>
+  <div class="marquee-clip">
+    <div class="marquee-track" aria-hidden="true">
+      {doubled.map((t) => <span>{t}</span>)}
+    </div>
+  </div>
   <button
     type="button"
     class="marquee-toggle"
@@ -15,10 +20,12 @@ const playLabel = locale === 'es' ? 'Reanudar el banner' : 'Play scrolling banne
     aria-pressed="false"
     aria-label={pauseLabel}
   >
-    <span class="marquee-toggle-icon" aria-hidden="true">❚❚</span>
+    <span class="marquee-toggle-icon" data-icon="pause" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+    </span>
+    <span class="marquee-toggle-icon" data-icon="play" aria-hidden="true" hidden>
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z" /></svg>
+    </span>
     <span class="marquee-toggle-text">{pauseLabel}</span>
   </button>
-  <div class="marquee-track" aria-hidden="true">
-    {doubled.map((t) => <span>{t}</span>)}
-  </div>
 </div>
