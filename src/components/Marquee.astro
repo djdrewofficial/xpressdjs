@@ -1,9 +1,24 @@
 ---
+import { getLocale } from '../i18n/ui';
+
 const { items = [], variant = '' } = Astro.props;
 const doubled = [...items, ...items];
+const locale = getLocale(Astro.url);
+const pauseLabel = locale === 'es' ? 'Pausar el banner' : 'Pause scrolling banner';
+const playLabel = locale === 'es' ? 'Reanudar el banner' : 'Play scrolling banner';
 ---
-<div class={`marquee ${variant}`} aria-hidden="true">
-  <div class="marquee-track">
+<div class={`marquee ${variant}`} data-marquee data-pause-label={pauseLabel} data-play-label={playLabel}>
+  <button
+    type="button"
+    class="marquee-toggle"
+    data-marquee-toggle
+    aria-pressed="false"
+    aria-label={pauseLabel}
+  >
+    <span class="marquee-toggle-icon" aria-hidden="true">❚❚</span>
+    <span class="marquee-toggle-text">{pauseLabel}</span>
+  </button>
+  <div class="marquee-track" aria-hidden="true">
     {doubled.map((t) => <span>{t}</span>)}
   </div>
 </div>

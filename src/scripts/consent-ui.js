@@ -7,7 +7,6 @@ import {
   parseStored,
   serializeChoice,
   shouldLoadAnalytics,
-  shouldLoadChat,
   shouldLoadReplay,
   undecided,
   withdrawalPlan,
@@ -107,6 +106,7 @@ function clearCookies(match) {
   });
 }
 
+/** Clear leftover LeadConnector chat keys from older site versions. */
 function clearChatStorage() {
   try {
     Object.keys(localStorage).forEach(function (key) {
@@ -169,11 +169,11 @@ export function bootConsent() {
   if (!cfg || !cfg.strings) return;
   window.__xeConsentBooted = true;
   restoreScroll();
+  clearChatStorage();
 
   const s = cfg.strings;
   let analyticsInjected = false;
   let replayInjected = false;
-  let chatInjected = false;
   let lastFocus = null;
   let memoryChoice = undecided();
 
@@ -205,16 +205,11 @@ export function bootConsent() {
   const replayLabel = element("label", { class: "consent-check" });
   const replayBox = element("input", { type: "checkbox", "data-consent-replay": "" });
   replayLabel.append(replayBox, element("span", null, s.replayLabel));
-  const chatLabel = element("label", { class: "consent-check" });
-  const chatBox = element("input", { type: "checkbox", "data-consent-chat": "" });
-  chatLabel.append(chatBox, element("span", null, s.chatLabel));
   card.append(
     analyticsLabel,
     element("p", { class: "consent-hint" }, s.analyticsHint),
     replayLabel,
     element("p", { class: "consent-hint" }, s.replayHint),
-    chatLabel,
-    element("p", { class: "consent-hint" }, s.chatHint),
   );
   const dialogActions = element("div", { class: "consent-actions" });
   const saveBtn = element("button", { type: "button", "data-consent-save": "" }, s.save);
@@ -223,10 +218,8 @@ export function bootConsent() {
   card.append(dialogActions, element("a", { href: cfg.privacyHref }, s.privacy));
   dialog.append(card);
 
-  let chatButton = null;
-
   function injectedState() {
-    return { analytics: analyticsInjected, replay: replayInjected, chat: chatInjected };
+    return { analytics: analyticsInjected, replay: replayInjected, chat: false };
   }
 
   function loadAnalytics() {
@@ -261,32 +254,10 @@ export function bootConsent() {
     })(window, document, "clarity", "script", cfg.clarity);
   }
 
-  function loadChat() {
-    if (chatInjected || !cfg.chat || !cfg.widgetId || window.__xeVendorsDisarmed) return;
-    chatInjected = true;
-    if (chatButton) chatButton.remove();
-    const script = document.createElement("script");
-    script.src = "https://widgets.leadconnectorhq.com/loader.js";
-    script.setAttribute("data-resources-url", "https://widgets.leadconnectorhq.com/chat-widget/loader.js");
-    script.setAttribute("data-widget-id", cfg.widgetId);
-    script.setAttribute("data-source", "WEB_USER");
-    document.body.appendChild(script);
-  }
-
-  function ensureChatButton() {
-    if (!cfg.chat || chatInjected || chatButton || window.__xeVendorsDisarmed) return;
-    chatButton = element("button", { type: "button", class: "chat-launch", "data-chat-launch": "" }, s.chatButton);
-    chatButton.setAttribute("aria-label", s.chatAria);
-    chatButton.addEventListener("click", function () { openDialog(chatButton); });
-    document.body.appendChild(chatButton);
-  }
-
   function applyLoads(choice) {
     memoryChoice = choice;
     if (shouldLoadAnalytics(choice)) loadAnalytics();
     if (shouldLoadReplay(choice, cfg.replay)) loadReplay();
-    if (shouldLoadChat(choice, cfg.chat)) loadChat();
-    else ensureChatButton();
   }
 
   function disarmVendors() {
@@ -338,7 +309,7 @@ export function bootConsent() {
       focusWithoutScroll(opener);
       return;
     }
-    // The banner buttons live at the end of the document. Focusing the footer
+    // The banner buttons live early in the document. Focusing the footer
     // preference control from here scrolls the visitor to the footer.
     const active = document.activeElement;
     const hiddenFocus = active && active !== document.body && active.closest && active.closest("[hidden]");
@@ -348,12 +319,11 @@ export function bootConsent() {
   function openDialog(opener) {
     lastFocus = opener || document.activeElement;
     const stored = readBootChoice();
-    const choice = stored && (stored.decided || stored.analytics || stored.replay || stored.chat)
+    const choice = stored && (stored.decided || stored.analytics || stored.replay)
       ? stored
       : undecided();
     analyticsBox.checked = choice.analytics === true;
     replayBox.checked = choice.replay === true;
-    chatBox.checked = choice.chat === true;
     hideBanner();
     dialog.hidden = false;
     setInert(true);
@@ -374,7 +344,7 @@ export function bootConsent() {
       decided: partial.decided === true,
       analytics: partial.analytics === true,
       replay: partial.replay === true,
-      chat: partial.chat === true,
+      chat: false,
     };
     const bootChoice = forcePersist(next);
     const plan = withdrawalPlan({
@@ -388,7 +358,7 @@ export function bootConsent() {
       clearCookies(isReplayCookie);
       try { sessionStorage.removeItem("_cltk"); } catch { /* ignore */ }
     }
-    if (!next.chat && (chatInjected || memoryChoice.chat === true)) clearChatStorage();
+    clearChatStorage();
     if (!dialog.hidden) {
       dialog.hidden = true;
       setInert(false);
@@ -441,7 +411,7 @@ export function bootConsent() {
   }
 
   acceptBtn.addEventListener("click", function () {
-    commit({ decided: true, analytics: true, replay: true, chat: true });
+    commit({ decided: true, analytics: true, replay: true, chat: false });
   });
   rejectBtn.addEventListener("click", function () {
     commit({ decided: true, analytics: false, replay: false, chat: false });
@@ -452,7 +422,7 @@ export function bootConsent() {
       decided: true,
       analytics: analyticsBox.checked,
       replay: replayBox.checked,
-      chat: chatBox.checked,
+      chat: false,
     });
   });
   closeBtn.addEventListener("click", closeDialog);
@@ -497,7 +467,14 @@ export function bootConsent() {
   });
 
   region.hidden = true;
-  document.body.append(region, dialog);
+  // Place the cookie bar right after the skip link so keyboard users reach it early.
+  const skip = document.querySelector("a.skip-link");
+  if (skip && skip.parentNode) {
+    skip.insertAdjacentElement("afterend", region);
+  } else {
+    document.body.appendChild(region);
+  }
+  document.body.appendChild(dialog);
 
   const initial = readBootChoice() || undecided();
   memoryChoice = initial;

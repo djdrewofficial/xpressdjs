@@ -136,6 +136,13 @@
 
   function flag(el, code) {
     el.setCustomValidity(code ? (E[code] || E.invalid || "Please check this field.") : "");
+    if (code) {
+      el.setAttribute("aria-invalid", "true");
+      if (errEl) el.setAttribute("aria-describedby", "form-error");
+    } else {
+      el.removeAttribute("aria-invalid");
+      if (el.getAttribute("aria-describedby") === "form-error") el.removeAttribute("aria-describedby");
+    }
   }
 
   function validStep(i) {
@@ -155,9 +162,23 @@
     var el = e.target;
     if (!el || !el.setCustomValidity) return;
     if (el.type === "radio") {
-      form.querySelectorAll('input[name="' + el.name + '"]').forEach(function (r) { r.setCustomValidity(""); });
-    } else el.setCustomValidity("");
-    if (el.name === "preferredMethod" && $("smsConsent")) $("smsConsent").setCustomValidity("");
+      form.querySelectorAll('input[name="' + el.name + '"]').forEach(function (r) {
+        r.setCustomValidity("");
+        r.removeAttribute("aria-invalid");
+        if (r.getAttribute("aria-describedby") === "form-error") r.removeAttribute("aria-describedby");
+      });
+    } else {
+      el.setCustomValidity("");
+      el.removeAttribute("aria-invalid");
+      if (el.getAttribute("aria-describedby") === "form-error") el.removeAttribute("aria-describedby");
+    }
+    if (el.name === "preferredMethod" && $("smsConsent")) {
+      $("smsConsent").setCustomValidity("");
+      $("smsConsent").removeAttribute("aria-invalid");
+      if ($("smsConsent").getAttribute("aria-describedby") === "form-error") {
+        $("smsConsent").removeAttribute("aria-describedby");
+      }
+    }
   }
 
   // ---- Conditional fields + partner prefill (step 2) ------------------------
@@ -294,6 +315,7 @@
   function showError(msg, opts) {
     if (!errEl) return;
     errEl.setAttribute("role", "alert");
+    errEl.setAttribute("aria-live", "polite");
     errEl.setAttribute("aria-atomic", "true");
     errEl.textContent = msg;
     errEl.classList.add("is-on");

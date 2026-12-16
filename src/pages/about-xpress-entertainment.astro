@@ -63,7 +63,7 @@ const reasons = [
   <section class="pad bg-ink">
     <div class="wrap">
       <div class="sec-head center reveal"><span class="eyebrow">The team behind the night</span><h2 class="h-xl">Meet the crew.</h2><p class="lead" style="margin-inline:auto;">Behind every packed reception is a team that gets it. We’re DJs, hosts, and music curators. And yeah, we kinda love what we do.</p></div>
-      <div class="cards team-grid">
+      <div class="cards team-grid" tabindex="0" role="region" aria-label="Our team">
         {team.map((m, i) => (
           <div class={`card reveal ${i ? 'd' + i : ''}`} style="aspect-ratio:3/4;">
             <img src={m.img} alt={m.name} />

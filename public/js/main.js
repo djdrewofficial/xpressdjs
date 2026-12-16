@@ -21,7 +21,7 @@
   var links = document.querySelector(".nav-links");
   if (burger && links) {
     var isMobileNav = function () { return window.matchMedia("(max-width: 940px)").matches; };
-    var inertTargets = "main, footer, .lang-toggle, .consent-region, .chat-launch";
+    var inertTargets = "main, footer, .lang-toggle, .consent-region";
     function setPageInert(on) {
       document.querySelectorAll(inertTargets).forEach(function (el) {
         if (on) el.setAttribute("inert", "");
@@ -201,7 +201,7 @@
       vModal.querySelector(".video-modal-backdrop").addEventListener("click", closeVModal);
       vModal.querySelector(".video-modal-close").addEventListener("click", closeVModal);
     }
-    function openVModal(src) {
+    function openVModal(src, title) {
       if (!src) return;
       if (!vModal) buildVModal();
       lastFocus = document.activeElement;
@@ -209,7 +209,7 @@
       iframe.setAttribute("src", src);
       iframe.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
       iframe.setAttribute("allowfullscreen", "");
-      iframe.setAttribute("title", "Video player");
+      iframe.setAttribute("title", title || "Video player");
       vFrame.appendChild(iframe);
       vModal.classList.add("open");
       document.body.style.overflow = "hidden";
@@ -226,7 +226,7 @@
     }
     facades.forEach(function (f) {
       f.addEventListener("click", function () {
-        openVModal(f.getAttribute("data-video-src"));
+        openVModal(f.getAttribute("data-video-src"), f.getAttribute("aria-label"));
       });
     });
     document.addEventListener("keydown", function (e) {
@@ -366,5 +366,25 @@
     strip.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync, { passive: true });
     sync();
+  });
+
+  /* ---- Scrolling marquee pause / play ---- */
+  document.querySelectorAll("[data-marquee]").forEach(function (root) {
+    var btn = root.querySelector("[data-marquee-toggle]");
+    if (!btn) return;
+    var pauseLabel = root.getAttribute("data-pause-label") || "Pause scrolling banner";
+    var playLabel = root.getAttribute("data-play-label") || "Play scrolling banner";
+    var text = btn.querySelector(".marquee-toggle-text");
+    var icon = btn.querySelector(".marquee-toggle-icon");
+    function setPaused(paused) {
+      root.classList.toggle("is-paused", paused);
+      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      btn.setAttribute("aria-label", paused ? playLabel : pauseLabel);
+      if (text) text.textContent = paused ? playLabel : pauseLabel;
+      if (icon) icon.textContent = paused ? "▶" : "❚❚";
+    }
+    btn.addEventListener("click", function () {
+      setPaused(!root.classList.contains("is-paused"));
+    });
   });
 })();

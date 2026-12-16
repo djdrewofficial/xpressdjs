@@ -11,11 +11,6 @@ const {
   description,
   image = '/images/og-default.png',
   noindex = false,
-  // A2P/SMS compliance: the GoHighLevel chat widget collects phone numbers &
-  // SMS opt-in, so it must NOT appear on pages that already have a form
-  // collecting phone numbers or SMS consent (lead, contact, or appointment
-  // forms). Those pages set hideChat to suppress the widget.
-  hideChat = false,
   // Inquiry pages keep name, email, and phone in the DOM. Session replay stays off there
   // even after analytics is allowed.
   noReplay = false,
@@ -43,50 +38,40 @@ const CLARITY_ID = import.meta.env.PUBLIC_CLARITY_ID || 'y4xq7tf2or';
 const consentCopy = locale === 'es'
   ? {
       bannerTitle: 'Cookies del sitio',
-      bannerBody: 'Usamos cookies de analítica, grabación de sesiones y chat. Elige Aceptar, Personalizar o Rechazar.',
+      bannerBody: 'Usamos cookies de analítica y grabación de sesiones. Elige Aceptar, Personalizar o Rechazar.',
       accept: 'Aceptar',
       reject: 'Rechazar',
       customize: 'Personalizar',
       privacy: 'Política de privacidad',
       dialogTitle: 'Personalizar cookies',
-      dialogBody: 'Estas casillas siguen sin marcar hasta que guardas una elección. Aceptar en la barra permite juntas la analítica, la grabación de sesiones y el chat. El formulario de consulta no carga la grabación ni el chat.',
+      dialogBody: 'Estas casillas siguen sin marcar hasta que guardas una elección. Aceptar en la barra permite juntas la analítica y la grabación de sesiones. El formulario de consulta no carga la grabación de sesiones.',
       analyticsLabel: 'Analítica',
       analyticsHint: 'Carga Google Analytics 4 y PromptWatch.',
       replayLabel: 'Grabación de sesiones',
       replayHint: 'Carga Microsoft Clarity. En el formulario de consulta no se carga, aunque la permitas en otras páginas.',
-      chatLabel: 'Chat de LeadConnector',
-      chatHint: 'Carga el chat, que puede guardar cookies y pedir un teléfono. El formulario de consulta no lo carga.',
       save: 'Guardar',
       close: 'Cerrar',
-      chatButton: 'Chat',
-      chatAria: 'Revisar el chat antes de cargarlo',
     }
   : {
       bannerTitle: 'Site cookies',
-      bannerBody: 'We use analytics, session replay, and chat cookies. Choose Agree, Customize, or Decline.',
+      bannerBody: 'We use analytics and session replay cookies. Choose Agree, Customize, or Decline.',
       accept: 'Agree',
       reject: 'Decline',
       customize: 'Customize',
       privacy: 'Privacy policy',
       dialogTitle: 'Customize cookies',
-      dialogBody: 'These boxes stay unchecked until you save a choice. Agree on the bar allows analytics, session replay, and chat together. The inquiry form does not load session replay or chat.',
+      dialogBody: 'These boxes stay unchecked until you save a choice. Agree on the bar allows analytics and session replay together. The inquiry form does not load session replay.',
       analyticsLabel: 'Analytics',
       analyticsHint: 'Loads Google Analytics 4 and PromptWatch.',
       replayLabel: 'Session replay',
       replayHint: 'Loads Microsoft Clarity. The inquiry form does not load it, even when it is allowed on other pages.',
-      chatLabel: 'LeadConnector chat',
-      chatHint: 'Loads chat, which can set cookies and ask for a phone number. The inquiry form does not load it.',
       save: 'Save choices',
       close: 'Close',
-      chatButton: 'Chat',
-      chatAria: 'Review chat before it loads',
     };
 const consentBoot = {
   ga4: GA4_ID,
   clarity: CLARITY_ID,
   promptwatch: '2ef09549-34fc-4564-9593-a86e232989cc',
-  widgetId: '6a4c5594af4e62471842d114',
-  chat: !hideChat,
   replay: !noReplay,
   privacyHref: locale === 'es' ? '/es/privacy-policy' : '/privacy-policy',
   strings: consentCopy,

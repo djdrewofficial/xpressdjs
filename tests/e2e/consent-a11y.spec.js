@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const ANALYTICS = /googletagmanager|google-analytics|clarity\.ms|ingest\.promptwatch/i;
 const REPLAY = /clarity\.ms/i;
-const CHAT = /leadconnectorhq|msgsndr/i;
+const CHAT_WIDGET = /widgets\.leadconnectorhq\.com|msgsndr/i;
 
 function watch(page) {
   const hits = [];
@@ -15,13 +15,14 @@ function allowedChoice(partial) {
   return JSON.stringify({ v: 1, ts: Date.now(), ...partial });
 }
 
-test("homepage does not call analytics or chat before a choice, including the idle window", async ({ page }) => {
+test("homepage does not call analytics or chat widget before a choice, including the idle window", async ({ page }) => {
   const hits = watch(page);
   await page.goto("/");
   await page.waitForTimeout(6000);
-  expect(hits.filter((url) => ANALYTICS.test(url) || CHAT.test(url))).toEqual([]);
+  expect(hits.filter((url) => ANALYTICS.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
   await expect(page.locator("main#main")).toHaveCount(1);
   await expect(page.locator(".burger")).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("[data-chat-launch], .chat-launch")).toHaveCount(0);
 });
 
 test("reject, accept, customize, and revoke persist and gate network calls", async ({ page }) => {
@@ -30,7 +31,7 @@ test("reject, accept, customize, and revoke persist and gate network calls", asy
   await page.getByRole("button", { name: "Decline" }).click();
   await page.reload();
   await page.waitForTimeout(1500);
-  expect(hits.filter((url) => ANALYTICS.test(url) || CHAT.test(url))).toEqual([]);
+  expect(hits.filter((url) => ANALYTICS.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
   const stored = await page.evaluate(() => localStorage.getItem("xe-consent"));
   expect(JSON.parse(stored).analytics).toBe(false);
 
@@ -43,7 +44,7 @@ test("reject, accept, customize, and revoke persist and gate network calls", asy
   expect(allowed.some((url) => /googletagmanager\.com/.test(url))).toBe(true);
   expect(allowed.some((url) => /ingest\.promptwatch\.com/.test(url))).toBe(true);
   expect(allowed.some((url) => REPLAY.test(url))).toBe(true);
-  expect(allowed.some((url) => /widgets\.leadconnectorhq\.com\/loader\.js/.test(url))).toBe(true);
+  expect(allowed.some((url) => CHAT_WIDGET.test(url))).toBe(false);
   expect(await page.getByRole("button", { name: "Allow analytics" }).count()).toBe(0);
 
   await page.getByRole("button", { name: "Privacy choices" }).focus();
@@ -51,7 +52,7 @@ test("reject, accept, customize, and revoke persist and gate network calls", asy
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.locator("[data-consent-analytics]").uncheck();
   await page.locator("[data-consent-replay]").uncheck();
-  await page.locator("[data-consent-chat]").uncheck();
+  await expect(page.locator("[data-consent-chat]")).toHaveCount(0);
   const duringRevoke = [];
   let loadedAt = 0;
   page.on("load", () => { loadedAt = Date.now(); });
@@ -67,31 +68,28 @@ test("reject, accept, customize, and revoke persist and gate network calls", asy
   await page.keyboard.press("Enter");
   await page.waitForLoadState("load");
   await page.waitForTimeout(1500);
-  const afterLoad = duringRevoke.filter((hit) => hit.t >= loadedAt && (ANALYTICS.test(hit.url) || CHAT.test(hit.url)));
+  const afterLoad = duringRevoke.filter((hit) => hit.t >= loadedAt && (ANALYTICS.test(hit.url) || CHAT_WIDGET.test(hit.url)));
   expect(afterLoad).toEqual([]);
   expect(JSON.parse(await page.evaluate(() => localStorage.getItem("xe-consent"))).analytics).toBe(false);
   expect(await page.evaluate(() => sessionStorage.getItem("xe-unload-track"))).toBe("disarmed");
 });
 
-test("chat loads only after it is allowed, and not from moving the pointer", async ({ page }) => {
+test("chat widget never loads and the launch button is gone", async ({ page }) => {
   const hits = watch(page);
   await page.goto("/");
   await page.mouse.move(20, 20);
   await page.waitForTimeout(500);
-  expect(hits.filter((url) => CHAT.test(url))).toEqual([]);
-  await page.getByRole("button", { name: "Decline" }).click();
-  await page.getByRole("button", { name: "Review chat before it loads" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.locator("[data-consent-chat]")).not.toBeChecked();
-  expect(hits.filter((url) => CHAT.test(url))).toEqual([]);
-  await page.locator("[data-consent-chat]").check();
-  await page.getByRole("button", { name: "Save choices" }).click();
+  expect(hits.filter((url) => CHAT_WIDGET.test(url))).toEqual([]);
+  await expect(page.getByRole("button", { name: "Review chat before it loads" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Agree" }).click();
   await page.waitForTimeout(2000);
-  expect(hits.some((url) => /widgets\.leadconnectorhq\.com/.test(url))).toBe(true);
-  expect(hits.filter((url) => ANALYTICS.test(url))).toEqual([]);
+  expect(hits.filter((url) => CHAT_WIDGET.test(url))).toEqual([]);
+  await page.getByRole("button", { name: "Privacy choices" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator("[data-consent-chat]")).toHaveCount(0);
 });
 
-test("inquiry page skips replay and chat even when those choices were allowed", async ({ page }) => {
+test("inquiry page skips replay even when those choices were allowed", async ({ page }) => {
   await page.addInitScript((raw) => localStorage.setItem("xe-consent", raw), allowedChoice({
     v: 2, decided: true, analytics: true, replay: true, chat: true,
   }));
@@ -100,7 +98,7 @@ test("inquiry page skips replay and chat even when those choices were allowed", 
   await page.waitForTimeout(2000);
   expect(hits.some((url) => /googletagmanager\.com/.test(url))).toBe(true);
   expect(hits.some((url) => /ingest\.promptwatch\.com/.test(url))).toBe(true);
-  expect(hits.filter((url) => REPLAY.test(url) || CHAT.test(url))).toEqual([]);
+  expect(hits.filter((url) => REPLAY.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
   await expect(page.locator("[data-chat-launch]")).toHaveCount(0);
 });
 
@@ -215,7 +213,6 @@ async function denyAll(page) {
   await page.getByRole("button", { name: "Privacy choices" }).click();
   await page.locator("[data-consent-analytics]").uncheck();
   await page.locator("[data-consent-replay]").uncheck();
-  await page.locator("[data-consent-chat]").uncheck();
   await page.getByRole("button", { name: "Save choices" }).click();
 }
 
@@ -229,19 +226,19 @@ test("Agree is not the old analytics-only control, and a saved analytics-only ch
   await page.goto("/");
   await page.waitForTimeout(2000);
   expect(hits.some((url) => /googletagmanager\.com/.test(url))).toBe(true);
-  expect(hits.filter((url) => REPLAY.test(url) || CHAT.test(url))).toEqual([]);
+  expect(hits.filter((url) => REPLAY.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
   await expect(page.getByRole("button", { name: "Agree" })).toHaveCount(0);
 });
 
-test("Customize starts unchecked, and Agree on the inquiry page does not load replay or chat there", async ({ page }) => {
+test("Customize starts unchecked, and Agree on the inquiry page does not load replay there", async ({ page }) => {
   const hits = watch(page);
   await page.goto("/");
   await page.getByRole("button", { name: "Customize" }).click();
   await expect(page.locator("[data-consent-analytics]")).not.toBeChecked();
   await expect(page.locator("[data-consent-replay]")).not.toBeChecked();
-  await expect(page.locator("[data-consent-chat]")).not.toBeChecked();
+  await expect(page.locator("[data-consent-chat]")).toHaveCount(0);
   await page.getByRole("button", { name: "Close" }).click();
-  expect(hits.filter((url) => ANALYTICS.test(url) || CHAT.test(url))).toEqual([]);
+  expect(hits.filter((url) => ANALYTICS.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
 
   await page.goto("/check-availability");
   const before = hits.length;
@@ -249,12 +246,12 @@ test("Customize starts unchecked, and Agree on the inquiry page does not load re
   await page.waitForTimeout(2000);
   const onForm = hits.slice(before);
   expect(onForm.some((url) => /googletagmanager\.com/.test(url))).toBe(true);
-  expect(onForm.filter((url) => REPLAY.test(url) || CHAT.test(url))).toEqual([]);
+  expect(onForm.filter((url) => REPLAY.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
   await page.goto("/");
   await page.waitForTimeout(2000);
   const home = hits.slice(before + onForm.length);
   expect(home.some((url) => REPLAY.test(url))).toBe(true);
-  expect(home.some((url) => /widgets\.leadconnectorhq\.com\/loader\.js/.test(url))).toBe(true);
+  expect(home.some((url) => CHAT_WIDGET.test(url))).toBe(false);
 });
 
 test("consent bar fits a 320px screen", async ({ page }) => {
@@ -296,7 +293,7 @@ test("denial after cleared storage still stops vendors that are already loaded",
   const after = [];
   page.on("request", (req) => after.push(req.url()));
   await page.waitForTimeout(1000);
-  expect(after.filter((url) => ANALYTICS.test(url) || CHAT.test(url))).toEqual([]);
+  expect(after.filter((url) => ANALYTICS.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
   expect(mark).toBeLessThan(Date.now());
 });
 
@@ -388,7 +385,7 @@ test("withdrawal in one tab stops a second tab that already loaded vendors", asy
   const after = [];
   other.on("request", (req) => after.push(req.url()));
   await other.waitForTimeout(1000);
-  expect(after.filter((url) => ANALYTICS.test(url) || CHAT.test(url))).toEqual([]);
+  expect(after.filter((url) => ANALYTICS.test(url) || CHAT_WIDGET.test(url))).toEqual([]);
   await other.close();
 });
 
@@ -421,23 +418,16 @@ test("pageshow after a stored denial reloads a page restored from the back-forwa
   expect(scripts).not.toMatch(/googletagmanager|promptwatch/i);
 });
 
-test("chat withdrawal removes the observed local key and does not delete unrelated storage", async ({ page }) => {
-  const hits = watch(page);
-  await page.goto("/");
-  await page.getByRole("button", { name: "Customize" }).click();
-  await page.locator("[data-consent-chat]").check();
-  await page.getByRole("button", { name: "Save choices" }).click();
-  await page.waitForTimeout(1500);
-  await page.evaluate(() => {
+test("consent boot clears leftover chat storage keys and does not delete unrelated storage", async ({ page }) => {
+  await page.addInitScript(() => {
     localStorage.setItem("v2_history_test", "1");
     localStorage.setItem("unrelated_keep", "1");
     document.cookie = "_ga=legacy; path=/";
     document.cookie = "MR=keep; path=/";
   });
-  await page.getByRole("button", { name: "Privacy choices" }).click();
-  await page.locator("[data-consent-chat]").uncheck();
-  await page.getByRole("button", { name: "Save choices" }).click();
-  await page.waitForLoadState("load");
+  const hits = watch(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Decline" }).click();
   const left = await page.evaluate(() => ({
     history: localStorage.getItem("v2_history_test"),
     keep: localStorage.getItem("unrelated_keep"),
@@ -447,11 +437,7 @@ test("chat withdrawal removes the observed local key and does not delete unrelat
   expect(left.keep).toBe("1");
   expect(left.cookie).not.toMatch(/(?:^|;\s*)_ga=/);
   expect(left.cookie).toMatch(/(?:^|;\s*)MR=/);
-  const after = [];
-  page.on("request", (req) => after.push(req.url()));
-  await page.waitForTimeout(1000);
-  expect(after.filter((url) => CHAT.test(url))).toEqual([]);
-  expect(hits.some((url) => CHAT.test(url))).toBe(true);
+  expect(hits.filter((url) => CHAT_WIDGET.test(url))).toEqual([]);
 });
 
 test("video dialog tab order reaches the player iframe and returns to close", async ({ page }) => {

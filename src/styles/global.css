@@ -191,12 +191,36 @@ a.inline-link:hover { color: var(--red); }
 @keyframes cue { 0%{opacity:0; transform:scaleY(0); transform-origin: top;} 50%{opacity:1;} 100%{opacity:0; transform:scaleY(1); transform-origin: bottom;} }
 
 /* ---------- Marquee ---------- */
-.marquee { background: var(--red); color: #fff; padding: 22px 0; overflow: hidden; white-space: nowrap; border-block: 2px solid rgba(0,0,0,0.1); }
+/* White text on #d62828 is about 4.6:1 (AA). Brand red #fe3a3b with white is 3.56:1. */
+.marquee {
+  position: relative;
+  background: #d62828; color: #fff; padding: 22px 0; overflow: hidden; white-space: nowrap;
+  border-block: 2px solid rgba(0,0,0,0.1);
+}
 .marquee.alt { background: var(--purple); }
 .marquee-track { display: inline-flex; gap: 50px; animation: scroll 32s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee.is-paused .marquee-track { animation-play-state: paused; }
 .marquee span { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.4rem); display: inline-flex; align-items: center; gap: 50px; }
 .marquee span::after { content: "✦"; font-size: 0.7em; color: rgba(255,255,255,0.6); }
+.marquee-toggle {
+  position: absolute; z-index: 2; top: 50%; right: 12px; transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 14px; border-radius: 999px;
+  border: 2px solid #fff; background: rgba(0,0,0,0.35); color: #fff;
+  font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.marquee-toggle:focus-visible {
+  outline: 3px solid #fff; outline-offset: 3px;
+}
+.marquee-toggle-icon { font-size: 0.7rem; line-height: 1; }
+@media (max-width: 600px) {
+  .marquee { padding-right: 118px; }
+  .marquee-toggle-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .marquee-toggle { padding: 10px 14px; }
+}
 @keyframes scroll { to { transform: translateX(-50%); } }
 
 /* ---------- Blog category carousels (manual: swipe / arrows) ---------- */
@@ -254,6 +278,10 @@ a.inline-link:hover { color: var(--red); }
 @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .card-body p { max-height: 120px; opacity: 1; } }
 /* Team headshots: 4-up grid on desktop, swipeable one-at-a-time carousel on mobile */
 .cards.team-grid { grid-template-columns: repeat(4, 1fr); }
+.cards.team-grid:focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 4px;
+}
 @media (max-width: 860px) {
   .cards.team-grid {
     display: flex; grid-template-columns: none;
@@ -330,7 +358,7 @@ a.inline-link:hover { color: var(--red); }
 .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 26px; counter-reset: s; }
 .step { padding-top: 28px; border-top: 2px solid var(--red); }
 .step .sn { font-family: var(--serif); font-size: 2.4rem; color: var(--red); }
-.step h4 { font-size: 1.25rem; margin: 8px 0 10px; }
+.step h3, .step h4 { font-size: 1.25rem; margin: 8px 0 10px; }
 .step p { font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; gap: 36px 24px; } }
 @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
@@ -728,12 +756,6 @@ main:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 }
 .consent-dialog-card { width: min(640px, 100%); max-height: min(92vh, 760px); overflow: auto; padding: 22px; }
 .consent-dialog-card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 10px; }
-.chat-launch {
-  position: fixed; right: 18px; bottom: 18px; z-index: 900;
-  min-height: 44px; padding: 12px 18px; border: 0; border-radius: 999px;
-  background: #e11d2e; color: #fff; font-weight: 800; cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-}
 /* ---------- Mobile sticky booking bar (Call / Text / Check Your Date) ---------- */
 .mobile-booking-bar {
   display: none;
@@ -779,12 +801,8 @@ main:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
     border: 1px solid #e11d2e;
   }
   .hero .wrap { padding-bottom: calc(clamp(60px, 9vw, 130px) + 72px); }
-  .chat-launch {
-    bottom: calc(var(--mobile-booking-h) + 12px);
-  }
 }
 
-body.has-consent-banner .chat-launch { display: none; }
 body.has-consent-banner .lang-toggle {
   bottom: calc(84px + var(--mobile-booking-h));
 }
