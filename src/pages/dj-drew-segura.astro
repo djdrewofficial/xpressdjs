@@ -1,91 +1,265 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import CTA from '../components/CTA.astro';
-import VideoLightbox from '../components/VideoLightbox.astro';
-import SocialFollow from '../components/SocialFollow.astro';
+import { exclusiveArtists } from '../lib/dj-lineup';
+import ArtistFilm from '../components/ArtistFilm.astro';
+import '../styles/drew-profile.css';
 
-const socials = [
-  { platform: 'instagram',  url: 'https://instagram.com/djdrewofficial',   handle: '@djdrewofficial' },
-  { platform: 'mixcloud',   url: 'https://mixcloud.com/djdrewofficial',    handle: 'djdrewofficial' },
-  { platform: 'soundcloud', url: 'https://soundcloud.com/djdrewofficial',  handle: 'djdrewofficial' },
-  { platform: 'youtube',    url: 'https://youtube.com/@djdrewofficial',    handle: '@djdrewofficial' },
-  { platform: 'tiktok',     url: 'https://tiktok.com/@djdrewofficiall',    handle: '@djdrewofficiall' },
+const drew = exclusiveArtists.find(artist => artist.id === 'drew')!;
+const inquiry = '/check-availability/?artist=' + drew.id;
+const mix = 'https://www.mixcloud.com/djdrewofficial/dominican-x-afrobeats-wedding-live-set-2026-reggaeton-merengue-dembow-salsa-miami-wedding/';
+const films = [
+  { id: drew.film, title: drew.venue, subtitle: 'Drew Segura · Live wedding film', image: '/images/drew-newlyweds-dance-floor.jpg' },
+  { id: drew.set, title: 'Live wedding set', subtitle: drew.en.mix, image: '/images/vibing-on-the-dance-floor.webp' },
+  { id: '10994qjwqx8', title: 'Bella Banquet Hall', subtitle: 'Wedding film · Xpress Entertainment', image: '/images/atmosphere-lighting.jpg' },
+  { id: 'vub-gogjGhQ', title: 'Behind the booth', subtitle: 'Drew’s Gig Log #2 · The new DJ booth', image: '/images/dj-drew-djing.jpg' },
 ];
 const reels = [
-  { url: 'https://www.instagram.com/reel/DUw7-a3jepU/', cover: '/images/social/drew-reel-1.jpg', handle: '@djdrewofficial' },
-  { url: 'https://www.instagram.com/reel/DT8j0FBERzN/', cover: '/images/social/drew-reel-2.jpg', handle: '@djdrewofficial' },
-];
-
-const why = [
-  ['🎤 Charismatic MC & crowd motivator', 'Drew brings the energy, reads the crowd, and makes every announcement feel personal - keeping your guests involved from “I do” to last dance.'],
-  ['🎧 Open-format mixing for diverse weddings', 'Expertly mixes Reggaeton, Merengue, Freestyle, 2000s throwbacks, Pop, EDM, and more - tailored for multicultural crowds and bilingual families.'],
-  ['🌟 Wedding DJ Specialist', 'While he’s rocked nightclubs and other events, weddings are his true passion. Drew built Xpress Entertainment just to focus on epic wedding experiences.'],
-  ['🎶 Seamless soundtrack from start to finish', 'No awkward silences, no missed moments - just smooth transitions and nonstop good energy.'],
+  { url: 'https://www.instagram.com/reel/DUw7-a3jepU/', image: '/images/social/drew-reel-1.jpg', label: 'On the LED dance floor' },
+  { url: 'https://www.instagram.com/reel/DT8j0FBERzN/', image: '/images/social/drew-reel-2.jpg', label: 'Drew in the studio' },
 ];
 ---
-<Base title="Drew Segura | Bilingual Wedding DJ in South Florida, Xpress Entertainment" description="Drew Segura, co-owner of Xpress Entertainment. Wedding DJ and MC in English and Spanish, open format: Reggaeton, Latin, Top 40 and more.">
 
-  <Hero
-    eyebrow="South Florida's Wedding & Event DJ"
-    langTag="Bilingual"
-    titleHtml={`Drew<br>Segura`}
-    sub="From intimate beachside weddings to packed nightlife rooms in Fort Lauderdale, Drew Segura mixes open format and hosts in English and Spanish. He has run Xpress since 2016, and he and the team play 150+ weddings a year."
-    image="/images/heroes/dj-drew-hero.jpg"
-    alt="Drew Segura, wedding MC & DJ"
-    ctaText="Check Your Date"
-    creditName="The Schau Photography"
-    creditHref="https://theschau.com/"
-  />
+<Base
+  title="Drew Segura | Bilingual South Florida Wedding DJ & MC | Xpress Entertainment"
+  description="Meet Drew Segura, founder of Xpress Entertainment. Hear his live wedding mix, see real South Florida weddings and check his availability to DJ and host in English and Spanish."
+  image="/images/heroes/dj-drew-hero.jpg"
+>
+  <header class="drew-profile" slot="navigation">
+    <figure><img src="/images/heroes/dj-drew-hero-1280.webp" width="1280" height="720" fetchpriority="high" alt="Drew Segura hosting a wedding" /></figure>
+    <nav aria-label="Drew Segura">
+      <a href="/"><img src="/logo.svg" alt="Xpress Entertainment" /></a>
+      <div>
+        <a class="onpage" href="#sound">Live mix</a>
+        <a class="onpage" href="#weddings">Real weddings</a>
+        <a class="onpage" href="#live">Videos</a>
+        <a class="onpage" href="#pricing">Pricing</a>
+        <a href="/es/dj-drew-segura/" lang="es" hreflang="es">Español</a>
+        <a class="artists" href="/djs/">All artists <i class="arrow"></i></a>
+      </div>
+    </nav>
 
-  <section class="pad bg-ink">
-    <div class="wrap">
-      <div class="split">
-        <div class="media reveal" style="background:var(--ink-2);"><img src="/images/djs/drew-segura-headshot.png" alt="Drew Segura, South Florida wedding DJ" style="aspect-ratio:1; object-fit:cover; width:100%; height:100%;" /></div>
-        <div class="reveal d1">
-          <span class="eyebrow">Bilingual Wedding & Event DJ Based in South Florida</span>
-          <h2 class="h-lg" style="margin:14px 0 18px;">Leading 150+ Weddings a Year</h2>
-          <p class="lead">Behind the decks since 2016 and leading a team that plays 150+ weddings a year, Drew Segura is one of South Florida’s most requested bilingual DJs. From waterfront venues in West Palm Beach to <a class="inline-link" href="/wedding-dj-miami/">hotel ballrooms in Miami</a>, he’s known for dance floors that pull in every generation and culture.</p>
-          <p class="lead" style="margin-top:14px;">With roots in American, Dominican & Colombian cultures and fluent in both English and Spanish, Drew is a pro at blending Latin hits with Top 40, hip-hop, EDM and wedding classics. Whether you’re planning a laid-back beach wedding or a luxury black-tie affair, Drew knows how to read the room and curate a vibe your guests will talk about for years.</p>
+    <div class="title">
+      <p class="k">Exclusive to Xpress</p>
+      <h1>Drew <em>Segura</em></h1>
+      <p class="role">Founder · DJ &amp; MC <span>English &amp; Spanish · South Florida</span></p>
+      <p class="lead-in">When you tell me your families listen to completely different music, I get it. <em>So did mine.</em></p>
+      <div class="hero-actions">
+        <a class="inquire" href={inquiry}>Check Drew’s availability <i class="arrow"></i></a>
+        <a class="jump" href="#live">Watch Drew live
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+            <path d="M10 2v15m-6-6 6 6 6-6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <a class="hero-credit" href="https://theschau.com/">Photo · The Schau Photography</a>
+  </header>
+
+  <div class="drew-profile">
+    <section class="about" aria-labelledby="roots">
+      <div>
+        <p class="k">From Drew</p>
+        <h2 id="roots">My <em>roots.</em></h2>
+        <p class="body">I grew up between three cultures. My mom’s American, my dad’s Dominican, and my bonus mom is from Barranquilla, Colombia.</p>
+        <p class="body">Growing up in a Latin American household, I always knew being Latino was in my blood. Spending summers and winters with my mom reminded me how proud I am of my American side, too.</p>
+        <p class="body">I went from singing along to Toby Keith, George Strait and Tim McGraw to knowing every word to songs by El Chaval, Oro Sólido, Kinito Méndez and Jorge Celedón.</p>
+        <p class="body">I wouldn’t trade that for anything in the world. And when I get to play a wedding where both sides of the family hear the music they grew up on, I get to do it all over again.</p>
+      </div>
+      <div class="quote">
+        <blockquote>On our wedding day he was the hype man, the MC, and even grabbed me a chair so I could sit by the AC between songs. We had a mixed wedding (Mexican/<wbr />Puerto Rican/<wbr />American) with different traditions and he handled it like a pro, keeping the dance floor live all night.”</blockquote>
+        <cite><a href="/reviews/">Diana Rendon &nbsp;·&nbsp; Google <i class="arrow"></i></a></cite>
+      </div>
+    </section>
+
+    <section class="origin" aria-labelledby="origin-title">
+      <div class="career">
+        <div>
+          <p class="k">DJing since age 13</p>
+          <h2 id="origin-title">From DJ Hero <em>to Xpress.</em></h2>
+        </div>
+        <div>
+          <p class="body">I was obsessed with Guitar Hero on my PS2. Then my dad got me DJ Hero for Christmas. A little while later, he got me my first real DJ controller.</p>
+          <p class="body">Birthdays and quinceañeras came first. In 2016, I graduated high school, DJed my first wedding and started Xpress out of a tiny office I rented inside a Pompano Beach banquet hall. A lot of my early weddings were for Haitian families.</p>
+          <p class="body">A decade later, my team at Xpress plays more than 150 weddings a year. When you book me, I’m still the one sitting down with you to figure out which song your friends are going to lose it over.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="pad bg-deep">
-    <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow light">Why Couples & Event Planners Book Drew Segura</span><h2 class="h-xl">The whole night, handled.</h2></div>
-      <div class="values" style="grid-template-columns:repeat(2,1fr);">
-        {why.map(([t, d], i) => (
-          <div class={`value reveal ${i % 2 ? 'd1' : ''}`} style="border-color:rgba(255,255,255,0.14); color:#fff;"><h3>{t}</h3><p style="color:#d9d0ec;">{d}</p></div>
-        ))}
+    <section class="sound" id="sound" aria-labelledby="sound-title">
+      <div class="record">
+        <a class="sleeve" href={mix} title="Listen on Mixcloud" target="_blank" rel="noopener">
+          <span class="vinyl" aria-hidden="true"></span>
+          <span class="jacket">
+            <img src="/images/blog/saman-alejandro-villa-toscana/04-dj-setup-monogram-748.webp" loading="lazy" decoding="async" alt="" />
+            <span class="album-top">Drew Segura <span>Miami</span></span>
+            <span class="album-title">Dominican<br /><em>× Afrobeats</em></span>
+            <span class="album-bottom">Live wedding set <span>30:53</span></span>
+          </span>
+        </a>
+        <a class="art-credit" href="https://www.gcmediamiami.com/" target="_blank" rel="noopener">Cover photo · GC Media Miami</a>
       </div>
-    </div>
-  </section>
-
-  <section class="pad bg-deep">
-    <div class="wrap" style="max-width:1040px;">
-      <div class="sec-head center reveal"><span class="eyebrow light">▶ Watch real weddings</span><h2 class="h-xl">See Drew live.</h2></div>
-      <div class="video-grid">
-        <VideoLightbox compact id="IfiDx2t5OZI" label="Drew Segura, Vista Lago Ballroom live wedding" />
-        <VideoLightbox compact class="d1" id="8jkro4IHl2g" label="Drew Segura, live wedding highlight" />
-        <VideoLightbox compact class="d1" id="10994qjwqx8" label="Drew Segura, live wedding highlight" />
-        <VideoLightbox compact id="vub-gogjGhQ" label="Drew Segura, live wedding highlight" />
+      <div class="mixcopy">
+        <p class="k">Behind the decks</p>
+        <h2 id="sound-title">Let the <em>salsa play.</em></h2>
+        <p class="body">I still play clubs, and I love a fast mix. I’ll fly through a few reggaeton tracks. But if your parents just found each other on the floor for a salsa, I’m going to let them finish that dance.</p>
+        <p class="body">Listen for “Salgo Pa la Calle” in this live set from a Miami wedding. The next track is an edit of “Baile Inolvidable” that takes us from reggaeton straight into salsa.</p>
+        <a class="listen" href={mix} target="_blank" rel="noopener">
+          <svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M4 3.4c0-1.1 1-1.5 2-1l11 6.5c1 .6 1 1.6 0 2.2L6 17.6c-1 .6-2 .1-2-1z"/></svg>
+          Listen on Mixcloud <span>30:53</span><i class="arrow"></i>
+        </a>
+        <p class="chart">This set peaked at <strong>No. 2</strong> on Mixcloud’s global merengue chart.</p>
       </div>
-      <blockquote class="reveal d1" style="font-family:var(--serif); font-size:clamp(1.4rem,3vw,2.2rem); color:var(--lavender); text-align:center; max-width:880px; margin:40px auto 0; line-height:1.4;">A World of Music, One Unforgettable Dance Floor, Reggaeton, 2000s Hip-Hop, Salsa, EDM, and sing-along pop favorites, all tailored to your crowd.</blockquote>
-    </div>
-  </section>
+    </section>
 
-  <section class="pad bg-ink">
-    <div class="wrap" style="max-width:880px;">
-      <div class="sec-head reveal" style="max-width:none;"><span class="eyebrow">Beyond the Booth</span><h2 class="h-lg">A Wedding DJ with Heart & Experience</h2></div>
-      <p class="lead reveal d1">Off the stage, Drew Segura is more than a music pro. He’s a storyteller, host and vibe curator. With American, Dominican and Colombian roots and a deep passion for weddings, Drew has built a career around bringing joy, energy, and personalization to couples across South Florida and beyond.</p>
-      <ul class="reveal d2" style="margin:22px 0 0 20px; color:#d9d0ec; line-height:2;"><li>🎶 A deep understanding of wedding flow, from ceremony to grand finale</li><li>🌴 South Florida music flavor with bilingual charm</li><li>✨ A calm, fun, and professional presence that puts couples at ease</li><li>❤️ A passion for building a soundtrack that reflects your culture, love story, and style</li></ul>
-      <p class="lead reveal d2" style="margin-top:18px; color:#fff;">With Drew behind the booth, you’re not just hiring someone to play music, you’re booking a partner who truly cares about making your wedding unforgettable.</p>
-    </div>
-  </section>
+    <section id="weddings" class="story" aria-labelledby="wed-title">
+      <div class="journal-head">
+        <div>
+          <p class="k"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg> From the Xpress blog</p>
+          <h2 id="wed-title">Real weddings <em>with Drew.</em></h2>
+        </div>
+        <a class="index-link article-link" href="/wedding-blog/">All blog posts <i class="arrow"></i></a>
+      </div>
+      <div class="posts">
+        <article class="wedding">
+          <figure>
+            <img src="/images/blog/saman-alejandro-villa-toscana/06-cold-sparks-dance-floor-862.webp" loading="lazy" decoding="async" alt="Saman and Alejandro dancing between cold sparks on the lawn at Villa Toscana Miami" />
+            <a class="byline" href="https://www.gcmediamiami.com/" target="_blank" rel="noopener">Photo · GC Media Miami</a>
+          </figure>
+          <p class="wedding-date">Villa Toscana Miami <span>·</span> <time datetime="2026-01-31">January 31, 2026</time></p>
+          <h3>Saman &amp; Alejandro’s open-air reception</h3>
+          <p class="body">Drew opened the first dance with Burna Boy’s “Sweet Love.” Later, a dhol drummer joined the crowd and Alejandro took over the CO₂ cannon.</p>
+          <a class="article-link post-link" href="/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj/" aria-label="Read the blog post about Saman and Alejandro’s wedding">Read the blog post <i class="arrow"></i></a>
+        </article>
+        <article class="wedding">
+          <figure>
+            <img src="/images/blog/zianny-dominic-villa-toscana/00-hero-first-dance-clouds-774.jpg" loading="lazy" decoding="async" alt="Zianny and Dominic’s first dance under the chandeliers in the Nuvola Tent" />
+            <a class="byline" href="https://mandyrosephotography.com/" target="_blank" rel="noopener">Photo · Mandy Rose Photography</a>
+          </figure>
+          <p class="wedding-date">Villa Toscana Miami <span>·</span> <time datetime="2026-09-05">September 5, 2026</time></p>
+          <h3>Zianny &amp; Dominic’s rainy-day wedding</h3>
+          <p class="body">Rain moved the party into the Nuvola Tent. See how Drew and the Xpress crew took the room from a first dance under chandeliers to a laser-lit dance floor.</p>
+          <a class="article-link post-link" href="/wedding-blog/zianny-dominic-rainy-day-villa-toscana-wedding/" aria-label="Read the blog post about Zianny and Dominic’s wedding">Read the blog post <i class="arrow"></i></a>
+        </article>
+      </div>
+      <div class="midcheck">
+        <p>Have a date <em>in mind?</em></p>
+        <a class="inquire" href={inquiry}>Check Drew’s availability <i class="arrow"></i></a>
+      </div>
+    </section>
 
-  <SocialFollow name="Drew" links={socials} reels={reels} />
+    <section class="livegallery" id="live" aria-labelledby="live-title" tabindex="-1">
+      <h2 id="live-title">Drew <em>live.</em></h2>
+      <div class="films">
+        <div class="watchgroup">
+          <h3 class="youtube">
+            <svg aria-hidden="true" width="29" height="21" viewBox="0 0 29 21"><rect width="29" height="21" rx="6" fill="#ff1637"/><path fill="white" d="M11 5.7v9.6l8-4.8z"/></svg>
+            YouTube
+          </h3>
+          <ArtistFilm {...films[0]} featured />
+        </div>
+        <div class="insta">
+          <h3 class="instagram">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9bd4" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="6" /><circle cx="12" cy="12" r="4.5" />
+              <circle cx="18" cy="6" r=".7" fill="#ff9bd4" />
+            </svg>
+            Instagram Reels
+            <a href="https://www.instagram.com/djdrewofficial/" target="_blank" rel="noopener">@djdrewofficial</a>
+          </h3>
+          <div class="reels">
+            {reels.map(reel => (
+              <a class="reel watch" href={reel.url} target="_blank" rel="noopener" aria-label={'Watch Reel · ' + reel.label + ' on Instagram'}>
+                <img src={reel.image} loading="lazy" decoding="async" alt="" />
+                <span class="rplay"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path fill="white" d="M6 3Q6 2 7 3l14 8.5q1 .5 0 1L7 21q-1 1-1 0Z" /></svg></span>
+                <span class="reelcopy">Watch Reel <i class="arrow"></i></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="moregrid">
+        {films.slice(1).map(film => <ArtistFilm {...film} />)}
+      </div>
+    </section>
 
-  <CTA eyebrow="Book Drew Segura" titleHtml={`Make it<br>unforgettable.`} />
+    <section class="planning" id="planning" aria-labelledby="plan-title">
+      <div class="withdrew">
+        <div>
+          <p class="k">Planning with Drew</p>
+          <h2 id="plan-title">Why I ask about <em>the cake.</em></h2>
+          <p class="body">About a month before your wedding, we sit down together. I want to know who’s giving the toasts, what your college friends used to dance to, and when you’re cutting the cake.</p>
+          <p class="body">Here’s why. While you two are cutting it, I can get everyone onto the dance floor for a group photo. You come right into the middle. Your photographer gets the shot. And while everyone’s still cheering, I drop the first song.</p>
+          <p class="body">Nobody has to be the first one on an empty dance floor. And we won’t have to stop the party for cake.</p>
+        </div>
+        <figure>
+          <img src="/images/home/party.webp" loading="lazy" decoding="async" alt="Newlyweds dancing in a circle of cheering friends and family" />
+          <a class="byline" href="https://theschau.com/" target="_blank" rel="noopener">Photo · The Schau Photography</a>
+        </figure>
+      </div>
+      <div class="questions">
+        <h3>Ask <em>Drew.</em></h3>
+        <div class="answers">
+          <details open>
+            <summary>What does bilingual hosting sound like?</summary>
+            <p class="body">“What’s up, everybody? <span lang="es">¿Cómo estamos?</span>” That’s my Miami Spanglish. For something like a father-daughter dance, I’ll slow down and introduce it in both languages so everyone knows who’s coming up.</p>
+          </details>
+          <details>
+            <summary>How much music do we have to pick?</summary>
+            <p class="body">Start with the songs you’d be upset to miss and the ones you’d hate to hear. You can put both in the <a href="/vibo/">Xpress DJs App</a>. If your do-not-play list is longer, I’m good with that. Give me a few songs your friends will know every word to and I can build from there.</p>
+          </details>
+          <details>
+            <summary>What if we only want a minute of our first dance?</summary>
+            <p class="body">Let’s pick the version together and decide which part you want to dance to. Tell me if there’s a chorus you have to get to. I’ll find a natural place to fade out, and we’ll cue your photographer before you step onto the floor.</p>
+          </details>
+          <details>
+            <summary>How do you know when to change the music?</summary>
+            <p class="body">Some nights I play the first word of “Suavemente” and the whole room sings the rest. Other nights I can tell right away that it’s the wrong song for that crowd. If 2000s reggaeton had everyone dancing a minute ago, I’ll echo out of the track, go right back to that sound and try a different direction from there.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" id="pricing">
+      <div class="booking-head">
+        <p class="k">Exclusive to Xpress</p>
+        <h2>Book <em>Drew Segura.</em></h2>
+        <div class="closing-quote">
+          <p>“He made us feel like the priority all night and kept the dance floor packed.”</p>
+          <a href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2" target="_blank" rel="noopener">Sara M. &nbsp;·&nbsp; Zola <i class="arrow"></i></a>
+        </div>
+      </div>
+      <div>
+        <p class="price">Weddings from ${drew.rate}</p>
+        <p class="body">You plan the music directly with Drew. He plays cocktail hour, mixes your reception live and hosts in English, Spanish or both.</p>
+        <p class="body">Xpress handles sound, setup, standard dance floor lighting and coordination with your venue, planner and photographer.</p>
+        <p class="ceremony">With ceremony coverage, from <strong>$3,000</strong>. That includes prelude music, ceremony sound and a mic for your officiant.</p>
+        <a class="inquire" href={inquiry}>Check Drew’s availability <i class="arrow"></i></a>
+        <p class="reply">The Xpress team will confirm Drew’s availability for your date.</p>
+      </div>
+    </section>
+    <aside class="dock" hidden aria-label="Drew Segura availability">
+      <p>Drew Segura <small>From ${drew.rate}</small></p>
+      <a class="inquire" href={inquiry}>Check Drew’s availability <i class="arrow"></i></a>
+    </aside>
+  </div>
 </Base>
+
+<script>
+  // Keep one mobile action within reach between the three in-page links.
+  const dock = document.querySelector<HTMLElement>('.drew-profile .dock')!;
+  const hero = document.querySelector('.hero-actions .inquire')!;
+  const middle = document.querySelector('.midcheck .inquire')!;
+  const last = document.querySelector('.book .inquire')!;
+  const phone = matchMedia('(max-width: 720px) and (min-height: 425px)');
+  function updateDock() {
+    const center = middle.getBoundingClientRect();
+    dock.hidden = !phone.matches || hero.getBoundingClientRect().bottom >= 0
+      || (center.top <= innerHeight && center.bottom >= 0)
+      || last.getBoundingClientRect().top <= innerHeight;
+  }
+  addEventListener('scroll', updateDock, { passive: true });
+  addEventListener('resize', updateDock);
+  addEventListener('pageshow', updateDock);
+  new ResizeObserver(updateDock).observe(document.querySelector('main')!);
+  updateDock();
+</script>

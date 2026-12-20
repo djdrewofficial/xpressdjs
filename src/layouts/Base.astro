@@ -71,7 +71,7 @@ const consentCopy = locale === 'es'
       close: 'Close',
     };
 const consentBoot = {
-  previewHome: isStaging && (enPath === '/' || enPath === '/djs'),
+  previewHome: isStaging && Astro.slots.has('navigation'),
   ga4: isStaging ? '' : GA4_ID,
   clarity: isStaging ? '' : CLARITY_ID,
   promptwatch: isStaging ? '' : '2ef09549-34fc-4564-9593-a86e232989cc',
