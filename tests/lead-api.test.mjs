@@ -334,3 +334,17 @@ test("normalizers + Eastern-time date rule", () => {
   const v = validateLead(wedding({ eventDate: "2027-03-01" }), { today: "2027-03-01" });
   assert.ok(!v.errors.some((x) => x.field === "eventDate"));
 });
+
+test("preview URLs reject inquiries and readiness checks before touching any bindings", async () => {
+  const { onRequestGet, onRequestPost } = await import("../functions/api/lead.js");
+  const bindings = new Proxy({}, { get() { throw new Error("preview touched a binding"); } });
+  for (const host of ["staging.xpress.pages.dev", "a1b2c3d4.xpress.pages.dev", "staging.xpressdjs.com"]) {
+    for (const [method, handle] of [["GET", onRequestGet], ["POST", onRequestPost]]) {
+      const request = new Request(`https://${host}/api/lead`, { method });
+      const res = await handle({ request, env: bindings });
+      assert.equal(res.status, 403);
+      assert.equal((await res.json()).code, "preview");
+    }
+  }
+  assert.equal(mock.calls.length, 0);
+});

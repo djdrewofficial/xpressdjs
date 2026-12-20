@@ -1,4 +1,5 @@
 ---
+import { isStaging } from '../../lib/staging';
 import Base from '../../layouts/Base.astro';
 import Credit from '../../components/Credit.astro';
 import { WEDDING_ALIASES, OTHER_PARENT_ALIASES } from '../../../lib/lead/event-type.js';
@@ -8,7 +9,7 @@ const CONSENT_TEXT = "Doy mi consentimiento para recibir notificaciones por SMS 
 // Cloudflare Turnstile anti-spam. Set PUBLIC_TURNSTILE_SITE_KEY in the
 // Cloudflare Pages build env vars to switch it on; until then the form
 // works with the honeypot only.
-const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const TURNSTILE_SITE_KEY = isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
 // [value sent to the CRM, Spanish label]
 const eventTypeOther = [
@@ -26,7 +27,7 @@ const relations = [
   ["I'm a Wedding Planner / Coordinator","Soy Planificador(a) / Coordinador(a) de Bodas"],
 ];
 
-const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5';
+const BOOKING_URL = isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5';
 
 const leadCfg = {
   locale: 'es',
@@ -94,7 +95,13 @@ const leadCfg = {
             <span class="step-dot" role="listitem"><b>3</b><span class="lbl">Lugar y notas</span></span>
           </div>
 
+          {isStaging && (
+            <div id="staging-result" class="lead-success" hidden tabindex="-1">
+              <h3 class="h-lg">Prueba completada. No se envió la solicitud ni se hizo una reserva.</h3>
+            </div>
+          )}
           <form id="lead-form" novalidate>
+            {isStaging && <p class="lead">Usa datos ficticios. Este formulario es solo para pruebas.</p>}
             <!-- honeypot: hidden from humans -->
             <div aria-hidden="true" style="position:absolute; left:-9999px; height:0; overflow:hidden;">
               <label>Empresa<input type="text" id="company" name="company" tabindex="-1" autocomplete="off" /></label>
@@ -199,7 +206,7 @@ const leadCfg = {
               <button type="button" class="btn ghost" data-nav="back" hidden><span>← Atrás</span></button>
               <button type="submit" class="btn" data-nav="next"><span class="btn-label">Siguiente</span> <span class="arrow">↗</span></button>
             </div>
-            <p style="color:var(--muted); font-size:0.8rem; margin-top:14px;">Un miembro del equipo se comunicará contigo para confirmar la disponibilidad en tu fecha.</p>
+            {!isStaging && <p style="color:var(--muted); font-size:0.8rem; margin-top:14px;">Un miembro del equipo se comunicará contigo para confirmar la disponibilidad en tu fecha.</p>}
           </form>
 
           <div id="form-success" class="lead-success" hidden tabindex="-1">

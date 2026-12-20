@@ -1,4 +1,5 @@
 ---
+import { isStaging } from '../lib/staging';
 import Base from '../layouts/Base.astro';
 import Credit from '../components/Credit.astro';
 import { WEDDING_ALIASES, OTHER_PARENT_ALIASES } from '../../lib/lead/event-type.js';
@@ -8,7 +9,7 @@ const CONSENT_TEXT = "I consent to receive SMS notifications from Xpress Enterta
 // Cloudflare Turnstile anti-spam. Set PUBLIC_TURNSTILE_SITE_KEY in the
 // Cloudflare Pages build env vars to switch it on; until then the form
 // works with the honeypot only.
-const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const TURNSTILE_SITE_KEY = isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
 const eventTypeOther = [
   'Banquet','Bar Mitzvah','Bat Mitzvah','Birthday Party','Class Reunion','Community Celebration',
@@ -18,7 +19,7 @@ const eventTypeOther = [
 ];
 const relations = ["I'm A Bride!","I'm a Groom!","I'm a Family Member","I'm a Wedding Planner / Coordinator"];
 
-const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5';
+const BOOKING_URL = isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5';
 
 const leadCfg = {
   locale: 'en',
@@ -86,7 +87,13 @@ const leadCfg = {
             <span class="step-dot" role="listitem"><b>3</b><span class="lbl">Venue &amp; notes</span></span>
           </div>
 
+          {isStaging && (
+            <div id="staging-result" class="lead-success" hidden tabindex="-1">
+              <h3 class="h-lg">Test complete. No inquiry was sent or booking made.</h3>
+            </div>
+          )}
           <form id="lead-form" novalidate>
+            {isStaging && <p class="lead">Use sample details. This form is for testing only.</p>}
             <!-- honeypot: hidden from humans -->
             <div aria-hidden="true" style="position:absolute; left:-9999px; height:0; overflow:hidden;">
               <label>Company<input type="text" id="company" name="company" tabindex="-1" autocomplete="off" /></label>
@@ -191,7 +198,7 @@ const leadCfg = {
               <button type="button" class="btn ghost" data-nav="back" hidden><span>← Back</span></button>
               <button type="submit" class="btn" data-nav="next"><span class="btn-label">Next</span> <span class="arrow">↗</span></button>
             </div>
-            <p style="color:var(--muted); font-size:0.8rem; margin-top:14px;">A team member will reach out to confirm availability for your date.</p>
+            {!isStaging && <p style="color:var(--muted); font-size:0.8rem; margin-top:14px;">A team member will reach out to confirm availability for your date.</p>}
           </form>
 
           <div id="form-success" class="lead-success" hidden tabindex="-1">

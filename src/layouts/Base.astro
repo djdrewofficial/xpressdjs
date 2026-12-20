@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { isStaging } from '../lib/staging';
+import StagingNotice from '../components/StagingNotice.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import LangToggle from '../components/LangToggle.astro';
@@ -69,9 +71,9 @@ const consentCopy = locale === 'es'
       close: 'Close',
     };
 const consentBoot = {
-  ga4: GA4_ID,
-  clarity: CLARITY_ID,
-  promptwatch: '2ef09549-34fc-4564-9593-a86e232989cc',
+  ga4: isStaging ? '' : GA4_ID,
+  clarity: isStaging ? '' : CLARITY_ID,
+  promptwatch: isStaging ? '' : '2ef09549-34fc-4564-9593-a86e232989cc',
   replay: !noReplay,
   privacyHref: locale === 'es' ? '/es/privacy-policy' : '/privacy-policy',
   strings: consentCopy,
@@ -157,9 +159,9 @@ const businessSchema = {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
-  <title>{title}</title>
+  <title>{isStaging ? '[Staging] ' : ''}{title}</title>
   <meta name="description" content={description} />
-  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  {(isStaging || noindex) && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={Astro.url.href} />
   {hasES(enPath) && (
     <>
@@ -203,6 +205,7 @@ const businessSchema = {
 <body>
   <a class="skip-link" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
   <script type="application/json" id="xe-consent-config" is:inline set:html={JSON.stringify(consentBoot)}></script>
+  {isStaging && <StagingNotice locale={locale} />}
   <Nav />
   <main id="main" tabindex="-1">
     <slot />

@@ -38,7 +38,15 @@ import { configChecks } from "../../lib/lead/config.js";
 const TIMEOUT_MS = 10000;
 const fetchT = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
 
+// Pages Functions run separately from the static build. Block direct API
+// requests on preview aliases and deployment URLs even with live bindings.
+function isPreview(request) {
+  const host = new URL(request.url).hostname;
+  return host.endsWith(".xpress.pages.dev") || host === "staging.xpressdjs.com";
+}
+
 export async function onRequestGet({ request, env }) {
+  if (isPreview(request)) return json({ ready: false, code: "preview" }, 403);
   const cfg = configChecks(env);
   let dbReachable = false;
   let outbox;
@@ -63,6 +71,7 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (isPreview(request)) return json({ ok: false, code: "preview" }, 403);
 
   let data;
   try {

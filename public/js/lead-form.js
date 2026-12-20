@@ -405,6 +405,16 @@
       });
       if (!ok) { if (i !== current) show(i, { scroll: true, noFocus: true }); validStep(i); return; }
     }
+    // Exercise the complete form locally without transmitting any contact details.
+    var testResult = $("staging-result");
+    if (testResult) {
+      clearEnteredFields();
+      ssDel(DRAFT_KEY); ssDel(SID_KEY);
+      form.hidden = true;
+      if (stepper) stepper.hidden = true;
+      reveal(testResult);
+      return;
+    }
     if (cfg.turnstileKey) {
       var tsEl = form.querySelector('[name="cf-turnstile-response"]');
       if (!tsEl || !tsEl.value) { showError(C.antispam); return; }

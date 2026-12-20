@@ -1,0 +1,24 @@
+---
+const { locale } = Astro.props;
+---
+<div class="staging">
+  {locale === 'es' ? 'Pruebas · Sin reservas' : 'Staging · Bookings off'}
+</div>
+<script is:inline>
+  // Some posts use absolute links. Keep visitors on this deployment.
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const link of document.querySelectorAll('a[href]')) {
+      if (link.hostname === 'xpressdjs.com' || link.hostname === 'www.xpressdjs.com') {
+        link.href = link.pathname + link.search + link.hash;
+      }
+    }
+  });
+</script>
+<style>
+  .staging {
+    position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 1051;
+    padding: 2px 12px; border-radius: 0 0 6px 6px; pointer-events: none;
+    background: #ffda80; color: #20152a; font: 700 10px/1.2 var(--sans);
+    letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  }
+</style>
