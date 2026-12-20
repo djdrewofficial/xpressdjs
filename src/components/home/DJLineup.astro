@@ -1,80 +1,112 @@
 ---
 import { getLocale, localize } from '../../i18n/ui';
+import { lineup } from '../../lib/dj-lineup';
+import { creditFor } from '../../lib/credits';
+import Base from '../../layouts/Base.astro';
+import Credit from '../Credit.astro';
 import Arrow from './Arrow.astro';
+import DJPortrait from './DJPortrait.astro';
+import HomeNav from './HomeNav.astro';
+import '../../styles/wedding-home.css';
 
 const locale = getLocale(Astro.url);
 const es = locale === 'es';
-const lineup = [
-  {
-    name: 'Drew Segura', path: '/dj-drew-segura', rate: '2,750',
-    en: 'Our founder hosts in English and Spanish. He’ll mix merengue into a 2000s throwback and let your guests take the chorus.',
-    es: 'Nuestro fundador anima en español e inglés. Con Drew puedes pasar del merengue que escuchabas en casa a cantar a todo pulmón un éxito de los 2000.',
-  },
-  {
-    name: 'DJ Atomic', path: '/djatomic', rate: '2,500',
-    en: 'Originally from Saint Lucia, Atomic brings the bounce of soca to a mix of hip-hop, reggaeton and dance music. He’s played more than 600 events.',
-    es: 'Originario de Santa Lucía, Atomic mezcla el ritmo de la soca con hip-hop, reguetón y electrónica. Ha tocado en más de 600 eventos.',
-  },
-  {
-    name: 'DJ Phil', path: '/djphil', rate: '1,950',
-    en: 'Phil hosts in English, Spanish and Portuguese. He’s just as comfortable leading a bilingual grand entrance as he is mixing reggaeton into EDM.',
-    es: 'Phil anima en inglés, español y portugués. Se siente igual de cómodo presentando a los novios en dos idiomas que mezclando reguetón con electrónica.',
-  },
-  {
-    name: 'DJ ReRe', path: '/djrere', rate: '1,950',
-    en: 'Warm on the mic and bold behind the decks, ReRe can ease you into cocktail hour with R&B and turn up the heat with dembow after dinner.',
-    es: 'ReRe se gana a tus invitados desde el primer saludo. Puede empezar el cóctel con R&B suave y subir la energía con dembow después de la cena.',
-  },
-  {
-    name: 'DJ Naqeeb', path: '/djnaqeeb', rate: '1,950',
-    en: 'Naqeeb goes deep into soca, dancehall and chutney. He stays on the decks while an MC of your choice hosts. Bring your own or book one of ours.',
-    es: 'La especialidad de Naqeeb es la música caribeña, desde la soca hasta el dancehall y el chutney. Él se dedica a la mezcla. Puedes traer a tu MC o contratar a uno de los nuestros.',
-  },
-];
+const L = (path: string) => localize(path, locale);
+const hero = '/images/heroes/dj-atomic-hero.jpg';
 ---
-<section class="w-section lineup" id="djs" aria-labelledby="lineup-title">
-  <p class="w-tag">{es ? 'Los DJs de Xpress' : 'The Xpress lineup'}</p>
-  <h2 id="lineup-title">{es ? <>¿Quién va a tocar <em>en tu boda?</em></> : <>Who’s playing <em>your wedding?</em></>}</h2>
-  <p class="intro">{es
-    ? 'Cada DJ tiene su propio estilo y su propia tarifa. Dinos quién te llama la atención o cuéntanos qué le gusta bailar a tu gente y te recomendamos a alguien.'
-    : 'Each DJ brings a different sound to the dance floor and sets their own rate. Choose a favorite or tell us what your friends love to dance to and we’ll help you find a match.'}</p>
-  <ul>
-    {lineup.map(dj => <li>
-      <a href={localize(dj.path, locale)}>
-        <h3>{dj.name}</h3>
-        <p>{dj[locale]}</p>
-        <span class="rate">{es ? 'Desde' : 'From'} ${dj.rate}</span>
-        <span class="profile" aria-hidden="true"><Arrow /></span>
-      </a>
-    </li>)}
-  </ul>
-  <p class="included">{es
-    ? 'La tarifa inicial de cada DJ cubre el cóctel, la recepción y la iluminación básica de la pista.'
-    : 'Every DJ’s starting rate covers cocktail hour, your reception and standard dance floor lighting.'}
-    <a href={localize('/pricing', locale)}>{es ? 'Ver precios y opciones' : 'See full pricing'}</a>
-  </p>
-</section>
+<Base title={es ? 'Conoce a los DJs de Xpress | DJs de bodas en el sur de Florida' : 'Meet the Xpress DJs | South Florida Wedding DJs & MCs'}
+  description={es ? 'Conoce a los DJs de Xpress, descubre su estilo musical y consulta sus tarifas para bodas. Elige a tu DJ por nombre o pide una recomendación.' : 'Explore the music, hosting styles and starting rates of our South Florida wedding DJs. Request your DJ by name or ask us for a recommendation.'}
+  image={hero}>
+  <HomeNav slot="navigation" />
+  <header class="lineup-hero">
+    <img class="stage" src="/images/heroes/dj-atomic-hero-1280.webp" srcset="/images/heroes/dj-atomic-hero-1280.webp 1280w, /images/heroes/dj-atomic-hero.webp 2560w" sizes="(max-width: 720px) 100vw, 59vw"
+      alt={es ? 'DJ Atomic mezclando en vivo en una boda' : 'DJ Atomic mixing live at a wedding'} fetchpriority="high" />
+    <div class="w-wrap">
+      <p class="w-tag">{es ? 'DJs y MCs de bodas en el sur de Florida' : 'South Florida Wedding DJs & MCs'}</p>
+      <h1>{es ? <>Conoce a los <em>DJs de Xpress.</em></> : <>Meet the <em>Xpress DJs.</em></>}</h1>
+      <p>{es
+        ? '¿Una entrada por todo lo alto en dos idiomas? ¿Un saludo breve y directo a la pista? Elige a quien le dará el ritmo a tu boda.'
+        : 'A big entrance in two languages? A quick hello and straight to the dance floor? Choose the DJ who fits your style.'}</p>
+    </div>
+    <Credit variant="overlay" {...creditFor(hero)} />
+  </header>
+  <section class="w-wrap lineup" id="djs" aria-label={es ? 'Nuestros DJs' : 'Our DJs'}>
+    <ul>
+      {lineup.map(dj => <li>
+        <a href={L(dj.path)}>
+          <DJPortrait src={dj.portrait} size={86} />
+          <h2>{dj.name}</h2>
+          <p>{dj[locale]}</p>
+          <span class="rate">{es ? 'Desde' : 'From'} ${dj.rate}</span>
+          <span class="profile" aria-hidden="true"><Arrow /></span>
+        </a>
+      </li>)}
+    </ul>
+    <p class="included">{es
+      ? 'La tarifa inicial de cada DJ cubre el cóctel, la recepción y la iluminación básica de la pista.'
+      : 'Each DJ’s starting rate covers cocktail hour, your reception and standard dance floor lighting.'}
+      <a href={L('/pricing')}>{es ? 'Ver precios y opciones' : 'See full pricing'}</a>
+    </p>
+  </section>
+  <section class="lineup-book">
+    <div class="w-wrap">
+      <div>
+        <h2>{es ? <>¿Ya tienes <em>un favorito?</em></> : <>Have a <em>favorite?</em></>}</h2>
+        <p>{es
+          ? 'Escribe su nombre en las notas de tu consulta. Si necesitas ayuda para elegir, cuéntanos qué le gusta bailar a tu gente.'
+          : 'Add their name in the notes when you check your date. Still deciding? Tell us what gets your crowd dancing and we’ll suggest a DJ.'}</p>
+      </div>
+      <a class="home-btn primary" href={L('/check-availability')}>{es ? 'Consulta tu fecha' : 'Check Your Date'} <Arrow /></a>
+    </div>
+  </section>
+</Base>
 <style>
-  .lineup .intro { max-width:67ch; margin-top:19px; }
-  ul { list-style:none; margin-top:34px; border-top:1px solid #ded4cd; }
+  .lineup-hero { position:relative; isolation:isolate; background:#120c1e; color:white; padding:138px 0 62px; }
+  .stage { position:absolute; inset:0 0 0 auto; width:59%; height:100%; object-fit:cover; object-position:36% 13%; z-index:-2; }
+  .lineup-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#120c1e 41%,#120c1edb 46%,#120c1e1a 62%),linear-gradient(#10091bec,transparent 33%,transparent 74%,#10091b94); }
+  .lineup-hero .w-wrap .w-tag,.lineup-hero .w-wrap em { color:var(--pink); }
+  h1 { font-size:clamp(3.5rem,6.2vw,5.3rem); line-height:.98; letter-spacing:-.035em; }
+  h1 em { display:block; }
+  .lineup-hero .w-wrap p:last-child { color:#f4edf6; margin-top:22px; max-width:min(41vw,470px); text-wrap:pretty; }
+  .lineup-hero :global(.credit) { right:var(--edge); bottom:22px; }
+  .lineup-hero :global(a:focus-visible) { outline-color:white; }
+  .lineup { padding-block:32px 62px; }
+  ul { list-style:none; }
   li { border-bottom:1px solid #ded4cd; }
-  li a { display:grid; grid-template-columns:21% 1fr auto 40px; gap:28px; align-items:center; padding:25px 0; }
-  .lineup li h3 { font-size:clamp(1.7rem,2.45vw,2rem); }
-  .lineup li p { font-size:.88rem; line-height:1.65; max-width:61ch; }
+  li a { display:grid; grid-template-columns:auto 18% 1fr auto 40px; gap:clamp(16px,2vw,26px); align-items:center; padding:26px 0; }
+  .lineup li h2 { font-size:clamp(1.6rem,2.35vw,2rem); }
+  .lineup li p { font-size:.88rem; line-height:1.65; }
   .rate { font-size:.83rem; font-weight:600; white-space:nowrap; color:var(--plum); }
   .profile { display:grid; place-items:center; width:40px; height:40px; border:1px solid #cbbfcf; border-radius:50%; color:var(--plum); transition:background .2s; }
   li a:is(:hover,:focus-visible) .profile { background:var(--plum); color:white; }
-  li a:is(:hover,:focus-visible) h3 { color:var(--plum); }
-  .lineup .included { margin-top:22px; font-size:.84rem; }
+  li a:is(:hover,:focus-visible) h2 { color:var(--plum); }
+  .lineup .included { margin-top:24px; font-size:.84rem; }
   .included a { margin-left:.25em; display:inline-block; font-weight:600; text-decoration:underline; text-underline-offset:3px; color:var(--plum); }
-  @media(max-width:850px) {
-    li a { grid-template-columns:1fr auto 36px; gap:10px 15px; }
-    .lineup li p { grid-column:1/-1; grid-row:2; max-width:none; }
-    .profile { width:36px; height:36px; }
+  .lineup-book { background:#f1e4e6; }
+  .lineup-book .w-wrap { padding-block:60px; display:flex; align-items:center; gap:32px; justify-content:space-between; }
+  .lineup-book .w-wrap p { max-width:61ch; margin-top:16px; }
+  .lineup-book .home-btn { flex:none; }
+  @media(max-width:940px) {
+    li a { grid-template-columns:auto 1fr auto 36px; gap:9px 18px; --portrait-size:76px; }
+    li a :global(.portrait) { grid-row:1/3; }
+    .lineup li p { grid-column:2/4; grid-row:2; }
+    .profile { width:36px; height:36px; grid-column:4; grid-row:1/3; }
   }
-  @media(max-width:420px) {
-    li a { gap:12px 8px; padding-block:20px; }
-    .lineup li h3 { font-size:1.45rem; }
-    .rate { font-size:.72rem; }
+  @media(max-width:720px) {
+    .lineup-hero { padding:clamp(210px,54vw,300px) 0 35px; }
+    .stage { width:100%; top:28px; height:clamp(296px,calc(75vw - 28px),368px); object-position:48% 12%; mask-image:linear-gradient(transparent,black 18%); }
+    .lineup-hero::before { height:clamp(325px,75vw,397px); background:linear-gradient(#10091be6,transparent 30%,#120c1e11 44%,#120c1edb 70%,#120c1e 98%); }
+    .lineup-hero .w-wrap p:last-child { max-width:48ch; font-size:.9rem; }
+    .lineup-hero :global(.credit) { top:90px; right:12px; bottom:auto; font-size:.59rem; }
+    .lineup-hero .w-tag { font-size:.59rem; letter-spacing:.14em; }
+    h1 { font-size:clamp(2.7rem,13vw,4rem); }
+    .lineup { padding-block:10px 40px; }
+    li a { --portrait-size:66px; grid-template-columns:auto 1fr auto; gap:5px 14px; padding:22px 0; }
+    .lineup li p { grid-column:1/-1; grid-row:3; margin-top:9px; font-size:.85rem; }
+    .lineup li h2 { align-self:end; }
+    .rate { grid-column:2; grid-row:2; align-self:start; font-size:.76rem; }
+    .profile { grid-column:3; }
+    .lineup-book .w-wrap { padding-block:45px; display:block; }
+    .lineup-book .home-btn { margin-top:24px; }
   }
 </style>

@@ -33,8 +33,9 @@
 .home-nav .nav-links .switch-language { padding:7px 12px; border:1px solid #ffffff59; border-radius:99px; font-size:.72rem; letter-spacing:.03em; }
 .home-nav .switch-language:hover { background:#ffffff20; }
 .home-nav .switch-language::after { display:none; }
+.home-nav .nav-links [aria-current=page] { color:var(--pink); }
 @media(min-width:941px) {
-  .nav.home-nav .nav-links { flex:auto; gap:clamp(14px,2.35vw,30px); margin-left:clamp(4px,2.6vw,34px); }
+  .nav.home-nav .nav-links { flex:auto; gap:clamp(12px,1.95vw,25px); margin-left:clamp(4px,1.9vw,24px); }
   .home-nav .nav-links a { font:500 clamp(.7rem,1.06vw,.82rem)/1.5 var(--sans); white-space:nowrap; }
   .home-nav .nav-links .switch-language { margin-left:auto; font-weight:600; }
 }

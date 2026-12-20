@@ -5,7 +5,7 @@ import { getLocale, localize } from '../../i18n/ui';
 import { enReviews, esReviews } from '../../lib/reviews';
 import { site } from '../../lib/site';
 import SlideShow from './SlideShow.astro';
-import DJLineup from './DJLineup.astro';
+import DJIntro from './DJIntro.astro';
 import HomeNav from './HomeNav.astro';
 import DateCheck from './DateCheck.astro';
 import PhotoCredit from './PhotoCredit.astro';
@@ -38,7 +38,7 @@ const steps = [
 ];
 ---
 <Base title={t('The ultimate wedding experience | Xpress Entertainment, South Florida Wedding DJs','La mejor experiencia de bodas | Xpress Entertainment, DJs del sur de Florida')}
-  description={t('Meet the Xpress wedding DJs and bilingual MCs. Explore each artist’s sound, see starting rates and check your date in Miami, Fort Lauderdale or Palm Beach.', 'Elige un DJ para tu boda en Miami, Fort Lauderdale o Palm Beach. Compara precios, conoce a nuestros maestros de ceremonias bilingües y consulta tu fecha.')}
+  description={t('Choose your South Florida wedding DJ by name. Plan the music, meet our bilingual MCs and check your date in Miami, Fort Lauderdale or Palm Beach.', 'Elige un DJ para tu boda en Miami, Fort Lauderdale o Palm Beach. Planea la música, conoce a nuestros maestros de ceremonias bilingües y consulta tu fecha.')}
   image="/images/home/first-dance.webp">
   <HomeNav slot="navigation" />
   <header class="w-hero">
@@ -48,7 +48,7 @@ const steps = [
       <p class="w-copy">{t('A great DJ knows when to take the mic and when to let the whole room sing. Choose your DJ by name and plan the night together.', 'Un buen DJ sabe cuándo tomar el micrófono y cuándo dejar que todos canten. Elige a tu DJ de Xpress y planeen juntos la noche.')}</p>
       <div class="w-actions">
         <a class="home-btn primary" href="#availability">{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
-        <a class="home-btn outline" href="#djs">{t('Meet the DJs','Conoce a los DJs')}</a>
+        <a class="home-btn outline" href={L('/djs')}>{t('Meet the DJs','Conoce a los DJs')}</a>
       </div>
       <div class="w-proof">
         <div><strong>150+</strong>{t('Weddings per year','Bodas al año')}</div>
@@ -61,7 +61,7 @@ const steps = [
 
   <div class="w-wrap">
     <div id="availability"><DateCheck /></div>
-    <DJLineup />
+    <DJIntro />
   </div>
 
   <section class="w-app w-section">

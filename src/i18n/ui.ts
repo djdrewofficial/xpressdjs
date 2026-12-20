@@ -13,6 +13,7 @@ export const translated = new Set<string>([
   '/the-experience',
   '/pricing',
   '/check-availability',
+  '/djs',
   '/dj-drew-segura',
   '/djatomic',
   '/djphil',

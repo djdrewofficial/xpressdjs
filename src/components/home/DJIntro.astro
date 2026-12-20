@@ -1,0 +1,41 @@
+---
+import { getLocale, localize } from '../../i18n/ui';
+import { lineup } from '../../lib/dj-lineup';
+import DJPortrait from './DJPortrait.astro';
+import Arrow from './Arrow.astro';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+---
+<section class="dj-intro" id="djs" aria-labelledby="dj-title">
+  <div class="copy">
+    <p class="w-tag">{es ? 'Los DJs de Xpress' : 'The Xpress lineup'}</p>
+    <h2 id="dj-title">{es ? <>Un DJ que conoce <em>a tu gente.</em></> : <>A DJ who gets <em>your crowd.</em></>}</h2>
+    <p>{es
+      ? 'Tú sabes qué canción pone a bailar a toda tu familia. Tu DJ sabe cuál poner después.'
+      : 'You know the song that gets your whole family on the dance floor. Your DJ knows what to play next.'}</p>
+  </div>
+  <a class="meet" href={localize('/djs', locale)}>
+    <span class="portraits">
+      {lineup.map(dj => <DJPortrait src={dj.portrait} size={90} />)}
+    </span>
+    <span class="home-btn outline">{es ? 'Conoce a los DJs' : 'Meet the DJs'} <Arrow /></span>
+  </a>
+</section>
+<style>
+  .dj-intro { display:grid; grid-template-columns:1.14fr 1fr; gap:5%; align-items:center; padding-block:clamp(60px,6.5vw,84px); }
+  .copy h2 { text-wrap:balance; }
+  .copy p:last-child { margin-top:16px; max-width:48ch; text-wrap:pretty; }
+  .meet { display:grid; justify-items:center; gap:22px; border-radius:14px; }
+  .portraits { display:flex; justify-content:center; --portrait-size:clamp(64px,8.1vw,92px); }
+  .portraits :global(.portrait) { outline:3px solid var(--paper); transition:transform .25s; position:relative; }
+  .portraits :global(.portrait + .portrait) { margin-left:calc(var(--portrait-size) * -.12); }
+  .meet .home-btn { border-color:#908495; min-height:46px; }
+  .meet:is(:hover,:focus-visible) .home-btn { background:var(--ink); color:white; border-color:var(--ink); }
+  .meet:is(:hover,:focus-visible) .portraits :global(.portrait) { transform:translateY(-3px); }
+  @media(max-width:810px) {
+    .dj-intro { grid-template-columns:1fr; gap:25px; text-align:center; padding-block:52px; }
+    .copy p:last-child { margin-inline:auto; }
+    .portraits { --portrait-size:min(16.8vw,78px); }
+  }
+</style>

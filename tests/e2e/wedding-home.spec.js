@@ -23,9 +23,9 @@ for (const path of ["/", "/es/"]) {
     await page.keyboard.press("ArrowLeft");
     await expect(credit).toHaveText("@amarena.productions");
     expect(await headline.boundingBox()).toEqual(titlePosition);
-    await expect(page.locator(".w-actions a").last()).toHaveAttribute("href", "#djs");
-    await expect(page.locator("#djs .rate")).toHaveCount(5);
-    await expect(page.locator("#djs .rate").first()).toContainText("$2,750");
+    await expect(page.locator(".w-actions a").last()).toHaveAttribute("href", path + "djs/");
+    await expect(page.locator("#djs .portrait img")).toHaveCount(5);
+    await expect(page.locator("#djs")).not.toContainText("$");
 
     const form = page.locator(".date-check-full");
     const date = new Date();
@@ -41,6 +41,28 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator("#venueName")).toHaveValue("Example Hall");
     await expect(page.locator("#firstName")).toHaveValue("Test");
     await expect(page.locator("#email")).toHaveValue("test@example.org");
+  });
+
+  test(`DJ directory and profile links from ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const intro = page.locator("#djs .meet");
+    const photos = await intro.locator("img").evaluateAll(images => images.map(img => img.src));
+    await intro.click();
+    await expect(page).toHaveURL(new URL(path + "djs/", page.url()).href);
+    const artists = page.locator("#djs li a");
+    await expect(artists).toHaveCount(5);
+    expect(await artists.locator("img").evaluateAll(images => images.map(img => img.src))).toEqual(photos);
+    await expect(page.locator(".lineup-hero .credit a")).toHaveText("Leo Photographer");
+    await expect(page.locator(".switch-language")).toHaveAttribute("href", path === "/" ? "/es/djs/" : "/djs/");
+    await expect(page.locator(".home-nav .primary")).toHaveAttribute("href", path + "check-availability/");
+    await expect(page.locator(".lineup-book .primary")).toHaveAttribute("href", path + "check-availability/");
+    await expect(page.locator("#djs .included a")).toHaveAttribute("href", path + "pricing/");
+    const paths = ["dj-drew-segura", "djatomic", "djphil", "djrere", "djnaqeeb"];
+    const rates = ["$2,750", "$2,500", "$1,950", "$1,950", "$1,950"];
+    for (let i = 0; i < paths.length; i++) {
+      await expect(artists.nth(i)).toHaveAttribute("href", path + paths[i] + "/");
+      await expect(artists.nth(i).locator(".rate")).toContainText(rates[i]);
+    }
   });
 }
 
