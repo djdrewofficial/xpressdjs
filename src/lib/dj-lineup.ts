@@ -1,32 +1,62 @@
-export const lineup = [
+// The wedding films and longer sets are the same performances as on the artist pages.
+export const exclusiveArtists = [
   {
-    name: 'Drew Segura', portrait: '/images/djs/drew-segura-headshot.png',
-    path: '/dj-drew-segura', rate: '2,750',
-    en: 'Our founder hosts in English and Spanish. He’ll mix merengue into a 2000s throwback and let your guests take the chorus.',
-    es: 'Nuestro fundador anima en español e inglés. Con Drew puedes pasar del merengue que escuchabas en casa a cantar a todo pulmón un éxito de los 2000.',
+    id: 'drew', name: 'Drew Segura', short: 'Drew', path: '/dj-drew-segura', rate: '2,750',
+    venue: 'Vista Lago Ballroom', film: 'IfiDx2t5OZI', set: '8jkro4IHl2g',
+    reviewer: 'Sara M.',
+    en: {
+      role: 'Founder · DJ & MC',
+      alt: 'Drew Segura hosting a wedding reception',
+      bio: 'Drew founded Xpress in 2016. He hosts in English and Spanish, slips from merengue into a 2000s anthem and knows exactly when to drop the volume so the room can take the chorus.',
+      quote: 'He made us feel like the priority all night and kept the dance floor packed.',
+      mix: 'Reggaeton, 2000s hip-hop & salsa',
+    },
+    es: {
+      role: 'Fundador · DJ y MC',
+      alt: 'Drew Segura al micrófono en una boda',
+      bio: 'Drew fundó Xpress en 2016. Anima en español e inglés, pasa del merengue a un éxito de los 2000 y sabe justo cuándo bajar el volumen para que todos canten el coro.',
+      quote: 'Nos hizo sentir como la prioridad toda la noche y mantuvo la pista llena.',
+      mix: 'Reguetón, hip-hop de los 2000 y salsa',
+    },
   },
   {
-    name: 'DJ Atomic', portrait: '/images/djs/dj-atomic-headshot.jpg',
-    path: '/djatomic', rate: '2,500',
-    en: 'Originally from Saint Lucia, Atomic brings the bounce of soca to a mix of hip-hop, reggaeton and dance music. He’s played more than 600 events.',
-    es: 'Originario de Santa Lucía, Atomic mezcla el ritmo de la soca con hip-hop, reguetón y electrónica. Ha tocado en más de 600 eventos.',
+    id: 'atomic', name: 'DJ Atomic', short: 'Atomic', path: '/djatomic', rate: '2,500',
+    venue: 'Briza on the Bay', film: 'VZIEL4B_y4c', set: 'kH4JBmuWiHc',
+    reviewer: 'Ralph D.',
+    en: {
+      role: 'International DJ & MC',
+      alt: 'DJ Atomic mixing live behind the decks',
+      bio: 'Originally from Saint Lucia, Atomic brings the bounce of soca to a mix of Afrobeats, hip-hop and reggaeton. He’s played more than 600 events, from international cruise ships to Miami waterfront weddings.',
+      quote: 'DJ Atomic understood our taste in music, and set the vibe for the crowd to dance all night.',
+      mix: 'R&B and throwbacks over dinner',
+    },
+    es: {
+      role: 'DJ y MC internacional',
+      alt: 'DJ Atomic mezclando en vivo',
+      bio: 'Originario de Santa Lucía, Atomic lleva el ritmo de la soca a sus mezclas de afrobeats, hip-hop y reguetón. Ha tocado en más de 600 eventos, desde cruceros internacionales hasta bodas frente a la bahía de Miami.',
+      quote: 'DJ Atomic entendió nuestros gustos musicales y creó el ambiente para que todos bailaran toda la noche.',
+      mix: 'R&B y clásicos para la cena',
+    },
   },
+];
+
+export const additionalArtists = [
   {
-    name: 'DJ Phil', portrait: '/images/djs/dj-phil-headshot.jpg',
-    path: '/djphil', rate: '1,950',
-    en: 'Phil hosts in English, Spanish and Portuguese. He’s just as comfortable leading a bilingual grand entrance as he is mixing reggaeton into EDM.',
-    es: 'Phil anima en inglés, español y portugués. Se siente igual de cómodo presentando a los novios en dos idiomas que mezclando reguetón con electrónica.',
-  },
-  {
-    name: 'DJ ReRe', portrait: '/images/djs/dj-rere-headshot.jpg',
-    path: '/djrere', rate: '1,950',
-    en: 'Warm on the mic and bold behind the decks, ReRe can ease you into cocktail hour with R&B and turn up the heat with dembow after dinner.',
-    es: 'ReRe se gana a tus invitados desde el primer saludo. Puede empezar el cóctel con R&B suave y subir la energía con dembow después de la cena.',
-  },
-  {
-    name: 'DJ Naqeeb', portrait: '/images/djs/naqeeb-mohamed-headshot.jpg',
+    id: 'naqeeb', name: 'DJ Naqeeb', portrait: '/images/djs/naqeeb-mohamed-headshot.jpg',
     path: '/djnaqeeb', rate: '1,950',
-    en: 'Naqeeb goes deep into soca, dancehall and chutney. He stays on the decks while an MC of your choice hosts. Bring your own or book one of ours.',
-    es: 'La especialidad de Naqeeb es la música caribeña, desde la soca hasta el dancehall y el chutney. Él se dedica a la mezcla. Puedes traer a tu MC o contratar a uno de los nuestros.',
+    en: 'Soca, dancehall & chutney. DJ only, with a separate MC available.',
+    es: 'Soca, dancehall y chutney. Solo DJ, con opción de contratar un MC aparte.',
+  },
+  {
+    id: 'rere', name: 'DJ ReRe', portrait: '/images/djs/dj-rere-headshot.jpg',
+    path: '/djrere', rate: '1,950',
+    en: 'R&B and dembow, with a warm, relaxed touch on the mic.',
+    es: 'R&B y dembow, con un estilo cálido y natural al micrófono.',
+  },
+  {
+    id: 'phil', name: 'DJ Phil', portrait: '/images/djs/dj-phil-headshot.jpg',
+    path: '/djphil', rate: '1,950',
+    en: 'Reggaeton and EDM. Hosts in English, Spanish and Portuguese.',
+    es: 'Reguetón y electrónica. Anima en español, inglés y portugués.',
   },
 ];

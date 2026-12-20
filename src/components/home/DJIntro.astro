@@ -1,41 +1,99 @@
 ---
 import { getLocale, localize } from '../../i18n/ui';
-import { lineup } from '../../lib/dj-lineup';
-import DJPortrait from './DJPortrait.astro';
+import { exclusiveArtists } from '../../lib/dj-lineup';
+import { creditFor } from '../../lib/credits';
 import Arrow from './Arrow.astro';
+import Credit from '../Credit.astro';
+import LivePlay from './LivePlay.astro';
 
+interface Props { detailed?: boolean }
+const { detailed = false } = Astro.props;
 const locale = getLocale(Astro.url);
 const es = locale === 'es';
+const L = (path: string) => localize(path, locale);
 ---
-<section class="dj-intro" id="djs" aria-labelledby="dj-title">
-  <div class="copy">
-    <p class="w-tag">{es ? 'Los DJs de Xpress' : 'The Xpress lineup'}</p>
-    <h2 id="dj-title">{es ? <>Un DJ que conoce <em>a tu gente.</em></> : <>A DJ who gets <em>your crowd.</em></>}</h2>
-    <p>{es
-      ? 'Tú sabes qué canción pone a bailar a toda tu familia. Tu DJ sabe cuál poner después.'
-      : 'You know the song that gets your whole family on the dance floor. Your DJ knows what to play next.'}</p>
+<section class:list={['dj-intro', { detailed }]} id="djs" aria-labelledby="dj-title">
+  <div class="artist-heading">
+    <h2 id="dj-title">{es ? <>En exclusiva <em>con Xpress.</em></> : <>Exclusive <em>to Xpress.</em></>}</h2>
+    {!detailed && <a class="artist-link all" href={L('/djs')}>{es ? 'Ver todos los artistas' : 'Explore All Artists'} <Arrow /></a>}
   </div>
-  <a class="meet" href={localize('/djs', locale)}>
-    <span class="portraits">
-      {lineup.map(dj => <DJPortrait src={dj.portrait} size={90} />)}
-    </span>
-    <span class="home-btn outline">{es ? 'Conoce a los DJs' : 'Meet the DJs'} <Arrow /></span>
-  </a>
+  <div class="duo">
+    {exclusiveArtists.map(dj => {
+      const image = '/images/heroes/dj-' + dj.id + '-hero';
+      const copy = dj[locale];
+      return (
+        <article id={dj.id}>
+          <div class="artist-photo">
+            <img src={image + '-1280.webp'} alt={copy.alt} loading="lazy" width="1280" height="720" />
+            <Credit variant="overlay" pos="top" {...creditFor(image + '.jpg')} />
+            <div class="artist-caption">
+              <p class="w-tag">{copy.role}</p>
+              <h3>{dj.name}</h3>
+              {detailed
+                ? <LivePlay video={dj.film} title={es ? 'En vivo en ' + dj.venue : 'Live at ' + dj.venue} />
+                : <a class="artist-link" href={L(dj.path)}>{es ? 'Conoce a ' : 'Discover '}{dj.short} <Arrow /></a>}
+            </div>
+          </div>
+          {detailed && <>
+            <p class="bio">{copy.bio}</p>
+            <blockquote>“{copy.quote}”<cite>{dj.reviewer} · <a href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2" target="_blank" rel="noopener noreferrer">Zola</a></cite></blockquote>
+            <div class="profile-line">
+              <a class="artist-link" href={L(dj.path)}>{es ? 'Conoce a ' : 'Meet '}{dj.short} <Arrow /></a>
+              <span class="rate">{es ? 'Desde' : 'From'} ${dj.rate}</span>
+            </div>
+            <a class="home-btn primary" href={L('/check-availability') + '?artist=' + dj.id}>
+              {es ? 'Consultar por ' : 'Inquire About '}{dj.short} <Arrow />
+            </a>
+          </>}
+        </article>
+      );
+    })}
+  </div>
 </section>
 <style>
-  .dj-intro { display:grid; grid-template-columns:1.14fr 1fr; gap:5%; align-items:center; padding-block:clamp(60px,6.5vw,84px); }
-  .copy h2 { text-wrap:balance; }
-  .copy p:last-child { margin-top:16px; max-width:48ch; text-wrap:pretty; }
-  .meet { display:grid; justify-items:center; gap:22px; border-radius:14px; }
-  .portraits { display:flex; justify-content:center; --portrait-size:clamp(64px,8.1vw,92px); }
-  .portraits :global(.portrait) { outline:3px solid var(--paper); transition:transform .25s; position:relative; }
-  .portraits :global(.portrait + .portrait) { margin-left:calc(var(--portrait-size) * -.12); }
-  .meet .home-btn { border-color:#908495; min-height:46px; }
-  .meet:is(:hover,:focus-visible) .home-btn { background:var(--ink); color:white; border-color:var(--ink); }
-  .meet:is(:hover,:focus-visible) .portraits :global(.portrait) { transform:translateY(-3px); }
-  @media(max-width:810px) {
-    .dj-intro { grid-template-columns:1fr; gap:25px; text-align:center; padding-block:52px; }
-    .copy p:last-child { margin-inline:auto; }
-    .portraits { --portrait-size:min(16.8vw,78px); }
+  .dj-intro { padding-bottom:clamp(58px,7vw,92px); }
+  .artist-heading { display:flex; justify-content:space-between; align-items:baseline; gap:18px; margin-bottom:32px; }
+  .artist-link { display:inline-flex; align-items:center; gap:7px; font-size:.82rem; font-weight:600; }
+  .artist-link:hover { text-decoration:underline; text-underline-offset:5px; }
+  .all { color:var(--plum); }
+  .duo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,2.5vw,34px); }
+  article { display:flex; flex-direction:column; align-items:start; }
+  .artist-photo { position:relative; width:100%; aspect-ratio:1.08; overflow:hidden; border-radius:16px; isolation:isolate; background:#160e21; color:white; display:flex; align-items:end; padding:clamp(22px,2.6vw,36px); }
+  .artist-photo img,.artist-photo::before { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; z-index:-2; transition:transform .6s var(--ease); }
+  #atomic img { object-position:40% 50%; }
+  .artist-photo::before { content:""; z-index:-1; background:linear-gradient(#160e212e, transparent 32%,#120b1f70 55%,#10071af5 100%); }
+  .artist-caption .w-tag { color:#f3c6f0; margin:0 0 6px; font-size:.64rem; letter-spacing:.16em; }
+  .artist-caption h3 { font-size:clamp(2.5rem,4vw,3.55rem); line-height:1; margin-bottom:18px; }
+  .artist-photo .artist-link::after { content:""; position:absolute; inset:0; }
+  .artist-photo:has(.artist-link:is(:hover,:focus-visible)) img { transform:scale(1.04); }
+  .artist-photo :global(.credit) { right:12px; }
+  .artist-photo :global(:focus-visible) { outline-color:#ffe798; }
+  .detailed .artist-heading em { color:var(--pink); }
+  .detailed .bio { font-size:.9rem; color:#e2dbe9; margin:24px 0; }
+  blockquote { padding:0 12px 0 20px; border-left:2px solid #cb96cc; margin-bottom:26px; font:italic 1.34rem/1.32 var(--serif); color:#f6e9f5; }
+  cite { display:block; font:500 .76rem/1.5 var(--sans); margin-top:11px; color:#e5bedf; }
+  cite a { text-decoration:underline; text-underline-offset:3px; }
+  @supports (grid-template-rows:subgrid) {
+    @media(min-width:721px) {
+      .detailed article { display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; justify-items:start; }
+    }
+  }
+  .profile-line { width:100%; padding-block:20px; border-top:1px solid #ffffff30; display:flex; align-items:center; justify-content:space-between; margin-top:auto; }
+  .rate { font-size:.86rem; font-weight:600; }
+  @media(max-width:840px) {
+    .artist-photo { aspect-ratio:.9; }
+    .artist-caption h3 { font-size:2.25rem; }
+  }
+  @media(max-width:720px) {
+    .duo { grid-template-columns:1fr; }
+    .artist-heading { display:contents; }
+    .dj-intro { display:flex; flex-direction:column; gap:24px; padding-bottom:52px; }
+    .all { order:2; align-self:center; padding:8px; }
+    .artist-photo { aspect-ratio:1.04; max-height:450px; }
+    .detailed .duo { gap:48px; }
+    .artist-photo :global(.credit) { font-size:.58rem; }
+    .artist-caption h3 { margin-bottom:12px; }
+    .artist-caption .w-tag { font-size:.6rem; }
+    .detailed .home-btn { width:100%; }
   }
 </style>

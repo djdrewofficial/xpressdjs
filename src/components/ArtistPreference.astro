@@ -1,0 +1,14 @@
+---
+import { getLocale } from '../i18n/ui';
+import { exclusiveArtists, additionalArtists } from '../lib/dj-lineup';
+const es = getLocale(Astro.url) === 'es';
+---
+<div class="field">
+  <label for="artist">{es ? 'DJ de preferencia (opcional)' : 'Preferred DJ (optional)'}</label>
+  <select id="artist" name="artist">
+    <option value="">{es ? 'Sin preferencia' : 'No preference'}</option>
+    <option value="recommend">{es ? 'Quiero una recomendación' : 'Help me choose a DJ'}</option>
+    {[...exclusiveArtists, ...additionalArtists].map(dj =>
+      <option value={dj.id}>{dj.name}</option>)}
+  </select>
+</div>

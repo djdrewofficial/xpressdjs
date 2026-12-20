@@ -24,7 +24,10 @@ for (const path of ["/", "/es/"]) {
     await expect(credit).toHaveText("@amarena.productions");
     expect(await headline.boundingBox()).toEqual(titlePosition);
     await expect(page.locator(".w-actions a").last()).toHaveAttribute("href", path + "djs/");
-    await expect(page.locator("#djs .portrait img")).toHaveCount(5);
+    await expect(page.locator("#djs h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
+    await expect(page.locator("#djs .artist-photo .credit a")).toHaveCount(2);
+    await expect(page.locator(".stories .credit a")).toHaveText(["GC Media Miami", "Mandy Rose Photography"]);
+    await expect(page.locator(".experience .live-play")).toHaveCount(2);
     await expect(page.locator("#djs")).not.toContainText("$");
 
     const form = page.locator(".date-check-full");
@@ -45,24 +48,76 @@ for (const path of ["/", "/es/"]) {
 
   test(`DJ directory and profile links from ${path}`, async ({ page }) => {
     await page.goto(path);
-    const intro = page.locator("#djs .meet");
-    const photos = await intro.locator("img").evaluateAll(images => images.map(img => img.src));
-    await intro.click();
+    const consent = page.locator(".consent-region");
+    if (await consent.isVisible()) await consent.locator("button").last().click();
+    const profiles = ["dj-drew-segura", "djatomic", "djnaqeeb", "djrere", "djphil"];
+    await expect(page.locator("#djs article a.artist-link")).toHaveCount(2);
+    for (let i = 0; i < 2; i++) {
+      await expect(page.locator("#djs article a.artist-link").nth(i)).toHaveAttribute("href", path + profiles[i] + "/");
+    }
+    await page.locator("#djs .all").click();
     await expect(page).toHaveURL(new URL(path + "djs/", page.url()).href);
-    const artists = page.locator("#djs li a");
-    await expect(artists).toHaveCount(5);
-    expect(await artists.locator("img").evaluateAll(images => images.map(img => img.src))).toEqual(photos);
-    await expect(page.locator(".lineup-hero .credit a")).toHaveText("Leo Photographer");
     await expect(page.locator(".switch-language")).toHaveAttribute("href", path === "/" ? "/es/djs/" : "/djs/");
     await expect(page.locator(".home-nav .primary")).toHaveAttribute("href", path + "check-availability/");
     await expect(page.locator(".lineup-book .primary")).toHaveAttribute("href", path + "check-availability/");
-    await expect(page.locator("#djs .included a")).toHaveAttribute("href", path + "pricing/");
-    const paths = ["dj-drew-segura", "djatomic", "djphil", "djrere", "djnaqeeb"];
-    const rates = ["$2,750", "$2,500", "$1,950", "$1,950", "$1,950"];
-    for (let i = 0; i < paths.length; i++) {
-      await expect(artists.nth(i)).toHaveAttribute("href", path + paths[i] + "/");
-      await expect(artists.nth(i).locator(".rate")).toContainText(rates[i]);
+    await expect(page.locator(".included a")).toHaveAttribute("href", path + "pricing/");
+    await expect(page.locator("#djs h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
+    await expect(page.locator("#djs .credit a")).toHaveText(["The Schau Photography", "Leo Photographer"]);
+    await expect(page.locator(".additional h3")).toHaveText(["DJ Naqeeb", "DJ ReRe", "DJ Phil"]);
+    await expect(page.locator(".additional .portrait img")).toHaveCount(3);
+    const links = page.locator(".profile-line a, .additional li a");
+    await expect(links).toHaveCount(5);
+    for (let i = 0; i < profiles.length; i++) {
+      await expect(links.nth(i)).toHaveAttribute("href", path + profiles[i] + "/");
     }
+    await expect(page.locator(".rate")).toHaveText([/2,750/, /2,500/, /1,950/, /1,950/, /1,950/]);
+  });
+
+  test("wedding films and live sets load on demand on " + path, async ({ page }) => {
+    await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({ contentType: "text/html", body: "" }));
+    for (const url of [path, path + "djs/"]) {
+      await page.goto(url);
+      const consent = page.locator(".consent-region");
+      if (await consent.isVisible()) await consent.locator("button").last().click();
+      const ids = ["IfiDx2t5OZI", "VZIEL4B_y4c"];
+      if (url !== path) ids.push(...ids, "8jkro4IHl2g", "kH4JBmuWiHc");
+      const buttons = page.locator(".live-play");
+      const frame = page.locator(".video-modal iframe");
+      await expect(buttons).toHaveCount(ids.length);
+      await expect(frame).toHaveCount(0);
+      for (let i = 0; i < ids.length; i++) {
+        await buttons.nth(i).click();
+        await expect(frame).toHaveAttribute("src", new RegExp("youtube-nocookie.com/embed/" + ids[i]));
+        await page.keyboard.press("Escape");
+        await expect(frame).toHaveCount(0);
+        await expect(buttons.nth(i)).toBeFocused();
+      }
+    }
+  });
+
+  test("artist requests preserve an editable preference and draft on " + path, async ({ page }) => {
+    const artist = page.locator("#artist");
+    await page.goto(path + "check-availability/?artist=unknown");
+    await expect(artist).toHaveValue("");
+    await page.evaluate(() => {
+      const notes = document.querySelector("#notes");
+      notes.value = "Outdoor ceremony";
+      notes.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    for (const [link, choice] of [["#drew .primary", "drew"], ["#atomic .primary", "atomic"], [".lineup-book .outline", "recommend"]]) {
+      await page.goto(path + "djs/");
+      const consent = page.locator(".consent-region");
+      if (await consent.isVisible()) await consent.locator("button").last().click();
+      await page.locator(link).click();
+      await expect(artist).toHaveValue(choice);
+      await expect(page.locator("#notes")).toHaveValue("Outdoor ceremony");
+    }
+    await artist.selectOption("atomic");
+    await page.reload();
+    await expect(artist).toHaveValue("atomic");
+    await expect(page.locator("#notes")).toHaveValue("Outdoor ceremony");
+    await artist.selectOption("");
+    await expect(page.locator("#notes")).toHaveAttribute("maxlength", "2000");
   });
 }
 

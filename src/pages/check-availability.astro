@@ -1,6 +1,7 @@
 ---
 import { isStaging } from '../lib/staging';
 import Base from '../layouts/Base.astro';
+import ArtistPreference from '../components/ArtistPreference.astro';
 import Credit from '../components/Credit.astro';
 import { WEDDING_ALIASES, OTHER_PARENT_ALIASES } from '../../lib/lead/event-type.js';
 
@@ -70,7 +71,7 @@ const leadCfg = {
     <div class="wrap">
       <span class="eyebrow light hero-in">Check availability</span>
       <h1 class="h-xl hero-in" style="margin:14px 0 18px;">Let’s find your DJ.</h1>
-      <p class="lead hero-in">Have a favorite? Add their name in the notes at the end of the form. Still deciding? Tell us what gets your crowd dancing. We’ll check your date and recommend an available DJ.</p>
+      <p class="lead hero-in">Choose your artist or ask for a recommendation. We’ll confirm who’s available for your date.</p>
     </div>
   </header>
 
@@ -101,6 +102,7 @@ const leadCfg = {
 
             <!-- STEP 1, Client info -->
             <div class="form-step" data-step="1">
+              <ArtistPreference />
               <div class="field-row">
                 <div class="field"><label for="firstName">First Name *</label><input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required /></div>
                 <div class="field"><label for="lastName">Last Name *</label><input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name" required /></div>
@@ -188,7 +190,7 @@ const leadCfg = {
                 <div class="field"><label for="venueName">Name of venue *</label><input type="text" id="venueName" name="venueName" maxlength="200" required /></div>
                 <div class="field"><label for="venueCity">City of venue *</label><input type="text" id="venueCity" name="venueCity" maxlength="120" required /></div>
               </div>
-              <div class="field"><label for="notes">Anything else you'd like us to know?</label><textarea id="notes" name="notes" maxlength="2000" rows="4" placeholder="A DJ you’d love, a song we have to play, a family tradition…"></textarea></div>
+              <div class="field"><label for="notes">Anything else you'd like us to know?</label><textarea id="notes" name="notes" maxlength="2000" rows="4" placeholder="A song we have to play, a family tradition…"></textarea></div>
 
               {TURNSTILE_SITE_KEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" style="margin:6px 0 18px;"></div>}
             </div>

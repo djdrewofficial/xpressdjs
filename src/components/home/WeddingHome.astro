@@ -2,7 +2,10 @@
 import Arrow from './Arrow.astro';
 import Base from '../../layouts/Base.astro';
 import { getLocale, localize } from '../../i18n/ui';
-import { enReviews, esReviews } from '../../lib/reviews';
+import LiveFilms from './LiveFilms.astro';
+import RealWeddings from './RealWeddings.astro';
+import Credit from '../Credit.astro';
+import { creditFor } from '../../lib/credits';
 import { site } from '../../lib/site';
 import SlideShow from './SlideShow.astro';
 import DJIntro from './DJIntro.astro';
@@ -22,33 +25,30 @@ const features = [
   t('Walk through the timeline with your DJ.', 'Repasa el itinerario con tu DJ.'),
 ];
 const services = [
-  ['dance-floor', t('Wedding DJs & MCs','DJs y MCs de bodas'), '/services/djs', 'schau'],
-  ['clouds', t('Dancing on the Clouds','Baile en las nubes'), '/epic-extras-1/dancing-on-the-clouds', 'amarena'],
-  ['sparks', t('Cold Sparks','Chispas frías'), '/epic-extras-1/cold-sparks', 'amarena'],
-  ['photo-booth', t('Photo Booths','Cabinas de fotos'), '/south-florida-photo-booth-rental', 'romina'],
-  ['lighting', t('Dance Floor Lighting','Iluminación de pista'), '/epic-extras-1/lighting', 'amarena'],
-  ['ceremony', t('Ceremony Sound','Sonido de ceremonia'), '/services/av-rentals', 'gc'],
-  ['co2', t('CO₂ Cannons','Cañones de CO₂'), '/epic-extras-1', 'amarena'],
-  ['music', t('Live Musicians','Música en vivo'), '/services', 'amarena'],
+  ['sax', t('Live Musicians','Músicos en vivo'), '/services', null],
+  ['lighting', t('Lighting & Visuals','Iluminación y visuales'), '/epic-extras-1/lighting', 'amarena'],
+  ['sparks', t('Special Effects','Efectos especiales'), '/epic-extras-1', 'amarena'],
+  ['photo-booth', t('Photo Experiences','Cabinas de fotos'), '/south-florida-photo-booth-rental', 'romina'],
+  ['ceremony', t('Ceremony Production','Producción de ceremonia'), '/services/av-rentals', 'gc'],
 ] as const;
-const steps = [
-  [t('Check your date','Consulta tu fecha'), t('Have a favorite DJ? Add their name in the notes when you send your inquiry. We’ll confirm availability for your date.', 'Si ya tienes un DJ favorito, escribe su nombre en las notas de tu consulta. Te confirmamos si está disponible.')],
-  [t('Talk with us','Hablemos de tu boda'), t('Big introductions or a low-key host? On a 20-minute video call, we’ll talk through your style, your guest list and pricing.', '¿Una entrada por todo lo alto o una presentación discreta? En una videollamada de 20 minutos hablamos de tu estilo, tus invitados y los precios.')],
-  [t('Book your DJ','Reserva tu DJ'), t('Your agreement names your DJ and lists the services you chose. Once you book, you and your DJ can start planning the music.', 'Te enviamos el contrato con el nombre de tu DJ y los servicios que elegiste. Al reservar, ya puedes planear la música en la app.')],
+const quotes = [
+  { name:'Diana Rendon', source:'Google', quote:t('We had a mixed wedding (Mexican/Puerto Rican/American) with different traditions and he handled it like a pro, keeping the dance floor live all night.', 'Tuvimos una boda mixta (mexicana, puertorriqueña y estadounidense) con distintas tradiciones y la manejó como todo un profesional, manteniendo la pista llena toda la noche.') },
+  { name:'Ralph D.', source:'Zola', quote:t('Xpress Entertainment, Drew and DJ Atomic specifically are the absolute best! From the first phone call to the day of my wedding, they were professional, knowledgeable, fun, and great to work with.', '¡Xpress Entertainment, en especial Drew y DJ Atomic, son lo máximo! Desde la primera llamada hasta el día de mi boda fue un gusto trabajar con ellos por su profesionalismo, sus conocimientos y su buen humor.') },
+  { name:'Gabriella S.', source:'Zola', quote:t('We also added on a saxophonist who played in conjunction with DJ Drew and it kept people on the dance floor all night.', 'También contratamos a un saxofonista que tocó junto a DJ Drew y mantuvo a todos en la pista toda la noche.') },
 ];
 ---
 <Base title={t('The ultimate wedding experience | Xpress Entertainment, South Florida Wedding DJs','La mejor experiencia de bodas | Xpress Entertainment, DJs del sur de Florida')}
-  description={t('Choose your South Florida wedding DJ by name. Plan the music, meet our bilingual MCs and check your date in Miami, Fort Lauderdale or Palm Beach.', 'Elige un DJ para tu boda en Miami, Fort Lauderdale o Palm Beach. Planea la música, conoce a nuestros maestros de ceremonias bilingües y consulta tu fecha.')}
+  description={t('South Florida wedding DJs, live musicians and full-scale production. Watch Drew Segura and DJ Atomic perform and check availability for your date.', 'DJs para bodas, músicos en vivo y producción integral en el sur de Florida. Mira a Drew Segura y DJ Atomic en acción y consulta tu fecha.')}
   image="/images/home/first-dance.webp">
   <HomeNav slot="navigation" />
   <header class="w-hero">
     <div class="w-wrap">
       <p class="w-tag">{t('South Florida Wedding DJs & MCs','DJs y MCs de bodas en el sur de Florida')}</p>
       <h1>{es ? <>La mejor <br/>experiencia <br/><em>de bodas.</em></> : <>The ultimate <br/>wedding <br/><em>experience</em></>}</h1>
-      <p class="w-copy">{t('A great DJ knows when to take the mic and when to let the whole room sing. Choose your DJ by name and plan the night together.', 'Un buen DJ sabe cuándo tomar el micrófono y cuándo dejar que todos canten. Elige a tu DJ de Xpress y planeen juntos la noche.')}</p>
+      <p class="w-copy">{t('Exceptional DJs. Extraordinary celebrations. Full-scale entertainment production for weddings across South Florida.', 'DJs excepcionales. Celebraciones extraordinarias. Música y producción integral para bodas en el sur de Florida.')}</p>
       <div class="w-actions">
         <a class="home-btn primary" href="#availability">{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
-        <a class="home-btn outline" href={L('/djs')}>{t('Meet the DJs','Conoce a los DJs')}</a>
+        <a class="home-btn outline" href={L('/djs')}>{t('Discover Our Artists','Descubre a los artistas')}</a>
       </div>
       <div class="w-proof">
         <div><strong>150+</strong>{t('Weddings per year','Bodas al año')}</div>
@@ -61,15 +61,44 @@ const steps = [
 
   <div class="w-wrap">
     <div id="availability"><DateCheck /></div>
+    <section class="experience" aria-labelledby="experience-title">
+      <img src="/images/heroes/pricing-hero-1280.webp" alt="" loading="lazy" />
+      <div>
+        <p class="w-tag">{t('Wedding films','Bodas en vivo')}</p>
+        <h2 id="experience-title">{es ? <>La experiencia <em>Xpress.</em></> : <>The Xpress <em>experience.</em></>}</h2>
+        <LiveFilms />
+      </div>
+      <Credit variant="overlay" {...creditFor('/images/heroes/pricing-hero.jpg')} />
+    </section>
     <DJIntro />
   </div>
+
+  <section class="w-services w-section">
+    <div class="w-wrap">
+      <p class="w-tag">{t('Xpress production','Producción de Xpress')}</p>
+      <h2>{es ? <>Más allá <em>del DJ.</em></> : <>Beyond <em>the DJ.</em></>}</h2>
+      <p>{t('A sax player steps onto the floor over your DJ’s mix. The lights follow. Our team works with your venue and planner to get the sound, lighting and timing right.', 'Un saxofonista se suma a la mezcla de tu DJ en plena pista. Las luces lo siguen. Nuestro equipo coordina el sonido, la iluminación y cada entrada con el lugar y tu wedding planner.')}</p>
+      <div class="w-gallery">
+        {services.map(([file,title,path,by]) => <figure class={'service-' + file}>
+          <a href={L(path)}>
+            <img src={by ? '/images/home/' + file + '.webp' : '/images/sax-live-dance-floor.jpg'} loading="lazy" alt="" />
+            <h3>{title} <Arrow /></h3>
+          </a>
+          {by ? <PhotoCredit by={by} /> : <Credit variant="overlay" {...creditFor('/images/sax-live-dance-floor.jpg')} />}
+        </figure>)}
+      </div>
+      <a class="home-btn outline" href={L('/services')}>{t('Explore Wedding Services','Ver servicios para bodas')} <Arrow /></a>
+    </div>
+  </section>
+
+  <RealWeddings />
 
   <section class="w-app w-section">
     <div class="w-wrap w-columns">
       <div>
-        <p class="w-tag">Xpress DJs App</p>
-        <h2>{es ? <>¿Qué canciones <em>no pueden faltar?</em></> : <>What’s on your <em>must-play list?</em></>}</h2>
-        <p>{t('The song from your first road trip. The one that gets every cousin out of their seat. Save those in the Xpress DJs App and let your DJ build the set around them.', 'La de su primer viaje juntos. La que pone a bailar a todos tus primos. Guárdalas en la app de Xpress DJs para que tu DJ arme la mezcla a partir de tus favoritas.')}</p>
+        <p class="w-tag">{t('Planning with Xpress','Planifica con Xpress')}</p>
+        <h2>{es ? <>Tu música. <em>Cada detalle a tiempo.</em></> : <>Your music. <em>Every cue in place.</em></>}</h2>
+        <p>{t('Share your music and timeline in the Xpress DJs App. Your DJ builds the set around your taste. Our team coordinates the setup with your venue and cues your planner and photographer before the big moments.', 'Comparte tu música y tu itinerario en la app de Xpress DJs. Tu DJ prepara la mezcla a tu gusto. Nuestro equipo organiza el montaje con el lugar y avisa a tu planner y a tu fotógrafo antes de cada momento clave.')}</p>
         <ul>{features.map(item => <li>{item}</li>)}</ul>
         <a class="home-btn outline" href={L('/vibo')}>{t('Explore the App','Conoce la app')} <Arrow /></a>
       </div>
@@ -89,24 +118,6 @@ const steps = [
     </div>
   </section>
 
-  <section class="w-services w-section">
-    <div class="w-wrap">
-      <p class="w-tag">{t('Ceremony & reception','Ceremonia y recepción')}</p>
-      <h2>{es ? <>Tu primer baile. <br/><em>¿Cómo te lo imaginas?</em></> : <>Your first dance. <br/><em>How do you picture it?</em></>}</h2>
-      <p>{t('Just the two of you in a soft spotlight? A floor covered in clouds, with cold sparks on the last beat? Tell us what you have in mind. We’ll check with your venue and cue your planner and photographer so they’re ready for that moment.', '¿Solo ustedes dos bajo una luz tenue? ¿Un baile entre nubes con chispas frías al final de la canción? Cuéntanos cómo lo imaginas. Lo coordinamos con el salón, tu wedding planner y tu fotógrafo para que todos estén listos en el momento preciso.')}</p>
-      <div class="w-gallery">
-        {services.map(([file,title,path,by]) => <figure class={'service-' + file}>
-          <a href={L(path)}>
-            <img src={'/images/home/' + file + '.webp'} loading="lazy" alt="" />
-            <h3>{title} <Arrow /></h3>
-          </a>
-          <PhotoCredit by={by} />
-        </figure>)}
-      </div>
-      <a class="home-btn outline" href={L('/services')}>{t('Explore Wedding Services','Ver servicios para bodas')} <Arrow /></a>
-    </div>
-  </section>
-
   <section class="w-wrap w-reviews w-section" id="reviews">
     <div class="w-review-head">
       <div>
@@ -121,19 +132,11 @@ const steps = [
       </div>
     </div>
     <div class="w-quotes">
-      {(es ? esReviews : enReviews).slice(0,3).map(({name,quote,source}) =>
+      {quotes.map(({name,quote,source}) =>
         <blockquote>
           <span aria-hidden="true">“</span><p>{quote}</p>
           <cite><b aria-hidden="true">{name.split(' ').map(n=>n[0]).join('')}</b><span>{name}<small>{source}</small></span></cite>
         </blockquote>)}
-    </div>
-  </section>
-
-  <section class="w-steps w-section">
-    <div class="w-wrap">
-      <p class="w-tag">{t('Next steps','Próximos pasos')}</p>
-      <h2>{es ? <>¿Cómo <em>reservo mi DJ?</em></> : <>How to <em>book your DJ.</em></>}</h2>
-      <ol>{steps.map(([title, desc], i) => <li><span aria-hidden="true">{i+1}</span><h3>{title}</h3><p>{desc}</p></li>)}</ol>
     </div>
   </section>
 
@@ -142,8 +145,8 @@ const steps = [
     <div class="w-wrap w-columns">
       <div>
         <p class="w-tag">{site.serviceAreaShort}</p>
-        <h2>{es ? <>¿Quién viene <em>a tu boda?</em></> : <>Tell us about <em>your crowd.</em></>}</h2>
-        <p>{t('What gets your parents dancing? Which song do your friends know by heart? Tell us a little about your people and we’ll help you choose your DJ.', '¿Qué pone a bailar a tus papás? ¿Qué canción se saben de memoria tus amigos? Cuéntanos un poco sobre tu gente y te ayudamos a elegir a tu DJ.')}</p>
+        <h2>{es ? <>Hablemos de <em>tu boda.</em></> : <>Let’s talk about <em>your wedding.</em></>}</h2>
+        <p>{t('Tell us when and where you’re getting married. We’ll confirm which artists are available and help you choose the right DJ and production for your night.', 'Dinos cuándo y dónde se casan. Te confirmamos qué artistas están disponibles y te ayudamos a elegir al DJ y la producción para tu boda.')}</p>
         <a href="tel:9548331196">{t('Prefer to talk?','¿Prefieres llamar?')} 954 · 833 · 1196</a>
       </div>
       <DateCheck full />

@@ -1,0 +1,56 @@
+---
+import { getLocale, localize } from '../../i18n/ui';
+import { creditFor } from '../../lib/credits';
+import Credit from '../Credit.astro';
+import Arrow from './Arrow.astro';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const stories = [
+  {
+    couple: 'Saman & Alejandro',
+    path: '/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj',
+    image: '/images/blog/saman-alejandro-villa-toscana/06-cold-sparks-dance-floor-862.webp',
+    alt: es ? 'Primer baile entre chispas frías al aire libre' : 'Cold sparks framing the newlyweds on the lawn',
+    copy: es ? 'Una pista al aire libre para 115 invitados. Chispas frías para el primer baile y un cañón de CO₂ en manos del novio para la fiesta.' : 'An open-air dance floor for 115. Cold sparks framed the first dance. Later, the groom took over the CO₂ cannon.',
+  },
+  {
+    couple: 'Zianny & Dominic',
+    path: '/wedding-blog/zianny-dominic-rainy-day-villa-toscana-wedding',
+    image: '/images/blog/zianny-dominic-villa-toscana/00-hero-first-dance-clouds-774.jpg',
+    alt: es ? 'Primer baile entre nubes bajo los candelabros de la carpa Nuvola' : 'The couple dancing on clouds beneath the Nuvola Tent chandeliers',
+    copy: es ? 'La lluvia llevó la recepción a la carpa Nuvola. La pareja bailó entre nubes bajo los candelabros y luego los láseres transformaron la pista.' : 'Rain moved the reception into the Nuvola Tent. Clouds rolled in for the first dance under the chandeliers. Then the lasers came on.',
+  },
+];
+---
+<section class="w-wrap w-section stories" aria-labelledby="stories-title">
+  <p class="w-tag">{es ? 'Bodas reales' : 'Real weddings'} · Villa Toscana Miami</p>
+  <h2 id="stories-title">{es ? <>Un lugar. <em>Dos noches distintas.</em></> : <>One venue. <em>Two very different nights.</em></>}</h2>
+  <div class="pair">
+    {stories.map(story => <article>
+      <figure>
+        <img src={story.image} loading="lazy" alt={story.alt} />
+        <Credit variant="overlay" {...creditFor(story.image)} />
+      </figure>
+      <h3><a href={localize(story.path, locale)}>{story.couple} <Arrow /></a></h3>
+      <p class="w-tag">DJ · Drew Segura {es && ' · Historia en inglés'}</p>
+      <p>{story.copy}</p>
+    </article>)}
+  </div>
+</section>
+<style>
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,2.5vw,34px); margin-top:34px; }
+  article { position:relative; }
+  figure { position:relative; border-radius:15px; overflow:hidden; }
+  img { width:100%; aspect-ratio:1.5; object-fit:cover; transition:transform .6s var(--ease); }
+  .pair h3 { font-size:clamp(1.75rem,2.5vw,2.15rem); margin:20px 0 10px; }
+  a { display:flex; align-items:center; gap:12px; }
+  a::after { content:""; position:absolute; inset:0; }
+  a:hover { color:var(--plum); }
+  article:has(a:hover) img { transform:scale(1.04); }
+  .pair .w-tag { font-size:.62rem; letter-spacing:.14em; margin-bottom:10px; }
+  .pair article p:last-child { font-size:.9rem; }
+  @media(max-width:720px) {
+    .pair { grid-template-columns:1fr; gap:34px; margin-top:24px; }
+  }
+</style>

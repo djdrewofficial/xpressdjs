@@ -250,7 +250,7 @@
   }
 
   // ---- Draft persistence -----------------------------------------------------
-  var DRAFT_FIELDS = ["firstName", "lastName", "phone", "email", "eventType", "eventTypeOther", "eventDate",
+  var DRAFT_FIELDS = ["artist", "firstName", "lastName", "phone", "email", "eventType", "eventTypeOther", "eventDate",
     "guests", "startTime", "endTime", "partner1First", "partner1Last", "partner2First", "partner2Last",
     "venueName", "venueCity", "notes"];
   var DRAFT_RADIOS = ["commLanguage", "preferredMethod", "relation"];
@@ -280,7 +280,7 @@
     delete d.smsConsent;
     delete d.consentText;
     var setVal = function (id) { var el = $(id); if (el && d[id] != null) el.value = d[id]; };
-    ["firstName", "lastName", "phone", "email", "eventType"].forEach(setVal);
+    ["artist", "firstName", "lastName", "phone", "email", "eventType"].forEach(setVal);
     setRadio("commLanguage", d.commLanguage); setRadio("preferredMethod", d.preferredMethod);
     if (eventType) syncEventType();
     setVal("eventTypeOther");
@@ -380,7 +380,7 @@
       partner2Last: val("partner2Last").trim(),
       venueName: val("venueName").trim(),
       venueCity: val("venueCity").trim(),
-      notes: val("notes").trim(),
+      notes: (artistNote() + val("notes").trim()).trim(),
       turnstileToken: tsEl ? tsEl.value : "",
       // Attribution: the page the visitor came from before the form.
       sourcePage: document.referrer || "",
@@ -570,7 +570,32 @@
     if (current > 0 && !inFlight) { hideError(); show(current - 1, { scroll: true }); }
   });
 
+  // The CRM already receives booking comments. Keep the preference separate
+  // from the couple's free text until submission so changing DJs never erases it.
+  var artist = $("artist");
+  var notesLimit = $("notes").maxLength;
+  function artistNote() {
+    if (!artist || !artist.value) return "";
+    return (cfg.locale === "es" ? "Preferencia de DJ: " : "DJ preference: ") + artist.selectedOptions[0].text + "\n";
+  }
+  function updateNotesLimit() {
+    $("notes").maxLength = notesLimit - artistNote().length;
+  }
+
   var startStep = restoreDraft();
+  if (artist) {
+    var url = new URL(window.location.href);
+    var requested = url.searchParams.get("artist");
+    if (requested && [].some.call(artist.options, function (o) { return o.value === requested; })) {
+      artist.value = requested;
+      startStep = 0;
+      // A reload should keep later edits, even when the couple changes their mind.
+      url.searchParams.delete("artist");
+      history.replaceState(history.state, "", url.href);
+    }
+    updateNotesLimit();
+    artist.addEventListener("change", updateNotesLimit);
+  }
   // The homepage starter supplies just the fields the couple filled in.
   // Keep unrelated draft answers and always let them review step one.
   var starter = ssGet("xe-wedding-start");

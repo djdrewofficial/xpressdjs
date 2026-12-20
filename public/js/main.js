@@ -190,10 +190,11 @@
       vModal.setAttribute("role", "dialog");
       vModal.setAttribute("aria-modal", "true");
       vModal.setAttribute("aria-label", "Video");
+      var closeLabel = document.documentElement.lang === "es" ? "Cerrar video" : "Close video";
       vModal.innerHTML =
         '<div class="video-modal-backdrop"></div>' +
         '<div class="video-modal-inner">' +
-        '<button class="video-modal-close" type="button" aria-label="Close video">&times;</button>' +
+        '<button class="video-modal-close" type="button" aria-label="' + closeLabel + '">&times;</button>' +
         '<div class="video-modal-frame"></div>' +
         "</div>";
       document.body.appendChild(vModal);
@@ -206,6 +207,7 @@
       if (!vModal) buildVModal();
       lastFocus = document.activeElement;
       var iframe = document.createElement("iframe");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
       iframe.setAttribute("src", src);
       iframe.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
       iframe.setAttribute("allowfullscreen", "");
