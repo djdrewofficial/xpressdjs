@@ -70,15 +70,15 @@ const leadCfg = {
   },
 };
 ---
-<Base title="Consulta Disponibilidad | Xpress Entertainment, DJs de Bodas en el Sur de Florida" description="¿Quieres saber si estamos libres en tu fecha? Llena el formulario y un miembro del equipo se comunicará contigo para ver si Xpress Entertainment está disponible para tu celebración." noReplay>
+<Base title="Consulta Disponibilidad | Xpress Entertainment, DJs de Bodas en el Sur de Florida" description="Consulta tu fecha con Xpress Entertainment. Pide un DJ por nombre o cuéntanos sobre tu evento para que te recomendemos a alguien." noReplay>
 
   <header class="hero" style="min-height:62svh;">
     <div class="hero-bg"><img src="/images/heroes/check-availability-hero.jpg" alt="Invitados de boda disfrutando en la pista de baile" /></div>
     <Credit variant="overlay" name="Leo Photographer" href="https://leophotographer.com" />
     <div class="wrap">
-      <span class="eyebrow light hero-in">Consulta la Disponibilidad de Xpress Entertainment</span>
-      <h1 class="h-xl hero-in" style="margin:14px 0 18px;">Entonces, ¿quieres saber si estamos libres en tu fecha?</h1>
-      <p class="lead hero-in">¿Quieres saber si Xpress Entertainment está disponible? Lamentablemente, a diferencia de otros solteros, no estamos en Tinder. Pero puedes escribirnos por DM o llenar el formulario en esta página para que un miembro del equipo se comunique contigo y vea si estamos disponibles en tu fecha.</p>
+      <span class="eyebrow light hero-in">Consulta disponibilidad</span>
+      <h1 class="h-xl hero-in" style="margin:14px 0 18px;">Encontremos a tu DJ.</h1>
+      <p class="lead hero-in">¿Ya tienes un DJ favorito? Escribe su nombre en las notas al final del formulario. Si todavía estás decidiendo, cuéntanos qué pone a bailar a tu gente. Revisamos tu fecha y te recomendamos un DJ disponible.</p>
     </div>
   </header>
 
@@ -196,7 +196,7 @@ const leadCfg = {
                 <div class="field"><label for="venueName">Nombre del lugar *</label><input type="text" id="venueName" name="venueName" maxlength="200" required /></div>
                 <div class="field"><label for="venueCity">Ciudad del lugar *</label><input type="text" id="venueCity" name="venueCity" maxlength="120" required /></div>
               </div>
-              <div class="field"><label for="notes">¿Algo más que quieras que sepamos?</label><textarea id="notes" name="notes" maxlength="2000" rows="4" placeholder="Ambiente, canciones imprescindibles, momentos especiales..."></textarea></div>
+              <div class="field"><label for="notes">¿Algo más que quieras que sepamos?</label><textarea id="notes" name="notes" maxlength="2000" rows="4" placeholder="Tu DJ favorito, una canción que no puede faltar, una tradición familiar…"></textarea></div>
 
               {TURNSTILE_SITE_KEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" style="margin:6px 0 18px;"></div>}
             </div>

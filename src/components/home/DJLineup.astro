@@ -1,0 +1,80 @@
+---
+import { getLocale, localize } from '../../i18n/ui';
+import Arrow from './Arrow.astro';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const lineup = [
+  {
+    name: 'Drew Segura', path: '/dj-drew-segura', rate: '2,750',
+    en: 'Our founder hosts in English and Spanish. He’ll mix merengue into a 2000s throwback and let your guests take the chorus.',
+    es: 'Nuestro fundador anima en español e inglés. Con Drew puedes pasar del merengue que escuchabas en casa a cantar a todo pulmón un éxito de los 2000.',
+  },
+  {
+    name: 'DJ Atomic', path: '/djatomic', rate: '2,500',
+    en: 'Originally from Saint Lucia, Atomic brings the bounce of soca to a mix of hip-hop, reggaeton and dance music. He’s played more than 600 events.',
+    es: 'Originario de Santa Lucía, Atomic mezcla el ritmo de la soca con hip-hop, reguetón y electrónica. Ha tocado en más de 600 eventos.',
+  },
+  {
+    name: 'DJ Phil', path: '/djphil', rate: '1,950',
+    en: 'Phil hosts in English, Spanish and Portuguese. He’s just as comfortable leading a bilingual grand entrance as he is mixing reggaeton into EDM.',
+    es: 'Phil anima en inglés, español y portugués. Se siente igual de cómodo presentando a los novios en dos idiomas que mezclando reguetón con electrónica.',
+  },
+  {
+    name: 'DJ ReRe', path: '/djrere', rate: '1,950',
+    en: 'Warm on the mic and bold behind the decks, ReRe can ease you into cocktail hour with R&B and turn up the heat with dembow after dinner.',
+    es: 'ReRe se gana a tus invitados desde el primer saludo. Puede empezar el cóctel con R&B suave y subir la energía con dembow después de la cena.',
+  },
+  {
+    name: 'DJ Naqeeb', path: '/djnaqeeb', rate: '1,950',
+    en: 'Naqeeb goes deep into soca, dancehall and chutney. He stays on the decks while an MC of your choice hosts. Bring your own or book one of ours.',
+    es: 'La especialidad de Naqeeb es la música caribeña, desde la soca hasta el dancehall y el chutney. Él se dedica a la mezcla. Puedes traer a tu MC o contratar a uno de los nuestros.',
+  },
+];
+---
+<section class="w-section lineup" id="djs" aria-labelledby="lineup-title">
+  <p class="w-tag">{es ? 'Los DJs de Xpress' : 'The Xpress lineup'}</p>
+  <h2 id="lineup-title">{es ? <>¿Quién va a tocar <em>en tu boda?</em></> : <>Who’s playing <em>your wedding?</em></>}</h2>
+  <p class="intro">{es
+    ? 'Cada DJ tiene su propio estilo y su propia tarifa. Dinos quién te llama la atención o cuéntanos qué le gusta bailar a tu gente y te recomendamos a alguien.'
+    : 'Each DJ brings a different sound to the dance floor and sets their own rate. Choose a favorite or tell us what your friends love to dance to and we’ll help you find a match.'}</p>
+  <ul>
+    {lineup.map(dj => <li>
+      <a href={localize(dj.path, locale)}>
+        <h3>{dj.name}</h3>
+        <p>{dj[locale]}</p>
+        <span class="rate">{es ? 'Desde' : 'From'} ${dj.rate}</span>
+        <span class="profile" aria-hidden="true"><Arrow /></span>
+      </a>
+    </li>)}
+  </ul>
+  <p class="included">{es
+    ? 'La tarifa inicial de cada DJ cubre el cóctel, la recepción y la iluminación básica de la pista.'
+    : 'Every DJ’s starting rate covers cocktail hour, your reception and standard dance floor lighting.'}
+    <a href={localize('/pricing', locale)}>{es ? 'Ver precios y opciones' : 'See full pricing'}</a>
+  </p>
+</section>
+<style>
+  .lineup .intro { max-width:67ch; margin-top:19px; }
+  ul { list-style:none; margin-top:34px; border-top:1px solid #ded4cd; }
+  li { border-bottom:1px solid #ded4cd; }
+  li a { display:grid; grid-template-columns:21% 1fr auto 40px; gap:28px; align-items:center; padding:25px 0; }
+  .lineup li h3 { font-size:clamp(1.7rem,2.45vw,2rem); }
+  .lineup li p { font-size:.88rem; line-height:1.65; max-width:61ch; }
+  .rate { font-size:.83rem; font-weight:600; white-space:nowrap; color:var(--plum); }
+  .profile { display:grid; place-items:center; width:40px; height:40px; border:1px solid #cbbfcf; border-radius:50%; color:var(--plum); transition:background .2s; }
+  li a:is(:hover,:focus-visible) .profile { background:var(--plum); color:white; }
+  li a:is(:hover,:focus-visible) h3 { color:var(--plum); }
+  .lineup .included { margin-top:22px; font-size:.84rem; }
+  .included a { margin-left:.25em; display:inline-block; font-weight:600; text-decoration:underline; text-underline-offset:3px; color:var(--plum); }
+  @media(max-width:850px) {
+    li a { grid-template-columns:1fr auto 36px; gap:10px 15px; }
+    .lineup li p { grid-column:1/-1; grid-row:2; max-width:none; }
+    .profile { width:36px; height:36px; }
+  }
+  @media(max-width:420px) {
+    li a { gap:12px 8px; padding-block:20px; }
+    .lineup li h3 { font-size:1.45rem; }
+    .rate { font-size:.72rem; }
+  }
+</style>

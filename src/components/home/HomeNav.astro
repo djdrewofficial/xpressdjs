@@ -5,7 +5,7 @@ const es = locale === 'es';
 const L = (path: string) => localize(path, locale);
 const links = [
   ['/the-experience', es ? 'Bodas' : 'Weddings'],
-  ['/pricing', es ? 'Paquetes' : 'Packages'],
+  ['/pricing', es ? 'Precios' : 'Pricing'],
   ['/epic-extras-1', es ? 'Extras' : 'Epic Extras'],
   ['/south-florida-photo-booth-rental', es ? 'Cabinas' : 'Photo Booths'],
   ['/vibo', 'Xpress DJs App'],
@@ -18,7 +18,7 @@ const links = [
     {links.map(([path, text]) => <a href={L(path)}>{text}</a>)}
     <a href={es ? '/' : '/es/'} class="switch-language" hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'}>{es ? 'English' : 'Español'}</a>
   </div>
-  <a href="#availability" class="home-btn primary">{es ? 'Ver tu fecha' : 'Check Your Date'}</a>
+  <a href="#availability" class="home-btn primary">{es ? 'Consulta tu fecha' : 'Check Your Date'}</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu"
     aria-label={es ? 'Abrir menú' : 'Open menu'} data-label-open={es ? 'Abrir menú' : 'Open menu'}
     data-label-close={es ? 'Cerrar menú' : 'Close menu'}><span></span><span></span><span></span></button>

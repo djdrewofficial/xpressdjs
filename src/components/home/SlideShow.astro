@@ -3,6 +3,7 @@ import { getLocale } from '../../i18n/ui';
 import PhotoCredit from './PhotoCredit.astro';
 const es = getLocale(Astro.url) === 'es';
 const slides = [
+  ['first-dance', 'amarena', 'Newlyweds dancing beneath string lights and cold sparks at Villa Toscana Miami', 'Recién casados bailando bajo luces y chispas frías en Villa Toscana Miami'],
   ['newlyweds', 'gc', 'Newlyweds sharing a laugh on the dance floor', 'Recién casados riendo en la pista de baile'],
   ['dip', 'romina', 'A dip in the middle of the ballroom', 'Los novios bailando en el centro del salón'],
   ['string-lights', 'amarena', 'Two grooms dancing under the lights at Villa Toscana', 'Los novios bailando bajo las luces de Villa Toscana'],
@@ -18,14 +19,14 @@ const slides = [
     <button type="button" data-change="-1" aria-label={es ? 'Foto anterior' : 'Previous photo'}>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
     </button>
-    <output aria-live="off">01 / 05</output>
+    <output aria-live="off">01 / {String(slides.length).padStart(2, '0')}</output>
     <button type="button" data-change="1" aria-label={es ? 'Foto siguiente' : 'Next photo'}>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
     </button>
   </div>
   {slides.map(([file,by,en,sp], i) => (
     <figure aria-hidden={i !== 0 ? 'true' : 'false'} inert={i !== 0}>
-      <img src={'/images/home/' + file + '.webp'} alt={es ? sp : en} loading="lazy" />
+      <img class="w-scene" data-photo={file} src={'/images/home/' + file + '.webp'} alt={es ? sp : en} width="1024" height="683" fetchpriority={i === 0 ? 'high' : 'low'} />
       <PhotoCredit by={by}/>
     </figure>
   ))}
@@ -33,6 +34,7 @@ const slides = [
 
 <script>
   const carousel = document.querySelector<HTMLElement>('.w-slides')!;
+  const hero = carousel.closest('header')!;
   const slides = [...carousel.querySelectorAll('figure')];
   const controls = carousel.querySelector<HTMLDivElement>('.slide-controls')!;
   const toggle = controls.querySelector<HTMLButtonElement>('[data-play]')!;
@@ -87,41 +89,52 @@ const slides = [
     if (e.target !== toggle) setPlaying(false);
   });
   let startX = 0, startY = 0;
-  carousel.addEventListener('touchstart', e => {
+  hero.addEventListener('touchstart', e => {
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
   }, {passive:true});
-  carousel.addEventListener('touchend', e => {
+  hero.addEventListener('touchend', e => {
     const dx = e.changedTouches[0].clientX - startX;
     const dy = e.changedTouches[0].clientY - startY;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)*1.5) manual(dx < 0 ? 1 : -1);
   }, {passive:true});
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => setPlaying(false));
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver(entries => {
+    // Fast resizes can queue both the exit and re-entry in one callback.
+    visible = entries[entries.length - 1].intersectionRatio >= .25;
     schedule();
   }, {threshold:.25}).observe(carousel);
 </script>
 <style>
-  .w-slides { margin-bottom:clamp(58px,7vw,92px); aspect-ratio:2.15; border-radius:21px; overflow:hidden; background:var(--ink); isolation:isolate; touch-action:pan-y pinch-zoom; }
-  figure { position:absolute; inset:0; transition:opacity .68s ease; opacity:1; }
-  figure[aria-hidden=true] { opacity:0; pointer-events:none; }
-  img { width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
-  figure::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 64%,#120c1e99); }
-  .slide-controls:not([hidden]) { position:absolute; bottom:20px; left:21px; display:flex; align-items:center; z-index:5; gap:6px; padding:4px; border-radius:99px; color:white; background:#10091edb; }
-  .slide-controls button { display:grid; place-items:center; width:42px; height:42px; background:transparent; color:white; border:0; cursor:pointer; border-radius:50%; }
+  .w-slides { position:absolute; inset:0; pointer-events:none; }
+  .w-slides :global(.credit), .slide-controls { pointer-events:auto; }
+  figure[aria-hidden=true] :global(.credit) { display:none; }
+  img { opacity:1; transition:opacity .85s ease; }
+  figure[aria-hidden=true] img { opacity:0; }
+  .slide-controls:not([hidden]) {
+    position:absolute; bottom:120px; right:var(--edge); display:flex; align-items:center; gap:4px;
+    padding:3px; border-radius:99px; color:white; background:#10091eb3; border:1px solid #ffffff40;
+    backdrop-filter:blur(7px);
+  }
+  .slide-controls button { display:grid; place-items:center; width:40px; height:40px; background:transparent; color:white; border:0; cursor:pointer; border-radius:50%; }
   .slide-controls button:hover { background:#ffffff29; }
   .slide-controls button:focus-visible { outline:2px solid white; outline-offset:-3px; }
   .slide-controls [data-play] { background:#ffffff1a; }
   svg { width:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  [data-play] svg { width:15px; fill:currentColor; }
-  output { font:600 .73rem var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.08em; }
-  .w-slides :global(.credit) { bottom:30px; right:23px; }
-  .w-slides :global(.credit a:focus-visible) { outline-color:white; }
+  [data-play] svg { width:14px; fill:currentColor; }
+  output { font:600 .7rem var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+  @media(max-width:940px) and (min-width:721px) {
+    .slide-controls:not([hidden]) { bottom:76px; }
+    .w-slides :global(.credit) { right:calc(var(--edge) + 206px); bottom:88px; }
+  }
   @media(max-width:720px) {
-    .w-slides { aspect-ratio:1.04; }
-    .slide-controls:not([hidden]) { bottom:14px; left:50%; transform:translateX(-50%); }
-    .w-slides :global(.credit) { top:12px; bottom:auto; right:12px; }
+    .slide-controls:not([hidden]) { display:contents; }
+    .slide-controls button { position:absolute; top:clamp(135px,37vw,185px); background:#10091e85; border:1px solid #ffffff4d; }
+    .slide-controls button:hover { background:#10091ee0; }
+    .slide-controls [data-change="-1"] { left:12px; }
+    .slide-controls [data-change="1"] { right:12px; }
+    .slide-controls [data-play] { left:12px; top:72px; width:35px; height:35px; background:#10091eab; }
+    output { position:absolute; clip-path:inset(50%); }
   }
 </style>

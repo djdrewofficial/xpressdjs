@@ -9,8 +9,8 @@ const venueLabel = es ? 'Lugar' : 'Venue';
 ---
 <form class:list={['date-check', { 'date-check-full': full }]} action={localize('/check-availability', locale)} aria-label={es ? 'Consultar disponibilidad' : 'Check wedding availability'}>
   <div class="date-intro">
-    <h2>{es ? '¿Tu fecha está libre?' : 'Is your date open?'}</h2>
-    <p>{es ? 'Completa la solicitud y te confirmamos la disponibilidad.' : 'Tell us your date and venue. Our team will confirm availability.'}</p>
+    <h2>{es ? '¿Cuándo es la boda?' : 'When’s the wedding?'}</h2>
+    <p>{es ? 'Envía tus datos en el siguiente paso. Te diremos quién está disponible.' : 'Send your details on the next page. We’ll confirm who’s available.'}</p>
   </div>
   <label>{dateLabel}
     <span class="input-box">
@@ -32,8 +32,8 @@ const venueLabel = es ? 'Lugar' : 'Venue';
       <input type="email" maxlength="200" data-email autocomplete="email" placeholder={es ? 'tu@correo.com' : 'you@email.com'} />
     </label>
   </>}
-  <button type="submit" class="home-btn primary">{es ? 'Consultar mi fecha' : 'Check My Date'} <Arrow /></button>
-  {full && <p class="date-note">{es ? 'El siguiente paso es completar tu solicitud. Tu fecha aún no está reservada.' : 'You’ll finish your inquiry on the next page. This won’t reserve your date.'}</p>}
+  <button type="submit" class="home-btn primary">{es ? 'Continuar' : 'Continue'} <Arrow /></button>
+  {full && <p class="date-note">{es ? 'La consulta no reserva tu fecha.' : 'Sending an inquiry won’t hold your date.'}</p>}
 </form>
 
 <script>

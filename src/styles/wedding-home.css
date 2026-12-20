@@ -40,11 +40,19 @@
 }
 .w-hero, .w-finale { isolation:isolate; position:relative; }
 .w-scene { position:absolute; right:0; top:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
-.w-hero .w-scene { width:84%; object-position:50% 44%; }
+.w-hero { touch-action:pan-y pinch-zoom; }
+.w-hero .w-scene { width:80%; object-position:50% 44%; }
+.w-hero [data-photo="newlyweds"] { object-position:48% 30%; }
+@media(min-width:721px) {
+  .w-hero [data-photo="string-lights"], .w-hero [data-photo="send-off"] {
+    width:69%; object-position:25% 42%; mask-image:linear-gradient(90deg,transparent,black 24%);
+  }
+}
+.w-hero [data-photo="send-off"] { object-position:50% 35%; }
 .w-hero::before,.w-finale::before { position:absolute; content:""; inset:0; z-index:-1; }
 .w-hero::before {
-  background:linear-gradient(180deg,rgba(12,8,29,.78),transparent 34%,transparent 55%,rgba(23,10,36,.38) 74%,rgba(23,10,36,.72) 100%),
-             linear-gradient(90deg,#130d20 0%,#130d20 16%,rgba(29,15,37,.88) 26%,rgba(33,15,38,.74) 42%,rgba(25,14,31,.11) 59%,rgba(14,8,24,.08) 82%);
+  background:linear-gradient(180deg,rgba(12,8,29,.87),transparent 32%,transparent 55%,rgba(23,10,36,.53) 74%,rgba(23,10,36,.72) 100%),
+             linear-gradient(90deg,#130d20 0%,#130d20 20%,rgba(29,15,37,.91) 28%,rgba(33,15,38,.77) 43%,rgba(25,14,31,.1) 60%,rgba(14,8,24,.08) 82%);
 }
 .w-hero .w-wrap { padding-block:99px 126px; }
 .wedding-home .w-hero .w-tag { margin-bottom:18px; }
@@ -66,7 +74,7 @@
 .wedding-home .date-check .date-intro p,.wedding-home .date-check .date-note { font-size:.74rem; color:#665f73; line-height:1.5; }
 .date-check label { display:grid; gap:8px; font-size:.63rem; line-height:1.4; color:#51475f; font-weight:700; text-transform:uppercase; letter-spacing:.13em; min-width:0; }
 .input-box { position:relative; display:block; min-width:0; }
-.input-box svg, .w-icon svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.input-box svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .input-box svg { position:absolute; right:14px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--purple); }
 .date-check input { display:block; font:400 .87rem/1.25 var(--sans); width:100%; min-width:0; height:49px; border:1px solid #e3d9d3; background:#fbf8f4; color:var(--ink); padding:0 13px; border-radius:10px; color-scheme:light; }
 .date-check input::-webkit-date-and-time-value { text-align:left; }
@@ -80,17 +88,9 @@
 .wedding-home .date-check-full h2 { font-size:1.85rem; }
 .wedding-home .date-check .date-note { font-size:.68rem; text-align:center; margin-top:-6px; }
 
-.w-stats { margin-top:100px; display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid #e7dfda; text-align:center; }
-.w-stats div { display:grid; padding:29px 10px; gap:8px; color:var(--copy); font-size:.78rem; }
-.w-stats div + div { border-left:1px solid #e7dfda; }
-.w-stats strong { color:var(--ink); font:400 1.86rem/1 var(--serif); letter-spacing:-.035em; }
-.w-why h2 { max-width:590px; }
-.w-reasons,.w-quotes,.w-steps ol { display:grid; gap:18px; margin-top:42px; grid-template-columns:repeat(4,1fr); }
-.w-reasons article,.w-steps li,.w-quotes blockquote,.w-ratings a { background:#fff; border:1px solid #efe9e5; box-shadow:0 3px 9px #3d274005; border-radius:17px; padding:29px 24px; }
-.w-icon { display:grid; width:46px; height:46px; place-items:center; background:#f7eeea; color:var(--plum); border-radius:50%; margin-bottom:24px; }
-.w-icon svg { width:21px; height:21px; }
-.wedding-home .w-reasons h3 { min-height:2.18em; }
-.wedding-home :is(.w-reasons,.w-steps) p:not(.w-tag) { margin-top:13px; font-size:.85rem; line-height:1.72; }
+.w-quotes,.w-steps ol { display:grid; gap:18px; margin-top:42px; }
+.w-steps li,.w-quotes blockquote,.w-ratings a { background:#fff; border:1px solid #efe9e5; box-shadow:0 3px 9px #3d274005; border-radius:17px; padding:29px 24px; }
+.wedding-home .w-steps p:not(.w-tag) { margin-top:13px; font-size:.85rem; line-height:1.72; }
 
 .w-app { background:#f4ebe4; }
 .w-columns { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:64px; }
@@ -167,7 +167,7 @@
 
 @media (max-width:1050px) {
   .w-columns,.w-finale .w-columns { gap:32px; }
-  .w-reasons article,.w-quotes blockquote,.w-steps li { padding:22px 18px; }
+  .w-quotes blockquote,.w-steps li { padding:22px 18px; }
   .date-check { gap:14px 10px; padding:21px; }
   .wedding-home .w-gallery h3 { font-size:1.18rem; }
   .wedding-home .service-dance-floor h3 { font-size:1.6rem; }
@@ -183,7 +183,14 @@
   .home-nav .nav-links.open { visibility:visible; }
   .home-nav .nav-links .switch-language { margin:0; font-size:1rem; }
   .w-hero h1 { font-size:7.15vw; }
+  .w-hero .w-wrap { padding-bottom:145px; }
   .w-hero .w-scene { object-position:30% 50%; }
+  .w-hero [data-photo="newlyweds"] { object-position:44% 50%; }
+  .w-hero [data-photo="string-lights"] {
+    height:80%; top:8%; object-position:24% 50%;
+    mask-image:linear-gradient(90deg,transparent,black 24%),linear-gradient(transparent,black 18%,black 83%,transparent);
+    mask-composite:intersect;
+  }
   .w-actions .outline { background:#180e238a; }
   .wedding-home .w-hero .w-copy { font-size:.92rem; max-width:48vw; }
   .w-actions .home-btn { padding-inline:17px; font-size:.77rem; }
@@ -191,16 +198,12 @@
   .date-check { grid-template-columns:1fr 1fr auto; }
   .date-check .date-intro { grid-column:1/-1; }
   .date-check-full { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .w-stats { margin-top:64px; }
-  .w-stats strong { font-size:1.55rem; }
-  .w-stats div { font-size:.7rem; }
-  .w-reasons,.w-gallery,.wedding-home .foot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .wedding-home .w-reasons h3 { min-height:0; }
+  .w-gallery,.wedding-home .foot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .w-gallery { grid-auto-rows:clamp(210px,33vw,280px); }
   .w-gallery .credit-overlay { font-size:.67rem; }
   .service-dance-floor { grid-row:span 1; }
   .service-dance-floor img { object-position:50% 39%; }
-  .w-reasons,.w-quotes,.w-steps ol { gap:12px; }
+  .w-quotes,.w-steps ol { gap:12px; }
   .w-review-head { flex-wrap:wrap; }
   .w-quotes { grid-template-columns:1fr; }
   .wedding-home .w-quotes blockquote p { margin-bottom:18px; }
@@ -215,8 +218,14 @@
   .nav.home-nav { gap:8px; padding:16px 16px 12px 20px; }
   .home-nav .home-btn { font-size:.72rem; padding:9px 14px; min-height:38px; }
   .home-nav .brand-logo { height:32px; }
-  .w-hero .w-scene { width:100%; height:clamp(352px,89vw,442px); object-position:50% 45%; }
-  .w-hero::before { height:clamp(353px,89vw,443px); background:linear-gradient(#100923d9,transparent 33%,#1009230a 47%,#120c1eda 74%,#120c1e 99%); }
+  .w-hero { --scene-height:clamp(352px,89vw,442px); }
+  .w-hero .w-scene { width:100%; height:var(--scene-height); object-position:50% 45%; }
+  .w-hero [data-photo="newlyweds"], .w-hero [data-photo="send-off"] {
+    top:48px; height:calc(var(--scene-height) - 48px); object-position:56% 35%;
+    mask-image:linear-gradient(transparent,black 24%);
+  }
+  .w-hero [data-photo="send-off"] { object-position:50% 18%; }
+  .w-hero::before { height:calc(var(--scene-height) + 1px); background:linear-gradient(#100923ed,transparent 32%,#1009230a 47%,#120c1eda 74%,#120c1e 99%); }
   .w-hero .w-wrap { padding:clamp(229px,59vw,306px) 0 93px; }
   .wedding-home .w-hero .w-tag { font-size:.6rem; letter-spacing:.15em; margin-bottom:12px; text-shadow:0 1px 5px #080511; color:#ffe6ff; }
   .w-hero h1 { font-size:clamp(2.5rem,13.4vw,4.25rem); line-height:1.02; }
@@ -238,16 +247,12 @@
   .date-check label { font-size:.62rem; letter-spacing:.06em; }
   .date-check .input-box input { padding-right:27px; }
   .input-box svg { right:8px; width:15px; }
-  .w-stats { margin-top:44px; grid-template-columns:1fr 1fr; }
-  .w-stats div { padding-block:20px; }
-  .w-stats div:nth-child(3) { border-left:none; }
-  .w-stats div:nth-child(-n+2) { border-bottom:1px solid #e7dfda; }
-  .w-reasons,.w-quotes,.w-steps ol,.w-gallery { margin-top:27px; }
+  .w-quotes,.w-steps ol,.w-gallery { margin-top:27px; }
   .w-steps ol { grid-template-columns:1fr; }
   .wedding-home main h2 { font-size:clamp(2rem,8vw,2.7rem); }
   .wedding-home .date-intro h2 { font-size:1.55rem; }
   .wedding-home .w-tag { font-size:.62rem; margin-bottom:12px; }
-  .w-why h2 br,.w-services h2 br { display:none; }
+  .w-services h2 br { display:none; }
   .wedding-home .w-hero .w-copy { text-wrap:pretty; }
   .w-app .w-columns { gap:28px; }
   .w-services .w-gallery { gap:10px; }
@@ -265,12 +270,6 @@
   .wedding-home .w-finale .w-columns > div h2 { font-size:2.8rem; }
 }
 @media(max-width:540px) {
-  .w-reasons { grid-template-columns:1fr; }
-  .w-reasons article { padding:22px; }
-  .w-icon { margin:0 13px 0 0; float:left; width:36px; height:36px; }
-  .w-reasons h3 { display:flex; align-items:center; }
-  .wedding-home .w-reasons h3 { min-height:36px; }
-  .w-reasons p { clear:both; }
   .wedding-home .w-gallery h3 { font-size:1.07rem; }
   .wedding-home .service-dance-floor h3 { font-size:1.5rem; }
   .w-gallery .service-photo-booth .credit-overlay { font-size:.61rem; bottom:7px; }
