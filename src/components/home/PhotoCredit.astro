@@ -1,0 +1,11 @@
+---
+import Credit from '../Credit.astro';
+const photographers = {
+  amarena: { name: '@amarena.productions', href: 'https://www.instagram.com/amarena.productions/' },
+  schau: { name: '@theschauphotography', href: 'https://www.instagram.com/theschauphotography/' },
+  gc: { name: '@gcmediamiami', href: 'https://www.instagram.com/gcmediamiami/' },
+  romina: { name: 'Romina Raggio Photography', href: 'https://rominaraggio.com/' },
+};
+interface Props { by: keyof typeof photographers }
+---
+<Credit {...photographers[Astro.props.by]} variant="overlay" />

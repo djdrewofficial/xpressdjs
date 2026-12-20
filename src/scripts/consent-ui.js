@@ -484,5 +484,6 @@ export function bootConsent() {
     try { sessionStorage.removeItem("_cltk"); } catch { /* ignore */ }
   }
   applyLoads(initial);
-  if (!initial.decided && !initial.replay) showBanner();
+  // Staging has no tracking IDs. Privacy choices remain available in the footer.
+  if (!cfg.previewHome && !initial.decided && !initial.replay) showBanner();
 }

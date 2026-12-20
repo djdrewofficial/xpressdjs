@@ -570,5 +570,23 @@
     if (current > 0 && !inFlight) { hideError(); show(current - 1, { scroll: true }); }
   });
 
-  show(restoreDraft(), { noFocus: true });
+  var startStep = restoreDraft();
+  // The homepage starter supplies just the fields the couple filled in.
+  // Keep unrelated draft answers and always let them review step one.
+  var starter = ssGet("xe-wedding-start");
+  if (starter) {
+    ssDel("xe-wedding-start");
+    try {
+      var entry = JSON.parse(starter);
+      if (Date.now() - entry.at >= 0 && Date.now() - entry.at < 120000) {
+        ["eventDate", "venueName", "firstName", "email"].forEach(function (key) {
+          if (typeof entry[key] === "string" && entry[key]) $(key).value = entry[key];
+        });
+        eventType.value = "Wedding";
+        syncEventType();
+        startStep = 0;
+      }
+    } catch { /* Ignore an unreadable or expired starter. */ }
+  }
+  show(startStep, { noFocus: true });
 })();

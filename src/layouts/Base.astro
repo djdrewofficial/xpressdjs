@@ -71,6 +71,7 @@ const consentCopy = locale === 'es'
       close: 'Close',
     };
 const consentBoot = {
+  previewHome: isStaging && enPath === '/',
   ga4: isStaging ? '' : GA4_ID,
   clarity: isStaging ? '' : CLARITY_ID,
   promptwatch: isStaging ? '' : '2ef09549-34fc-4564-9593-a86e232989cc',
@@ -202,17 +203,16 @@ const businessSchema = {
     }, true);
   </script>
 </head>
-<body>
+<body class:list={{ 'wedding-home': Astro.slots.has('navigation') }}>
   <a class="skip-link" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
   <script type="application/json" id="xe-consent-config" is:inline set:html={JSON.stringify(consentBoot)}></script>
   {isStaging && <StagingNotice locale={locale} />}
-  <Nav />
+  <slot name="navigation"><Nav /></slot>
   <main id="main" tabindex="-1">
     <slot />
   </main>
   <Footer />
-  <MobileBookingBar />
-  <LangToggle />
+  {!Astro.slots.has('navigation') && <><MobileBookingBar /><LangToggle /></>}
   <script>
     import { bootConsent } from '../scripts/consent-ui.js';
     bootConsent();

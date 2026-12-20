@@ -1,0 +1,127 @@
+---
+import { getLocale } from '../../i18n/ui';
+import PhotoCredit from './PhotoCredit.astro';
+const es = getLocale(Astro.url) === 'es';
+const slides = [
+  ['newlyweds', 'gc', 'Newlyweds sharing a laugh on the dance floor', 'Recién casados riendo en la pista de baile'],
+  ['dip', 'romina', 'A dip in the middle of the ballroom', 'Los novios bailando en el centro del salón'],
+  ['string-lights', 'amarena', 'Two grooms dancing under the lights at Villa Toscana', 'Los novios bailando bajo las luces de Villa Toscana'],
+  ['toast', 'schau', 'Guests raising a toast on the dance floor', 'Invitados brindando en la pista'],
+  ['send-off', 'schau', 'The couple leaving through an arch of sparklers', 'La pareja despidiéndose bajo un arco de bengalas'],
+] as const;
+---
+<section class="w-slides" aria-label={es ? 'Fotos de bodas' : 'Wedding photos'} aria-roledescription={es ? 'carrusel' : 'carousel'}>
+  <div class="slide-controls" hidden>
+    <button type="button" data-play aria-label={es ? 'Pausar fotos' : 'Pause slideshow'}>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+    </button>
+    <button type="button" data-change="-1" aria-label={es ? 'Foto anterior' : 'Previous photo'}>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    </button>
+    <output aria-live="off">01 / 05</output>
+    <button type="button" data-change="1" aria-label={es ? 'Foto siguiente' : 'Next photo'}>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+  </div>
+  {slides.map(([file,by,en,sp], i) => (
+    <figure aria-hidden={i !== 0 ? 'true' : 'false'} inert={i !== 0}>
+      <img src={'/images/home/' + file + '.webp'} alt={es ? sp : en} loading="lazy" />
+      <PhotoCredit by={by}/>
+    </figure>
+  ))}
+</section>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('.w-slides')!;
+  const slides = [...carousel.querySelectorAll('figure')];
+  const controls = carousel.querySelector<HTMLDivElement>('.slide-controls')!;
+  const toggle = controls.querySelector<HTMLButtonElement>('[data-play]')!;
+  const counter = controls.querySelector('output')!;
+  const es = document.documentElement.lang === 'es';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  let playing = !motion.matches;
+  let visible = false;
+  let timer: number;
+  const twoDigits = (n: number) => String(n).padStart(2, '0');
+
+  function schedule() {
+    clearTimeout(timer);
+    if (visible && playing && !document.hidden) {
+      timer = window.setTimeout(() => move(1), 5500);
+    }
+  }
+  function setPlaying(next: boolean) {
+    playing = next;
+    const play = es ? 'Reproducir fotos' : 'Play slideshow';
+    const pause = es ? 'Pausar fotos' : 'Pause slideshow';
+    toggle.setAttribute('aria-label', playing ? pause : play);
+    toggle.querySelector('path')!.setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M7 5v14l11-7Z');
+    counter.setAttribute('aria-live', playing ? 'off' : 'polite');
+    schedule();
+  }
+  function move(delta: number) {
+    slides[active].inert = true;
+    slides[active].setAttribute('aria-hidden','true');
+    active = (active + delta + slides.length) % slides.length;
+    slides[active].inert = false;
+    slides[active].setAttribute('aria-hidden','false');
+    counter.value = twoDigits(active+1) + ' / ' + twoDigits(slides.length);
+    schedule();
+  }
+  function manual(delta: number) { setPlaying(false); move(delta); }
+
+  controls.hidden = false;
+  setPlaying(playing);
+  toggle.addEventListener('click', () => setPlaying(!playing));
+  controls.querySelectorAll<HTMLButtonElement>('[data-change]').forEach(button => {
+    button.addEventListener('click', () => manual(Number(button.dataset.change)));
+  });
+  carousel.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    if (!controls.contains(event.target as Node)) toggle.focus({preventScroll:true});
+    manual(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  carousel.addEventListener('focusin', e => {
+    if (e.target !== toggle) setPlaying(false);
+  });
+  let startX = 0, startY = 0;
+  carousel.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, {passive:true});
+  carousel.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)*1.5) manual(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', () => setPlaying(false));
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }, {threshold:.25}).observe(carousel);
+</script>
+<style>
+  .w-slides { margin-bottom:clamp(58px,7vw,92px); aspect-ratio:2.15; border-radius:21px; overflow:hidden; background:var(--ink); isolation:isolate; touch-action:pan-y pinch-zoom; }
+  figure { position:absolute; inset:0; transition:opacity .68s ease; opacity:1; }
+  figure[aria-hidden=true] { opacity:0; pointer-events:none; }
+  img { width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+  figure::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 64%,#120c1e99); }
+  .slide-controls:not([hidden]) { position:absolute; bottom:20px; left:21px; display:flex; align-items:center; z-index:5; gap:6px; padding:4px; border-radius:99px; color:white; background:#10091edb; }
+  .slide-controls button { display:grid; place-items:center; width:42px; height:42px; background:transparent; color:white; border:0; cursor:pointer; border-radius:50%; }
+  .slide-controls button:hover { background:#ffffff29; }
+  .slide-controls button:focus-visible { outline:2px solid white; outline-offset:-3px; }
+  .slide-controls [data-play] { background:#ffffff1a; }
+  svg { width:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  [data-play] svg { width:15px; fill:currentColor; }
+  output { font:600 .73rem var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+  .w-slides :global(.credit) { bottom:30px; right:23px; }
+  .w-slides :global(.credit a:focus-visible) { outline-color:white; }
+  @media(max-width:720px) {
+    .w-slides { aspect-ratio:1.04; }
+    .slide-controls:not([hidden]) { bottom:14px; left:50%; transform:translateX(-50%); }
+    .w-slides :global(.credit) { top:12px; bottom:auto; right:12px; }
+  }
+</style>
