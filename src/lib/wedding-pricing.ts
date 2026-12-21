@@ -26,7 +26,7 @@ interface Service {
   minimum?: boolean;
 }
 
-// Keep the visible rates, real wedding estimates and offer markup in sync.
+// Keep the visible rates and offer markup in sync.
 export function weddingPricing(locale: Locale) {
   const t = (en: string, es: string) => locale === 'es' ? es : en;
   const lighting = '/epic-extras-1/lighting';
@@ -109,26 +109,6 @@ export function weddingPricing(locale: Locale) {
 
   const drew = exclusiveArtists.find(artist => artist.id === 'drew')!;
   const atomic = exclusiveArtists.find(artist => artist.id === 'atomic')!;
-  const examples = [
-    {
-      name: 'Saman & Alejandro', artist: drew,
-      image: '/images/blog/saman-alejandro-villa-toscana/06-cold-sparks-dance-floor-862.webp',
-      alt: t('Cold sparks around the newlyweds on the lawn at Villa Toscana', 'Los recién casados entre chispas frías en el jardín de Villa Toscana'),
-      path: '/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj',
-      story: t('Drew played Burna Boy’s “Sweet Love” for their first dance on the lawn. Later, Alejandro fired the CO₂ cannon with Saman by his side.',
-        'Drew puso “Sweet Love” de Burna Boy para el primer baile en el jardín. Más tarde, Alejandro disparó el cañón de CO₂ con Saman a su lado.'),
-      items: [services.clouds, services.sparks, services.co2, services.club],
-    },
-    {
-      name: 'Zianny & Dominic', artist: drew,
-      image: '/images/blog/zianny-dominic-villa-toscana/00-hero-first-dance-clouds-774.jpg',
-      alt: t('Zianny and Dominic dancing on clouds under the chandeliers', 'Zianny y Dominic bailando entre nubes bajo los candelabros'),
-      path: '/wedding-blog/zianny-dominic-rainy-day-villa-toscana-wedding',
-      story: t('Rain moved the party into the Nuvola Tent. Zianny and Dominic danced on clouds under the chandeliers. Then green and blue lasers swept over the dance floor.',
-        'La lluvia llevó la fiesta a la carpa Nuvola. Zianny y Dominic bailaron entre nubes bajo los candelabros. Después, los láseres verdes y azules cruzaron la pista.'),
-      items: [services.clouds, services.club, services.lasers, services.lux],
-    },
-  ];
   const minimum = Math.min(...[...exclusiveArtists, ...additionalArtists].map(artistRate));
   const faqs = [
     {
@@ -178,5 +158,5 @@ export function weddingPricing(locale: Locale) {
     ...groups.flatMap(g => g.items.map(item => offer(item.name, item.price, item.minimum))),
     offer(t('Corporate event DJ', 'DJ para evento corporativo'), corporateRate, true),
   ];
-  return { groups, examples, faqs, offers, ceremony: services.ceremony };
+  return { groups, faqs, offers, ceremony: services.ceremony };
 }

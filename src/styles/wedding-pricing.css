@@ -97,7 +97,7 @@
 .pricing-page .supporting p { font-size:.85rem; }
 .more-rates .text-action { margin:8px 0 22px; }
 
-/* Xpress production and examples based on two published real weddings. */
+/* Xpress production and pricing questions. */
 .pricing-page :is(.backstage,.questions) { background:var(--blush); }
 .pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap {
   display:grid; grid-template-columns:.82fr 1.18fr; gap:8%;
@@ -105,21 +105,6 @@
 .pricing-page .backstage .w-wrap { padding-block:clamp(62px,6vw,84px); }
 .pricing-page .backstage p+p { margin-top:13px; }
 .backstage .text-action { margin-top:20px; }
-.pricing-page .real-costs { background:linear-gradient(154deg,#25132e 0,#100b19 46%,#170e23); }
-.pricing-page .real-costs h2 { max-width:23ch; text-wrap:balance; }
-.event-example { display:grid; grid-template-columns:1.18fr 1fr; gap:6%; margin-top:52px; align-items:stretch; }
-.event-example + .event-example { grid-template-columns:1fr 1.18fr; border-top:1px solid var(--light-line); padding-top:56px; margin-top:56px; }
-.event-example + .event-example figure { order:2; }
-.event-example figure { min-height:336px; }
-.pricing-page .event-example h3 { font-size:clamp(1.9rem,3vw,2.45rem); margin:4px 0 14px; }
-.pricing-page .event-example p { font-size:.89rem; }
-.event-example dl { margin:23px 0 20px; }
-.event-example dl div { display:flex; justify-content:space-between; gap:16px; color:#eee3f4; padding:4px 0; font-size:.86rem; }
-.event-example dd { font-weight:570; }
-.event-example dl .estimate { margin-top:11px; padding-top:15px; border-top:1px solid var(--light-line); align-items:center; color:#ebb9f1; font-weight:600; }
-.estimate dd { font:400 1.98rem/1 var(--serif); }
-.pricing-page .quote-line { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--light-line); margin-top:57px; padding-top:39px; }
-.pricing-page .quote-line h3 { font-size:clamp(1.75rem,3.2vw,2.35rem); }
 .pricing-page .production-group { display:grid; grid-template-columns: .85fr 1.15fr; gap:7%; margin-top:42px; }
 .production-group + .production-group { border-top:1px solid var(--line); padding-top:43px; }
 .production-group figure { aspect-ratio:1.23; position:sticky; top:103px; }
@@ -142,7 +127,6 @@
   .pricing-page .artist-actions { gap:12px; }
   .pricing-page .artist-actions :is(.home-btn,.text-action) { font-size:.72rem; gap:6px; }
   .pricing-page .artist-actions .home-btn { padding-inline:13px; }
-  .pricing-page .event-example { gap:4%; grid-template-columns:1fr 1fr; }
   .pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap, .pricing-page .production-group { gap:5%; }
   .pricing-page .talent-heading h2 { font-size:2.26rem; }
   .pricing-page .coverage-switch:not([hidden]) { font-size:.75rem; }
@@ -167,7 +151,7 @@
   .pricing-page .coverage-switch:not([hidden]) { font-size:.8rem; }
   .pricing-page .w-section, .pricing-page .backstage .w-wrap { padding-block:49px; }
   .pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap, .pricing-page .production-group,
-  .pricing-page .featured-rates, .pricing-page .event-example { grid-template-columns:1fr; gap:24px; }
+  .pricing-page .featured-rates { grid-template-columns:1fr; gap:24px; }
   .pricing-page .featured-rates { gap:39px; }
   .pricing-page .featured-rates figure { padding:17px; }
   .pricing-page .artist-row { margin:17px 0 4px; }
@@ -178,23 +162,16 @@
   .rate-label { max-width:108px; font-size:.62rem; }
   .pricing-page .coverage-note { margin:30px 0 20px; font-size:.8rem; padding-left:12px; }
   .coverage-note strong { display:block; }
-  .pricing-page .featured-rates p, .pricing-page .backstage p:not(.w-tag), .pricing-page .explain, .pricing-page .event-example p { font-size:.88rem; }
+  .pricing-page .featured-rates p, .pricing-page .backstage p:not(.w-tag), .pricing-page .explain { font-size:.88rem; }
   .pricing-page summary { font-size:.89rem; gap:10px; }
   .more-rates summary span { font-size:.76rem; }
   .more-rates .supporting { grid-template-columns:1fr auto; gap:3px; }
   .more-rates .supporting p { grid-column:1/-1; grid-row:2; }
-  .event-example + .event-example figure { order:initial; }
-  .event-example figure { min-height:0; aspect-ratio:1.32; }
-  .pricing-page .event-example { margin-top:29px; }
-  .pricing-page .event-example + .event-example { margin-top:35px; padding-top:35px; }
-  .pricing-page .event-example h3 { margin-top:0; font-size:1.8rem; }
-  .event-example dl { margin:14px 0; }
-  .pricing-page .quote-line { flex-direction:column; align-items:flex-start; margin-top:36px; padding-top:30px; gap:16px; }
   .pricing-page .production-group { margin-top:32px; padding-top:0; border:0; }
   .pricing-page .production-group h3 { margin-bottom:17px; }
   .production-group figure { position:relative; top:auto; aspect-ratio:1.83; }
   .production-group dl > div { gap:4px 10px; font-size:.86rem; }
-  .pricing-page :is(.production-group,.event-example) .credit-overlay { font-size:.56rem; right:9px; bottom:9px; }
+  .pricing-page .production-group .credit-overlay { font-size:.56rem; right:9px; bottom:9px; }
   .close-actions { flex-direction:column; max-width:360px; margin-inline:auto; }
 }
 @media (max-width:385px) {

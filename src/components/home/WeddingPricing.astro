@@ -19,7 +19,7 @@ const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
 const inquiry = L('/check-availability');
 const hero = '/images/heroes/pricing-hero.jpg';
-const { groups, examples, faqs, offers, ceremony } = weddingPricing(locale);
+const { groups, faqs, offers, ceremony } = weddingPricing(locale);
 const from = t('From', 'Desde');
 const moreFrom = Math.min(...additionalArtists.map(artistRate));
 const baseUrl = 'https://xpressdjs.com' + L('/pricing');
@@ -36,8 +36,8 @@ const schema = {
 ---
 <Base
   title={t('Wedding DJ Pricing in South Florida | Xpress Entertainment', 'Precios de DJs para bodas en el sur de Florida | Xpress Entertainment')}
-  description={t('Compare wedding DJ rates for Drew Segura and DJ Atomic. Ceremony sound is included with Drew and optional with Atomic. See pricing for two real Miami weddings.',
-    'Compara las tarifas de Drew Segura y DJ Atomic. El sonido de la ceremonia está incluido con Drew y es opcional con Atomic. Mira cuánto costarían dos bodas en Miami.')}
+  description={t('Compare wedding DJ rates for Drew Segura and DJ Atomic. Ceremony sound is included with Drew and optional with Atomic. Both include uplighting and dance floor wash lights.',
+    'Compara las tarifas de Drew Segura y DJ Atomic. El sonido de la ceremonia está incluido con Drew y es opcional con Atomic. Ambos incluyen iluminación ambiental y luces wash para la pista.')}
   image={hero}
 >
   <HomeNav slot="navigation" />
@@ -147,40 +147,6 @@ const schema = {
           <p>{t('Xpress coordinates load-in with your venue, checks the timeline with your planner and sets up the sound and lights. Before the first toast, we’ve already tested the mic.',
             'Xpress coordina el montaje con el lugar, repasa el horario con tu wedding planner y prepara el sonido y las luces. Antes del primer brindis, ya probamos el micrófono.')}</p>
           <a class="text-action" href={L('/vibo')}>{t('Explore the Xpress DJs App', 'Conoce la app de Xpress DJs')} <Arrow /></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="real-costs night w-section" id="weddings" aria-labelledby="examples-title">
-      <div class="w-wrap">
-        <p class="w-tag">{t('Real weddings','Bodas reales')} · Villa Toscana Miami</p>
-        <h2 id="examples-title">{es ? <>¿Cuánto costaría <em>recrear la fiesta?</em></> : <>What would it cost to <em>recreate the party?</em></>}</h2>
-        <p class="explain">{t('These estimates use today’s starting rates. Drew’s rate includes ceremony sound, uplighting and dance floor wash lights. Both couples added club lighting. Your hours and venue can affect the final quote.',
-          'Estos cálculos usan las tarifas iniciales de hoy. Drew incluye sonido para la ceremonia, iluminación ambiental y luces wash para la pista. Ambas parejas agregaron luces de discoteca. El precio final depende del horario y del lugar.')}</p>
-        {examples.map(example => {
-          const lines = [{ name: example.artist.name, price: artistRate(example.artist) }, ...example.items];
-          const total = lines.reduce((sum, item) => sum + item.price, 0);
-          return (
-            <article class="event-example">
-              <figure>
-                <img src={example.image} alt={example.alt} loading="lazy" />
-                <Credit variant="overlay" {...creditFor(example.image)} />
-              </figure>
-              <div>
-                <h3>{example.name}</h3>
-                <p>{example.story}</p>
-                <dl>
-                  {lines.map(line => <div><dt>{line.name}</dt><dd>{money(line.price)}</dd></div>)}
-                  <div class="estimate"><dt>{t('Estimated from','Estimado desde')}</dt><dd>{money(total)}</dd></div>
-                </dl>
-                <a class="text-action" href={L(example.path)}>{t('Read the wedding story', 'Leer la historia en inglés')} <Arrow /></a>
-              </div>
-            </article>
-          );
-        })}
-        <div class="quote-line">
-          <h3>{es ? <>¿Ya tienes <em>una fecha?</em></> : <>Have a date <em>in mind?</em></>}</h3>
-          <a class="home-btn primary" href={inquiry}>{t('Request a wedding quote', 'Cotiza tu boda')} <Arrow /></a>
         </div>
       </div>
     </section>
