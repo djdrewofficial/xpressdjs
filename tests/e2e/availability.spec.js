@@ -33,6 +33,46 @@ async function fillContact(page) {
 }
 
 for (const path of ["/", "/es/"]) {
+  test("wedding role is required on step one and determines whose names to ask for on " + path, async ({ page }) => {
+    const requests = await mockSubmission(page);
+    await page.goto(path + "check-availability/");
+    await closeBanner(page);
+    const roles = page.locator("#grp-relation input");
+    const next = page.locator('[data-nav="next"]');
+    await expect(page.locator("#grp-relation")).toBeVisible();
+    await expect(page.locator("#grp-relation input:required")).toHaveCount(4);
+    await expect(page.locator("#grp-relation input:checked")).toHaveCount(0);
+    await expect(page.locator("#startTime, #endTime, #planning-details")).toHaveCount(0);
+    await fillEvent(page);
+    await next.click();
+    await expect(page.locator("#form-error")).toContainText(/role in the wedding|relación con la boda/);
+    await expect(page.locator("#firstName")).toBeHidden();
+    for (const i of [1, 0, 2, 3]) {
+      await roles.nth(i).check();
+      await expect(page.locator("#form-error")).toBeEmpty();
+      await next.click();
+      await expect(page.locator("#grp-partners input:visible")).toHaveCount(i < 2 ? 2 : 4);
+      await expect(page.locator("#grp-partners input:required")).toHaveCount(0);
+      if (i < 2) await expect(page.locator("#your-partner")).toBeVisible();
+      else await expect(page.locator("#partner1First")).toBeVisible();
+      if (i !== 3) await page.locator('[data-nav="back"]').click();
+    }
+    await fillContact(page);
+    await page.locator("#partner1First").fill("Alex");
+    await page.locator("#partner2First").fill("Sam");
+    await page.reload();
+    await expect(roles.nth(3)).toBeChecked();
+    await expect(page.locator("#partner1First")).toHaveValue("Alex");
+    await expect(page.locator("#partner2First")).toHaveValue("Sam");
+    const staging = await page.locator("#staging-result").count();
+    await next.click();
+    await expect(page.locator(staging ? "#staging-result" : "#form-success")).toBeVisible();
+    expect(requests).toHaveLength(staging ? 0 : 1);
+    if (!staging) expect(requests[0]).toMatchObject({
+      relation: "I'm a Wedding Planner / Coordinator", firstName: "Test", partner1First: "Alex", partner2First: "Sam",
+    });
+  });
+
   test("availability inquiry carries coverage from " + path + "pricing/", async ({ page }) => {
     const requests = await mockSubmission(page);
     await page.goto(path + "pricing/");
@@ -61,6 +101,7 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator("#choice-panel")).not.toContainText("$", { useInnerText: true });
     await expect(page.locator("#notes")).toHaveValue("Soca and Afrobeats");
     await fillEvent(page);
+    await page.locator("#grp-relation input").first().check();
     const next = page.locator('[data-nav="next"]');
     await next.click();
     await expect(page.locator(".form-step [data-recap]")).toContainText("Example Hall");
@@ -104,6 +145,8 @@ test("non-wedding inquiry never offers ceremony rates or a consultation calendar
   await page.goto("/check-availability/?event=corporate");
   await closeBanner(page);
   await expect(page.locator("#eventType")).toHaveValue("Corporate Event");
+  await expect(page.locator("#grp-relation")).toBeHidden();
+  await expect(page.locator("#grp-relation input:enabled")).toHaveCount(0);
   await page.locator("#artist").selectOption("atomic");
   await expect(page.locator("#choice-panel")).not.toContainText("$", { useInnerText: true });
   await expect(page.locator("#ceremony")).toBeHidden();
@@ -115,8 +158,8 @@ test("non-wedding inquiry never offers ceremony rates or a consultation calendar
   await page.locator("#eventTypeOther").selectOption("Private Party");
   await next.click();
   await fillContact(page);
-  await page.locator("#planning-details summary").click();
-  await expect(page.locator("#grp-relation")).toBeHidden();
+  await expect(page.locator("#grp-partners")).toBeHidden();
+  await expect(page.locator("#startTime, #endTime")).toHaveCount(0);
   const staging = await page.locator("#staging-result").count();
   await next.click();
   const result = page.locator(staging ? "#staging-result" : "#form-thanks");

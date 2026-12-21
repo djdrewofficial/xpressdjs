@@ -96,9 +96,9 @@ test("complete inquiry: contact saved synchronously, then note → source → al
   ], "all delivered, personal data wiped from the outbox");
 });
 
-test("two-step inquiries can omit timeline and partner details while retaining the artist request", async () => {
+test("two-step wedding inquiries require a role and retain it without times or additional names", async () => {
   const p = wedding({
-    inquiryVersion: 2, startTime: "", endTime: "", relation: "",
+    inquiryVersion: 2, startTime: undefined, endTime: undefined, relation: "I'm a Family Member",
     partner1First: "", partner1Last: "", partner2First: "", partner2Last: "",
     notes: "DJ preference: DJ Atomic\nStarting rate: $2,750 · On-site ceremony requested",
   });
@@ -107,6 +107,13 @@ test("two-step inquiries can omit timeline and partner details while retaining t
   assert.equal(r.body.bookConsult, true);
   assert.equal(alerts()[0].body.notes, p.notes);
   assert.equal(alerts()[0].body.partnerAFirstName, "");
+  assert.equal(alerts()[0].body.relation, p.relation);
+  assert.equal(fieldValue(upserts()[0].body, "z2c8pTbP8aOIIHOJ7rp6"), p.relation);
+  for (const relation of [undefined, ""]) {
+    const { errors } = validateLead({ ...p, relation });
+    assert.deepEqual(errors, [{ field: "relation", code: "required" }]);
+    assert.equal(validateLead({ ...p, eventType: "Corporate Event", relation }).ok, true);
+  }
   assert.equal(fieldValue(upserts()[0].body, "wRyrPFfvHjgfJvu0x32G"), p.notes);
   for (const [key, value] of Object.entries({
     firstName: "", email: "", eventDate: "", guests: "", venueName: "", venueCity: "",

@@ -89,6 +89,17 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
                 {eventTypeOther.map(([value,label]) => <option value={value}>{t(value,label)}</option>)}
               </select>
             </div>
+            <fieldset id="grp-relation" hidden>
+              <legend>{t('Your role in the wedding','Tu relación con la boda')} <small>({t('required','obligatorio')})</small></legend>
+              <div class="partner-options">
+                {relations.map(({value, en, es: label, partner}) => (
+                  <label>
+                    <input type="radio" name="relation" value={value} data-partner={partner ? 'yes' : undefined} disabled />
+                    {t(en, label)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <div class="q-row">
               <div class="q-field">
                 <label for="venueName">{t('Venue','Lugar')}</label>
@@ -115,12 +126,32 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
             <h2>{es ? <>¿Cómo <em>te contactamos?</em></> : <>How can we <em>reach you?</em></>}</h2>
             <div class="q-recap" data-recap></div>
             <div class="q-row">
-              <div class="q-field"><label for="firstName">{t('First name','Nombre')}</label><input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required /></div>
-              <div class="q-field"><label for="lastName">{t('Last name','Apellido')}</label><input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name" required /></div>
+              <div class="q-field"><label for="firstName">{t('Your first name','Tu nombre')}</label><input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required /></div>
+              <div class="q-field"><label for="lastName">{t('Your last name','Tu apellido')}</label><input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name" required /></div>
             </div>
             <div class="q-row">
               <div class="q-field"><label for="email">{t('Email','Email')}</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" required /></div>
               <div class="q-field"><label for="phone">{t('Phone','Teléfono')}</label><input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" required /></div>
+            </div>
+            <div id="grp-partners" hidden>
+              {[1,2].map(i => (
+                <div role="group" aria-labelledby={'partner-heading-' + i} id={'partner-' + i}>
+                  <p class="q-partner-heading" id={'partner-heading-' + i}>
+                    {i === 2 && <span id="your-partner">{t('Your partner', 'Tu pareja')}</span>}
+                    <span id={'partner-number-' + i}>{t('Partner', 'Persona')} {i}</span>
+                    {' '}<small>({t('optional','opcional')})</small>
+                  </p>
+                  <div class="q-row">
+                    {['First','Last'].map(part => {
+                      const key = 'partner' + i + part;
+                      return <div class="q-field">
+                        <label for={key}>{part === 'First' ? t('First name','Nombre') : t('Last name','Apellido')}</label>
+                        <input type="text" id={key} name={key} maxlength="100" autocomplete="off" disabled />
+                      </div>;
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
             <div class="q-row q-prefs">
               <fieldset>
@@ -141,30 +172,6 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
               <input type="checkbox" id="smsConsent" name="smsConsent" autocomplete="off" />
               <span>{consentText[locale]}</span>
             </label>
-            <details id="planning-details">
-              <summary>{t('Timing & planning details','Horario y detalles del evento')} <small>({t('optional','opcional')})</small></summary>
-              <div class="q-row">
-                <div class="q-field"><label for="startTime">{t('Start time','Hora de inicio')}</label><input id="startTime" name="startTime" placeholder="6:00 PM" maxlength="20" /></div>
-                <div class="q-field"><label for="endTime">{t('End time','Hora de fin')}</label><input id="endTime" name="endTime" placeholder="11:00 PM" maxlength="20" /></div>
-              </div>
-              <fieldset id="grp-relation" hidden>
-                <legend>{t('Your role','Tu relación con la pareja')}</legend>
-                <div class="partner-options">
-                  {relations.map(([value,label]) => <label><input type="radio" name="relation" value={value} disabled />{t(value,label)}</label>)}
-                </div>
-              </fieldset>
-              <div id="grp-partners" hidden>
-                {[1,2].map(i => <div class="q-row">
-                  {['First','Last'].map(part => {
-                    const key = 'partner' + i + part;
-                    return <div class="q-field">
-                      <label for={key}>{t('Partner','Persona')} {i} · {part === 'First' ? t('First name','Nombre') : t('Last name','Apellido')}</label>
-                      <input type="text" id={key} name={key} maxlength="100" disabled />
-                    </div>;
-                  })}
-                </div>)}
-              </div>
-            </details>
             <p class="q-legal">{t('By submitting, you agree to our ', 'Al enviar, aceptas nuestra ')}<a href={L('/privacy-policy')}>{t('Privacy Policy','Política de Privacidad')}</a>{t(' and ',' y los ')}<a href={L('/terms-of-service')}>{t('Terms of Service','Términos de Servicio')}</a>. {t('Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.', 'La frecuencia de mensajes varía. Pueden aplicar tarifas de mensajes y datos. Responde STOP para cancelar o HELP para ayuda.')}</p>
             {leadCfg.turnstileKey && <div class="cf-turnstile" data-sitekey={leadCfg.turnstileKey} data-theme="light"></div>}
           </div>

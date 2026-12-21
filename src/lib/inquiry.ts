@@ -13,10 +13,12 @@ export const eventTypeOther = [
   ['School Dance','Baile Escolar'],['Sweet 16','Sweet 16'],['Wedding Anniversary','Aniversario de Bodas'],
   ['Other / Not Listed','Otro / No Listado'],
 ];
-// [value sent to the CRM, Spanish label]
+// Display labels can change without changing the HighLevel picklist values.
 export const relations = [
-  ["I'm A Bride!","Novia"],["I'm a Groom!","Novio"],["I'm a Family Member","Soy un Familiar"],
-  ["I'm a Wedding Planner / Coordinator","Soy Planificador(a) / Coordinador(a) de Bodas"],
+  { value: "I'm A Bride!", en: "I’m a bride", es: "Soy la novia", partner: true },
+  { value: "I'm a Groom!", en: "I’m a groom", es: "Soy el novio", partner: true },
+  { value: "I'm a Family Member", en: "Family member", es: "Familiar", partner: false },
+  { value: "I'm a Wedding Planner / Coordinator", en: "Planner / coordinator", es: "Organizador/a de bodas", partner: false },
 ];
 
 export const inquiryCopy = {
@@ -35,7 +37,7 @@ export const inquiryCopy = {
       invalid_date: 'Enter a valid event date.',
       past_date: "Your event date can't be in the past. Please pick an upcoming date.",
       date_too_far: 'Please pick a date within the next 5 years, or call/text us at 954-833-1196.',
-      invalid_time: 'Enter a time with AM or PM, like 6:00 PM.',
+      role_required: 'Please choose your role in the wedding.',
       invalid_guests: 'Enter an estimated guest count between 1 and 5,000.',
       too_long: "That's a bit long. Please shorten it.",
       consent_required_for_sms: 'To be contacted by text, check the SMS consent box, or choose "Email".',
@@ -67,7 +69,7 @@ export const inquiryCopy = {
       invalid_date: 'Ingresa una fecha de evento válida.',
       past_date: 'La fecha del evento no puede estar en el pasado. Por favor elige una fecha próxima.',
       date_too_far: 'Por favor elige una fecha dentro de los próximos 5 años, o llámanos/escríbenos al 954-833-1196.',
-      invalid_time: 'Ingresa una hora con AM o PM, como 6:00 PM.',
+      role_required: 'Elige tu relación con la boda.',
       invalid_guests: 'Ingresa un número estimado de invitados entre 1 y 5,000.',
       too_long: 'Es un poco largo. Por favor acórtalo.',
       consent_required_for_sms: 'Para contactarte por texto, marca la casilla de consentimiento de SMS, o elige "Email".',

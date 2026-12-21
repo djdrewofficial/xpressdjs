@@ -101,13 +101,6 @@
     if (digits.length === 11 && digits.charAt(0) === "1") digits = digits.slice(1);
     return digits.length === 10 && !/^[01]/.test(digits) && !/^[01]/.test(digits.slice(3));
   }
-  function timeOk(v) {
-    var s = String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
-    var m = s.match(/^(\d{1,2})(?::([0-5]\d))? ?([ap])\.? ?m?\.?$/);
-    if (m) return +m[1] >= 1 && +m[1] <= 12;
-    m = s.match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
-    return !!m && (+m[1] > 12 || (m[1].length === 2 && m[1].charAt(0) === "0"));
-  }
   var EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[A-Za-z]{2,}$/;
 
   function wantsSms() {
@@ -120,7 +113,10 @@
     if (el.disabled) return "";
     var v = (el.value || "").trim();
     if (el.id === "smsConsent") return wantsSms() && !el.checked ? "consent_required_for_sms" : "";
-    if (el.type === "radio") return el.required && !radioVal(el.name) ? "required" : "";
+    if (el.type === "radio") {
+      if (!el.required || radioVal(el.name)) return "";
+      return el.name === "relation" ? "role_required" : "required";
+    }
     if (el.required && !v) return "required";
     if (!v) return "";
     switch (el.id) {
@@ -130,7 +126,6 @@
         if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return "invalid_date";
         return v < todayEastern() ? "past_date" : (v > el.max ? "date_too_far" : "");
       case "guests": return /^\d+$/.test(v) && +v >= 1 && +v <= 5000 ? "" : "invalid_guests";
-      case "startTime": case "endTime": return timeOk(v) ? "" : "invalid_time";
     }
     if (el.maxLength > 0 && v.length > el.maxLength) return "too_long";
     return "";
@@ -155,8 +150,6 @@
       var code = fieldCode(el);
       flag(el, code);
       if (code) {
-        var section = el.closest("details");
-        if (section) section.open = true;
         showError(E[code] || E.invalid, { keepFocus: true });
         el.reportValidity();
         return false;
@@ -172,9 +165,8 @@
     if (el.hasAttribute("aria-invalid")) hideError();
     if (el.type === "radio") {
       form.querySelectorAll('input[name="' + el.name + '"]').forEach(function (r) {
-        r.setCustomValidity("");
-        r.removeAttribute("aria-invalid");
-        if (r.getAttribute("aria-describedby") === "form-error") r.removeAttribute("aria-describedby");
+        if (r.hasAttribute("aria-invalid")) hideError();
+        flag(r, "");
       });
     } else {
       el.setCustomValidity("");
@@ -187,18 +179,19 @@
     }
   }
 
-  // ---- Conditional fields + partner prefill (step 2) ------------------------
+  // ---- Event-specific roles and partner names -------------------------------
   var eventType = $("eventType"), grpOther = $("grp-other"), grpRelation = $("grp-relation"),
       grpPartners = $("grp-partners"), otherSelect = $("eventTypeOther");
   var relationRadios = form.querySelectorAll('input[name="relation"]');
-  var partnerInputs = ["partner1First", "partner1Last", "partner2First", "partner2Last"].map($);
+  var firstPartner = [$("partner1First"), $("partner1Last")];
+  var secondPartner = [$("partner2First"), $("partner2Last")];
 
   function setGroup(group, fields, on) {
     if (group) group.hidden = !on;
     fields.forEach(function (el) {
       if (!el) return;
       el.disabled = !on;
-      if (on) el.required = group === grpOther;
+      if (on) el.required = group === grpOther || group === grpRelation;
       else {
         if (el.hasAttribute("aria-invalid")) hideError();
         flag(el, "");
@@ -230,23 +223,20 @@
   function syncEventType() {
     var v = eventType.value;
     setGroup(grpOther, [otherSelect], isOtherValue(v));
-    var w = isWeddingValue(v);
-    if (grpRelation) grpRelation.hidden = !w;
-    relationRadios.forEach(function (r) {
-      r.disabled = !w;
-      if (!w) { r.removeAttribute("required"); r.checked = false; }
-    });
-    if (!w) setGroup(grpPartners, partnerInputs, false); else syncRelation();
+    setGroup(grpRelation, relationRadios, isWeddingValue(v));
+    syncRelation();
+  }
+  function isPartner() {
+    return !!form.querySelector('input[name="relation"][data-partner]:checked:not(:disabled)');
   }
   function syncRelation() {
-    var chosen = radioVal("relation");
-    setGroup(grpPartners, partnerInputs, !!chosen);
-    // Only prefill an empty partner name if the visitor identifies as a partner.
-    if (chosen && /bride|groom/i.test(chosen)) {
-      var fn = ($("firstName").value || "").trim(), ln = ($("lastName").value || "").trim();
-      if (fn && !partnerInputs[0].value) partnerInputs[0].value = fn;
-      if (ln && !partnerInputs[1].value) partnerInputs[1].value = ln;
-    }
+    var weddingRole = isWeddingValue(eventType.value) && !!radioVal("relation");
+    var self = isPartner();
+    grpPartners.hidden = !weddingRole;
+    setGroup($("partner-1"), firstPartner, weddingRole && !self);
+    setGroup($("partner-2"), secondPartner, weddingRole);
+    $("your-partner").hidden = !self;
+    $("partner-number-2").hidden = self;
   }
   if (eventType) eventType.addEventListener("change", syncEventType);
   relationRadios.forEach(function (r) { r.addEventListener("change", syncRelation); });
@@ -261,7 +251,7 @@
 
   // ---- Draft persistence -----------------------------------------------------
   var DRAFT_FIELDS = ["artist", "firstName", "lastName", "phone", "email", "eventType", "eventTypeOther", "eventDate",
-    "guests", "startTime", "endTime", "partner1First", "partner1Last", "partner2First", "partner2Last",
+    "guests", "partner1First", "partner1Last", "partner2First", "partner2Last",
     "venueName", "venueCity", "notes"];
   var DRAFT_RADIOS = ["commLanguage", "preferredMethod", "relation"];
 
@@ -273,7 +263,7 @@
   function saveDraft() {
     if (inFlight) return;
     var d = { step: current, inquiryVersion: 2, ceremony: ceremony.checked && !ceremony.disabled };
-    DRAFT_FIELDS.forEach(function (id) { var el = $(id); if (el && el.value) d[id] = el.value; });
+    DRAFT_FIELDS.forEach(function (id) { var el = $(id); if (el && !el.disabled && el.value) d[id] = el.value; });
     DRAFT_RADIOS.forEach(function (n) { var v = radioVal(n); if (v) d[n] = v; });
     d.savedAt = Date.now();
     delete d.smsConsent;
@@ -289,20 +279,17 @@
     }
     delete d.smsConsent;
     delete d.consentText;
-    var setVal = function (id) { var el = $(id); if (el && d[id] != null) el.value = d[id]; };
+    var setVal = function (id) { var el = $(id); if (el && !el.disabled && d[id] != null) el.value = d[id]; };
     ["artist", "firstName", "lastName", "phone", "email", "eventType"].forEach(setVal);
     if (artist.selectedIndex < 0) artist.value = "";
     if (eventType.selectedIndex < 0) eventType.value = "Wedding";
     ceremony.checked = d.ceremony === true;
     if (["English", "Spanish"].includes(d.commLanguage)) setRadio("commLanguage", d.commLanguage);
     if (["SMS", "Email"].includes(d.preferredMethod)) setRadio("preferredMethod", d.preferredMethod);
-    if (eventType) syncEventType();
-    setVal("eventTypeOther");
     setRadio("relation", d.relation);
-    if (eventType && isWeddingValue(eventType.value)) syncRelation();
-    ["partner1First", "partner1Last", "partner2First", "partner2Last", "eventDate", "guests", "startTime",
-     "endTime", "venueName", "venueCity", "notes"].forEach(setVal);
-    if (d.relation || d.startTime || d.endTime) $("planning-details").open = true;
+    syncEventType();
+    ["eventTypeOther", "partner1First", "partner1Last", "partner2First", "partner2Last", "eventDate", "guests",
+     "venueName", "venueCity", "notes"].forEach(setVal);
     // Draft fields survive a redesign. A step number from the old order cannot.
     var target = d.inquiryVersion === 2 && d.step === 1 ? 1 : 0;
     for (var i = 0; i < target; i++) {
@@ -362,8 +349,6 @@
     var stepIdx = steps.findIndex(function (s) { return s.contains(first.el); });
     if (stepIdx > -1 && stepIdx !== current) show(stepIdx, { scroll: true, noFocus: true });
     showError((t.summary ? t.summary + " " : "") + (E[first.code] || E.invalid), { keepFocus: true });
-    var group = first.el.closest("details");
-    if (group) group.open = true;
     first.el.reportValidity();
   }
 
@@ -388,11 +373,10 @@
       eventTypeOther: val("eventTypeOther"),
       eventDate: val("eventDate"),
       guests: val("guests"),
-      startTime: val("startTime").trim(),
-      endTime: val("endTime").trim(),
       relation: radioVal("relation"),
-      partner1First: val("partner1First").trim(),
-      partner1Last: val("partner1Last").trim(),
+      // Use the contact's current name so a bride or groom never enters it twice.
+      partner1First: val(isPartner() ? "firstName" : "partner1First").trim(),
+      partner1Last: val(isPartner() ? "lastName" : "partner1Last").trim(),
       partner2First: val("partner2First").trim(),
       partner2Last: val("partner2Last").trim(),
       venueName: val("venueName").trim(),
