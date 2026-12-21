@@ -1,4 +1,5 @@
 ---
+import { djChoices } from '../../lib/dj-choices.js';
 import { getLocale } from '../i18n/ui';
 import { exclusiveArtists, additionalArtists } from '../lib/dj-lineup';
 import { ceremonyPrice, money, rateWithCeremony } from '../lib/wedding-pricing';
@@ -13,8 +14,8 @@ const t = (en: string, spanish: string) => es ? spanish : en;
     <button type="button" id="help-choose" aria-pressed="false">{t('Help me choose', 'Ayúdame a elegir')}</button>
   </div>
   <select id="artist" name="artist">
-    <option value="">{t('No preference yet', 'Aún no tengo preferencia')}</option>
-    <option value="recommend">{t('Help me choose a DJ', 'Quiero una recomendación')}</option>
+    <option value="">{t(djChoices[''].name, 'Aún no tengo preferencia')}</option>
+    <option value="recommend">{t(djChoices.recommend.name, 'Quiero una recomendación')}</option>
     <optgroup label={t('Exclusive to Xpress','En exclusiva con Xpress')}>
       {exclusiveArtists.map(dj => <option value={dj.id} data-rate={'$' + dj.rate}
         data-coverage={dj.ceremonyIncluded ? 'included' : 'optional'}

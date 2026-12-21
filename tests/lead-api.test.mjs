@@ -5,7 +5,7 @@ import {
   mock, resetMock, env, post, get, wedding, upserts, notes, alerts, sourcePuts, callsTo, jobRows, fieldValue,
   makeD1, META, OLD_S1_WEBHOOK, ALERT_URL,
 } from "./helpers.mjs";
-import { PINNED_FIELDS, resolveFields } from "../lib/lead/highlevel.js";
+import { PINNED_FIELDS, resolveFields, buildCustomFields } from "../lib/lead/highlevel.js";
 import { validateLead, normalizePhone, normalizeTime, todayInBusinessTz } from "../lib/lead/validate.js";
 import { SCHEMA_SQL } from "../lib/lead/store.js";
 
@@ -100,13 +100,17 @@ test("two-step wedding inquiries require a role and retain it without times or a
   const p = wedding({
     inquiryVersion: 2, startTime: undefined, endTime: undefined, relation: "I'm a Family Member",
     partner1First: "", partner1Last: "", partner2First: "", partner2Last: "",
-    notes: "DJ preference: DJ Atomic\nStarting rate: $2,750 · On-site ceremony requested",
+    artist: "atomic", ceremony: true, notes: "Outdoor reception",
   });
   const r = await post(p, env());
   assert.equal(r.status, 200);
   assert.equal(r.body.bookConsult, true);
   assert.equal(alerts()[0].body.notes, p.notes);
   assert.equal(alerts()[0].body.partnerAFirstName, "");
+  assert.equal(alerts()[0].body.requestedDj, "DJ Atomic");
+  assert.equal(alerts()[0].body.startingRate, "$2,750");
+  assert.equal(alerts()[0].body.ceremonyCoverage, "On-site ceremony requested");
+  assert.match(notes()[0].body.body, /Requested DJ: DJ Atomic\nStarting rate: \$2,750\nCeremony: On-site ceremony requested/);
   assert.equal(alerts()[0].body.relation, p.relation);
   assert.equal(fieldValue(upserts()[0].body, "z2c8pTbP8aOIIHOJ7rp6"), p.relation);
   for (const relation of [undefined, ""]) {
@@ -117,12 +121,88 @@ test("two-step wedding inquiries require a role and retain it without times or a
   assert.equal(fieldValue(upserts()[0].body, "wRyrPFfvHjgfJvu0x32G"), p.notes);
   for (const [key, value] of Object.entries({
     firstName: "", email: "", eventDate: "", guests: "", venueName: "", venueCity: "",
-    partner2Last: "a".repeat(101), startTime: "bad", endTime: "bad", relation: "invalid", smsConsent: false,
+    artist: "invalid", relation: "invalid", smsConsent: false, complete: false,
   })) {
     const { errors } = validateLead({ ...p, [key]: value });
     assert.ok(errors.some(e => e.field === key), key);
   }
   assert.equal(validateLead({ ...p, inquiryVersion: 1 }).ok, false);
+});
+
+const djFieldId = "cc2O0FKUVGXIciPlBFvm";
+const djOptions = [
+  ["drew", "Drew Segura"], ["atomic", "DJ Atomic"], ["naqeeb", "DJ Naqeeb"],
+  ["rere", "DJ ReRe"], ["phil", "DJ Phil"], ["recommend", "Help me choose a DJ"], ["", "No preference yet"],
+];
+
+for (const locale of ["en", "es"]) {
+  test("two-step " + locale + " requests map only to Requested DJ, preserving comments and historical fields", async () => {
+    const e = env();
+    mock.behavior.upsertNew = false;
+    for (const [artist, label] of djOptions) {
+      // Simulate a stale tab submitting time and partner data from the previous form.
+      const p = wedding({ inquiryVersion: 2, locale, artist, notes: "Salsa & merengue",
+        requestedDj: "unverified label", startingRate: "$0", assignedDj: "DJ Atomic" });
+      assert.equal((await post(p, e)).status, 200);
+      const u = upserts().at(-1).body;
+      assert.equal(fieldValue(u, djFieldId), label);
+      assert.equal(fieldValue(u, "wRyrPFfvHjgfJvu0x32G"), p.notes);
+      for (const id of ["6e0H2XE26RCKmaGphDeB", "kddP7XrKS52pD6CdYSUg", "dPVY9xurcduLSc3Q4eV8",
+        "vchmp7srRzRIsk03ONVH", "VzFUtxB9e6rww1kBBdsR", "Y2Xe6bfKlQDpIZeZ0B8L", "KZ95MPxkuGVZCZu1fmcL",
+        "zLzyHg3wAJP6YYGeuAUO"]) assert.equal(fieldValue(u, id), undefined, id);
+      const alert = alerts().at(-1).body;
+      assert.equal(alert.requestedDj, label);
+      assert.equal(alert.notes, p.notes);
+      for (const key of ["partnerAFirstName","partnerALastName","partnerBFirstName","partnerBLastName","startTime","endTime"]) {
+        assert.equal(alert[key], "");
+      }
+      assert.ok(notes().at(-1).body.body.includes("Requested DJ: " + label));
+      assert.doesNotMatch(notes().at(-1).body.body, /Partner [AB]:|Time: /);
+      if (artist === "drew") {
+        assert.equal(alert.ceremonyCoverage, "On-site ceremony included");
+        assert.equal(alert.startingRate, "$2,750");
+      } else if (artist === "atomic") {
+        assert.equal(alert.ceremonyCoverage, "No ceremony selected");
+        assert.equal(alert.startingRate, "$2,500");
+      } else {
+        assert.equal(alert.ceremonyCoverage, "");
+        assert.equal(alert.startingRate, artist && artist !== "recommend" ? "$1,950" : "");
+      }
+    }
+    assert.equal(sourcePuts().length, 0);
+  });
+}
+
+test("non-wedding requests have no wedding quote and an omitted artist preserves the previous preference", async () => {
+  for (const artist of ["atomic", undefined]) {
+    const p = wedding({ inquiryVersion: 2, artist, notes: "", eventType: "Corporate Event", ceremony: true });
+    assert.equal((await post(p, env())).status, 200);
+    const alert = alerts().at(-1).body;
+    assert.equal(alert.startingRate, "");
+    assert.equal(alert.ceremonyCoverage, "");
+    assert.equal(alert.requestedDj, artist ? "DJ Atomic" : "");
+    assert.equal(fieldValue(upserts().at(-1).body, djFieldId), artist ? "DJ Atomic" : undefined);
+    assert.equal(fieldValue(upserts().at(-1).body, "wRyrPFfvHjgfJvu0x32G"), undefined);
+  }
+});
+
+test("unrecognized artist IDs never reach HighLevel", async () => {
+  for (const artist of ["DJ Atomic", "constructor", "__proto__", ["drew"], null, 0]) {
+    const r = await post(wedding({ inquiryVersion: 2, artist }), env());
+    assert.equal(r.status, 422);
+    assert.deepEqual(r.body.errors, [{ field: "artist", code: "invalid_choice" }]);
+  }
+  assert.equal(mock.calls.length, 0);
+});
+
+test("an incompatible Requested DJ field is skipped rather than misdirecting the preference", () => {
+  const field = resolveFields(META.customFields).requestedDj;
+  for (const bad of [undefined, { ...field, id: "6e0H2XE26RCKmaGphDeB" }, { ...field, dataType: "TEXT" },
+    { ...field, picklistOptions: undefined }, { ...field, picklistOptions: [] }, { ...field, picklistOptions: ["Something else"] }]) {
+    const result = buildCustomFields({ requestedDj: "DJ Atomic" }, { requestedDj: bad });
+    assert.ok(result.skipped.includes("requestedDj"));
+    assert.equal(result.customFields.length, 0);
+  }
 });
 
 test("visitor gets success even if every follow-up fails; jobs stay queued", async () => {
@@ -337,7 +417,12 @@ test("field resolution: live metadata and pinned snapshot agree; comments → Bo
   assert.equal((await post(wedding(), env())).status, 200);
   const live = resolveFields(META.customFields);
   const pinned = resolveFields(PINNED_FIELDS);
-  assert.equal(Object.keys(live).length, 18);
+  assert.equal(Object.keys(live).length, 19);
+  assert.deepEqual(live.requestedDj.picklistOptions, djOptions.map(([, name]) => name));
+  assert.deepEqual(pinned.requestedDj.picklistOptions, live.requestedDj.picklistOptions);
+  assert.equal(fieldValue(upserts()[0].body, djFieldId), undefined);
+  assert.equal((await post(wedding({ inquiryVersion: 2, artist: "recommend" }), env())).status, 200);
+  assert.equal(fieldValue(upserts()[1].body, djFieldId), "Help me choose a DJ");
   for (const slot of Object.keys(live)) assert.equal(pinned[slot].id, live[slot].id, slot);
   assert.equal(live.notes.id, "wRyrPFfvHjgfJvu0x32G");
 });

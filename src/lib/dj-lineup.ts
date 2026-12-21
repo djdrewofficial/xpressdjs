@@ -1,7 +1,9 @@
+import { djChoices } from '../../lib/dj-choices.js';
+
 // The wedding films and longer sets are the same performances as on the artist pages.
 export const exclusiveArtists = [
   {
-    id: 'drew', name: 'Drew Segura', short: 'Drew', path: '/dj-drew-segura', rate: '2,750', ceremonyIncluded: true,
+    id: 'drew', ...djChoices.drew, short: 'Drew', path: '/dj-drew-segura',
     venue: 'Vista Lago Ballroom', film: 'IfiDx2t5OZI', set: '8jkro4IHl2g',
     reviewer: 'Sara M.',
     en: {
@@ -20,7 +22,7 @@ export const exclusiveArtists = [
     },
   },
   {
-    id: 'atomic', name: 'DJ Atomic', short: 'Atomic', path: '/djatomic', rate: '2,500', ceremonyIncluded: false,
+    id: 'atomic', ...djChoices.atomic, short: 'Atomic', path: '/djatomic',
     venue: 'Briza on the Bay', film: 'VZIEL4B_y4c', set: 'kH4JBmuWiHc',
     reviewer: 'Ralph D.',
     en: {
@@ -42,20 +44,20 @@ export const exclusiveArtists = [
 
 export const additionalArtists = [
   {
-    id: 'naqeeb', name: 'DJ Naqeeb', portrait: '/images/djs/naqeeb-mohamed-headshot.jpg',
-    path: '/djnaqeeb', rate: '1,950',
+    id: 'naqeeb', ...djChoices.naqeeb, portrait: '/images/djs/naqeeb-mohamed-headshot.jpg',
+    path: '/djnaqeeb',
     en: 'Soca, dancehall & chutney. DJ only, with a separate MC available.',
     es: 'Soca, dancehall y chutney. Solo DJ, con opción de contratar un MC aparte.',
   },
   {
-    id: 'rere', name: 'DJ ReRe', portrait: '/images/djs/dj-rere-headshot.jpg',
-    path: '/djrere', rate: '1,950',
+    id: 'rere', ...djChoices.rere, portrait: '/images/djs/dj-rere-headshot.jpg',
+    path: '/djrere',
     en: 'R&B and dembow, with a warm, relaxed touch on the mic.',
     es: 'R&B y dembow, con un estilo cálido y natural al micrófono.',
   },
   {
-    id: 'phil', name: 'DJ Phil', portrait: '/images/djs/dj-phil-headshot.jpg',
-    path: '/djphil', rate: '1,950',
+    id: 'phil', ...djChoices.phil, portrait: '/images/djs/dj-phil-headshot.jpg',
+    path: '/djphil',
     en: 'Reggaeton and EDM. Hosts in English, Spanish and Portuguese.',
     es: 'Reguetón y electrónica. Anima en español, inglés y portugués.',
   },

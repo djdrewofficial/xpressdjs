@@ -9,7 +9,9 @@ of preview builds.
   `staging`. Check the Cloudflare Pages result on the commit. A failed build
   leaves the previous preview in place.
 - Confirm the staging label on both language homepages. Check Availability
-  validates inputs and finishes locally. No inquiry should appear in HighLevel.
+  validates inputs and finishes locally. The confirmation shows the English
+  Requested DJ value for both languages. This preview uses the shared option
+  list and sends nothing to HighLevel.
   The calendar pages show a disabled message. Phone, email and external links
   still go to real destinations.
 - Open a separate pull request to `main` for approved changes. Merging into

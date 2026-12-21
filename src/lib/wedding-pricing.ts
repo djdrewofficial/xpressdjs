@@ -1,17 +1,15 @@
+import { artistRate, ceremonyPrice, rateWithCeremony } from '../../lib/dj-choices.js';
 import type { Locale } from '../i18n/ui';
 import { additionalArtists, exclusiveArtists } from './dj-lineup';
 
+export { artistRate, ceremonyPrice, rateWithCeremony };
 export const money = (price: number) => '$' + price.toLocaleString('en-US');
-export const artistRate = (artist: { rate: string }) => Number(artist.rate.replaceAll(',', ''));
 export const corporateRate = 1500;
-export const ceremonyPrice = 250;
 export const standardLighting = {
   en: 'up to 25 uplights and wash lights for the dance floor',
   es: 'hasta 25 luces ambientales y luces wash para la pista de baile',
 };
 export type FeaturedArtist = (typeof exclusiveArtists)[number];
-export const rateWithCeremony = (artist: FeaturedArtist) =>
-  artistRate(artist) + (artist.ceremonyIncluded ? 0 : ceremonyPrice);
 
 export function ceremonyLabel(artist: FeaturedArtist, locale: Locale) {
   if (artist.ceremonyIncluded) return locale === 'es' ? 'Ceremonia en el lugar incluida' : 'On-site ceremony included';

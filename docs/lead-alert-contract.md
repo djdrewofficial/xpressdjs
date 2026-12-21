@@ -110,11 +110,28 @@ saved, a later submit with the same ID changes nothing.
 | `startTime`, `endTime` | string | empty on the two-step form, normalized `h:mm AM/PM` on the original form |
 | `venueName`, `venueCity` | string | |
 | `relation` | string | required for weddings, otherwise `""` |
-| `partnerA*`, `partnerB*` | string | for weddings, partner A uses the inquirer’s name if they are a bride or groom. Additional names are optional. Otherwise `""` |
-| `notes` | string | may be `""` |
+| `requestedDj` | string | English Requested DJ option for this submission, empty for clients that omit the artist field |
+| `startingRate` | string | Wedding starting rate including selected same-venue ceremony coverage, e.g. `$2,750`. Empty when no wedding rate applies |
+| `ceremonyCoverage` | string | On-site ceremony included, On-site ceremony requested, No ceremony selected, or empty when inapplicable |
+| `partnerA*`, `partnerB*` | string | Empty for two-step inquiries. Retained for older submissions |
+| `notes` | string | Visitor’s own Booking Comments, possibly empty |
 | `smsConsentThisSubmission` | `Yes` \| `No` | consent on **this** inquiry only — **not** an opt-out and must not be written to the SMS Consent field |
 | `consentCapturedAt` | ISO-8601 UTC | |
 | `attempt`, `sentAt` | number, ISO | added per attempt |
+
+### Requested DJ
+
+Both languages send an artist ID. The server uses the English options in
+`lib/dj-choices.js` for the **Requested DJ** contact dropdown
+(`contact.requested_dj`, field ID `cc2O0FKUVGXIciPlBFvm`). An explicit empty
+choice maps to “No preference yet”. An omitted artist leaves the CRM field
+untouched. The form never assigns a DJ. It ignores partner names and event
+times from older two-step tabs, preserving stored values on returning contacts.
+
+Use `{{inboundWebhookRequest.requestedDj}}` for internal alerts so a later
+inquiry from the same contact cannot change the DJ shown on an earlier alert.
+The website also records the preference, rate and ceremony coverage in the
+inquiry note. No extra fields are appended to Booking Comments.
 
 ### Synthetic sample (not a real inquiry)
 
@@ -143,15 +160,18 @@ saved, a later submit with the same ID changes nothing.
   "eventTypeLabel": "Wedding",
   "eventDate": "2027-11-13",
   "guests": "180",
-  "startTime": "6:00 PM",
-  "endTime": "11:00 PM",
+  "startTime": "",
+  "endTime": "",
   "venueName": "Sample Venue Ballroom",
   "venueCity": "Coral Gables",
   "relation": "I'm A Bride!",
-  "partnerAFirstName": "Sample",
-  "partnerALastName": "Couple",
-  "partnerBFirstName": "Example",
-  "partnerBLastName": "Partner",
+  "requestedDj": "DJ Atomic",
+  "startingRate": "$2,750",
+  "ceremonyCoverage": "On-site ceremony requested",
+  "partnerAFirstName": "",
+  "partnerALastName": "",
+  "partnerBFirstName": "",
+  "partnerBLastName": "",
   "notes": "SYNTHETIC TEST PAYLOAD — not a real inquiry.",
   "smsConsentThisSubmission": "No",
   "consentCapturedAt": "2026-10-03T19:42:10.512Z",
@@ -172,7 +192,7 @@ saved, a later submit with the same ID changes nothing.
    If/Else: field **equals** `{{inboundWebhookRequest.submissionId}}` → **End**. Otherwise → *Update
    Contact Field* (that single field only) = `{{inboundWebhookRequest.submissionId}}`, then continue.
 4. **Assign** to Andrew Segura; **internal email + in-app notification** using the payload keys
-   (name, event date/type, venue, preferred method, `contactUrl`).
+   (name, requested DJ, event date/type, venue, guest count, wedding role, preferred method, `contactUrl`).
 5. **Do not** add the old hot-lead / `lead complete - ready to book` tag, touch DND, or write
    `smsConsentThisSubmission` into SMS Consent.
 

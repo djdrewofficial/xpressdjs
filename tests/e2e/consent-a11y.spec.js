@@ -169,9 +169,7 @@ test("network failure is announced and the calendar URL does not carry contact d
   await page.locator("#email").fill("consent-test@example.com");
   await page.locator('input[name="commLanguage"][value="English"]').check();
   await page.locator('input[name="preferredMethod"][value="Email"]').check();
-  await expect(page.locator("#partner1First")).toBeHidden();
-  await page.locator("#partner2First").fill("Alex");
-  await page.locator("#partner2Last").fill("Example");
+  await expect(page.locator('input[name^="partner"]')).toHaveCount(0);
   await page.locator('[data-nav="next"]').click();
   await expect(page.locator("#form-error")).toHaveAttribute("role", "alert");
   await expect(page.locator("#form-error")).toContainText("Connection problem");
@@ -183,11 +181,11 @@ test("network failure is announced and the calendar URL does not carry contact d
   await expect(frame).toHaveAttribute("src", /leadconnectorhq\.com\/widget\/booking/);
   expect(sent.submissionId).toBe(firstId);
   expect(sent.inquiryVersion).toBe(2);
-  expect(sent.notes).toBe("DJ preference: DJ Atomic\nStarting rate: $2,750 · On-site ceremony requested\nOutdoor reception");
+  expect(sent.notes).toBe("Outdoor reception");
+  expect(sent.artist).toBe("atomic");
+  expect(sent.ceremony).toBe(true);
   expect(sent.relation).toBe("I'm A Bride!");
-  expect(sent.partner1First).toBe("Test");
-  expect(sent.partner1Last).toBe("Visitor");
-  expect(sent.partner2First).toBe("Alex");
+  expect(Object.keys(sent).filter(key => key.startsWith("partner"))).toEqual([]);
   expect(sent).not.toHaveProperty("startTime");
   expect(sent).not.toHaveProperty("endTime");
   const src = await frame.getAttribute("src");

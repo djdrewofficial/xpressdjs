@@ -10,6 +10,7 @@ import { site } from '../../lib/site';
 import { creditFor } from '../../lib/credits';
 import { exclusiveArtists } from '../../lib/dj-lineup';
 import { consentText, eventTypeOther, relations, inquiryCopy } from '../../lib/inquiry';
+import { djChoices } from '../../../lib/dj-choices.js';
 import { WEDDING_ALIASES, OTHER_PARENT_ALIASES } from '../../../lib/lead/event-type.js';
 import '../../styles/wedding-home.css';
 import '../../styles/availability.css';
@@ -23,6 +24,7 @@ const leadCfg = {
   turnstileKey: isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '',
   bookingUrl: isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5',
   weddingAliases: WEDDING_ALIASES, otherAliases: OTHER_PARENT_ALIASES,
+  previewDjNames: isStaging ? Object.fromEntries(Object.entries(djChoices).map(([id, dj]) => [id, dj.name])) : undefined,
   i18n: inquiryCopy[locale],
 };
 const panels = isStaging ? ['staging-result'] : ['form-success', 'form-thanks'];
@@ -91,10 +93,10 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
             </div>
             <fieldset id="grp-relation" hidden>
               <legend>{t('Your role in the wedding','Tu relación con la boda')} <small>({t('required','obligatorio')})</small></legend>
-              <div class="partner-options">
-                {relations.map(({value, en, es: label, partner}) => (
+              <div class="role-options">
+                {relations.map(({value, en, es: label}) => (
                   <label>
-                    <input type="radio" name="relation" value={value} data-partner={partner ? 'yes' : undefined} disabled />
+                    <input type="radio" name="relation" value={value} disabled />
                     {t(en, label)}
                   </label>
                 ))}
@@ -133,26 +135,6 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
               <div class="q-field"><label for="email">{t('Email','Email')}</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" required /></div>
               <div class="q-field"><label for="phone">{t('Phone','Teléfono')}</label><input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" required /></div>
             </div>
-            <div id="grp-partners" hidden>
-              {[1,2].map(i => (
-                <div role="group" aria-labelledby={'partner-heading-' + i} id={'partner-' + i}>
-                  <p class="q-partner-heading" id={'partner-heading-' + i}>
-                    {i === 2 && <span id="your-partner">{t('Your partner', 'Tu pareja')}</span>}
-                    <span id={'partner-number-' + i}>{t('Partner', 'Persona')} {i}</span>
-                    {' '}<small>({t('optional','opcional')})</small>
-                  </p>
-                  <div class="q-row">
-                    {['First','Last'].map(part => {
-                      const key = 'partner' + i + part;
-                      return <div class="q-field">
-                        <label for={key}>{part === 'First' ? t('First name','Nombre') : t('Last name','Apellido')}</label>
-                        <input type="text" id={key} name={key} maxlength="100" autocomplete="off" disabled />
-                      </div>;
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
             <div class="q-row q-prefs">
               <fieldset>
                 <legend>{t('Preferred language','Idioma preferido')}<span class="q-sr">{t(' for communication',' de comunicación')}</span></legend>
@@ -190,6 +172,10 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
             <p class="w-tag">{isStaging ? t('Confirmation preview','Vista previa de la confirmación') : t('Inquiry received','Solicitud recibida')}</p>
             <h2>{es ? <>Gracias por <em>escribirnos.</em></> : <>Thanks for <em>reaching out.</em></>}</h2>
             <div class="q-recap" data-recap></div>
+            {isStaging && <p class="q-note crm-preview">
+              <span>{t('HighLevel preview', 'Vista previa de HighLevel')} · <span lang="en">Requested DJ</span></span>
+              <strong id="preview-dj" lang="en"></strong>
+            </p>}
             {isStaging && <p class="test-receipt">{t('Test complete. No inquiry was sent or booking made.', 'Prueba completada. No se envió ninguna solicitud ni se hizo una reserva.')}</p>}
             <p>{t('Our team will check the artist’s calendar and follow up about availability and pricing. This inquiry doesn’t reserve your date.', 'Nuestro equipo revisará la agenda del artista y te contactará para confirmar disponibilidad y precios. La fecha solo se reserva al contratar.')}</p>
             {id !== 'form-thanks' && <div class="consult-next">

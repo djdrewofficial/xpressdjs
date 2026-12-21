@@ -179,19 +179,17 @@
     }
   }
 
-  // ---- Event-specific roles and partner names -------------------------------
+  // ---- Event-specific fields -------------------------------
   var eventType = $("eventType"), grpOther = $("grp-other"), grpRelation = $("grp-relation"),
-      grpPartners = $("grp-partners"), otherSelect = $("eventTypeOther");
+      otherSelect = $("eventTypeOther");
   var relationRadios = form.querySelectorAll('input[name="relation"]');
-  var firstPartner = [$("partner1First"), $("partner1Last")];
-  var secondPartner = [$("partner2First"), $("partner2Last")];
 
   function setGroup(group, fields, on) {
     if (group) group.hidden = !on;
     fields.forEach(function (el) {
       if (!el) return;
       el.disabled = !on;
-      if (on) el.required = group === grpOther || group === grpRelation;
+      if (on) el.required = true;
       else {
         if (el.hasAttribute("aria-invalid")) hideError();
         flag(el, "");
@@ -224,22 +222,8 @@
     var v = eventType.value;
     setGroup(grpOther, [otherSelect], isOtherValue(v));
     setGroup(grpRelation, relationRadios, isWeddingValue(v));
-    syncRelation();
   }
-  function isPartner() {
-    return !!form.querySelector('input[name="relation"][data-partner]:checked:not(:disabled)');
-  }
-  function syncRelation() {
-    var weddingRole = isWeddingValue(eventType.value) && !!radioVal("relation");
-    var self = isPartner();
-    grpPartners.hidden = !weddingRole;
-    setGroup($("partner-1"), firstPartner, weddingRole && !self);
-    setGroup($("partner-2"), secondPartner, weddingRole);
-    $("your-partner").hidden = !self;
-    $("partner-number-2").hidden = self;
-  }
-  if (eventType) eventType.addEventListener("change", syncEventType);
-  relationRadios.forEach(function (r) { r.addEventListener("change", syncRelation); });
+  eventType.addEventListener("change", syncEventType);
 
   // Event date: today .. +5 years (server enforces the same in Eastern time).
   var dateEl = $("eventDate");
@@ -251,8 +235,7 @@
 
   // ---- Draft persistence -----------------------------------------------------
   var DRAFT_FIELDS = ["artist", "firstName", "lastName", "phone", "email", "eventType", "eventTypeOther", "eventDate",
-    "guests", "partner1First", "partner1Last", "partner2First", "partner2Last",
-    "venueName", "venueCity", "notes"];
+    "guests", "venueName", "venueCity", "notes"];
   var DRAFT_RADIOS = ["commLanguage", "preferredMethod", "relation"];
 
   function radioVal(name) { return (form.querySelector('input[name="' + name + '"]:checked') || {}).value || ""; }
@@ -288,8 +271,7 @@
     if (["SMS", "Email"].includes(d.preferredMethod)) setRadio("preferredMethod", d.preferredMethod);
     setRadio("relation", d.relation);
     syncEventType();
-    ["eventTypeOther", "partner1First", "partner1Last", "partner2First", "partner2Last", "eventDate", "guests",
-     "venueName", "venueCity", "notes"].forEach(setVal);
+    ["eventTypeOther", "eventDate", "guests", "venueName", "venueCity", "notes"].forEach(setVal);
     // Draft fields survive a redesign. A step number from the old order cannot.
     var target = d.inquiryVersion === 2 && d.step === 1 ? 1 : 0;
     for (var i = 0; i < target; i++) {
@@ -374,14 +356,11 @@
       eventDate: val("eventDate"),
       guests: val("guests"),
       relation: radioVal("relation"),
-      // Use the contact's current name so a bride or groom never enters it twice.
-      partner1First: val(isPartner() ? "firstName" : "partner1First").trim(),
-      partner1Last: val(isPartner() ? "lastName" : "partner1Last").trim(),
-      partner2First: val("partner2First").trim(),
-      partner2Last: val("partner2Last").trim(),
+      artist: val("artist"),
+      ceremony: !ceremony.disabled && ceremony.checked,
       venueName: val("venueName").trim(),
       venueCity: val("venueCity").trim(),
-      notes: (artistNote() + val("notes").trim()).trim(),
+      notes: val("notes").trim(),
       turnstileToken: tsEl ? tsEl.value : "",
       // Attribution: the page the visitor came from before the form.
       sourcePage: document.referrer || "",
@@ -411,6 +390,7 @@
     var testResult = $("staging-result");
     if (testResult) {
       inFlight = true;
+      $("preview-dj").textContent = cfg.previewDjNames[buildPayload().artist];
       testResult.querySelector(".consult-next").hidden = !isWeddingValue(eventType.value);
       clearEnteredFields();
       ssDel(DRAFT_KEY); ssDel(SID_KEY);
@@ -573,32 +553,17 @@
     if (current > 0 && !inFlight) { hideError(); show(current - 1, { scroll: true }); }
   });
 
-  // The CRM already receives booking comments. Keep the preference separate
-  // from the couple's free text until submission so changing DJs never erases it.
+  // Artist and ceremony are separate from the visitor's booking comments.
   var artist = $("artist");
   var ceremony = $("ceremony");
   var es = cfg.locale === "es";
   var intro = $("inquiry-intro").textContent;
   var noteLabel = $("notes-label").textContent;
   var notePlaceholder = $("notes").placeholder;
-  var notesLimit = $("notes").maxLength;
   function selectedRate() {
     if (!isWeddingValue(eventType.value)) return "";
     var option = artist.selectedOptions[0];
     return (option.dataset.coverage === "optional" && ceremony.checked ? option.dataset.total : option.dataset.rate) || "";
-  }
-  function artistNote() {
-    if (!artist || !artist.value) return "";
-    var option = artist.selectedOptions[0];
-    var note = (es ? "Preferencia de DJ: " : "DJ preference: ") + option.text + "\n";
-    var rate = selectedRate();
-    if (!rate) return note;
-    note += (es ? "Tarifa inicial: " : "Starting rate: ") + rate;
-    if (option.dataset.coverage === "included") note += es ? " · Ceremonia en el lugar incluida" : " · On-site ceremony included";
-    if (option.dataset.coverage === "optional") note += ceremony.checked
-      ? (es ? " · Con ceremonia en el lugar" : " · On-site ceremony requested")
-      : (es ? " · Sin ceremonia" : " · No ceremony selected");
-    return note + "\n";
   }
 
   function updateRecap() {
@@ -646,7 +611,6 @@
     $("help-choose").setAttribute("aria-pressed", String(match));
     $("notes-label").textContent = match ? (es ? "¿Qué música les gusta?" : "What do your guests love dancing to?") : noteLabel;
     $("notes").placeholder = match ? (es ? "Artistas, géneros, idiomas, tradiciones…" : "Artists, genres, languages or family traditions…") : notePlaceholder;
-    $("notes").maxLength = notesLimit - artistNote().length;
     document.querySelectorAll("[data-scene]").forEach(function (el) {
       el.hidden = el.dataset.scene !== (featured ? choice : "");
     });

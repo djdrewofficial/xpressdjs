@@ -33,7 +33,7 @@ async function fillContact(page) {
 }
 
 for (const path of ["/", "/es/"]) {
-  test("wedding role is required on step one and determines whose names to ask for on " + path, async ({ page }) => {
+  test("wedding role is required without collecting partner names on " + path, async ({ page }) => {
     const requests = await mockSubmission(page);
     await page.goto(path + "check-availability/");
     await closeBanner(page);
@@ -51,26 +51,61 @@ for (const path of ["/", "/es/"]) {
       await roles.nth(i).check();
       await expect(page.locator("#form-error")).toBeEmpty();
       await next.click();
-      await expect(page.locator("#grp-partners input:visible")).toHaveCount(i < 2 ? 2 : 4);
-      await expect(page.locator("#grp-partners input:required")).toHaveCount(0);
-      if (i < 2) await expect(page.locator("#your-partner")).toBeVisible();
-      else await expect(page.locator("#partner1First")).toBeVisible();
+      await expect(page.locator("#firstName")).toBeVisible();
+      await expect(page.locator('#grp-partners, input[name^="partner"]')).toHaveCount(0);
       if (i !== 3) await page.locator('[data-nav="back"]').click();
     }
     await fillContact(page);
-    await page.locator("#partner1First").fill("Alex");
-    await page.locator("#partner2First").fill("Sam");
+    // A tab saved by the previous form must drop its old partner data.
+    await page.evaluate(() => {
+      const draft = JSON.parse(sessionStorage.getItem("xe-lead-draft"));
+      draft.partner1First = "Alex";
+      draft.partner2Last = "Sample";
+      sessionStorage.setItem("xe-lead-draft", JSON.stringify(draft));
+    });
     await page.reload();
     await expect(roles.nth(3)).toBeChecked();
-    await expect(page.locator("#partner1First")).toHaveValue("Alex");
-    await expect(page.locator("#partner2First")).toHaveValue("Sam");
+    await expect(page.locator("#firstName")).toHaveValue("Test");
+    expect(await page.evaluate(() => sessionStorage.getItem("xe-lead-draft"))).not.toContain("partner");
     const staging = await page.locator("#staging-result").count();
     await next.click();
     await expect(page.locator(staging ? "#staging-result" : "#form-success")).toBeVisible();
     expect(requests).toHaveLength(staging ? 0 : 1);
-    if (!staging) expect(requests[0]).toMatchObject({
-      relation: "I'm a Wedding Planner / Coordinator", firstName: "Test", partner1First: "Alex", partner2First: "Sam",
-    });
+    if (!staging) {
+      expect(requests[0]).toMatchObject({ relation: "I'm a Wedding Planner / Coordinator", firstName: "Test", artist: "" });
+      expect(Object.keys(requests[0]).filter(k => k.startsWith("partner"))).toEqual([]);
+    }
+  });
+
+  test("requested DJ uses all seven CRM options on " + path, async ({ page }) => {
+    const requests = await mockSubmission(page);
+    const choices = [
+      ["drew", "Drew Segura"], ["atomic", "DJ Atomic"], ["naqeeb", "DJ Naqeeb"],
+      ["rere", "DJ ReRe"], ["phil", "DJ Phil"], ["recommend", "Help me choose a DJ"], ["", "No preference yet"],
+    ];
+    for (const [artist, label] of choices) {
+      await page.goto(path + "check-availability/");
+      await closeBanner(page);
+      await page.locator("#artist").selectOption(artist);
+      await expect(page.locator("#notes")).toHaveAttribute("maxlength", "2000");
+      await page.locator("#notes").fill("Salsa & merengue");
+      await fillEvent(page);
+      await page.locator("#grp-relation input").nth(1).check();
+      const next = page.locator('[data-nav="next"]');
+      await next.click();
+      await fillContact(page);
+      const staging = await page.locator("#staging-result").count();
+      await next.click();
+      if (staging) {
+        await expect(page.locator("#preview-dj")).toBeVisible();
+        await expect(page.locator("#preview-dj")).toHaveText(label);
+        expect(requests).toHaveLength(0);
+      } else {
+        await expect(page.locator("#form-success")).toBeVisible();
+        expect(requests.at(-1)).toMatchObject({ artist, notes: "Salsa & merengue", ceremony: false });
+        expect(Object.keys(requests.at(-1)).filter(k => k.startsWith("partner"))).toEqual([]);
+      }
+    }
   });
 
   test("availability inquiry carries coverage from " + path + "pricing/", async ({ page }) => {
@@ -131,7 +166,7 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator("#booking-embed iframe")).toHaveCount(staging ? 0 : 1);
     expect(requests).toHaveLength(staging ? 0 : 1);
     if (!staging) {
-      expect(requests[0].notes).toMatch(/DJ Atomic.*\n.*\$2,750.*\nSoca and Afrobeats/);
+      expect(requests[0]).toMatchObject({ artist: "atomic", ceremony: true, notes: "Soca and Afrobeats" });
       expect(requests[0].smsConsent).toBe(false);
       expect(requests[0].consentText).toBe("");
     }
@@ -158,7 +193,7 @@ test("non-wedding inquiry never offers ceremony rates or a consultation calendar
   await page.locator("#eventTypeOther").selectOption("Private Party");
   await next.click();
   await fillContact(page);
-  await expect(page.locator("#grp-partners")).toBeHidden();
+  await expect(page.locator("#grp-partners")).toHaveCount(0);
   await expect(page.locator("#startTime, #endTime")).toHaveCount(0);
   const staging = await page.locator("#staging-result").count();
   await next.click();

@@ -1,6 +1,23 @@
 {
  "customFields": [
   {
+   "id": "cc2O0FKUVGXIciPlBFvm",
+   "name": "Requested DJ",
+   "model": "contact",
+   "fieldKey": "contact.requested_dj",
+   "dataType": "SINGLE_OPTIONS",
+   "parentId": "dvpLpB5mv9FRsPe8Zs9v",
+   "picklistOptions": [
+    "Drew Segura",
+    "DJ Atomic",
+    "DJ Naqeeb",
+    "DJ ReRe",
+    "DJ Phil",
+    "Help me choose a DJ",
+    "No preference yet"
+   ]
+  },
+  {
    "id": "1S9nxUEORSZB4Qx1xxDz",
    "name": "Do you have a date picked out yet?",
    "model": "contact",

@@ -15,10 +15,10 @@ export const eventTypeOther = [
 ];
 // Display labels can change without changing the HighLevel picklist values.
 export const relations = [
-  { value: "I'm A Bride!", en: "I’m a bride", es: "Soy la novia", partner: true },
-  { value: "I'm a Groom!", en: "I’m a groom", es: "Soy el novio", partner: true },
-  { value: "I'm a Family Member", en: "Family member", es: "Familiar", partner: false },
-  { value: "I'm a Wedding Planner / Coordinator", en: "Planner / coordinator", es: "Organizador/a de bodas", partner: false },
+  { value: "I'm A Bride!", en: "I’m a bride", es: "Soy la novia" },
+  { value: "I'm a Groom!", en: "I’m a groom", es: "Soy el novio" },
+  { value: "I'm a Family Member", en: "Family member", es: "Familiar" },
+  { value: "I'm a Wedding Planner / Coordinator", en: "Planner / coordinator", es: "Organizador/a de bodas" },
 ];
 
 export const inquiryCopy = {
