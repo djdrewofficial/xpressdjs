@@ -1,0 +1,211 @@
+/* Wedding pricing shares the roster's navigation and type. */
+.pricing-page {
+  --line:#ded4d7;
+  --blush:#f3eaeb;
+  --dark:#100b19;
+  --light-line:#f4dcff36;
+  --pair:clamp(28px,3.2vw,44px);
+}
+.pricing-page .night { background:var(--dark); color:#fff; }
+.pricing-page .night :is(em,.w-tag,.text-action) { color:var(--pink); }
+.pricing-page .night p:not(.w-tag) { color:#ede5f1; }
+.pricing-page :is(.night,figure) :focus-visible { outline-color:#ffde91; }
+.pricing-page h2, .pricing-page h3, .pricing-page p { text-wrap:pretty; }
+.pricing-page .text-action { display:inline-flex; gap:8px; align-items:center; font-size:.83rem; font-weight:650; color:var(--plum); }
+.pricing-page .text-action:hover, .pricing-page dt a:hover, .pricing-page .phone:hover { text-decoration:underline; text-underline-offset:4px; }
+.pricing-page figure { position:relative; isolation:isolate; overflow:hidden; border-radius:15px; background:#23172e; }
+.pricing-page figure > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.pricing-page .explain { margin-top:18px; max-width:72ch; }
+.pricing-page .credit-overlay { font-size:.6rem; right:12px; }
+.pricing-page .credit-overlay[data-pos=top] { top:12px; }
+
+/* The two base prices are links to the artists, even with scripts disabled. */
+.price-hero { position:relative; isolation:isolate; padding:clamp(126px,11vw,168px) 0 clamp(54px,5.5vw,85px); }
+.price-hero > img { position:absolute; inset:0 0 0 auto; z-index:-2; width:71%; height:100%; object-fit:cover; object-position:50% 42%; }
+.price-hero::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,var(--dark) 29%,#100b19cc 40%,#100b1912 66%),
+             linear-gradient(#100b19f0,transparent 31%,transparent 60%,#100b19ab);
+}
+.pricing-page .price-hero > .credit-overlay { right:var(--edge); bottom:24px; }
+.price-intro { width:min(44vw,435px); }
+.price-intro h1 { font-size:clamp(4rem,6.7vw,6.2rem); line-height:.96; letter-spacing:-.035em; margin-bottom:20px; }
+.pricing-page .price-intro p:not(.w-tag) { font-size:.98rem; line-height:1.62; }
+.pricing-page .quick-rates { margin-top:25px; max-width:402px; border-top:1px solid var(--light-line); }
+.quick-rates a { display:flex; align-items:center; column-gap:16px; padding:13px 0; border-bottom:1px solid var(--light-line); }
+.quick-rates span:first-child { font:400 1.46rem/1.23 var(--serif); letter-spacing:-.015em; }
+.quick-rates span:nth-child(2) { margin-left:auto; color:#efc6f2; font-size:.86rem; font-weight:600; }
+.quick-rates svg { transform:rotate(90deg); transition:translate .2s; }
+.quick-rates a:hover { color:var(--pink); }
+.quick-rates a:hover svg { translate:2px 2px; }
+@media (min-width:1600px) {
+  .price-hero > img { width:calc(50% + 320px); object-position:50% 30%; }
+  .price-hero::before {
+    background:linear-gradient(90deg,var(--dark) calc(50% - 320px),#100b19cc calc(50% - 135px),#100b1912 64%),
+               linear-gradient(#100b19f0,transparent 29%,transparent 60%,#100b19ab);
+  }
+}
+
+/* Individual artist rates */
+.pricing-page .talent { padding-block:clamp(58px,5.4vw,80px); }
+.talent-heading { display:flex; gap:20px; align-items:flex-end; justify-content:space-between; margin-bottom:32px; }
+.pricing-page .coverage-switch:not([hidden]) {
+  cursor:pointer; display:inline-flex; align-items:center; gap:11px; min-height:44px; position:relative;
+  color:#483c52; font-size:.82rem; line-height:1.45; font-weight:560;
+}
+.coverage-switch b { color:var(--plum); display:inline-block; }
+.coverage-switch input { position:absolute; z-index:1; width:44px; height:44px; opacity:0; cursor:pointer; }
+.switch-track { pointer-events:none; width:44px; height:25px; border-radius:60px; background:#7b7181; padding:3px; flex:none; transition:background .17s; }
+.switch-track:before { content:""; display:block; width:19px; height:19px; border-radius:100%; background:white; box-shadow:0 2px 4px #10091933; transition:transform .17s; }
+.coverage-switch input:checked + .switch-track { background:var(--plum); }
+.coverage-switch input:checked + .switch-track:before { transform:translateX(19px); }
+.coverage-switch input:focus-visible + .switch-track { outline:3px solid var(--plum); outline-offset:4px; }
+.featured-rates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--pair); }
+.featured-rates article { display:flex; flex-direction:column; }
+.featured-rates figure { aspect-ratio:1.55; padding:22px; display:flex; align-items:end; color:white; }
+.featured-rates figure::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(transparent 32%,#11091a19 46%,#11091ae8); }
+.featured-rates #atomic img { object-position:40% 45%; }
+.featured-rates .live-play { position:static; }
+.featured-rates .live-play::after { content:""; position:absolute; inset:0; }
+.pricing-page .artist-row { display:flex; align-items:center; justify-content:space-between; margin:22px 0 14px; gap:10px; }
+.pricing-page .artist-row h3 { font-size:clamp(1.88rem,3vw,2.55rem); letter-spacing:-.037em; }
+.artist-row h3 a:hover { color:var(--plum); }
+.artist-rate { text-align:right; color:var(--plum); flex:none; }
+.rate-label { font-size:.67rem; line-height:1.3; font-weight:600; display:block; }
+.artist-rate strong { display:block; font:400 clamp(1.5rem,2.1vw,1.82rem)/1.06 var(--serif); letter-spacing:-.02em; }
+.pricing-page .featured-rates p { font-size:.91rem; margin:0 0 22px; }
+.pricing-page .artist-actions { display:flex; column-gap:22px; row-gap:12px; align-items:center; margin-top:auto; flex-wrap:wrap; }
+.pricing-page .artist-actions .home-btn { min-height:47px; padding:12px 19px; font-size:.78rem; }
+.pricing-page .coverage-note { margin:38px 0 28px; font-size:.83rem; border-left:2px solid #bf9bbf; padding:3px 0 3px 16px; }
+.coverage-note strong { font-weight:650; color:var(--ink); margin-right:8px; }
+.pricing-page details { border-top:1px solid var(--line); }
+.pricing-page details:last-child { border-bottom:1px solid var(--line); }
+.pricing-page summary { display:flex; gap:16px; align-items:center; justify-content:space-between; padding:20px 0; font-size:.96rem; font-weight:610; list-style:none; cursor:pointer; line-height:1.4; }
+.pricing-page summary::-webkit-details-marker { display:none; }
+.pricing-page summary::after { content:'+'; color:var(--plum); font:400 24px/1 var(--sans); }
+.pricing-page details[open] summary::after { content:'−'; }
+.pricing-page summary:hover { color:var(--plum); }
+.more-rates summary span { margin-left:auto; font-size:.84rem; color:var(--plum); font-weight:600; }
+.more-rates .supporting { display:grid; grid-template-columns:19% 1fr auto; align-items:baseline; border-top:1px solid var(--line); gap:20px; padding:14px 0; }
+.more-rates .supporting strong { font:400 1.32rem var(--serif); }
+.more-rates .supporting span { font-size:.82rem; color:var(--plum); font-weight:600; }
+.pricing-page .supporting p { font-size:.85rem; }
+.more-rates .text-action { margin:8px 0 22px; }
+
+/* Xpress production and examples based on two published real weddings. */
+.pricing-page :is(.backstage,.questions) { background:var(--blush); }
+.pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap {
+  display:grid; grid-template-columns:.82fr 1.18fr; gap:8%;
+}
+.pricing-page .backstage .w-wrap { padding-block:clamp(62px,6vw,84px); }
+.pricing-page .backstage p+p { margin-top:13px; }
+.backstage .text-action { margin-top:20px; }
+.pricing-page .real-costs { background:linear-gradient(154deg,#25132e 0,#100b19 46%,#170e23); }
+.pricing-page .real-costs h2 { max-width:23ch; text-wrap:balance; }
+.event-example { display:grid; grid-template-columns:1.18fr 1fr; gap:6%; margin-top:52px; align-items:stretch; }
+.event-example + .event-example { grid-template-columns:1fr 1.18fr; border-top:1px solid var(--light-line); padding-top:56px; margin-top:56px; }
+.event-example + .event-example figure { order:2; }
+.event-example figure { min-height:336px; }
+.pricing-page .event-example h3 { font-size:clamp(1.9rem,3vw,2.45rem); margin:4px 0 14px; }
+.pricing-page .event-example p { font-size:.89rem; }
+.event-example dl { margin:23px 0 20px; }
+.event-example dl div { display:flex; justify-content:space-between; gap:16px; color:#eee3f4; padding:4px 0; font-size:.86rem; }
+.event-example dd { font-weight:570; }
+.event-example dl .estimate { margin-top:11px; padding-top:15px; border-top:1px solid var(--light-line); align-items:center; color:#ebb9f1; font-weight:600; }
+.estimate dd { font:400 1.98rem/1 var(--serif); }
+.pricing-page .quote-line { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--light-line); margin-top:57px; padding-top:39px; }
+.pricing-page .quote-line h3 { font-size:clamp(1.75rem,3.2vw,2.35rem); }
+.pricing-page .production-group { display:grid; grid-template-columns: .85fr 1.15fr; gap:7%; margin-top:42px; }
+.production-group + .production-group { border-top:1px solid var(--line); padding-top:43px; }
+.production-group figure { aspect-ratio:1.23; position:sticky; top:103px; }
+.pricing-page .production-group h3 { font-size:clamp(1.73rem,2.6vw,2.05rem); margin-bottom:24px; }
+.production-group dl > div { display:grid; grid-template-columns:1fr auto; gap:4px 16px; border-top:1px solid var(--line); padding:15px 0; font-size:.9rem; }
+.production-group dt { font-weight:630; }
+.production-group dt a:hover { color:var(--plum); }
+.production-group dt svg { width:11px; height:11px; color:var(--plum); margin-left:3px; }
+.production-group dd:first-of-type { color:var(--plum); font-weight:650; }
+.production-group dd:last-child { grid-column:1/-1; font-size:.82rem; line-height:1.6; color:var(--copy); }
+.production-group dl div:last-child { padding-bottom:0; }
+.pricing-page .questions details p { font-size:.88rem; padding-bottom:18px; }
+.pricing-page .corporate-rate { margin:28px 0 5px; font-size:.88rem; }
+.pricing-page .pricing-close { text-align:center; background:radial-gradient(ellipse at 50% 100%,#432555,#170f25 82%); }
+.pricing-page .pricing-close p:not(.w-tag) { max-width:55ch; margin:20px auto 28px; }
+.close-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+.pricing-close .phone { display:inline-block; color:#ead5f4; margin-top:24px; font-weight:580; font-size:.82rem; }
+
+@media (min-width:721px) and (max-width:980px) {
+  .pricing-page .artist-actions { gap:12px; }
+  .pricing-page .artist-actions :is(.home-btn,.text-action) { font-size:.72rem; gap:6px; }
+  .pricing-page .artist-actions .home-btn { padding-inline:13px; }
+  .pricing-page .event-example { gap:4%; grid-template-columns:1fr 1fr; }
+  .pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap, .pricing-page .production-group { gap:5%; }
+  .pricing-page .talent-heading h2 { font-size:2.26rem; }
+  .pricing-page .coverage-switch:not([hidden]) { font-size:.75rem; }
+  .pricing-page .artist-row h3 { font-size:1.8rem; }
+  .rate-label { max-width:105px; }
+}
+@media (max-width:720px) {
+  .pricing-page .price-hero { --photo:clamp(355px,80vw,466px); padding:calc(var(--photo) * .60) 0 37px; }
+  .price-hero > img { width:100%; height:var(--photo); object-position:51% 30%; }
+  .price-hero::before { height:calc(var(--photo) + 1px); background:linear-gradient(#100b19e6,transparent 31%,#100b194d 45%,#100b19bd 66%,var(--dark) 92%); }
+  .pricing-page .price-hero > .credit-overlay { bottom:auto; top:calc(var(--photo) * .47); font-size:.55rem; }
+  .price-intro { width:100%; }
+  .price-intro h1 { font-size:clamp(3.35rem,13.2vw,4.3rem); margin-bottom:14px; }
+  .pricing-page .price-intro p.w-tag { font-size:.59rem; color:#ffe2fa; margin-bottom:13px; }
+  .pricing-page .price-intro p:not(.w-tag) { font-size:.89rem; max-width:48ch; }
+  .pricing-page .quick-rates { max-width:none; margin-top:20px; }
+  .quick-rates a { padding-block:12px; }
+  .quick-rates span:first-child { font-size:1.28rem; }
+  .quick-rates span:nth-child(2) { font-size:.79rem; }
+  .pricing-page .talent { padding-block:43px; }
+  .talent-heading { display:block; margin-bottom:17px; }
+  .pricing-page .coverage-switch:not([hidden]) { margin-top:11px; font-size:.8rem; }
+  .pricing-page .w-section, .pricing-page .backstage .w-wrap { padding-block:49px; }
+  .pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap, .pricing-page .production-group,
+  .pricing-page .featured-rates, .pricing-page .event-example { grid-template-columns:1fr; gap:24px; }
+  .pricing-page .featured-rates { gap:39px; }
+  .pricing-page .featured-rates figure { padding:17px; }
+  .pricing-page .artist-row { margin:17px 0 12px; }
+  .pricing-page .artist-row h3 { font-size:clamp(1.7rem,7.5vw,2.2rem); }
+  .pricing-page .artist-actions { gap:18px; }
+  .pricing-page .artist-actions .home-btn { padding:11px 15px; gap:7px; font-size:.74rem; }
+  .pricing-page .artist-actions .text-action { font-size:.75rem; gap:6px; }
+  .rate-label { max-width:108px; font-size:.62rem; }
+  .pricing-page .coverage-note { margin:30px 0 20px; font-size:.8rem; padding-left:12px; }
+  .coverage-note strong { display:block; }
+  .pricing-page .featured-rates p, .pricing-page .backstage p:not(.w-tag), .pricing-page .explain, .pricing-page .event-example p { font-size:.88rem; }
+  .pricing-page summary { font-size:.89rem; gap:10px; }
+  .more-rates summary span { font-size:.76rem; }
+  .more-rates .supporting { grid-template-columns:1fr auto; gap:3px; }
+  .more-rates .supporting p { grid-column:1/-1; grid-row:2; }
+  .event-example + .event-example figure { order:initial; }
+  .event-example figure { min-height:0; aspect-ratio:1.32; }
+  .pricing-page .event-example { margin-top:29px; }
+  .pricing-page .event-example + .event-example { margin-top:35px; padding-top:35px; }
+  .pricing-page .event-example h3 { margin-top:0; font-size:1.8rem; }
+  .event-example dl { margin:14px 0; }
+  .pricing-page .quote-line { flex-direction:column; align-items:flex-start; margin-top:36px; padding-top:30px; gap:16px; }
+  .pricing-page .production-group { margin-top:32px; padding-top:0; border:0; }
+  .pricing-page .production-group h3 { margin-bottom:17px; }
+  .production-group figure { position:relative; top:auto; aspect-ratio:1.83; }
+  .production-group dl > div { gap:4px 10px; font-size:.86rem; }
+  .pricing-page :is(.production-group,.event-example) .credit-overlay { font-size:.56rem; right:9px; bottom:9px; }
+  .close-actions { flex-direction:column; max-width:360px; margin-inline:auto; }
+}
+@media (max-width:385px) {
+  .pricing-page .artist-actions { gap:12px; }
+  .pricing-page .artist-actions :is(.home-btn,.text-action) { font-size:.69rem; gap:5px; }
+  .pricing-page .artist-actions .home-btn { padding-inline:12px; }
+  .pricing-page .artist-actions .text-action svg { display:none; }
+  .pricing-page .more-rates summary { font-size:.81rem; }
+  .pricing-page .more-rates summary span { font-size:.7rem; }
+  .price-intro h1 { font-size:3rem; }
+  .rate-label { max-width:82px; }
+}
+@media (max-width:350px), (min-width:721px) and (max-width:780px) {
+  .pricing-page .artist-actions .home-btn svg { display:none; }
+  .pricing-page .artist-actions .home-btn { padding-inline:10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pricing-page .switch-track, .pricing-page .switch-track::before, .pricing-page .quick-rates svg { transition:none; }
+}

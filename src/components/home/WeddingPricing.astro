@@ -1,0 +1,264 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeNav from './HomeNav.astro';
+import Arrow from './Arrow.astro';
+import LivePlay from './LivePlay.astro';
+import Credit from '../Credit.astro';
+import PhotoCredit from './PhotoCredit.astro';
+import { creditFor } from '../../lib/credits';
+import { getLocale, localize } from '../../i18n/ui';
+import { additionalArtists, exclusiveArtists } from '../../lib/dj-lineup';
+import { artistRate, corporateRate, money, weddingPricing } from '../../lib/wedding-pricing';
+import { site } from '../../lib/site';
+import '../../styles/wedding-home.css';
+import '../../styles/wedding-pricing.css';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
+const L = (path: string) => localize(path, locale);
+const inquiry = L('/check-availability');
+const hero = '/images/heroes/pricing-hero.jpg';
+const { groups, examples, faqs, offers, ceremony, rateWithCeremony } = weddingPricing(locale);
+const from = t('From', 'Desde');
+const moreFrom = Math.min(...additionalArtists.map(artistRate));
+const baseUrl = 'https://xpressdjs.com' + L('/pricing');
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'OfferCatalog', '@id': baseUrl + '#catalog',
+      name: t('Xpress Entertainment wedding pricing', 'Precios de bodas de Xpress Entertainment'),
+      provider: { '@id': 'https://xpressdjs.com/#business' }, itemListElement: offers },
+    { '@type': 'FAQPage', '@id': baseUrl + '#faq',
+      mainEntity: faqs.map(({q, a}) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base
+  title={t('Wedding DJ Pricing in South Florida | Xpress Entertainment', 'Precios de DJs para bodas en el sur de Florida | Xpress Entertainment')}
+  description={t('Compare wedding DJ rates for Drew Segura and DJ Atomic. See what’s included, add ceremony sound and explore lighting, live music and photo booth prices at real Miami weddings.',
+    'Compara las tarifas de Drew Segura y DJ Atomic. Consulta qué incluyen, suma el sonido de la ceremonia y descubre la iluminación, los efectos y las cabinas de bodas reales en Miami.')}
+  image={hero}
+>
+  <HomeNav slot="navigation" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <div class="pricing-page">
+    <header class="price-hero night">
+      <img src="/images/heroes/pricing-hero-1280.webp" fetchpriority="high" alt=""
+        srcset="/images/heroes/pricing-hero-1280.webp 1280w, /images/heroes/pricing-hero.webp 2560w"
+        sizes="(max-width: 720px) 100vw, 72vw" width="1280" height="720" />
+      <div class="w-wrap">
+        <div class="price-intro">
+          <p class="w-tag">{t('South Florida · Wedding pricing', 'Sur de Florida · Precios para bodas')}</p>
+          <h1>{es ? <>Empieza por<br /><em>tu DJ.</em></> : <>Start with<br /><em>your DJ.</em></>}</h1>
+          <p>{t('Choose who’s on the mic and behind the decks. Both rates include cocktail hour, your reception and standard dance floor lighting.',
+            'Elige quién animará tu boda y mezclará en vivo. Ambas tarifas incluyen el cóctel, la recepción y la iluminación básica de la pista.')}</p>
+          <div class="quick-rates">
+            {exclusiveArtists.map(dj => (
+              <a href={'#' + dj.id}>
+                <span>{dj.name}</span>
+                <span>{from} {money(artistRate(dj))}</span>
+                <Arrow />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Credit variant="overlay" {...creditFor(hero)} />
+    </header>
+
+    <section class="w-wrap talent" aria-labelledby="rate-title" id="artists">
+      <div class="talent-heading">
+        <div>
+          <p class="w-tag">{t('Wedding DJs & MCs', 'DJs y maestros de ceremonia')}</p>
+          <h2 id="rate-title">{es ? <>En exclusiva <em>con Xpress.</em></> : <>Exclusive <em>to Xpress.</em></>}</h2>
+        </div>
+        <label class="coverage-switch" hidden>
+          <input type="checkbox" role="switch" id="ceremony-toggle" aria-controls="exclusive-rates" autocomplete="off" />
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>{t('Show rates with ceremony', 'Ver tarifas con ceremonia')} <b>+{money(ceremony.price)}</b></span>
+        </label>
+      </div>
+      <div class="featured-rates" id="exclusive-rates">
+        {exclusiveArtists.map(dj => {
+          const src = '/images/heroes/dj-' + dj.id + '-hero';
+          return (
+            <article id={dj.id}>
+              <figure>
+                <img src={src + '-1280.webp'} alt={dj[locale].alt} width="1280" height="720" loading="lazy" />
+                <Credit variant="overlay" pos="top" {...creditFor(src + '.jpg')} />
+                <LivePlay video={dj.film} title={es ? 'Ver a ' + dj.short + ' en vivo' : 'Watch ' + dj.short + ' live'} detail={dj.venue} />
+              </figure>
+              <div class="artist-row">
+                <h3><a href={L(dj.path)}>{dj.name}</a></h3>
+                <div class="artist-rate" aria-live="polite" aria-atomic="true">
+                  <span class="rate-label" data-regular={from} data-ceremony={t('With ceremony from','Con ceremonia desde')}>{from}</span>
+                  <strong data-regular={money(artistRate(dj))} data-ceremony={money(rateWithCeremony(dj))}>{money(artistRate(dj))}</strong>
+                </div>
+              </div>
+              <p>{dj.id === 'drew'
+                ? t('Drew hosts in English and Spanish. He’ll let your parents finish their salsa, then bring your friends in on a 2000s hip-hop chorus.',
+                  'Drew anima en español e inglés. Deja que tus padres terminen de bailar su salsa y pone a tus amigos a cantar un clásico del hip-hop de los 2000.')
+                : t('From Saint Lucia, Atomic mixes R&B over dinner and brings soca, dancehall and Afrobeats to the floor. Listen for the moment he changes the beat under a familiar vocal.',
+                  'De Santa Lucía, Atomic mezcla R&B durante la cena y lleva soca, dancehall y afrobeats a la pista. Fíjate en cómo cambia el ritmo sin cortar el coro que todos cantan.')}</p>
+              <div class="artist-actions">
+                <a class="home-btn primary" href={inquiry + '?artist=' + dj.id}>
+                  {es ? 'Consultar por ' + dj.short : 'Check ' + dj.short + '’s availability'} <Arrow />
+                </a>
+                <a class="text-action" href={L(dj.path)}>{t('Meet ', 'Conoce a ')}{dj.short} <Arrow /></a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p class="coverage-note">
+        <strong>{t('Ceremony sound', 'Sonido para la ceremonia')} · {money(ceremony.price)}</strong>
+        {ceremony.note}
+      </p>
+      <details class="more-rates">
+        <summary>{t('Additional artists', 'Más artistas')} <span>{from} {money(moreFrom)}</span></summary>
+        {additionalArtists.map(dj => (
+          <div class="supporting">
+            <strong>{dj.name}</strong>
+            <p>{dj[locale]}</p>
+            <span>{from} {money(artistRate(dj))}</span>
+          </div>
+        ))}
+        <a class="text-action" href={L('/djs')}>{t('See the full roster','Ver todos los DJs')} <Arrow /></a>
+      </details>
+    </section>
+
+    <section class="backstage">
+      <div class="w-wrap">
+        <div>
+          <p class="w-tag">{t('Included with your DJ','Incluido con tu DJ')}</p>
+          <h2>{es ? <>El equipo detrás <em>de tu fiesta.</em></> : <>The team behind <em>your night.</em></>}</h2>
+        </div>
+        <div>
+          <p>{t('You plan the music directly with your DJ, down to the version of your first dance and how you want to be introduced.',
+            'Tú y tu pareja planean la música directamente con el DJ, desde la versión exacta de su primer baile hasta cómo quieren que los presenten.')}</p>
+          <p>{t('Xpress coordinates load-in with your venue, checks the timeline with your planner and sets up the sound and lights. Before the first toast, we’ve already tested the mic.',
+            'Xpress coordina el montaje con el lugar, repasa el horario con tu wedding planner y prepara el sonido y las luces. Antes del primer brindis, ya probamos el micrófono.')}</p>
+          <a class="text-action" href={L('/vibo')}>{t('Explore the Xpress DJs App', 'Conoce la app de Xpress DJs')} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="real-costs night w-section" id="weddings" aria-labelledby="examples-title">
+      <div class="w-wrap">
+        <p class="w-tag">{t('Real weddings','Bodas reales')} · Villa Toscana Miami</p>
+        <h2 id="examples-title">{es ? <>¿Cuánto costaría <em>recrear la fiesta?</em></> : <>What would it cost to <em>recreate the party?</em></>}</h2>
+        <p class="explain">{t('These estimates use today’s starting rates for the DJ and the reception services shown. Ceremony sound is separate. Your hours and venue can affect the final quote.',
+          'Estos ejemplos usan las tarifas iniciales de hoy para el DJ y los servicios de recepción indicados. La ceremonia se cotiza aparte. El precio final depende del horario y del lugar.')}</p>
+        {examples.map(example => {
+          const lines = [{ name: example.artist.name, price: artistRate(example.artist) }, ...example.items];
+          const total = lines.reduce((sum, item) => sum + item.price, 0);
+          return (
+            <article class="event-example">
+              <figure>
+                <img src={example.image} alt={example.alt} loading="lazy" />
+                <Credit variant="overlay" {...creditFor(example.image)} />
+              </figure>
+              <div>
+                <h3>{example.name}</h3>
+                <p>{example.story}</p>
+                <dl>
+                  {lines.map(line => <div><dt>{line.name}</dt><dd>{money(line.price)}</dd></div>)}
+                  <div class="estimate"><dt>{t('Estimated from','Estimado desde')}</dt><dd>{money(total)}</dd></div>
+                </dl>
+                <a class="text-action" href={L(example.path)}>{t('Read the wedding story', 'Leer la historia en inglés')} <Arrow /></a>
+              </div>
+            </article>
+          );
+        })}
+        <div class="quote-line">
+          <h3>{es ? <>¿Ya tienes <em>una fecha?</em></> : <>Have a date <em>in mind?</em></>}</h3>
+          <a class="home-btn primary" href={inquiry}>{t('Request a wedding quote', 'Cotiza tu boda')} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="production w-wrap w-section" id="catalog" aria-labelledby="catalog-title">
+      <p class="w-tag">{t('Production & entertainment', 'Producción y entretenimiento')}</p>
+      <h2 id="catalog-title">{es ? <>Elige <em>los detalles.</em></> : <>The <em>extras.</em></>}</h2>
+      <p class="explain">{t('Choose each service individually. We’ll confirm the setup with your venue and put everything on one agreement.',
+        'Elige los servicios por separado. Confirmamos el montaje con el lugar y reunimos todo en un solo contrato.')}</p>
+      {groups.map(group => (
+        <article class="production-group" id={group.id}>
+          <div>
+            <figure>
+              <img src={'/images/home/' + group.image + '.webp'} loading="lazy" alt="" />
+              <PhotoCredit by={group.by} />
+            </figure>
+          </div>
+          <div>
+            <h3>{group.title}</h3>
+            <dl>
+              {group.items.map(item => (
+                <div>
+                  <dt>{item.path ? <a href={L(item.path)}>{item.name} <Arrow /></a> : item.name}</dt>
+                  <dd>{item.minimum && from + ' '}{money(item.price)}</dd>
+                  <dd>{item.note}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="questions" id="faq">
+      <div class="w-wrap w-section">
+        <div>
+          <p class="w-tag">{t('Good to know', 'Antes de reservar')}</p>
+          <h2>{es ? <>Preguntas <em>frecuentes.</em></> : <>Pricing <em>questions.</em></>}</h2>
+          <p class="corporate-rate">{t('Corporate events from', 'Eventos corporativos desde')} {money(corporateRate)}</p>
+          <a href={inquiry} class="text-action">{t('Get a corporate quote','Cotiza tu evento corporativo')} <Arrow /></a>
+        </div>
+        <div>
+          {faqs.map(f => (
+            <details id={f.id}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-close night w-section">
+      <div class="w-wrap">
+        <p class="w-tag">{t('Artist inquiries','Disponibilidad de artistas')}</p>
+        <h2>{es ? <>¿Quién va a tocar <em>en tu boda?</em></> : <>Who’s playing <em>your wedding?</em></>}</h2>
+        <p>{t('Send us your date and venue. We’ll check your artist’s calendar and price out the night you have in mind.',
+          'Envíanos la fecha y el lugar. Revisamos la agenda de tu DJ y preparamos una cotización para tu boda.')}</p>
+        <div class="close-actions">
+          <a href={inquiry} class="home-btn primary">{t('Check Your Date', 'Consulta tu fecha')} <Arrow /></a>
+          <a href={inquiry + '?artist=recommend'} class="home-btn outline">{t('Help Me Choose a DJ', 'Ayúdame a elegir DJ')}</a>
+        </div>
+        <a href={'tel:+1' + site.phoneTel} class="phone">{t('Call ', 'Llama al ')}{site.phoneDisplay}</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const toggle = document.querySelector<HTMLInputElement>('#ceremony-toggle')!;
+  const rates = document.querySelectorAll<HTMLElement>('#exclusive-rates [data-regular]');
+  function showCoverage() {
+    rates.forEach(el => {
+      el.textContent = (toggle.checked ? el.dataset.ceremony : el.dataset.regular)!;
+    });
+  }
+  toggle.addEventListener('change', showCoverage);
+  window.addEventListener('pageshow', showCoverage);
+  toggle.closest('label')!.hidden = false;
+  showCoverage();
+
+  function revealQuestion() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  window.addEventListener('hashchange', revealQuestion);
+  revealQuestion();
+</script>
