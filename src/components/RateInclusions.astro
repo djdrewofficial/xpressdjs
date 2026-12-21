@@ -1,0 +1,92 @@
+---
+import { getLocale } from '../i18n/ui';
+import { ceremonyPrice, money, type FeaturedArtist } from '../lib/wedding-pricing';
+
+interface Props {
+  artist: FeaturedArtist;
+  interactive?: boolean;
+}
+const { artist, interactive = false } = Astro.props;
+const es = getLocale(Astro.url) === 'es';
+const locationId = artist.id + '-ceremony-location';
+const items = es ? [
+  ['Cóctel', '1 hora'],
+  ['Recepción', '4 horas'],
+  ['Iluminación ambiental', 'Hasta 25 luces'],
+  ['Iluminación estándar de la pista', 'Luces wash'],
+] : [
+  ['Cocktail hour', '1 hour'],
+  ['Reception', '4 hours'],
+  ['Uplighting', 'Up to 25 lights'],
+  ['Standard dance floor lighting', 'Wash lights'],
+];
+---
+<ul class:list={['rate-inclusions', { light: interactive }]}
+  aria-label={(es ? 'Cobertura de ' : 'Wedding coverage with ') + artist.name}>
+  <li class="ceremony-option">
+    <span>{es ? 'Ceremonia (1 hora)' : 'Ceremony (1 hour)'}</span>
+    {artist.ceremonyIncluded ? (
+      <strong>{es ? 'Incluida' : 'Included'}</strong>
+    ) : interactive ? (
+      <label class="coverage-switch">
+        <strong>+{money(ceremonyPrice)}</strong>
+        <span class="switch-control" hidden>
+          <input type="checkbox" role="switch" aria-controls={artist.id + '-rate'}
+            aria-label={es ? 'Agregar ceremonia por ' + money(ceremonyPrice) : 'Add ceremony for ' + money(ceremonyPrice)}
+            aria-describedby={locationId} autocomplete="off" />
+          <span class="switch-track" aria-hidden="true"></span>
+        </span>
+      </label>
+    ) : (
+      <strong>+{money(ceremonyPrice)}</strong>
+    )}
+    <small id={locationId}>{es ? 'Solo en el mismo lugar que la recepción.' : 'At the same venue as your reception.'}</small>
+  </li>
+  {items.map(([name, value]) => <li><span>{name}</span><strong>{value}</strong></li>)}
+</ul>
+<style>
+  .rate-inclusions {
+    --accent:#efc2f4;
+    --rule:#ebd1f52e;
+    --note:#e3d8e9;
+    list-style:none;
+    margin:16px 0 20px;
+    padding:0;
+    border-top:1px solid var(--rule);
+    font:500 .86rem/1.4 var(--sans);
+    color:#fff;
+  }
+  .rate-inclusions.light {
+    --accent:var(--plum);
+    --rule:var(--line);
+    --note:var(--copy);
+    color:var(--ink);
+  }
+  .rate-inclusions li {
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:baseline;
+    gap:3px 14px;
+    padding:10px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .rate-inclusions .ceremony-option { align-items:center; grid-template-rows:minmax(22px,auto) auto; }
+  .rate-inclusions strong { font-weight:620; color:var(--accent); white-space:nowrap; }
+  .rate-inclusions small { grid-column:1/-1; color:var(--note); font-size:.76rem; }
+  .coverage-switch { display:inline-flex; align-items:center; gap:9px; position:relative; }
+  .switch-control:not([hidden]) { display:flex; align-items:center; }
+  .switch-control input { position:absolute; right:0; height:44px; width:100%; opacity:0; cursor:pointer; }
+  .switch-track { pointer-events:none; width:38px; height:22px; border-radius:24px; background:#7b7181; padding:3px; }
+  .switch-track::before { content:""; display:block; width:16px; height:16px; border-radius:50%; background:white; box-shadow:0 2px 4px #10091933; }
+  input:checked + .switch-track { background:var(--accent); }
+  input:checked + .switch-track::before { transform:translateX(16px); }
+  input:focus-visible + .switch-track { outline:3px solid var(--accent); outline-offset:4px; }
+  @media (prefers-reduced-motion:no-preference) {
+    .switch-track { transition:background .17s; }
+    .switch-track::before { transition:transform .17s; }
+  }
+  @media (max-width:385px), (min-width:721px) and (max-width:840px) {
+    .rate-inclusions { font-size:.8rem; }
+    .rate-inclusions li { column-gap:10px; }
+  }
+</style>

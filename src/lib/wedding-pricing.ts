@@ -6,16 +6,16 @@ export const artistRate = (artist: { rate: string }) => Number(artist.rate.repla
 export const corporateRate = 1500;
 export const ceremonyPrice = 250;
 export const standardLighting = {
-  en: 'uplighting around the room and wash lights for the dance floor',
-  es: 'iluminación ambiental en el salón y luces wash para la pista de baile',
+  en: 'up to 25 uplights and wash lights for the dance floor',
+  es: 'hasta 25 luces ambientales y luces wash para la pista de baile',
 };
-type FeaturedArtist = (typeof exclusiveArtists)[number];
+export type FeaturedArtist = (typeof exclusiveArtists)[number];
 export const rateWithCeremony = (artist: FeaturedArtist) =>
   artistRate(artist) + (artist.ceremonyIncluded ? 0 : ceremonyPrice);
 
 export function ceremonyLabel(artist: FeaturedArtist, locale: Locale) {
-  if (artist.ceremonyIncluded) return locale === 'es' ? 'Ceremonia incluida' : 'Ceremony included';
-  return (locale === 'es' ? 'Ceremonia +' : 'Ceremony +') + money(ceremonyPrice);
+  if (artist.ceremonyIncluded) return locale === 'es' ? 'Ceremonia en el lugar incluida' : 'On-site ceremony included';
+  return (locale === 'es' ? 'Ceremonia en el lugar +' : 'On-site ceremony +') + money(ceremonyPrice);
 }
 
 interface Service {
@@ -33,8 +33,8 @@ export function weddingPricing(locale: Locale) {
   const photoBooth = '/south-florida-photo-booth-rental';
   const services = {
     ceremony: {
-      name: t('Ceremony sound add-on', 'Sonido adicional para la ceremonia'), price: ceremonyPrice,
-      note: t('30 minutes of prelude music, ceremony cues, speakers and an officiant mic.', '30 minutos de música antes de la ceremonia, música para las entradas y la salida, altavoces y micrófono para el oficiante.'),
+      name: t('Ceremony sound (1 hour)', 'Sonido para la ceremonia (1 hora)'), price: ceremonyPrice,
+      note: t('For ceremonies at your reception venue. We provide 30 minutes of prelude music, ceremony music, speakers and a mic for your officiant.', 'Para ceremonias en el mismo lugar que la recepción. Incluye 30 minutos de música previa, la música de la ceremonia, altavoces y un micrófono para el oficiante.'),
     },
     violin: {
       name: t('Cocktail hour violinist', 'Violinista para el cóctel'), price: 575,
@@ -118,8 +118,8 @@ export function weddingPricing(locale: Locale) {
     },
     {
       id: 'faq-ceremony', q: t('What if we need ceremony sound?', '¿Y si necesitamos sonido para la ceremonia?'),
-      a: t(`Drew’s ${money(artistRate(drew))} starting rate includes ceremony sound. For Atomic, adding ceremony sound costs ${money(ceremonyPrice)} and brings his starting rate to ${money(rateWithCeremony(atomic))}. Both cover 30 minutes of prelude music, ceremony cues, speakers and a mic for your officiant.`,
-        `Drew incluye el sonido de la ceremonia en su tarifa inicial de ${money(artistRate(drew))}. Con Atomic, puedes agregarlo por ${money(ceremonyPrice)}, lo que lleva su tarifa inicial a ${money(rateWithCeremony(atomic))}. En ambos casos, cubrimos 30 minutos de música previa, la música de la ceremonia, los altavoces y el micrófono del oficiante.`),
+      a: t(`When your ceremony and reception are at the same venue, Drew’s ${money(artistRate(drew))} starting rate includes one hour of ceremony coverage. With Atomic, add ${money(ceremonyPrice)} for that hour, bringing his starting rate to ${money(rateWithCeremony(atomic))}. If you’re using two locations, send us both addresses so we can confirm coverage and pricing.`,
+        `Si la ceremonia y la recepción son en el mismo lugar, la tarifa inicial de Drew de ${money(artistRate(drew))} incluye una hora de ceremonia. Con Atomic, esa hora cuesta ${money(ceremonyPrice)} adicionales y la tarifa empieza en ${money(rateWithCeremony(atomic))}. Si son en lugares distintos, envíanos las dos direcciones para confirmar la cobertura y el precio.`),
     },
     {
       id: 'faq-bilingual', q: t('Who can host in English and Spanish?', '¿Quién puede animar en español e inglés?'),
@@ -152,7 +152,8 @@ export function weddingPricing(locale: Locale) {
   const offers = [
     ...exclusiveArtists.map(artist => ({
       ...offer(artist.name, artistRate(artist), true), description: ceremonyLabel(artist, locale) + '. ' +
-        t(`Includes ${standardLighting.en}.`, `Incluye ${standardLighting.es}.`),
+        t(`Includes one hour of cocktail music, four hours of reception coverage, ${standardLighting.en}. Ceremony coverage is one hour at the reception venue.`,
+          `Incluye una hora de cóctel, cuatro horas de recepción, ${standardLighting.es}. La cobertura de ceremonia es de una hora en el lugar de la recepción.`),
     })),
     ...additionalArtists.map(artist => offer(artist.name, artistRate(artist), true)),
     ...groups.flatMap(g => g.items.map(item => offer(item.name, item.price, item.minimum))),

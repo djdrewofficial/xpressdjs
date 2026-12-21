@@ -483,7 +483,7 @@ footer.site-footer { background: var(--ink); border-top: 1px solid rgba(255,255,
 .foot-welcome-row { max-width: var(--maxw); margin: 26px auto 0; text-align: center; }
 .foot-welcome { display: inline-block; height: 40px; width: auto; opacity: 0.95; }
 .foot-bottom { max-width: var(--maxw); margin: 24px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.82rem; }
-.foot-legal { display: inline-flex; gap: 18px; }
+.foot-legal { display: inline-flex; flex-wrap: wrap; gap: 10px 18px; }
 .foot-legal a { color: var(--muted); text-decoration: none; transition: color 0.3s; }
 .foot-legal a:hover { color: #fff; text-decoration: underline; }
 
@@ -611,6 +611,12 @@ footer.site-footer { background: var(--ink); border-top: 1px solid rgba(255,255,
 .social-pill[data-p="tiktok"]:hover    { background: #000; border-color: rgba(255,255,255,0.3); }
 .social-pill[data-p="soundcloud"]:hover{ background: #FF5500; }
 .social-pill[data-p="mixcloud"]:hover  { background: #52aad8; }
+@media (max-width: 450px) {
+  .social-pill { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; padding-inline: 14px; }
+  .social-pill svg { grid-row: 1 / 3; }
+  .social-pill .sp-handle { grid-column: 2; margin-left: 0; overflow-wrap: anywhere; }
+  .social-pill .sp-arrow { grid-area: 1 / 3 / 3 / 4; margin-left: 0; }
+}
 /* dark reel cards (replaces Instagram's white embed) */
 .reel-grid { display: flex; flex-wrap: wrap; gap: 18px; }
 .reel-card {

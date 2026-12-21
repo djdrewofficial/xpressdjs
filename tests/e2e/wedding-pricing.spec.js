@@ -11,12 +11,22 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator("#exclusive-rates h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
     const rates = page.locator(".artist-rate strong");
     const ceremony = page.locator("#atomic .coverage-switch input");
-    const included = path === "/" ? "Ceremony included" : "Ceremonia incluida";
-    const lighting = path === "/" ? /uplighting.*wash lights/ : /iluminación ambiental.*luces wash/;
+    const included = path === "/" ? "On-site ceremony included" : "Ceremonia en el lugar incluida";
+    const lighting = path === "/" ? /up to 25 uplights.*wash lights/ : /hasta 25 luces ambientales.*luces wash/;
     await expect(page.locator(".price-intro")).toContainText(lighting);
     await expect(page.locator("#faq-lighting p")).toContainText(lighting);
     await expect(page.locator(".quick-rates small")).toHaveText([included, /\+\$250/]);
-    await expect(page.locator("#drew .ceremony-option")).toContainText(included);
+    for (const id of ["drew", "atomic"]) {
+      const list = page.locator("#" + id + " .artist-row + .rate-inclusions");
+      await expect(list.locator("li > span:first-child")).toHaveText(path === "/"
+        ? ["Ceremony (1 hour)", "Cocktail hour", "Reception", "Uplighting", "Standard dance floor lighting"]
+        : ["Ceremonia (1 hora)", "Cóctel", "Recepción", "Iluminación ambiental", "Iluminación estándar de la pista"]);
+      const fee = id === "atomic" ? "+$250" : path === "/" ? "Included" : "Incluida";
+      await expect(list.locator("strong")).toHaveText(path === "/"
+        ? [fee, "1 hour", "4 hours", "Up to 25 lights", "Wash lights"]
+        : [fee, "1 hora", "4 horas", "Hasta 25 luces", "Luces wash"]);
+      await expect(list.locator("small")).toContainText(/same venue as your reception|mismo lugar que la recepción/);
+    }
     await expect(page.locator("#drew [role=switch]")).toHaveCount(0);
     await expect(page.locator("#atomic .ceremony-option")).toContainText("+$250");
     await expect(page.locator("#faq-ceremony p")).not.toContainText("$3,000");

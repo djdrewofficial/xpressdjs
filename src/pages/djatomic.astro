@@ -1,9 +1,10 @@
 ---
+import RateInclusions from '../components/RateInclusions.astro';
 import Base from '../layouts/Base.astro';
 import ArtistDock from '../components/ArtistDock.astro';
 import ArtistFilm from '../components/ArtistFilm.astro';
 import { exclusiveArtists } from '../lib/dj-lineup';
-import { ceremonyPrice, money, rateWithCeremony, standardLighting } from '../lib/wedding-pricing';
+import { money, rateWithCeremony } from '../lib/wedding-pricing';
 import { creditFor } from '../lib/credits';
 import '../styles/artist-profile.css';
 import '../styles/atomic.css';
@@ -132,9 +133,10 @@ const heroCredit = creditFor('/images/heroes/dj-atomic-hero.jpg')!;
       </div>
       <div>
         <p class="price">Weddings from ${atomic.rate}</p>
+        <RateInclusions artist={atomic} />
         <p class="body">Atomic plans the music with you, hosts on the mic and mixes live for cocktail hour and your reception.</p>
-        <p class="body">Your rate includes {standardLighting.en}. Xpress handles setup, sound and coordination with your venue and planner.</p>
-        <p class="ceremony">Add ceremony coverage for <strong>{money(ceremonyPrice)}</strong>, bringing Atomic’s starting rate to <strong>{money(rateWithCeremony(atomic))}</strong>. That covers 30 minutes of prelude music, your ceremony music, speakers and a mic for your officiant.</p>
+        <p class="body">Xpress handles setup, sound and coordination with your venue and planner.</p>
+        <p class="ceremony">With an on-site ceremony, Atomic starts at <strong>{money(rateWithCeremony(atomic))}</strong>. That covers 30 minutes of prelude music, your ceremony music, speakers and a mic for your officiant.</p>
         <a class="inquire" href={inquiry}>Check Atomic’s availability <i class="arrow"></i></a>
         <p class="reply">The Xpress team will confirm Atomic’s availability for your date.</p>
       </div>

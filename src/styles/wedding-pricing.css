@@ -35,7 +35,7 @@
 .quick-rates a { display:flex; align-items:center; column-gap:16px; padding:13px 0; border-bottom:1px solid var(--light-line); }
 .quick-rates span:first-child { font:400 1.46rem/1.23 var(--serif); letter-spacing:-.015em; }
 .quick-rates small { display:block; margin-top:4px; font:500 .72rem/1.3 var(--sans); color:#eadbec; letter-spacing:0; }
-.quick-rates span:nth-child(2) { margin-left:auto; color:#efc6f2; font-size:.86rem; font-weight:600; }
+.quick-rates span:nth-child(2) { margin-left:auto; white-space:nowrap; color:#efc6f2; font-size:.86rem; font-weight:600; }
 .quick-rates svg { transform:rotate(90deg); transition:translate .2s; }
 .quick-rates a:hover { color:var(--pink); }
 .quick-rates a:hover svg { translate:2px 2px; }
@@ -50,21 +50,6 @@
 /* Individual artist rates */
 .pricing-page .talent { padding-block:clamp(58px,5.4vw,80px); }
 .talent-heading { margin-bottom:32px; }
-.ceremony-option { display:flex; align-items:center; min-height:44px; margin:0 0 10px; font-size:.82rem; font-weight:600; color:var(--plum); }
-.ceremony-option .included { display:inline-flex; gap:8px; align-items:center; }
-.ceremony-option .included span { display:grid; place-items:center; width:24px; height:24px; background:var(--plum); color:white; border-radius:50%; }
-.default-coverage:has(+ .coverage-switch:not([hidden])) { display:none; }
-.pricing-page .coverage-switch:not([hidden]) {
-  cursor:pointer; display:inline-flex; align-items:center; gap:11px; min-height:44px; position:relative;
-  color:#483c52; font-size:.82rem; line-height:1.45; font-weight:560;
-}
-.coverage-switch b { color:var(--plum); display:inline-block; }
-.coverage-switch input { position:absolute; z-index:1; width:44px; height:44px; opacity:0; cursor:pointer; }
-.switch-track { pointer-events:none; width:44px; height:25px; border-radius:60px; background:#7b7181; padding:3px; flex:none; transition:background .17s; }
-.switch-track:before { content:""; display:block; width:19px; height:19px; border-radius:100%; background:white; box-shadow:0 2px 4px #10091933; transition:transform .17s; }
-.coverage-switch input:checked + .switch-track { background:var(--plum); }
-.coverage-switch input:checked + .switch-track:before { transform:translateX(19px); }
-.coverage-switch input:focus-visible + .switch-track { outline:3px solid var(--plum); outline-offset:4px; }
 .featured-rates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--pair); }
 .featured-rates article { display:flex; flex-direction:column; }
 .featured-rates figure { aspect-ratio:1.55; padding:22px; display:flex; align-items:end; color:white; }
@@ -129,7 +114,6 @@
   .pricing-page .artist-actions .home-btn { padding-inline:13px; }
   .pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap, .pricing-page .production-group { gap:5%; }
   .pricing-page .talent-heading h2 { font-size:2.26rem; }
-  .pricing-page .coverage-switch:not([hidden]) { font-size:.75rem; }
   .pricing-page .artist-row h3 { font-size:1.8rem; }
   .rate-label { max-width:105px; }
 }
@@ -143,12 +127,11 @@
   .pricing-page .price-intro p.w-tag { font-size:.59rem; color:#ffe2fa; margin-bottom:13px; }
   .pricing-page .price-intro p:not(.w-tag) { font-size:.89rem; max-width:48ch; }
   .pricing-page .quick-rates { max-width:none; margin-top:20px; }
-  .quick-rates a { padding-block:12px; }
+  .quick-rates a { padding-block:12px; column-gap:10px; }
   .quick-rates span:first-child { font-size:1.28rem; }
   .quick-rates span:nth-child(2) { font-size:.79rem; }
   .pricing-page .talent { padding-block:43px; }
   .talent-heading { margin-bottom:24px; }
-  .pricing-page .coverage-switch:not([hidden]) { font-size:.8rem; }
   .pricing-page .w-section, .pricing-page .backstage .w-wrap { padding-block:49px; }
   .pricing-page .backstage .w-wrap, .pricing-page .questions .w-wrap, .pricing-page .production-group,
   .pricing-page .featured-rates { grid-template-columns:1fr; gap:24px; }
@@ -189,5 +172,5 @@
   .pricing-page .artist-actions .home-btn { padding-inline:10px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .pricing-page .switch-track, .pricing-page .switch-track::before, .pricing-page .quick-rates svg { transition:none; }
+  .pricing-page .quick-rates svg { transition:none; }
 }

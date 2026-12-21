@@ -1,7 +1,7 @@
 ---
+import RateInclusions from '../components/RateInclusions.astro';
 import Base from '../layouts/Base.astro';
 import { exclusiveArtists } from '../lib/dj-lineup';
-import { standardLighting } from '../lib/wedding-pricing';
 import ArtistDock from '../components/ArtistDock.astro';
 import ArtistFilm from '../components/ArtistFilm.astro';
 import '../styles/artist-profile.css';
@@ -232,9 +232,10 @@ const reels = [
       </div>
       <div>
         <p class="price">Weddings from ${drew.rate}</p>
+        <RateInclusions artist={drew} />
         <p class="body">You plan the music directly with Drew. He plays cocktail hour, mixes your reception live and hosts in English, Spanish or both.</p>
-        <p class="body">Your rate includes {standardLighting.en}. Xpress handles sound, setup and coordination with your venue, planner and photographer.</p>
-        <p class="ceremony"><strong>Ceremony coverage is included.</strong> We provide 30 minutes of prelude music, ceremony music, speakers and a mic for your officiant.</p>
+        <p class="body">Xpress handles sound, setup and coordination with your venue, planner and photographer.</p>
+        <p class="ceremony"><strong>For your on-site ceremony</strong>, we provide 30 minutes of prelude music, ceremony music, speakers and a mic for your officiant.</p>
         <a class="inquire" href={inquiry}>Check Drew’s availability <i class="arrow"></i></a>
         <p class="reply">The Xpress team will confirm Drew’s availability for your date.</p>
       </div>
