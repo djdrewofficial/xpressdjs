@@ -102,6 +102,14 @@ test("inquiry page skips replay even when those choices were allowed", async ({ 
   await expect(page.locator("[data-chat-launch]")).toHaveCount(0);
 });
 
+async function inquiryEvent(page) {
+  await page.locator("#eventDate").fill((new Date().getFullYear() + 1) + "-06-15");
+  await page.locator("#venueName").fill("Example Hall");
+  await page.locator("#venueCity").fill("Miami");
+  await page.locator("#guests").fill("80");
+  await page.locator('[data-nav="next"]').click();
+}
+
 test("skip link, mobile menu state, grouped radios, and error announcement", async ({ page }) => {
   await page.goto("/check-availability");
   await page.keyboard.press("Tab");
@@ -109,6 +117,10 @@ test("skip link, mobile menu state, grouped radios, and error announcement", asy
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeFocused();
 
+  await page.locator('[data-nav="next"]').click();
+  await expect(page.locator("#eventDate")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#form-error")).toHaveAttribute("role", "alert");
+  await inquiryEvent(page);
   await expect(page.getByRole("group", { name: /Preferred language for communication/ })).toBeVisible();
   await expect(page.getByRole("group", { name: /Preferred method of communication/ })).toBeVisible();
   await expect(page.locator("#smsConsent")).not.toBeChecked();
@@ -128,9 +140,13 @@ test("skip link, mobile menu state, grouped radios, and error announcement", asy
 
 test("network failure is announced and the calendar URL does not carry contact details", async ({ page }) => {
   let postedTo = "";
+  let sent;
+  await page.route("https://api.leadconnectorhq.com/**", route => route.fulfill({ body: "" }));
+  await page.route("https://link.msgsndr.com/**", route => route.fulfill({ body: "" }));
   let attempts = 0;
   await page.route("**/api/lead", async (route) => {
     postedTo = route.request().url();
+    sent = route.request().postDataJSON();
     attempts += 1;
     if (attempts === 1) {
       await route.abort();
@@ -143,17 +159,16 @@ test("network failure is announced and the calendar URL does not carry contact d
     });
   });
 
-  await page.goto("/check-availability");
+  await page.goto("/check-availability/?artist=atomic&ceremony=1");
+  await page.locator("#notes").fill("Outdoor reception");
+  await inquiryEvent(page);
   await page.locator("#firstName").fill("Test");
   await page.locator("#lastName").fill("Visitor");
   await page.locator("#phone").fill("9545550100");
   await page.locator("#email").fill("consent-test@example.com");
   await page.locator('input[name="commLanguage"][value="English"]').check();
   await page.locator('input[name="preferredMethod"][value="Email"]').check();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.locator("#eventType").selectOption("Wedding");
-  await page.locator("#eventDate").fill("2027-06-15");
-  await page.locator("#guests").fill("80");
+  await page.locator("#planning-details summary").click();
   await page.locator("#startTime").fill("6:00 PM");
   await page.locator("#endTime").fill("11:00 PM");
   await page.getByRole("radio", { name: "I'm A Bride!" }).check();
@@ -161,17 +176,19 @@ test("network failure is announced and the calendar URL does not carry contact d
   await page.locator("#partner1Last").fill("Visitor");
   await page.locator("#partner2First").fill("Alex");
   await page.locator("#partner2Last").fill("Example");
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.locator("#venueName").fill("Example Hall");
-  await page.locator("#venueCity").fill("Miami");
-  await page.getByRole("button", { name: "Submit" }).click();
+  await page.locator('[data-nav="next"]').click();
   await expect(page.locator("#form-error")).toHaveAttribute("role", "alert");
   await expect(page.locator("#form-error")).toContainText("Connection problem");
   expect(postedTo).toContain("127.0.0.1");
 
-  await page.getByRole("button", { name: "Submit" }).click();
+  const firstId = sent.submissionId;
+  await page.locator('[data-nav="next"]').click();
   const frame = page.locator("#booking-embed iframe");
   await expect(frame).toHaveAttribute("src", /leadconnectorhq\.com\/widget\/booking/);
+  expect(sent.submissionId).toBe(firstId);
+  expect(sent.inquiryVersion).toBe(2);
+  expect(sent.notes).toBe("DJ preference: DJ Atomic\nStarting rate: $2,750 · On-site ceremony requested\nOutdoor reception");
+  expect(sent.partner2First).toBe("Alex");
   const src = await frame.getAttribute("src");
   expect(src).not.toMatch(/email|phone|first_name|consent-test|9545550100|Test/i);
   expect(postedTo).toContain("127.0.0.1");
@@ -180,6 +197,7 @@ test("network failure is announced and the calendar URL does not carry contact d
 
 test("session draft restores answers, never SMS consent, and expires", async ({ page }) => {
   await page.goto("/check-availability");
+  await inquiryEvent(page);
   await page.locator("#firstName").fill("Drafty");
   await page.locator('input[name="preferredMethod"][value="SMS"]').check();
   await page.locator("#smsConsent").check();

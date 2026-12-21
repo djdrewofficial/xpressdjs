@@ -174,7 +174,7 @@ const schema = {
           <p class="w-tag">{t('Good to know', 'Antes de reservar')}</p>
           <h2>{es ? <>Preguntas <em>frecuentes.</em></> : <>Pricing <em>questions.</em></>}</h2>
           <p class="corporate-rate">{t('Corporate events from', 'Eventos corporativos desde')} {money(corporateRate)}</p>
-          <a href={inquiry} class="text-action">{t('Get a corporate quote','Cotiza tu evento corporativo')} <Arrow /></a>
+          <a href={inquiry + '?event=corporate'} class="text-action">{t('Get a corporate quote','Cotiza tu evento corporativo')} <Arrow /></a>
         </div>
         <div>
           {faqs.map(f => (
@@ -205,8 +205,12 @@ const schema = {
 
 <script>
   document.querySelectorAll<HTMLInputElement>('.coverage-switch input').forEach(toggle => {
-    const rates = toggle.closest('article')!.querySelectorAll<HTMLElement>('.artist-rate [data-regular]');
+    const card = toggle.closest('article')!;
+    const rates = card.querySelectorAll<HTMLElement>('.artist-rate [data-regular]');
+    const link = card.querySelector<HTMLAnchorElement>('.artist-actions .primary')!;
+    const base = link.getAttribute('href')!;
     function showCoverage() {
+      link.href = base + (toggle.checked ? '&ceremony=1' : '');
       rates.forEach(el => {
         el.textContent = (toggle.checked ? el.dataset.ceremony : el.dataset.regular)!;
       });

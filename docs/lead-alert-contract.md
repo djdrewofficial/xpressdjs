@@ -107,9 +107,9 @@ saved, a later submit with the same ID changes nothing.
 | `eventTypeOther`, `eventTypeLabel` | string | subtype for Other; label = subtype or eventType |
 | `eventDate` | `YYYY-MM-DD` | never in the past (Eastern time) |
 | `guests` | string (integer) | 1–5000 |
-| `startTime`, `endTime` | string | normalized `h:mm AM/PM` |
+| `startTime`, `endTime` | string | normalized `h:mm AM/PM` or `""` if the schedule is undecided |
 | `venueName`, `venueCity` | string | |
-| `relation`, `partnerA*`, `partnerB*` | string | weddings only, else `""` |
+| `relation`, `partnerA*`, `partnerB*` | string | optional for wedding date inquiries, otherwise `""` |
 | `notes` | string | may be `""` |
 | `smsConsentThisSubmission` | `Yes` \| `No` | consent on **this** inquiry only — **not** an opt-out and must not be written to the SMS Consent field |
 | `consentCapturedAt` | ISO-8601 UTC | |

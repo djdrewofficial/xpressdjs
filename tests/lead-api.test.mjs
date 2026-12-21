@@ -96,6 +96,28 @@ test("complete inquiry: contact saved synchronously, then note → source → al
   ], "all delivered, personal data wiped from the outbox");
 });
 
+test("two-step inquiries can omit timeline and partner details while retaining the artist request", async () => {
+  const p = wedding({
+    inquiryVersion: 2, startTime: "", endTime: "", relation: "",
+    partner1First: "", partner1Last: "", partner2First: "", partner2Last: "",
+    notes: "DJ preference: DJ Atomic\nStarting rate: $2,750 · On-site ceremony requested",
+  });
+  const r = await post(p, env());
+  assert.equal(r.status, 200);
+  assert.equal(r.body.bookConsult, true);
+  assert.equal(alerts()[0].body.notes, p.notes);
+  assert.equal(alerts()[0].body.partnerAFirstName, "");
+  assert.equal(fieldValue(upserts()[0].body, "wRyrPFfvHjgfJvu0x32G"), p.notes);
+  for (const [key, value] of Object.entries({
+    firstName: "", email: "", eventDate: "", guests: "", venueName: "", venueCity: "",
+    partner2Last: "a".repeat(101), startTime: "bad", endTime: "bad", relation: "invalid", smsConsent: false,
+  })) {
+    const { errors } = validateLead({ ...p, [key]: value });
+    assert.ok(errors.some(e => e.field === key), key);
+  }
+  assert.equal(validateLead({ ...p, inquiryVersion: 1 }).ok, false);
+});
+
 test("visitor gets success even if every follow-up fails; jobs stay queued", async () => {
   const e = env();
   mock.behavior.note = "fail"; mock.behavior.source = "fail"; mock.behavior.alert = "503";

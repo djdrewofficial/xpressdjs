@@ -1,14 +1,38 @@
 ---
 import { getLocale } from '../i18n/ui';
 import { exclusiveArtists, additionalArtists } from '../lib/dj-lineup';
-const es = getLocale(Astro.url) === 'es';
+import { ceremonyPrice, money, rateWithCeremony } from '../lib/wedding-pricing';
+import DJPortrait from './home/DJPortrait.astro';
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
 ---
-<div class="field">
-  <label for="artist">{es ? 'DJ de preferencia (opcional)' : 'Preferred DJ (optional)'}</label>
+<div class="q-field">
+  <div class="q-between">
+    <label for="artist">{t('Your DJ', 'Tu DJ')}</label>
+    <button type="button" id="help-choose" aria-pressed="false">{t('Help me choose', 'Ayúdame a elegir')}</button>
+  </div>
   <select id="artist" name="artist">
-    <option value="">{es ? 'Sin preferencia' : 'No preference'}</option>
-    <option value="recommend">{es ? 'Quiero una recomendación' : 'Help me choose a DJ'}</option>
-    {[...exclusiveArtists, ...additionalArtists].map(dj =>
-      <option value={dj.id}>{dj.name}</option>)}
+    <option value="">{t('No preference yet', 'Aún no tengo preferencia')}</option>
+    <option value="recommend">{t('Help me choose a DJ', 'Quiero una recomendación')}</option>
+    <optgroup label={t('Exclusive to Xpress','En exclusiva con Xpress')}>
+      {exclusiveArtists.map(dj => <option value={dj.id} data-rate={'$' + dj.rate}
+        data-coverage={dj.ceremonyIncluded ? 'included' : 'optional'}
+        data-total={money(rateWithCeremony(dj))}>{dj.name}</option>)}
+    </optgroup>
+    <optgroup label={t('Additional artists','Más artistas')}>
+      {additionalArtists.map(dj => <option value={dj.id} data-rate={'$' + dj.rate}>{dj.name}</option>)}
+    </optgroup>
   </select>
+</div>
+<div id="choice-panel" hidden>
+  {additionalArtists.map(dj => <span data-portrait={dj.id} hidden><DJPortrait size={54} src={dj.portrait} /></span>)}
+  <div class="choice-copy">
+    <strong id="artist-rate" aria-live="polite"></strong>
+    <span id="choice-detail"></span>
+    <label id="add-ceremony" hidden>
+      <input type="checkbox" id="ceremony" name="ceremony" />
+      <span>{t('Add a 1-hour ceremony at the reception venue','Agregar 1 hora de ceremonia en el lugar de la recepción')} (+{money(ceremonyPrice)})</span>
+    </label>
+  </div>
 </div>

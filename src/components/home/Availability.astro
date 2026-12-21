@@ -1,0 +1,221 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeNav from './HomeNav.astro';
+import Arrow from './Arrow.astro';
+import ArtistPreference from '../ArtistPreference.astro';
+import Credit from '../Credit.astro';
+import { getLocale, localize } from '../../i18n/ui';
+import { isStaging } from '../../lib/staging';
+import { site } from '../../lib/site';
+import { creditFor } from '../../lib/credits';
+import { exclusiveArtists } from '../../lib/dj-lineup';
+import { consentText, eventTypeOther, relations, inquiryCopy } from '../../lib/inquiry';
+import { WEDDING_ALIASES, OTHER_PARENT_ALIASES } from '../../../lib/lead/event-type.js';
+import '../../styles/wedding-home.css';
+import '../../styles/availability.css';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
+const L = (path: string) => localize(path, locale);
+const leadCfg = {
+  locale, consentText: consentText[locale],
+  turnstileKey: isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '',
+  bookingUrl: isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5',
+  weddingAliases: WEDDING_ALIASES, otherAliases: OTHER_PARENT_ALIASES,
+  i18n: inquiryCopy[locale],
+};
+const panels = isStaging ? ['staging-result'] : ['form-success', 'form-thanks'];
+const hero = '/images/heroes/check-availability-hero';
+const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
+---
+<Base title={t('Check Availability | Xpress Entertainment, South Florida Wedding DJs', 'Consulta disponibilidad | Xpress Entertainment, DJs en el sur de Florida')}
+  description={t('Check your date with Xpress Entertainment. Request your DJ by name or ask us to match you with an artist for your event.', 'Consulta tu fecha con Xpress Entertainment. Pide un DJ por nombre o cuéntanos sobre tu evento para que te recomendemos a alguien.')}
+  image={hero + '.jpg'} noReplay>
+  <HomeNav slot="navigation" />
+  <div class="inquiry">
+    <header class="inquiry-cover">
+      <div class="cover-scene" data-scene="">
+        <img src={hero + '-1280.webp'} alt="" width="1280" height="720" fetchpriority="high" />
+        <Credit variant="overlay" pos="top" {...creditFor(hero + '.jpg')} />
+      </div>
+      {exclusiveArtists.map(dj => (
+        <div class="cover-scene" data-scene={dj.id} hidden>
+          <img src={'/images/heroes/dj-' + dj.id + '-hero-1280.webp'} alt={dj[locale].alt} width="1280" height="720" loading="lazy" />
+          <Credit variant="overlay" pos="top" {...creditFor('/images/heroes/dj-' + dj.id + '-hero.jpg')} />
+        </div>
+      ))}
+      <div class="inquiry-title">
+        <p class="w-tag">{t('Xpress Entertainment · South Florida','Xpress Entertainment · Sur de Florida')}</p>
+        <h1>
+          <span data-title="">{es ? <>Consulta <em>tu fecha.</em></> : <>Check <em>your date.</em></>}</span>
+          <span data-title="recommend" hidden>{es ? <>Encuentra <em>tu DJ.</em></> : <>Find <em>your DJ.</em></>}</span>
+          {exclusiveArtists.map(dj => <span data-title={dj.id} hidden>{dj.name.split(' ')[0]} <em>{dj.name.split(' ')[1]}</em></span>)}
+        </h1>
+        <p id="inquiry-intro">{t('Pick a DJ or tell us what your friends love to dance to. We’ll check the calendar and get back to you personally.',
+          'Elige un DJ o cuéntanos qué bailan tus amigos. Revisamos la agenda y te respondemos personalmente.')}</p>
+      </div>
+    </header>
+    <div class="inquiry-inner">
+      <div class="inquiry-box">
+        <div id="lead-stepper" role="list" aria-label={t('Inquiry steps','Pasos de la consulta')}>
+          {steps.map((name,i) => <span class:list={['step-dot',{active:!i}]} role="listitem" aria-current={!i ? 'step' : undefined}>
+            <b>0{i+1}</b> {name}
+          </span>)}
+        </div>
+        <noscript><p>{t('Please enable JavaScript or call us at 954-833-1196.', 'Activa JavaScript o llámanos al 954-833-1196.')}</p></noscript>
+        <form id="lead-form" method="post" novalidate>
+          <div aria-hidden="true" class="q-trap"><label>Company<input type="text" id="company" name="company" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="form-step" data-step="1">
+            <h2>{es ? <>Cuéntanos de <em>tu evento.</em></> : <>Tell us about <em>your night.</em></>}</h2>
+            <div class="q-row">
+              <div class="q-field">
+                <label for="eventType">{t('Event type','Tipo de evento')}</label>
+                <select id="eventType" name="eventType" required>
+                  <option value="Wedding">{t('Wedding','Boda')}</option>
+                  <option value="Corporate Event">{t('Corporate event','Evento corporativo')}</option>
+                  <option value="Other">{t('Other event','Otro evento')}</option>
+                </select>
+              </div>
+              <div class="q-field">
+                <label for="eventDate">{t('Event date','Fecha del evento')}</label>
+                <input type="date" id="eventDate" name="eventDate" required />
+              </div>
+            </div>
+            <div class="q-field" id="grp-other" hidden>
+              <label for="eventTypeOther">{t('Occasion','Celebración')}</label>
+              <select id="eventTypeOther" name="eventTypeOther" disabled>
+                <option value="" disabled selected>{t('Choose an occasion','Elige una opción')}</option>
+                {eventTypeOther.map(([value,label]) => <option value={value}>{t(value,label)}</option>)}
+              </select>
+            </div>
+            <div class="q-row">
+              <div class="q-field">
+                <label for="venueName">{t('Venue','Lugar')}</label>
+                <input type="text" id="venueName" name="venueName" maxlength="200" placeholder={t('Venue name','Nombre del lugar')} required />
+              </div>
+              <div class="q-field">
+                <label for="venueCity">{t('City','Ciudad')}</label>
+                <input type="text" id="venueCity" name="venueCity" maxlength="120" placeholder={t('Venue city','Ciudad del evento')} required />
+              </div>
+            </div>
+            <div class="q-row q-pick">
+              <div class="q-field">
+                <label for="guests">{t('Estimated guests','Invitados aprox.')}</label>
+                <input type="number" min="1" max="5000" inputmode="numeric" id="guests" name="guests" placeholder={t('e.g. 120','Ej. 120')} required />
+              </div>
+              <ArtistPreference />
+            </div>
+            <div class="q-field">
+              <label for="notes"><span id="notes-label">{t('Tell us about your crowd','Cuéntanos sobre tus invitados')}</span> <small>({t('optional','opcional')})</small></label>
+              <textarea id="notes" name="notes" maxlength="2000" rows="3" placeholder={t('Music you love, languages for the mic, anything we should know…','Música, idiomas para los anuncios o detalles que quieras compartir…')}></textarea>
+            </div>
+          </div>
+          <div class="form-step" data-step="2" hidden>
+            <h2>{es ? <>¿Cómo <em>te contactamos?</em></> : <>How can we <em>reach you?</em></>}</h2>
+            <div class="q-recap" data-recap></div>
+            <div class="q-row">
+              <div class="q-field"><label for="firstName">{t('First name','Nombre')}</label><input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required /></div>
+              <div class="q-field"><label for="lastName">{t('Last name','Apellido')}</label><input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name" required /></div>
+            </div>
+            <div class="q-row">
+              <div class="q-field"><label for="email">{t('Email','Email')}</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" required /></div>
+              <div class="q-field"><label for="phone">{t('Phone','Teléfono')}</label><input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" required /></div>
+            </div>
+            <div class="q-row q-prefs">
+              <fieldset>
+                <legend>{t('Preferred language','Idioma preferido')}<span class="q-sr">{t(' for communication',' de comunicación')}</span></legend>
+                <div>
+                  {['English','Spanish'].map(lang => <label><input type="radio" name="commLanguage" value={lang} checked={es ? lang==='Spanish' : lang==='English'} required />{lang === 'English' ? 'English' : 'Español'}</label>)}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>{t('Preferred method','Medio preferido')}<span class="q-sr">{t(' of communication',' de comunicación')}</span></legend>
+                <div>
+                  <label><input type="radio" name="preferredMethod" value="Email" checked required />Email</label>
+                  <label><input type="radio" name="preferredMethod" value="SMS" required />{t('Text me','SMS')}</label>
+                </div>
+              </fieldset>
+            </div>
+            <label class="sms-permission" id="sms-permission" hidden>
+              <input type="checkbox" id="smsConsent" name="smsConsent" autocomplete="off" />
+              <span>{consentText[locale]}</span>
+            </label>
+            <details id="planning-details">
+              <summary>{t('Timing & planning details','Horario y detalles del evento')} <small>({t('optional','opcional')})</small></summary>
+              <div class="q-row">
+                <div class="q-field"><label for="startTime">{t('Start time','Hora de inicio')}</label><input id="startTime" name="startTime" placeholder="6:00 PM" maxlength="20" /></div>
+                <div class="q-field"><label for="endTime">{t('End time','Hora de fin')}</label><input id="endTime" name="endTime" placeholder="11:00 PM" maxlength="20" /></div>
+              </div>
+              <fieldset id="grp-relation" hidden>
+                <legend>{t('Your role','Tu relación con la pareja')}</legend>
+                <div class="partner-options">
+                  {relations.map(([value,label]) => <label><input type="radio" name="relation" value={value} disabled />{t(value,label)}</label>)}
+                </div>
+              </fieldset>
+              <div id="grp-partners" hidden>
+                {[1,2].map(i => <div class="q-row">
+                  {['First','Last'].map(part => {
+                    const key = 'partner' + i + part;
+                    return <div class="q-field">
+                      <label for={key}>{t('Partner','Persona')} {i} · {part === 'First' ? t('First name','Nombre') : t('Last name','Apellido')}</label>
+                      <input type="text" id={key} name={key} maxlength="100" disabled />
+                    </div>;
+                  })}
+                </div>)}
+              </div>
+            </details>
+            <p class="q-legal">{t('By submitting, you agree to our ', 'Al enviar, aceptas nuestra ')}<a href={L('/privacy-policy')}>{t('Privacy Policy','Política de Privacidad')}</a>{t(' and ',' y los ')}<a href={L('/terms-of-service')}>{t('Terms of Service','Términos de Servicio')}</a>. {t('Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.', 'La frecuencia de mensajes varía. Pueden aplicar tarifas de mensajes y datos. Responde STOP para cancelar o HELP para ayuda.')}</p>
+            {leadCfg.turnstileKey && <div class="cf-turnstile" data-sitekey={leadCfg.turnstileKey} data-theme="light"></div>}
+          </div>
+          <p id="form-error" class="form-error" aria-live="polite"></p>
+          <div class="form-nav">
+            <button type="button" class="q-back" data-nav="back" hidden>← {t('Back','Atrás')}</button>
+            <button type="submit" class="home-btn primary" data-nav="next" disabled><span class="btn-label">{leadCfg.i18n.next}</span> <Arrow /></button>
+          </div>
+          <p class="q-note">{isStaging
+            ? t('Use sample details. Nothing is sent on staging.', 'Usa datos de prueba. No se enviará la consulta.')
+            : t('We’ll confirm availability personally. This inquiry doesn’t hold your date.', 'Confirmaremos la disponibilidad personalmente. La consulta no reserva tu fecha.')}</p>
+        </form>
+
+        {panels.map(id => (
+          <div class="lead-success" id={id} hidden tabindex="-1">
+            <p class="w-tag">{isStaging ? t('Confirmation preview','Vista previa de la confirmación') : t('Inquiry received','Solicitud recibida')}</p>
+            <h2>{es ? <>Gracias por <em>escribirnos.</em></> : <>Thanks for <em>reaching out.</em></>}</h2>
+            <div class="q-recap" data-recap></div>
+            {isStaging && <p class="test-receipt">{t('Test complete. No inquiry was sent or booking made.', 'Prueba completada. No se envió ninguna solicitud ni se hizo una reserva.')}</p>}
+            <p>{t('Our team will check the artist’s calendar and follow up about availability and pricing. This inquiry doesn’t reserve your date.', 'Nuestro equipo revisará la agenda del artista y te contactará para confirmar disponibilidad y precios. La fecha solo se reserva al contratar.')}</p>
+            {id !== 'form-thanks' && <div class="consult-next">
+              <h3>{t('Let’s talk music','Hablemos por Google Meet')}</h3>
+              <p>{t('Pick a time for a 20-minute Google Meet. Tell us about your guests, the room and the songs you want to hear.', 'Elige una videollamada de 20 minutos para hablar de la música, el lugar y tus invitados.')}</p>
+              {isStaging ? <p class="q-note">{t('The live consultation calendar is disabled on staging.', 'El calendario de consultas está desactivado en pruebas.')}</p> : <>
+                <p class="q-note">{t('Enter your contact details in the calendar to confirm the call. A consultation doesn’t reserve your wedding date.', 'Ingresa tus datos en el calendario para confirmar la llamada. La consulta no reserva tu fecha de boda.')}</p>
+                <div id="booking-embed" class="booking-embed"></div>
+                <p id="booking-slow" hidden>{t('The calendar is taking longer than expected.', 'El calendario está tardando en cargar.')}</p>
+                <a class="booking-fallback" href="/consult" target="_blank" rel="noopener">{t('Open the calendar in a new tab', 'Abrir el calendario en otra pestaña')} <Arrow /></a>
+              </>}
+            </div>}
+            <div class="q-explore">
+              <a href={L('/djs') + '#live'} data-listen><span>{t('Listen to our DJs','Escucha a nuestros DJs')}</span> <Arrow /></a>
+              <a href={L('/epic-extras-1')}>{t('Explore production','Ver producción')} <Arrow /></a>
+            </div>
+            {isStaging && <a class="q-restart" href={L('/check-availability')}>{t('Test another inquiry','Probar otra consulta')}</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <aside class="inquiry-contact">
+    <div class="w-wrap">
+      <h2>{es ? <>¿Prefieres <em>hablar?</em></> : <>Prefer to <em>talk?</em></>}</h2>
+      <div>
+        <a href={'tel:+1'+site.phoneTel}>{site.phoneDisplay}</a>
+        <a href={'sms:+1'+site.phoneTel}>{t('Text us','Enviar SMS')} <Arrow /></a>
+        <a href={'mailto:'+site.email}>{site.email} <Arrow /></a>
+      </div>
+    </div>
+  </aside>
+  {leadCfg.turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline define:vars={{ leadCfg }}>window.__leadCfg = leadCfg;</script>
+  <script is:inline src="/js/lead-form.js"></script>
+</Base>
