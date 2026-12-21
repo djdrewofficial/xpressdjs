@@ -8,7 +8,7 @@ import PhotoCredit from './PhotoCredit.astro';
 import { creditFor } from '../../lib/credits';
 import { getLocale, localize } from '../../i18n/ui';
 import { additionalArtists, exclusiveArtists } from '../../lib/dj-lineup';
-import { artistRate, corporateRate, money, weddingPricing } from '../../lib/wedding-pricing';
+import { artistRate, ceremonyLabel, corporateRate, money, rateWithCeremony, standardLighting, weddingPricing } from '../../lib/wedding-pricing';
 import { site } from '../../lib/site';
 import '../../styles/wedding-home.css';
 import '../../styles/wedding-pricing.css';
@@ -19,7 +19,7 @@ const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
 const inquiry = L('/check-availability');
 const hero = '/images/heroes/pricing-hero.jpg';
-const { groups, examples, faqs, offers, ceremony, rateWithCeremony } = weddingPricing(locale);
+const { groups, examples, faqs, offers, ceremony } = weddingPricing(locale);
 const from = t('From', 'Desde');
 const moreFrom = Math.min(...additionalArtists.map(artistRate));
 const baseUrl = 'https://xpressdjs.com' + L('/pricing');
@@ -36,8 +36,8 @@ const schema = {
 ---
 <Base
   title={t('Wedding DJ Pricing in South Florida | Xpress Entertainment', 'Precios de DJs para bodas en el sur de Florida | Xpress Entertainment')}
-  description={t('Compare wedding DJ rates for Drew Segura and DJ Atomic. See what’s included, add ceremony sound and explore lighting, live music and photo booth prices at real Miami weddings.',
-    'Compara las tarifas de Drew Segura y DJ Atomic. Consulta qué incluyen, suma el sonido de la ceremonia y descubre la iluminación, los efectos y las cabinas de bodas reales en Miami.')}
+  description={t('Compare wedding DJ rates for Drew Segura and DJ Atomic. Ceremony sound is included with Drew and optional with Atomic. See pricing for two real Miami weddings.',
+    'Compara las tarifas de Drew Segura y DJ Atomic. El sonido de la ceremonia está incluido con Drew y es opcional con Atomic. Mira cuánto costarían dos bodas en Miami.')}
   image={hero}
 >
   <HomeNav slot="navigation" />
@@ -51,12 +51,12 @@ const schema = {
         <div class="price-intro">
           <p class="w-tag">{t('South Florida · Wedding pricing', 'Sur de Florida · Precios para bodas')}</p>
           <h1>{es ? <>Empieza por<br /><em>tu DJ.</em></> : <>Start with<br /><em>your DJ.</em></>}</h1>
-          <p>{t('Choose who’s on the mic and behind the decks. Both rates include cocktail hour, your reception and standard dance floor lighting.',
-            'Elige quién animará tu boda y mezclará en vivo. Ambas tarifas incluyen el cóctel, la recepción y la iluminación básica de la pista.')}</p>
+          <p>{t(`Drew and Atomic cover cocktail hour and your reception. Each rate includes ${standardLighting.en}.`,
+            `Drew y Atomic cubren el cóctel y la recepción. Ambas tarifas incluyen ${standardLighting.es}.`)}</p>
           <div class="quick-rates">
             {exclusiveArtists.map(dj => (
               <a href={'#' + dj.id}>
-                <span>{dj.name}</span>
+                <span>{dj.name}<small>{ceremonyLabel(dj, locale)}</small></span>
                 <span>{from} {money(artistRate(dj))}</span>
                 <Arrow />
               </a>
@@ -69,15 +69,8 @@ const schema = {
 
     <section class="w-wrap talent" aria-labelledby="rate-title" id="artists">
       <div class="talent-heading">
-        <div>
-          <p class="w-tag">{t('Wedding DJs & MCs', 'DJs y maestros de ceremonia')}</p>
-          <h2 id="rate-title">{es ? <>En exclusiva <em>con Xpress.</em></> : <>Exclusive <em>to Xpress.</em></>}</h2>
-        </div>
-        <label class="coverage-switch" hidden>
-          <input type="checkbox" role="switch" id="ceremony-toggle" aria-controls="exclusive-rates" autocomplete="off" />
-          <span class="switch-track" aria-hidden="true"></span>
-          <span>{t('Show rates with ceremony', 'Ver tarifas con ceremonia')} <b>+{money(ceremony.price)}</b></span>
-        </label>
+        <p class="w-tag">{t('Wedding DJs & MCs', 'DJs y maestros de ceremonia')}</p>
+        <h2 id="rate-title">{es ? <>En exclusiva <em>con Xpress.</em></> : <>Exclusive <em>to Xpress.</em></>}</h2>
       </div>
       <div class="featured-rates" id="exclusive-rates">
         {exclusiveArtists.map(dj => {
@@ -91,10 +84,24 @@ const schema = {
               </figure>
               <div class="artist-row">
                 <h3><a href={L(dj.path)}>{dj.name}</a></h3>
-                <div class="artist-rate" aria-live="polite" aria-atomic="true">
+                <div class="artist-rate" id={dj.id + '-rate'} aria-live="polite" aria-atomic="true">
                   <span class="rate-label" data-regular={from} data-ceremony={t('With ceremony from','Con ceremonia desde')}>{from}</span>
                   <strong data-regular={money(artistRate(dj))} data-ceremony={money(rateWithCeremony(dj))}>{money(artistRate(dj))}</strong>
                 </div>
+              </div>
+              <div class="ceremony-option">
+                {dj.ceremonyIncluded ? (
+                  <span class="included"><span aria-hidden="true">✓</span> {ceremonyLabel(dj, locale)}</span>
+                ) : (
+                  <>
+                    <span class="default-coverage">{ceremonyLabel(dj, locale)}</span>
+                    <label class="coverage-switch" hidden>
+                      <input type="checkbox" role="switch" aria-controls={dj.id + '-rate'} autocomplete="off" />
+                      <span class="switch-track" aria-hidden="true"></span>
+                      <span>{t('Include ceremony', 'Incluir ceremonia')} <b>+{money(ceremony.price)}</b></span>
+                    </label>
+                  </>
+                )}
               </div>
               <p>{dj.id === 'drew'
                 ? t('Drew hosts in English and Spanish. He’ll let your parents finish their salsa, then bring your friends in on a 2000s hip-hop chorus.',
@@ -112,7 +119,7 @@ const schema = {
         })}
       </div>
       <p class="coverage-note">
-        <strong>{t('Ceremony sound', 'Sonido para la ceremonia')} · {money(ceremony.price)}</strong>
+        <strong>{t('Ceremony coverage', 'Cobertura de la ceremonia')}</strong>
         {ceremony.note}
       </p>
       <details class="more-rates">
@@ -148,8 +155,8 @@ const schema = {
       <div class="w-wrap">
         <p class="w-tag">{t('Real weddings','Bodas reales')} · Villa Toscana Miami</p>
         <h2 id="examples-title">{es ? <>¿Cuánto costaría <em>recrear la fiesta?</em></> : <>What would it cost to <em>recreate the party?</em></>}</h2>
-        <p class="explain">{t('These estimates use today’s starting rates for the DJ and the reception services shown. Ceremony sound is separate. Your hours and venue can affect the final quote.',
-          'Estos ejemplos usan las tarifas iniciales de hoy para el DJ y los servicios de recepción indicados. La ceremonia se cotiza aparte. El precio final depende del horario y del lugar.')}</p>
+        <p class="explain">{t('These estimates use today’s starting rates. Drew’s rate includes ceremony sound, uplighting and dance floor wash lights. Both couples added club lighting. Your hours and venue can affect the final quote.',
+          'Estos cálculos usan las tarifas iniciales de hoy. Drew incluye sonido para la ceremonia, iluminación ambiental y luces wash para la pista. Ambas parejas agregaron luces de discoteca. El precio final depende del horario y del lugar.')}</p>
         {examples.map(example => {
           const lines = [{ name: example.artist.name, price: artistRate(example.artist) }, ...example.items];
           const total = lines.reduce((sum, item) => sum + item.price, 0);
@@ -198,7 +205,7 @@ const schema = {
                 <div>
                   <dt>{item.path ? <a href={L(item.path)}>{item.name} <Arrow /></a> : item.name}</dt>
                   <dd>{item.minimum && from + ' '}{money(item.price)}</dd>
-                  <dd>{item.note}</dd>
+                  <dd>{item === ceremony && t('Included with Drew. Optional with Atomic. ', 'Incluido con Drew. Opcional con Atomic. ')}{item.note}</dd>
                 </div>
               ))}
             </dl>
@@ -243,17 +250,18 @@ const schema = {
 </Base>
 
 <script>
-  const toggle = document.querySelector<HTMLInputElement>('#ceremony-toggle')!;
-  const rates = document.querySelectorAll<HTMLElement>('#exclusive-rates [data-regular]');
-  function showCoverage() {
-    rates.forEach(el => {
-      el.textContent = (toggle.checked ? el.dataset.ceremony : el.dataset.regular)!;
-    });
-  }
-  toggle.addEventListener('change', showCoverage);
-  window.addEventListener('pageshow', showCoverage);
-  toggle.closest('label')!.hidden = false;
-  showCoverage();
+  document.querySelectorAll<HTMLInputElement>('.coverage-switch input').forEach(toggle => {
+    const rates = toggle.closest('article')!.querySelectorAll<HTMLElement>('.artist-rate [data-regular]');
+    function showCoverage() {
+      rates.forEach(el => {
+        el.textContent = (toggle.checked ? el.dataset.ceremony : el.dataset.regular)!;
+      });
+    }
+    toggle.addEventListener('change', showCoverage);
+    window.addEventListener('pageshow', showCoverage);
+    toggle.closest('label')!.hidden = false;
+    showCoverage();
+  });
 
   function revealQuestion() {
     const target = document.getElementById(location.hash.slice(1));

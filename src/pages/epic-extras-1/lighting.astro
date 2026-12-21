@@ -1,15 +1,16 @@
 ---
+import { standardLighting } from '../../lib/wedding-pricing';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import CTA from '../../components/CTA.astro';
 import Credit from '../../components/Credit.astro';
 ---
-<Base title="Wedding Lighting Add-Ons | Uplighting, Monogram & Light Shows, Xpress Entertainment" description="Lighting transforms a simple space into an elegant, vibrant celebration. Uplighting, personalized monogram projections, and high-energy club-style light shows for South Florida weddings.">
+<Base title="Wedding Lighting | Uplighting, Monogram & Light Shows, Xpress Entertainment" description="Lighting transforms a simple space into an elegant, vibrant celebration. Uplighting, personalized monogram projections, and high-energy club-style light shows for South Florida weddings.">
 
   <Hero
     size="mid"
     eyebrow="Epic Extras"
-    titleHtml={`Lighting Add-Ons<br>for Your Wedding`}
+    titleHtml={`Lighting for<br>Your Wedding`}
     sub="Lighting plays a crucial role in setting the mood for your wedding, transforming a simple space into an elegant, vibrant celebration."
     image="/images/heroes/lighting-hero.jpg"
     alt="Crowded dance floor as the newlyweds dance together in the center at a South Florida wedding"
@@ -20,8 +21,8 @@ import Credit from '../../components/Credit.astro';
 
   <section class="pad bg-ink">
     <div class="wrap" style="max-width:880px;">
-      <p class="lead reveal">At Xpress Entertainment, we offer a range of lighting add-ons that bring your wedding vision to life. From romantic uplights to personalized monogram projections and high-energy club-style light shows, our lighting options create the perfect ambiance from start to finish.</p>
-      <p class="lead reveal d1" style="margin-top:14px;">Whether you want to enhance the elegance of your reception or turn your dance floor into a nightclub-style experience, our professional lighting services are designed to match your style and theme.</p>
+      <p class="lead reveal">Drew and Atomic both include {standardLighting.en}. The uplights bring color to the walls and columns. The wash lights cast an even glow across the floor for your first dance.</p>
+      <p class="lead reveal d1" style="margin-top:14px;">You can add a custom monogram projection or a club-style show with moving lights timed to the music.</p>
     </div>
   </section>
 

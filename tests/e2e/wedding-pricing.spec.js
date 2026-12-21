@@ -10,14 +10,24 @@ for (const path of ["/", "/es/"]) {
 
     await expect(page.locator("#exclusive-rates h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
     const rates = page.locator(".artist-rate strong");
-    const ceremony = page.locator("#ceremony-toggle");
+    const ceremony = page.locator("#atomic .coverage-switch input");
+    const included = path === "/" ? "Ceremony included" : "Ceremonia incluida";
+    const lighting = path === "/" ? /uplighting.*wash lights/ : /iluminación ambiental.*luces wash/;
+    await expect(page.locator(".price-intro")).toContainText(lighting);
+    await expect(page.locator("#faq-lighting p")).toContainText(lighting);
+    await expect(page.locator(".quick-rates small")).toHaveText([included, /\+\$250/]);
+    await expect(page.locator("#drew .ceremony-option")).toContainText(included);
+    await expect(page.locator("#drew [role=switch]")).toHaveCount(0);
+    await expect(page.locator("#atomic .ceremony-option")).toContainText("+$250");
+    await expect(page.locator("#faq-ceremony p")).not.toContainText("$3,000");
     await expect(rates).toHaveText(["$2,750", "$2,500"]);
     await ceremony.check();
-    await expect(rates).toHaveText(["$3,000", "$2,750"]);
-    // Reception estimates exclude ceremony sound even when comparing full-day rates.
+    await expect(rates).toHaveText(["$2,750", "$2,750"]);
+    // Drew already includes ceremony sound and standard lighting in both estimates.
     await expect(page.locator(".estimate dd")).toHaveText(["$4,775", "$5,575"]);
     for (const event of await page.locator(".event-example").all()) {
       const prices = (await event.locator("dd").allTextContents()).map(s => Number(s.replace(/[$,]/g, "")));
+      expect(prices[0]).toBe(2750);
       const total = prices.pop();
       expect(prices.reduce((sum, price) => sum + price, 0)).toBe(total);
       await expect(event.locator(".credit a")).toBeVisible();

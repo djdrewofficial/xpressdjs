@@ -4,6 +4,19 @@ import { additionalArtists, exclusiveArtists } from './dj-lineup';
 export const money = (price: number) => '$' + price.toLocaleString('en-US');
 export const artistRate = (artist: { rate: string }) => Number(artist.rate.replaceAll(',', ''));
 export const corporateRate = 1500;
+export const ceremonyPrice = 250;
+export const standardLighting = {
+  en: 'uplighting around the room and wash lights for the dance floor',
+  es: 'iluminación ambiental en el salón y luces wash para la pista de baile',
+};
+type FeaturedArtist = (typeof exclusiveArtists)[number];
+export const rateWithCeremony = (artist: FeaturedArtist) =>
+  artistRate(artist) + (artist.ceremonyIncluded ? 0 : ceremonyPrice);
+
+export function ceremonyLabel(artist: FeaturedArtist, locale: Locale) {
+  if (artist.ceremonyIncluded) return locale === 'es' ? 'Ceremonia incluida' : 'Ceremony included';
+  return (locale === 'es' ? 'Ceremonia +' : 'Ceremony +') + money(ceremonyPrice);
+}
 
 interface Service {
   name: string;
@@ -20,7 +33,7 @@ export function weddingPricing(locale: Locale) {
   const photoBooth = '/south-florida-photo-booth-rental';
   const services = {
     ceremony: {
-      name: t('Ceremony sound', 'Sonido para la ceremonia'), price: 250,
+      name: t('Ceremony sound add-on', 'Sonido adicional para la ceremonia'), price: ceremonyPrice,
       note: t('30 minutes of prelude music, ceremony cues, speakers and an officiant mic.', '30 minutos de música antes de la ceremonia, música para las entradas y la salida, altavoces y micrófono para el oficiante.'),
     },
     violin: {
@@ -44,8 +57,8 @@ export function weddingPricing(locale: Locale) {
       note: t('Includes one tank.', 'Incluye un tanque.'),
     },
     uplights: {
-      name: t('Uplighting', 'Iluminación ambiental'), price: 450, path: lighting,
-      note: t('Light your walls and columns in your wedding colors.', 'Iluminamos las paredes y columnas con los colores de tu boda.'),
+      name: t('Uplighting rental', 'Alquiler de iluminación ambiental'), price: 450, path: lighting,
+      note: t('Included with Drew and Atomic. This price applies when you rent uplights separately.', 'Incluida con Drew y Atomic. Este precio aplica si alquilas las luces por separado.'),
     },
     monogram: {
       name: t('Monogram projection', 'Proyección de monograma'), price: 375, path: lighting,
@@ -116,7 +129,6 @@ export function weddingPricing(locale: Locale) {
       items: [services.clouds, services.club, services.lasers, services.lux],
     },
   ];
-  const rateWithCeremony = (artist: { rate: string }) => artistRate(artist) + services.ceremony.price;
   const minimum = Math.min(...[...exclusiveArtists, ...additionalArtists].map(artistRate));
   const faqs = [
     {
@@ -126,8 +138,8 @@ export function weddingPricing(locale: Locale) {
     },
     {
       id: 'faq-ceremony', q: t('What if we need ceremony sound?', '¿Y si necesitamos sonido para la ceremonia?'),
-      a: t(`Add ${money(services.ceremony.price)} for 30 minutes of prelude music, your ceremony music, speakers and an officiant mic. With ceremony, cocktail hour and reception, Drew starts at ${money(rateWithCeremony(drew))} and Atomic at ${money(rateWithCeremony(atomic))}.`,
-        `Por ${money(services.ceremony.price)} adicionales incluimos 30 minutos de música previa, la música de la ceremonia, altavoces y un micrófono para el oficiante. Con ceremonia, cóctel y recepción, Drew empieza en ${money(rateWithCeremony(drew))} y Atomic en ${money(rateWithCeremony(atomic))}.`),
+      a: t(`Drew’s ${money(artistRate(drew))} starting rate includes ceremony sound. For Atomic, adding ceremony sound costs ${money(ceremonyPrice)} and brings his starting rate to ${money(rateWithCeremony(atomic))}. Both cover 30 minutes of prelude music, ceremony cues, speakers and a mic for your officiant.`,
+        `Drew incluye el sonido de la ceremonia en su tarifa inicial de ${money(artistRate(drew))}. Con Atomic, puedes agregarlo por ${money(ceremonyPrice)}, lo que lleva su tarifa inicial a ${money(rateWithCeremony(atomic))}. En ambos casos, cubrimos 30 minutos de música previa, la música de la ceremonia, los altavoces y el micrófono del oficiante.`),
     },
     {
       id: 'faq-bilingual', q: t('Who can host in English and Spanish?', '¿Quién puede animar en español e inglés?'),
@@ -135,7 +147,8 @@ export function weddingPricing(locale: Locale) {
     },
     {
       id: 'faq-lighting', q: t('Which lights are included?', '¿Qué iluminación incluye la tarifa?'),
-      a: t('Standard dance floor lighting comes with your DJ. Uplighting adds color to the room. Club lighting brings moving lights to the dance floor. You can add either separately.', 'La tarifa incluye la iluminación básica de la pista. Puedes agregar iluminación ambiental para dar color al salón o luces móviles para la fiesta.'),
+      a: t(`Drew and Atomic both include ${standardLighting.en}. If you want moving lights timed to the music, you can add club lighting for ${money(services.club.price)}.`,
+        `Las tarifas de Drew y Atomic incluyen ${standardLighting.es}. Si quieres luces móviles al ritmo de la música, puedes agregar el show de luces por ${money(services.club.price)}.`),
     },
     {
       id: 'faq-booth', q: t('Can we book a booth with our DJ?', '¿Podemos reservar una cabina con el DJ?'),
@@ -157,9 +170,13 @@ export function weddingPricing(locale: Locale) {
     ...(minimum ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'USD' } } : { price, priceCurrency: 'USD' }),
   });
   const offers = [
-    ...[...exclusiveArtists, ...additionalArtists].map(artist => offer(artist.name, artistRate(artist), true)),
+    ...exclusiveArtists.map(artist => ({
+      ...offer(artist.name, artistRate(artist), true), description: ceremonyLabel(artist, locale) + '. ' +
+        t(`Includes ${standardLighting.en}.`, `Incluye ${standardLighting.es}.`),
+    })),
+    ...additionalArtists.map(artist => offer(artist.name, artistRate(artist), true)),
     ...groups.flatMap(g => g.items.map(item => offer(item.name, item.price, item.minimum))),
     offer(t('Corporate event DJ', 'DJ para evento corporativo'), corporateRate, true),
   ];
-  return { groups, examples, faqs, offers, ceremony: services.ceremony, rateWithCeremony };
+  return { groups, examples, faqs, offers, ceremony: services.ceremony };
 }

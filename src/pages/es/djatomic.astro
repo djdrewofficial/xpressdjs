@@ -5,7 +5,10 @@ import CTA from '../../components/CTA.astro';
 import VideoLightbox from '../../components/VideoLightbox.astro';
 import SocialFollow from '../../components/SocialFollow.astro';
 import { localize } from '../../i18n/ui';
+import { exclusiveArtists } from '../../lib/dj-lineup';
+import { ceremonyPrice, money, rateWithCeremony, standardLighting } from '../../lib/wedding-pricing';
 const L = (p) => localize(p, 'es');
+const atomic = exclusiveArtists.find(artist => artist.id === 'atomic')!;
 
 const socials = [
   { platform: 'instagram', url: 'https://instagram.com/djatomicentertainment', handle: '@djatomicentertainment' },
@@ -73,7 +76,7 @@ const why = [
       <div class="sec-head reveal" style="max-width:none;"><span class="eyebrow">Más allá de la cabina</span><h2 class="h-lg">Un DJ de bodas con alma global</h2></div>
       <p class="lead reveal d1">Fuera del escenario, DJ Atomic es mucho más que un profesional de la música - es un narrador y creador de ambientes. Con raíces en Saint Lucia y años de experiencia en bodas a través de resorts de lujo, lugares de destino y puntos clave del sur de Florida, Atomic aporta una perspectiva global al gran día de cada pareja.</p>
       <ul class="reveal d2" style="margin:22px 0 0 20px; color:#d9d0ec; line-height:2;"><li>🎶 Un profundo entendimiento de los momentos de la boda - desde la ceremonia hasta el último baile</li><li>🌎 Conocimiento musical global con un toque personal</li><li>✨ Una presencia tranquila y profesional que ayuda a las parejas a sentirse a gusto</li><li>🖤 Una pasión por crear bandas sonoras que reflejen tu historia de amor</li></ul>
-      <p class="lead reveal d2" style="margin-top:18px; color:#fff;">Con Atomic detrás de la cabina, no solo reservas a un DJ - llevas corazón, energía y recuerdos inolvidables al día de tu boda.</p>
+      <p class="lead reveal d2" style="margin-top:18px; color:#fff;">Desde ${atomic.rate}, Atomic cubre el cóctel y la recepción con {standardLighting.es}. Agregar el sonido para la ceremonia cuesta {money(ceremonyPrice)} y lleva la tarifa inicial a {money(rateWithCeremony(atomic))}.</p>
     </div>
   </section>
 

@@ -1,7 +1,7 @@
 // The wedding films and longer sets are the same performances as on the artist pages.
 export const exclusiveArtists = [
   {
-    id: 'drew', name: 'Drew Segura', short: 'Drew', path: '/dj-drew-segura', rate: '2,750',
+    id: 'drew', name: 'Drew Segura', short: 'Drew', path: '/dj-drew-segura', rate: '2,750', ceremonyIncluded: true,
     venue: 'Vista Lago Ballroom', film: 'IfiDx2t5OZI', set: '8jkro4IHl2g',
     reviewer: 'Sara M.',
     en: {
@@ -20,7 +20,7 @@ export const exclusiveArtists = [
     },
   },
   {
-    id: 'atomic', name: 'DJ Atomic', short: 'Atomic', path: '/djatomic', rate: '2,500',
+    id: 'atomic', name: 'DJ Atomic', short: 'Atomic', path: '/djatomic', rate: '2,500', ceremonyIncluded: false,
     venue: 'Briza on the Bay', film: 'VZIEL4B_y4c', set: 'kH4JBmuWiHc',
     reviewer: 'Ralph D.',
     en: {

@@ -7,11 +7,11 @@ author: Xpress Entertainment
 image: /images/heroes/pricing-hero.jpg
 faqs:
   - q: How much does a wedding DJ cost in South Florida?
-    a: At Xpress Entertainment, wedding DJs start at $1,950 and DJ Drew Segura starts at $2,750. Your final price depends on your ceremony needs and the extras you add.
+    a: At Xpress Entertainment, wedding DJs start at $1,950. Drew Segura starts at $2,750 including ceremony sound. DJ Atomic starts at $2,500, or $2,750 with ceremony sound.
   - q: Do you offer wedding DJ and photo booth packages in South Florida?
     a: Yes. You can add any photo booth to your DJ in the same booking agreement. The Lux Photo-Booth is $875 for 4 hours.
   - q: Is lighting included?
-    a: New bookings include our standard dance floor lighting. Uplighting is $450 and a club style light show is $750.
+    a: Drew and Atomic both include uplighting around the room and wash lights for the dance floor. A club-style show with moving lights is an optional $750 upgrade.
   - q: How much is a DJ for a corporate event?
     a: Corporate events start at $1,500 and are quoted per event.
   - q: Do you have a bilingual wedding DJ?
@@ -24,8 +24,8 @@ If you're planning a wedding in South Florida, the DJ is one of the first vendor
 
 Each DJ on our team sets their own starting rate based on experience and demand. Starting rates cover your cocktail hour and reception, and new bookings include our standard dance floor lighting.
 
-- **[DJ Drew Segura](/dj-drew-segura/)**, starting at $2,750. Owner and lead DJ. A bilingual English and Spanish DJ and MC who loves a multicultural crowd.
-- **[DJ Atomic](/djatomic/)**, starting at $2,500. Originally from Saint Lucia, known for multicultural sets and clean mixing.
+- **[DJ Drew Segura](/dj-drew-segura/)**, starting at $2,750 with ceremony sound included. Owner and lead DJ. A bilingual English and Spanish DJ and MC who loves a multicultural crowd.
+- **[DJ Atomic](/djatomic/)**, starting at $2,500, or $2,750 with ceremony sound. Originally from Saint Lucia, known for multicultural sets and clean mixing.
 - **[DJ Phil](/djphil/)**, starting at $1,950. Open format DJ and MC who speaks English, Spanish and Portuguese.
 - **[DJ ReRe](/djrere/)**, starting at $1,950. DJ and MC who builds the soundtrack around your crowd.
 - **[DJ Naqeeb](/djnaqeeb/)**, starting at $1,950. Caribbean and West Indian sets. He DJs only, so you bring your own MC or add one from our team.
@@ -34,11 +34,12 @@ Each DJ on our team sets their own starting rate based on experience and demand.
 
 No two weddings we play are built the same way. Your price comes down to the DJ you pick, whether your ceremony needs its own sound, and which extras you add. Everything goes into one booking agreement, so you see your total before you lock in your date.
 
-Ceremony coverage is $250. That covers 30 minutes of music before the ceremony, the ceremony itself, a microphone for your officiant, and sound so every guest hears the vows.
+Drew includes ceremony coverage in his starting rate. With Atomic, you can add it for $250. Coverage includes 30 minutes of music before the ceremony, your ceremony music, speakers and a microphone for your officiant.
 
 ## Lighting, effects and live music
 
-- **[Uplighting](/epic-extras-1/lighting/)**, $450. Color matched light around the walls, columns or the spots you care about. We don't price it by the number of lights.
+Drew and Atomic both include [uplighting](/epic-extras-1/lighting/) around the room and wash lights for the dance floor. Renting uplights separately costs $450.
+
 - **[Monogram projection](/epic-extras-1/lighting/)**, $375. Your names, initials, date or logo.
 - **[Club style light show](/epic-extras-1/lighting/)**, $750. Moving lights sized to your room.
 - **[Cold sparks](/epic-extras-1/cold-sparks/)**, $450. Two machines for your entrance, first dance or cake cutting. Your venue has to approve them.
@@ -60,7 +61,7 @@ You can add any of our photo booths to your DJ in the same booking agreement. Fo
 
 ## ¿Cuánto cuesta un DJ para bodas en Miami?
 
-Si buscas un DJ bilingüe para tu boda en Miami o el sur de Florida, Drew Segura es DJ y MC en inglés y español, desde $2,750. Nuestros DJs empiezan desde $1,950 y las nuevas reservas incluyen nuestra iluminación estándar de pista de baile. La cobertura de ceremonia cuesta $250 y la Cabina de Fotos Lux cuesta $875 por 4 horas. Mira todos los precios en español en [/es/pricing/](/es/pricing/).
+Nuestros DJs para bodas en el sur de Florida ofrecen tarifas desde $1,950. Drew Segura anima en español e inglés y su tarifa de $2,750 incluye el sonido de la ceremonia. DJ Atomic empieza en $2,500 y puedes agregar el sonido de la ceremonia por $250. Ambos incluyen iluminación ambiental en el salón y luces wash para la pista de baile. La cabina de fotos Lux cuesta $875 por 4 horas. Mira todos los precios en español en [/es/pricing/](/es/pricing/).
 
 ## What about corporate events?
 
@@ -77,13 +78,13 @@ Check your date at [/check-availability/](/check-availability/), talk with us fo
 ## FAQ
 
 **How much does a wedding DJ cost in South Florida?**
-At Xpress Entertainment, wedding DJs start at $1,950 and DJ Drew Segura starts at $2,750. Your final price depends on your ceremony needs and the extras you add.
+At Xpress Entertainment, wedding DJs start at $1,950. Drew Segura starts at $2,750 including ceremony sound. DJ Atomic starts at $2,500, or $2,750 with ceremony sound.
 
 **Do you offer wedding DJ and photo booth packages in South Florida?**
 Yes. You can add any photo booth to your DJ in the same booking agreement. The Lux Photo-Booth is $875 for 4 hours.
 
 **Is lighting included?**
-New bookings include our standard dance floor lighting. Uplighting is $450 and a club style light show is $750.
+Drew and Atomic both include uplighting around the room and wash lights for the dance floor. A club-style show with moving lights is an optional $750 upgrade.
 
 **How much is a DJ for a corporate event?**
 Corporate events start at $1,500 and are quoted per event.
