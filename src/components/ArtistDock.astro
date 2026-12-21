@@ -1,0 +1,31 @@
+---
+interface Props {
+  artist: { name: string; short: string; rate: string };
+  inquiry: string;
+}
+const { artist, inquiry } = Astro.props;
+---
+<aside class="dock" hidden aria-label={artist.name + ' availability'}>
+  <p>{artist.name} <small>From ${artist.rate}</small></p>
+  <a class="inquire" href={inquiry}>Check {artist.short}’s availability <i class="arrow"></i></a>
+</aside>
+
+<script>
+  // Keep one mobile action within reach between the three in-page links.
+  const dock = document.querySelector<HTMLElement>('.artist-profile .dock')!;
+  const hero = document.querySelector('.hero-actions .inquire')!;
+  const middle = document.querySelector('.midcheck .inquire')!;
+  const last = document.querySelector('.book .inquire')!;
+  const phone = matchMedia('(max-width: 720px) and (min-height: 425px)');
+  function updateDock() {
+    const center = middle.getBoundingClientRect();
+    dock.hidden = !phone.matches || hero.getBoundingClientRect().bottom >= 0
+      || (center.top <= innerHeight && center.bottom >= 0)
+      || last.getBoundingClientRect().top <= innerHeight;
+  }
+  addEventListener('scroll', updateDock, { passive: true });
+  addEventListener('resize', updateDock);
+  addEventListener('pageshow', updateDock);
+  new ResizeObserver(updateDock).observe(document.querySelector('main')!);
+  updateDock();
+</script>

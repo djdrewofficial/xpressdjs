@@ -5,23 +5,26 @@ interface Props {
   id: string;
   title: string;
   subtitle: string;
-  image: string;
+  image?: string;
   featured?: boolean;
+  heading?: 'h3' | 'h4';
+  playLabel?: string;
 }
 const {id, title, subtitle, image, featured = false} = Astro.props;
-const credit = creditFor(image.replace('.webp', '.jpg'))!;
+const credit = creditFor(image?.replace(/(-1280)?\.webp$/, '.jpg'));
+const Heading = Astro.props.heading ?? 'h4';
 ---
 <article class:list={['video', { featured }]}>
   <button type="button" class="watch video-facade"
     data-video-src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1`}
-    aria-label={'Play ' + title + ' · ' + subtitle}>
-    <span class="poster">
-      <img alt="" src={image} loading="lazy" decoding="async" />
+    aria-label={Astro.props.playLabel ?? ('Play ' + title + ' · ' + subtitle)}>
+    <span class:list={['poster', { artwork: Astro.slots.has('default') }]} aria-hidden="true">
+      {image ? <img alt="" src={image} loading="lazy" decoding="async" /> : <slot />}
       <span class="ytplay"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path fill="white" d="M6 3Q6 2 7 3l14 8.5q1 .5 0 1L7 21q-1 1-1 0Z" /></svg></span>
     </span>
   </button>
   <a class="caption" href={'https://www.youtube.com/watch?v=' + id} target="_blank" rel="noopener" title={'Open ' + title + ' on YouTube'}>
-    <div><h4>{title}</h4><p>{subtitle}</p></div><i class="arrow"></i>
+    <div><Heading>{title}</Heading><p>{subtitle}</p></div><i class="arrow"></i>
   </a>
-  <a class="photog" href={credit.href} target="_blank" rel="noopener">Cover · {credit.name}</a>
+  {credit && <a class="photog" href={credit.href} target="_blank" rel="noopener">Cover · {credit.name}</a>}
 </article>

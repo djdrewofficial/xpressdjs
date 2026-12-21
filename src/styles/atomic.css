@@ -1,0 +1,95 @@
+.atomic .title .lead-in { max-width: 425px; text-wrap: pretty; }
+header.atomic figure img { object-position: 30% 34%; }
+.atomic .about { grid-template-columns: 1.15fr .89fr; gap: 10%; }
+.atomic .about .article-link { margin-top: 15px; }
+.atomic .portrait { border-radius: 13px; aspect-ratio: 1/1; background: #fff; }
+.atomic .portrait img { object-position: 50% 25%; }
+.atomic .planning .body { color: #413749; margin-top: 16px; }
+.atomic .stagehead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; }
+.atomic .stagehead h2 { margin: 0; }
+.atomic .ytname { display: flex; align-items: center; gap: 10px; font: 600 15px/1.4 var(--sans); }
+.atomic .performances { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.atomic .performances article { position: relative; container-type: inline-size; }
+.atomic .poster img { object-position: 50% 46%; }
+.atomic .caption { margin-top: 20px; }
+.atomic .caption h3 { font: 400 clamp(24px, 2.55vw, 34px)/1.1 var(--serif); letter-spacing: -.024em; }
+.atomic .caption p { margin-top: 8px; color: #e0d5e9; font-size: 14px; line-height: 1.65; max-width: 47ch; text-wrap: pretty; }
+.atomic .poster:after { pointer-events: none; background: linear-gradient(180deg, #1b0b2312, #19092240); z-index: -1; }
+.atomic .poster.artwork { text-align: left; font-family: var(--sans); background: linear-gradient(125deg, #dda18a, #cd8798 30%, #984873 66%, #45253c); color: #210e21; isolation: isolate; }
+.atomic .poster.artwork:after { background: linear-gradient(145deg, #ffffff2e 8%, transparent 40%, #2d0b3c22); z-index: -1; }
+.atomic .wax { position: absolute; aspect-ratio: 1; width: 87%; right: -33%; top: -25%; border-radius: 100%; box-shadow: -5px 8px 15px #3613286e, 0 0 0 1px #26182b;
+  background:radial-gradient(circle at center,#100d17 0 1.1%,#f6c6ae 1.25% 2%,#f1a584 2.2% 11%,#22202a 11.2% 12%,#f5b693 12.2% 28%,#120e1b 28.2% 32%,transparent 32.1%),
+    repeating-radial-gradient(#eeccf011 0 1px,#16141baa 1.38px 2.2px,transparent 2.3px 3px),
+    conic-gradient(from 26deg,#120d1a,#4e3c52 12%,#0a0912 27%,#1f1225 40%,#765663 48%,#161020 55%,#17101e 65%,#705967 76%,#100b16 86%,#120d1a);
+}
+.atomic .sleevename, .atomic .edition { position: absolute; top: 10%; left: 6%; font-size: 2.3cqw; letter-spacing: .19em; font-weight: 750; text-transform: uppercase; }
+.atomic .edition { top: auto; bottom: 10%; font-size: 1.6cqw; }
+.atomic .sleeveside { position: absolute; left: 6%; top: 49%; transform: translateY(-50%); font: 400 8.4cqw/.95 var(--serif); letter-spacing: -.042em; }
+.atomic .sleeveside em { font-size: .94em; color: #31152f; }
+.atomic .artwork .ytplay { left: 56%; }
+.atomic .midcheck { border-top-color: #e3d1ef40; padding-top: 32px; margin-top: 42px; }
+.atomic .hosting { display: grid; grid-template-columns: 1.16fr 1fr; align-items: center; gap: 9%; }
+.atomic .hosting .quote { color: #311f42; border-color: #cbb8d0; }
+.atomic .hosting blockquote { font-size: clamp(23px, 2.2vw, 31px); line-height: 1.23; }
+.atomic .hosting cite { color: #684887; }
+.atomic .questions { grid-template-columns: .36fr 1fr; }
+.atomic .questions h3 em { display: block; }
+.atomic .answers .body { margin-top: 0; }
+.atomic .inquire, .atomic .jump { white-space: nowrap; }
+.atomic .lead-in { line-height: 1.55; }
+.atomic a:focus-visible { outline: 3px solid #9e69b3; outline-offset: 4px; }
+
+@media (min-width:721px) and (max-width:980px) {
+  .atomic .about { gap: 6%; grid-template-columns: 1.15fr 1fr; }
+  .atomic .hosting { gap: 5%; }
+  .atomic .performances { gap: 20px; }
+  .atomic .hero-actions { gap: 13px; }
+  .atomic .hero-actions .inquire { font-size: 11.5px; gap: 5px; padding-inline: 14px; }
+  .atomic .jump { font-size: 11.5px; }
+  .atomic .title .lead-in { width: 44vw; }
+  .atomic .caption p { font-size: 13px; }
+  .atomic .portrait { aspect-ratio: 4/5; }
+}
+
+@media (max-width:720px) {
+  header.atomic figure img { object-position: 40% 30%; }
+  .atomic .title .lead-in { max-width: 45ch; }
+  .atomic .about, .atomic .performances, .atomic .hosting, .atomic .questions { grid-template-columns: 1fr; gap: 27px; }
+  .atomic .about { display: block; }
+  .atomic .portrait { width: 90%; max-width: 350px; margin: 25px auto 0; aspect-ratio: 1.15/1; }
+  .atomic .hosting .quote { padding-top: 28px; }
+  .atomic .hosting blockquote { font-size: clamp(20px, 5.25vw, 25px); }
+  .atomic .questions h3 em { display: inline; }
+  .atomic .ytname { font-size: 12px; gap: 7px; }
+  .atomic .ytname svg { width: 22px; }
+  .atomic .caption p { font-size: 13px; }
+  .atomic .hero-actions { gap: 14px; }
+  .atomic .hero-actions .inquire { padding-inline: 14px; gap: 7px; }
+  .atomic .jump { font-size: 11.5px; }
+  .atomic .questions { gap: 15px; }
+  .atomic .hero-credit { top: clamp(177px, 42vw, 232px); }
+  .atomic .midcheck { gap: 13px; padding-top: 23px; margin-top: 24px; }
+  .atomic .midcheck .inquire { justify-self: center; width: min(100%, 355px); min-height: 46px; padding-block: 12px; }
+  .atomic .stagehead { margin-bottom: 19px; }
+  .atomic .performances { gap: 22px; }
+  .atomic .livegallery { padding-block: 39px; }
+  .atomic .caption { margin-top: 12px; }
+  .atomic .caption p { margin-top: 4px; }
+}
+
+@media (max-width:379px) {
+  .atomic .hero-actions { gap: 10px; }
+  .atomic .hero-actions .inquire { padding-inline: 11px; gap: 5px; }
+  .atomic .jump { font-size: 10.5px; }
+  .atomic .ytname { font-size: 10.5px; }
+  .atomic .stagehead h2 { font-size: 35px; }
+}
+
+@media (max-width:345px) {
+  .atomic .hero-actions .inquire { font-size: 10px; padding-inline: 10px; }
+  .atomic .jump { font-size: 10px; }
+  .atomic .jump svg { width: 12px; }
+}
+@media (max-width:413px) {
+  .atomic .optional { display: none; }
+}

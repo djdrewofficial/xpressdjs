@@ -1,80 +1,143 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import CTA from '../components/CTA.astro';
-import VideoLightbox from '../components/VideoLightbox.astro';
-import SocialFollow from '../components/SocialFollow.astro';
+import ArtistDock from '../components/ArtistDock.astro';
+import ArtistFilm from '../components/ArtistFilm.astro';
+import { exclusiveArtists } from '../lib/dj-lineup';
+import { creditFor } from '../lib/credits';
+import '../styles/artist-profile.css';
+import '../styles/atomic.css';
 
-const socials = [
-  { platform: 'instagram', url: 'https://instagram.com/djatomicentertainment', handle: '@djatomicentertainment' },
-];
-
-const why = [
-  ['🎤 Charismatic MC & crowd motivator', 'Brings the energy and keeps your guests engaged from the first announcement to the last song.'],
-  ['🎚️ Open-format mixing across cultures', 'Seamlessly blends genres like Reggaeton, Soca, Top 40, Hip-Hop, EDM, and more - customized for your crowd.'],
-  ['🌍 Proven Global DJ Experience', 'From Saint Lucia to South Florida, he’s rocked stages around the world and knows how to tailor music to any audience.'],
-  ['🔊 Seamless Music from ‘I Do’ to Last Dance', 'No awkward silences, no missed moments - just smooth transitions and nonstop good energy.'],
-];
+const atomic = exclusiveArtists.find(artist => artist.id === 'atomic')!;
+const inquiry = '/check-availability/?artist=' + atomic.id;
+const heroCredit = creditFor('/images/heroes/dj-atomic-hero.jpg')!;
 ---
-<Base title="DJ Atomic | International Wedding & Event DJ in South Florida, Xpress Entertainment" description="DJ Atomic, international wedding & event DJ based in South Florida. 600+ events, multicultural style, flawless mixing, and the ability to read any room.">
 
-  <Hero
-    eyebrow="South Florida's Wedding & Event DJ"
-    titleHtml={`DJ <span class="serif-accent" style="font-style:italic">Atomic</span>`}
-    sub="From luxury cruise ships to unforgettable South Florida weddings, DJ Atomic brings global experience and high-energy vibes to every celebration."
-    image="/images/heroes/dj-atomic-hero.jpg"
-    alt="DJ Atomic, Miami & Fort Lauderdale wedding DJ & MC"
-    ctaText="Check Your Date"
-    creditName="Leo Photographer"
-    creditHref="https://leophotographer.com"
-  />
-
-  <section class="pad bg-ink">
-    <div class="wrap">
-      <div class="split rev">
-        <div class="media reveal" style="background:var(--ink-2);"><img src="/images/djs/dj-atomic-headshot.jpg" alt="DJ Atomic headshot, Miami & Fort Lauderdale wedding DJ & MC" style="aspect-ratio:1; object-fit:cover; width:100%; height:100%;" /></div>
-        <div class="reveal d1">
-          <span class="eyebrow">International Wedding & Event DJ Based in South Florida</span>
-          <h2 class="h-lg" style="margin:14px 0 18px;">Over 600 Unforgettable Weddings</h2>
-          <p class="lead">With a track record of over 600 weddings and events, DJ Atomic brings an elite level of experience to every celebration. From cruise ships and luxury resorts to vibrant South Florida weddings and international stages, he’s not just a DJ - he’s a world-class entertainer with a local heartbeat.</p>
-          <p class="lead" style="margin-top:14px;">Originally from Saint Lucia and now based in South Florida, DJ Atomic is known for his multicultural music style, flawless mixing, and ability to read any room. Whether it’s a beachfront ceremony, a chic ballroom reception, or a destination wedding, he creates a high-energy soundtrack that keeps your guests dancing all night long.</p>
+<Base
+  title="DJ Atomic | International Wedding DJ & MC in South Florida | Xpress Entertainment"
+  description="Meet DJ Atomic, a Saint Lucian DJ and MC based in South Florida. Hear his live dinner set, watch a Miami wedding and check his availability with Xpress."
+  image="/images/heroes/dj-atomic-hero.jpg"
+>
+  <header class="artist-profile atomic" slot="navigation">
+    <figure><img src="/images/heroes/dj-atomic-hero-1280.webp" fetchpriority="high" width="1280" height="720" alt="DJ Atomic at the decks in his green suit and gold headphones" /></figure>
+    <nav aria-label="Artist profile">
+      <a href="/"><img src="/logo.svg" alt="Xpress Entertainment" /></a>
+      <div>
+        <a class="onpage" href="#dimitri">Meet Atomic</a>
+        <a class="onpage" href="#live">Videos</a>
+        <a class="onpage" href="#entrance">On the mic</a>
+        <a class="onpage" href="#pricing">Pricing</a>
+        <a href="/es/djatomic/" lang="es" hreflang="es">Español</a>
+        <a class="artists" href="/djs/">All artists <i class="arrow"></i></a>
+      </div>
+    </nav>
+    <div class="title">
+      <p class="k">Exclusive to Xpress</p>
+      <h1>DJ <em>Atomic</em></h1>
+      <p class="role">{atomic.en.role} <span>Saint Lucia · South Florida</span></p>
+      <p class="lead-in">“If it was released last week, I probably have it. If it was released when your parents were born, I probably have that too.”</p>
+      <div class="hero-actions">
+        <a class="inquire" href={inquiry}>Check Atomic’s availability <i class="arrow"></i></a>
+        <a class="jump" href="#live"><span>Watch <span class="optional">Atomic </span>live</span> <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <a class="hero-credit" target="_blank" rel="noopener" href={heroCredit.href}>Photo · {heroCredit.name}</a>
+  </header>
+  <div class="artist-profile atomic">
+    <section class="about" id="dimitri">
+      <div>
+        <p class="k">Behind the headphones</p>
+        <h2>Meet <em>Dimitri.</em></h2>
+        <p class="body">Dimitri is from Saint Lucia and calls South Florida home. He’s DJed aboard Carnival and Norwegian cruise ships and played more than 600 weddings.</p>
+        <p class="body">Soca and dancehall are right at home in an Atomic set. So are Afrobeats, reggaeton and the hip-hop you had on repeat in high school.</p>
+        <p class="body">His collection goes back to the ’60s. Give him 50 songs you love and, by his count, he’s got 200 ideas for your wedding.</p>
+        <a class="article-link" target="_blank" rel="noopener" href="https://www.instagram.com/djatomicentertainment/">@djatomicentertainment <i class="arrow"></i></a>
+      </div>
+      <figure class="portrait"><img src="/images/djs/dj-atomic-headshot.jpg" loading="lazy" decoding="async" width="1000" height="1000" alt="Dimitri, DJ Atomic, in a black suit holding his headphones" /></figure>
+    </section>
+    <section class="origin" id="mix">
+      <div class="career">
+        <div>
+          <p class="k">How he builds a set</p>
+          <h2>Start with <em>Usher.</em></h2>
+        </div>
+        <div>
+          <p class="body">When Atomic explains how he builds a set, he uses Usher as an example. Put him on your list and Atomic’s already thinking about “Get Low” and Lil Wayne’s “Mrs. Officer.”</p>
+          <p class="body">He can pull the vocal out of one record and lay it over the drums from another, right there in the booth. You’re still singing the same chorus when you feel the beat change under it.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="pad bg-deep">
-    <div class="wrap">
-      <div class="sec-head center reveal"><span class="eyebrow light">Why Couples & Event Planners Book DJ Atomic</span><h2 class="h-xl">A world-class entertainer.</h2></div>
-      <div class="values" style="grid-template-columns:repeat(2,1fr);">
-        {why.map(([t, d], i) => (
-          <div class={`value reveal ${i % 2 ? 'd1' : ''}`} style="border-color:rgba(255,255,255,0.14); color:#fff;"><h3>{t}</h3><p style="color:#d9d0ec;">{d}</p></div>
-        ))}
+    </section>
+    <section id="live" class="livegallery" tabindex="-1">
+      <div class="stagehead">
+        <h2>Atomic <em>live.</em></h2>
+        <span class="ytname"><svg aria-hidden="true" width="29" height="21" viewBox="0 0 29 21"><rect width="29" height="21" rx="6" fill="#ff1637"/><path fill="white" d="M11 5.7v9.6l8-4.8z"/></svg> YouTube</span>
       </div>
-    </div>
-  </section>
-
-  <section class="pad bg-deep">
-    <div class="wrap" style="max-width:1040px;">
-      <div class="sec-head center reveal"><span class="eyebrow light">▶ Watch the Xperience</span><h2 class="h-xl">See Atomic live.</h2></div>
-      <div class="video-grid">
-        <VideoLightbox compact id="kH4JBmuWiHc" label="DJ Atomic, live wedding highlight" />
-        <VideoLightbox compact class="d1" id="VZIEL4B_y4c" label="DJ Atomic, live wedding highlight" />
+      <div class="performances">
+        <ArtistFilm id={atomic.set} heading="h3" title={'R&B over dinner'}
+          playLabel="Play DJ Atomic · The dinner set. Xpress Entertainment"
+          subtitle={'Hear how Atomic mixes R&B and throwbacks while everyone’s still at the table.'}>
+          <span class="wax"></span>
+          <span class="sleevename">DJ Atomic</span>
+          <span class="sleeveside">The<br /><em>dinner set.</em></span>
+          <span class="edition">Xpress Entertainment</span>
+        </ArtistFilm>
+        <ArtistFilm id={atomic.film} heading="h3" title={atomic.venue}
+          image="/images/heroes/check-availability-hero-1280.webp"
+          subtitle="See Atomic behind the decks at a waterfront wedding in Miami." />
       </div>
-      <blockquote class="reveal d1" style="font-family:var(--serif); font-size:clamp(1.4rem,3vw,2.2rem); color:var(--lavender); text-align:center; max-width:880px; margin:40px auto 0; line-height:1.4;">A World of Sound, One Packed Dance Floor, Soca, Reggaeton, R&B, and 70s throwbacks, curating the perfect mix all night long.</blockquote>
-    </div>
-  </section>
-
-  <section class="pad bg-ink">
-    <div class="wrap" style="max-width:880px;">
-      <div class="sec-head reveal" style="max-width:none;"><span class="eyebrow">Beyond the Booth</span><h2 class="h-lg">A Wedding DJ with Global Soul</h2></div>
-      <p class="lead reveal d1">Off the stage, DJ Atomic is more than just a music pro - he’s a storyteller and vibe curator. With roots in Saint Lucia and years of wedding experience across luxury resorts, destination venues, and South Florida hotspots, Atomic brings a global perspective to every couple’s big day.</p>
-      <ul class="reveal d2" style="margin:22px 0 0 20px; color:#d9d0ec; line-height:2;"><li>🎶 A deep understanding of wedding moments - from ceremony to last dance</li><li>🌎 Global music knowledge with a personal touch</li><li>✨ A calm, professional presence that helps couples feel at ease</li><li>🖤 A passion for creating soundtracks that reflect your love story</li></ul>
-      <p class="lead reveal d2" style="margin-top:18px; color:#fff;">With Atomic behind the booth, you’re not just booking a DJ - you’re bringing heart, energy, and unforgettable memories to your wedding day.</p>
-    </div>
-  </section>
-
-  <SocialFollow name="DJ Atomic" links={socials} />
-
-  <CTA eyebrow="Book DJ Atomic" titleHtml={`An unforgettable<br>experience.`} />
+      <div class="midcheck">
+        <p>Have a date <em>in mind?</em></p>
+        <a class="inquire" href={inquiry}>Check Atomic’s availability <i class="arrow"></i></a>
+      </div>
+    </section>
+    <section class="planning" id="entrance">
+      <div class="hosting">
+        <div>
+          <p class="k">Atomic on the mic</p>
+          <h2>Before he calls <em>your names.</em></h2>
+          <p class="body">Atomic likes to keep your wedding party on the dance floor after he introduces them. While you’re waiting outside, he gets the rest of the room cheering.</p>
+          <p class="body">Then he calls your names. You walk in to your closest friends already dancing, with a spot in the middle waiting for you.</p>
+        </div>
+        <div class="quote">
+          <blockquote>They asked lots of questions about what we liked, and brought our vision to life effortlessly. DJ Atomic understood our taste in music, and set the vibe for the crowd to dance all night.”</blockquote>
+          <cite><a target="_blank" rel="noopener" href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2">Ralph D. · Zola <i class="arrow"></i></a></cite>
+        </div>
+      </div>
+      <div class="questions">
+        <h3>Planning with <em>Atomic.</em></h3>
+        <div class="answers">
+          <details open>
+            <summary>How much music should we send him?</summary>
+            <p class="body">For dinner, Atomic suggests starting with 10 to 15 songs. For dancing, give him the songs you and your friends will sing every word of. Mark your must-plays and anything you want him to skip in the <a href="/vibo/">Xpress DJs App</a>.</p>
+          </details>
+          <details>
+            <summary>Can we have a quieter entrance?</summary>
+            <p class="body">Yes. You can come in together and go straight into your first dance. Atomic will go over the music, how you’d like to be introduced and exactly how to pronounce your names.</p>
+          </details>
+          <details>
+            <summary>How do we get more time to dance?</summary>
+            <p class="body">Atomic likes to fit toasts into dinner service. He’ll work with your planner on the timing so that once you’ve cut the cake, you can stay on the floor.</p>
+          </details>
+          <details>
+            <summary>Can we build the night around Caribbean music?</summary>
+            <p class="body">Absolutely. Send him the soca and dancehall records that always get your family up. If your friends also want Afrobeats, reggaeton or hip-hop, he can mix those in live.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="book" id="pricing">
+      <div>
+        <p class="k">Exclusive to Xpress</p>
+        <h2>Book <em>DJ Atomic.</em></h2>
+      </div>
+      <div>
+        <p class="price">Weddings from ${atomic.rate}</p>
+        <p class="body">Atomic plans the music with you, hosts on the mic and mixes live for cocktail hour and your reception.</p>
+        <p class="body">Xpress handles setup, sound, standard dance floor lighting and coordination with your venue and planner.</p>
+        <p class="ceremony">With ceremony coverage, from <strong>$2,750</strong>. That includes 30 minutes of prelude music, ceremony sound and a mic for your officiant.</p>
+        <a class="inquire" href={inquiry}>Check Atomic’s availability <i class="arrow"></i></a>
+        <p class="reply">The Xpress team will confirm Atomic’s availability for your date.</p>
+      </div>
+    </section>
+    <ArtistDock artist={atomic} inquiry={inquiry} />
+  </div>
 </Base>

@@ -1,0 +1,380 @@
+/* Artist profile • shared layout and typography */
+
+.artist-profile * { box-sizing:border-box; margin:0; padding:0; }
+.artist-profile { --night:#100b18; --light:#f9f5f0; --pink:#e0a8e8; --plum:#684887; --text:#e4dce9; --pad:max(6.75vw,(100vw - 1040px)/2); background:var(--night); color:white; font:16px/1.65 var(--sans); }
+.artist-profile img { display:block; width:100%; height:100%; object-fit:cover; }
+.artist-profile a { color:inherit; text-decoration:none; scroll-margin-bottom:var(--consent-bar-h); }
+.artist-profile a:focus-visible { outline:3px solid #f8b144; outline-offset:4px; }
+.artist-profile figure { position:relative; overflow:hidden; }
+.artist-profile h1 { font-family:var(--serif); font-weight:400; text-wrap:balance; font-size:clamp(98px,10.8vw,154px); line-height:.88; letter-spacing:-.044em; margin:22px 0 30px -.036em; }
+.artist-profile h2 { font-family:var(--serif); font-weight:400; letter-spacing:-.037em; line-height:1.015; text-wrap:balance; font-size:clamp(40px,5.1vw,66px); }
+.artist-profile blockquote { font-family:var(--serif); font-weight:400; margin-bottom:22px; text-wrap:pretty; font-size:clamp(25px,2.55vw,34px); line-height:1.17; letter-spacing:-.024em; }
+.artist-profile em { font-weight:400; color:var(--pink); }
+.artist-profile .k { color:var(--pink); font:700 11px/1.4 var(--sans); letter-spacing:.18em; text-transform:uppercase; }
+.artist-profile .body { color:var(--text); font-size:15px; text-wrap:pretty; line-height:1.72; }
+.artist-profile .k+h2 { margin-top:15px; }
+.artist-profile nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:21px 0 19px; min-height:80px; }
+.artist-profile nav img { width:98px; height:auto; filter:brightness(0) invert(1); }
+.artist-profile nav a { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; }
+.artist-profile nav div { display:flex; align-items:center; gap:32px; }
+.artist-profile .inquire { display:inline-flex; align-items:center; justify-content:center; gap:12px; font-weight:600; font-size:14px; line-height:1.3; min-height:51px; padding:15px 24px; color:white; border-radius:60px; box-shadow:0 5px 24px #ff18322b; background:#d8102c; }
+.artist-profile .inquire:hover { background:#bc1023; }
+.artist-profile i.arrow { display:inline-block; width:12px; height:12px; background:currentColor; clip-path:polygon(8% 81%,72% 17%,18% 17%,18% 3%,96% 3%,96% 81%,82% 81%,82% 27%,18% 91%); flex:none; }
+.artist-profile .story { color:var(--night); padding-block:clamp(70px,7vw,94px); background:#f3e8eb; padding-bottom:clamp(47px,4vw,60px); }
+.artist-profile .story .k, .artist-profile .story em, .artist-profile .about em, .artist-profile .about .k, .artist-profile .about cite, .artist-profile .planning .k, .artist-profile .planning em, .artist-profile summary:hover, .artist-profile .career .k { color:var(--plum); }
+.artist-profile .story .body { color:#453a4c; }
+.artist-profile .book { display:grid; align-items:center; background:linear-gradient(108deg,#211430,#30193c 80%,#2b1838); grid-template-columns:.95fr 1fr; gap:8%; }
+.artist-profile .book h2 em, .artist-profile h1 em { display:block; }
+.artist-profile .price { font:400 34px/1.2 var(--serif); letter-spacing:-.018em; }
+.artist-profile .book .body { font-size:14px; margin:13px 0; }
+.artist-profile .book h2 { font-size:clamp(48px,5.8vw,86px); }
+header.artist-profile { position:relative; isolation:isolate; padding:0 var(--pad) 36px; overflow:hidden; background:#100b18; padding-bottom:clamp(66px,6.2vw,89px); }
+header.artist-profile figure { position:absolute; right:0; top:0; width:67%; height:100%; z-index:-2; }
+header.artist-profile figure img { object-position:47% 28%; }
+header.artist-profile:before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#100b18 33%,#100b18ca 40%,#100b1822 59%,#100b180c 82%,#100b1826),linear-gradient(180deg,#100b18f0 0,#100b1811 28%,transparent 48%,#100b18a6 93%,#100b18e3); }
+.artist-profile .title { padding-top:clamp(40px,4.5vw,72px); }
+.artist-profile .role { font-weight:600; font-size:17px; line-height:1.45; }
+.artist-profile .role span { color:#efe7f3; font-weight:450; display:block; margin:3px 0 0; padding:0; border:0; font-size:15px; }
+.artist-profile .hero-credit { position:absolute; right:var(--pad); color:#fff; background:#0d071ad1; border-radius:20px; font-size:10px; line-height:1.35; padding:5px 10px; bottom:25px; }
+.artist-profile .photog { position:absolute; color:#fff; background:#0d071ad1; border-radius:20px; line-height:1.35; right:10px; bottom:auto; top:10px; font-size:9px; padding:4px 8px; }
+.artist-profile .hero-credit:hover, .artist-profile .photog:hover { text-decoration:underline; text-underline-offset:2px; }
+.artist-profile section { padding:clamp(68px,7vw,98px) var(--pad); }
+.artist-profile .films { display:grid; grid-template-columns:1.56fr 1fr; gap:clamp(18px,2vw,30px); padding:0; }
+.artist-profile .insta { display:flex; flex-direction:column; }
+.artist-profile .reels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; flex:1; }
+.artist-profile .watch { position:relative; display:block; scroll-margin-bottom:var(--consent-bar-h); }
+.artist-profile .poster { position:relative; display:block; overflow:hidden; border-radius:13px; background:#25192e; isolation:isolate; box-shadow:inset 0 0 0 1px #ffffff25; aspect-ratio:16/9; }
+.artist-profile .video { position:relative; display:block; }
+.artist-profile .reel { overflow:hidden; border-radius:13px; background:#25192e; isolation:isolate; box-shadow:inset 0 0 0 1px #ffffff25; width:100%; }
+.artist-profile .watch img { position:absolute; inset:0; z-index:-2; transition:transform .32s; }
+.artist-profile .poster::after { position:absolute; inset:0; transition:transform .32s; content:""; z-index:-1; background:linear-gradient(180deg,#0f091630,transparent 42%,#0e0715a8 100%); box-shadow:inset 0 0 0 1px #ffffff2e; border-radius:inherit; }
+.artist-profile .reel::after { position:absolute; inset:0; transition:transform .32s; content:""; z-index:-1; box-shadow:inset 0 0 0 1px #ffffff2e; border-radius:inherit; background:linear-gradient(transparent 25%,#0b061426 62%,#0b0614e8 100%); }
+.artist-profile .poster img { object-position:50% 37%; }
+.artist-profile .featured .poster { aspect-ratio:1.80; }
+.artist-profile .featured .poster::after { background:linear-gradient(180deg,#120b1811 13%,transparent 40%,#0c081888 68%,#0a0714e0 100%); }
+.artist-profile .featured .poster img { object-position:50% 28%; }
+.artist-profile .ytplay { display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); transition:transform .25s; background:#f10928; border-radius:13px; width:59px; height:42px; box-shadow:0 5px 18px #0b061858; }
+.artist-profile .rplay { display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); transition:transform .25s; background:#0e08189c; border-radius:100%; border:1.5px solid #fff; width:54px; height:54px; box-shadow:0 4px 16px #110d1a55; }
+.artist-profile .featured .ytplay { width:79px; height:55px; border-radius:16px; top:47%; background:#e8112e; }
+.artist-profile .featured .ytplay svg { width:30px; height:30px; }
+.artist-profile .rplay svg { margin-left:1px; width:24px; }
+.artist-profile .watch:hover img, .artist-profile .wedding:has(.post-link:hover) img { transform:scale(1.035); }
+.artist-profile .watch:hover :is(.rplay,.ytplay) { transform:translate(-50%,-50%) scale(1.08); }
+.artist-profile .watch:focus-visible { outline-offset:4px; border-radius:13px; }
+.artist-profile .reelcopy { position:absolute; display:flex; justify-content:space-between; align-items:center; bottom:17px; left:15px; right:15px; font-size:13px; font-weight:650; }
+.artist-profile .caption { display:flex; gap:10px; align-items:center; justify-content:space-between; margin-top:13px; }
+.artist-profile .caption h4 { font-size:16px; font-weight:650; letter-spacing:-.015em; line-height:1.22; }
+.artist-profile .caption p { font-size:12px; font-weight:450; line-height:1.48; color:#e9e1f1; margin-top:5px; }
+.artist-profile .caption .arrow { margin-right:5px; }
+.artist-profile .featured .caption { position:absolute; bottom:22px; left:25px; right:23px; }
+.artist-profile .featured .caption h4 { font:400 clamp(26px,3vw,40px)/1.06 var(--serif); letter-spacing:-.02em; }
+.artist-profile .featured .caption p { font-size:13px; }
+.artist-profile .moregrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2vw,26px); margin-top:30px; }
+.artist-profile .moregrid .poster::after { background:#100a1e33; }
+.artist-profile .moregrid .video:last-child img { object-position:51% 52%; }
+.artist-profile .about { display:grid; align-items:center; padding-block:clamp(60px,6.3vw,84px); background:var(--light); color:var(--night); grid-template-columns:1fr 1fr; gap:7%; padding-bottom:clamp(48px,5vw,68px); }
+.artist-profile .about .body { color:#413749; margin-top:16px; max-width:51ch; }
+.artist-profile .quote { padding-left:11%; border-left:1px solid #d596db70; }
+.artist-profile cite { font:600 13px/1.4 var(--sans); color:#e8d7ee; }
+.artist-profile .featured .photog { right:auto; left:10px; }
+.artist-profile .moregrid .photog { position:static; display:block; width:fit-content; color:#c7bdd1; padding:0; margin-top:5px; font-size:10px; background:none; }
+.artist-profile .jump { display:inline-flex; align-items:center; font-size:13px; font-weight:600; border-bottom:1px solid #d4b7de90; line-height:1.65; padding:8px 0; gap:8px; }
+.artist-profile .jump svg, .artist-profile nav a:hover { color:var(--pink); }
+.artist-profile .jump:hover { color:var(--pink); border-color:var(--pink); }
+.artist-profile .livegallery { padding-block:clamp(68px,6.8vw,96px); outline:none; background:linear-gradient(180deg,#130c1e,var(--night) 60%); }
+.artist-profile .livegallery h2 { margin:0 0 35px; }
+.artist-profile .watchgroup>h3, .artist-profile .insta>h3 { display:flex; align-items:center; gap:10px; font:600 15px/1.4 var(--sans); letter-spacing:-.02em; margin-bottom:14px; height:24px; }
+.artist-profile .watchgroup>h3 svg, .artist-profile .insta>h3 svg { height:18px; width:auto; }
+.artist-profile .insta h3 a { font-size:12px; letter-spacing:0; font-weight:500; color:var(--text); margin-left:auto; }
+.artist-profile .insta h3 a:hover, .artist-profile .wedding .byline:hover, .artist-profile .withdrew .byline:hover { text-decoration:underline; }
+.artist-profile .moregrid .ytplay { width:52px; height:52px; background:#10081b9e; border:1.5px solid white; border-radius:50%; }
+.artist-profile .moregrid .ytplay svg { width:22px; height:22px; }
+.artist-profile .moregrid .watch:hover .ytplay { background:#b20c24; }
+.artist-profile .livegallery .watch:focus-visible { outline:3px solid #ffd498; }
+.artist-profile .artists { border:1px solid #ffffff7d; padding:10px 17px; border-radius:30px; }
+.artist-profile .hero-actions { display:flex; gap:24px; align-items:center; margin-top:25px; }
+.artist-profile .hero-actions .inquire { font-size:13px; padding-inline:21px; }
+.artist-profile .about .quote { border-color:#cbb8d0; color:#311f42; padding-left:10%; }
+.artist-profile blockquote::before { content:'“'; display:block; height:.50em; font:110px/.92 var(--serif); color:#a576ad; margin-left:-.03em; margin-bottom:.14em; }
+.artist-profile .journal-head { display:flex; align-items:end; gap:20px; justify-content:space-between; margin-bottom:35px; }
+.artist-profile .journal-head .k { display:flex; align-items:center; gap:10px; }
+.artist-profile .journal-head h2 { font-size:clamp(43px,4.9vw,63px); }
+.artist-profile .posts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,40px); }
+.artist-profile .wedding { position:relative; display:flex; flex-direction:column; align-items:flex-start; }
+.artist-profile .wedding figure { width:100%; aspect-ratio:1.57; background:#d9ccca; border-radius:14px; }
+.artist-profile .wedding img { object-position:50% 45%; transition:transform .4s; }
+.artist-profile .wedding .byline { position:absolute; right:12px; bottom:12px; border-radius:20px; background:#10091cce; line-height:1.5; color:white; font-size:10px; font-weight:500; padding:4px 10px; z-index:2; }
+.artist-profile .wedding-date { display:flex; align-items:center; gap:8px; font-size:12px; color:#61416f; letter-spacing:.01em; font-weight:600; margin-top:22px; }
+.artist-profile .wedding h3 { font:400 clamp(30px,3.04vw,39px)/1.06 var(--serif); letter-spacing:-.027em; margin-block:9px 12px; text-wrap:balance; }
+.artist-profile .wedding .body { font-size:14px; line-height:1.65; max-width:53ch; margin-bottom:12px; text-wrap:pretty; }
+.artist-profile .article-link { display:inline-flex; gap:9px; align-items:center; color:#5a3578; padding:6px 0; line-height:1.45; min-height:36px; border-bottom:1px solid #83659595; font-size:13px; font-weight:650; }
+.artist-profile .article-link:hover, .artist-profile .wedding:has(.post-link:hover) .article-link { border-color:currentColor; color:#301640; }
+.artist-profile .post-link { margin-top:auto; }
+.artist-profile .post-link::after { content:""; position:absolute; inset:0; z-index:1; border-radius:14px; }
+.artist-profile .wedding:has(.post-link:focus-visible) h3 { color:#5a3578; }
+.artist-profile .midcheck { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #d4becb; padding-top:clamp(32px,3.5vw,46px); margin-top:clamp(42px,4.5vw,65px); gap:24px; }
+.artist-profile .midcheck p { font:clamp(30px,3.2vw,42px)/1.1 var(--serif); letter-spacing:-.027em; }
+.artist-profile .dock { display:none; }
+.artist-profile summary::-webkit-details-marker { display:none; }
+.has-consent-banner .artist-profile .dock:not([hidden]) { display:none; }
+.artist-profile .about blockquote { font-size:clamp(23px,2.35vw,31px); line-height:1.22; text-wrap:pretty; }
+.artist-profile cite .arrow, .artist-profile .closing-quote .arrow { width:10px; height:10px; margin-left:5px; }
+.artist-profile cite a:hover, .artist-profile .closing-quote a:hover, .artist-profile .art-credit:hover, .artist-profile .caption:hover h4 { text-decoration:underline; text-underline-offset:4px; }
+.artist-profile .sound { display:grid; grid-template-columns:1fr 1.03fr; gap:7%; align-items:center; background:radial-gradient(ellipse at 10% 0,#472b4e 0,transparent 58%),linear-gradient(114deg,#281730,#130d20); }
+.artist-profile .sound h2, .artist-profile .planning h2 { font-size:clamp(43px,4.54vw,60px); line-height:1.025; letter-spacing:-.035em; }
+.artist-profile .sound p.body { margin-top:16px; }
+.artist-profile .planning .body { margin-top:16px; color:#413749; text-wrap:pretty; }
+.artist-profile .record { position:relative; min-width:0; }
+.artist-profile .sleeve { display:block; position:relative; width:100%; aspect-ratio:1.29; container-type:inline-size; isolation:isolate; }
+.artist-profile .jacket { position:absolute; inset:0 auto 0 0; width:77.5%; background:#1e1125; overflow:hidden; border-radius:4px; box-shadow:3px 15px 28px #0902115e,2px 3px 7px #0005; }
+.artist-profile .jacket img { object-position:48% 50%; position:absolute; inset:0; }
+.artist-profile .jacket:after { content:''; position:absolute; inset:0; background:linear-gradient(#100418bb,#23092120 21%,#1b002711 40%,#13051bbd 70%,#130521f5),linear-gradient(90deg,#56204a44,transparent); box-shadow:inset 1px 1px 1px #fff6,inset -1px -1px 0 #e7a9ee3a; }
+.artist-profile .album-top { position:absolute; z-index:1; left:7%; right:7%; display:flex; justify-content:space-between; align-items:center; line-height:1.15; font-weight:700; text-transform:uppercase; font-size:clamp(8px,2.21cqw,11.5px); letter-spacing:.17em; top:7%; }
+.artist-profile .album-bottom { position:absolute; z-index:1; left:7%; right:7%; display:flex; justify-content:space-between; align-items:center; line-height:1.15; font-weight:700; text-transform:uppercase; font-size:clamp(8px,2.21cqw,11.5px); letter-spacing:.17em; bottom:7%; padding-top:3.7%; border-top:1px solid #fff7; }
+.artist-profile .album-title { position:absolute; z-index:1; left:7%; right:7%; justify-content:space-between; align-items:center; line-height:1.15; bottom:18%; font:10.5cqw/.97 var(--serif); display:block; letter-spacing:-.04em; }
+.artist-profile .album-title em { color:#ffc4fb; }
+.artist-profile .vinyl { position:absolute; right:1%; top:2%; width:74.5%; aspect-ratio:1; display:grid; place-items:center; border-radius:50%; border:2px solid #120b19; background:repeating-radial-gradient(closest-side,#0000 0 1px,#07041093 1px 2px,#d2c6df25 2px 2.7px,#0c071899 2.7px 3.2px),conic-gradient(from 6deg,#0b0710,#32283e 6%,#0e0c10 14%,#514c5e 21%,#201829 23%,#0e0914 29%,#221e28 36%,#626169 38%,#0c0711 46%,#16111f 70%,#0b0710); box-shadow:inset 0 0 0 3px #211c2999,inset 0 0 0 4px #0e0a13,0 8px 25px #10061eb3; transition:transform .45s ease; }
+.artist-profile .vinyl:after { content:''; width:36%; aspect-ratio:1; border-radius:50%; background:#d796c5; box-shadow:0 0 0 3px #060409,0 0 0 4px #655b6d66,0 0 0 11px #09061078; }
+.artist-profile .sleeve:hover .vinyl { transform:rotate(26deg) translateX(1%); }
+.artist-profile .art-credit { display:inline-block; color:#dacbdd; font-size:11px; margin-top:14px; }
+.artist-profile .listen { display:inline-flex; align-items:center; gap:11px; border-radius:99px; background:#f9eff9; color:#20112a; font-size:13px; line-height:1.2; font-weight:700; padding:16px 20px; margin:25px 0 12px; }
+.artist-profile .listen span { font-size:12px; font-weight:550; padding-left:11px; border-left:1px solid #a887ae; }
+.artist-profile .listen:hover { background:#e7bce9; }
+.artist-profile .chart { font-size:12px; color:#ddcfe1; line-height:1.55; text-wrap:pretty; }
+.artist-profile .chart strong { font-weight:650; color:white; }
+.artist-profile .planning { background:var(--light); color:var(--night); }
+.artist-profile .withdrew { display:grid; grid-template-columns:1.06fr 1fr; gap:7%; align-items:center; }
+.artist-profile .withdrew h2 { max-width:15ch; }
+.artist-profile .withdrew figure { border-radius:14px; height:100%; min-height:320px; position:relative; }
+.artist-profile .withdrew img { position:absolute; inset:0; object-position:44% center; }
+.artist-profile .withdrew .byline { position:absolute; bottom:12px; right:12px; border-radius:20px; background:#10091cce; line-height:1.5; color:white; font-size:10px; padding:4px 10px; font-weight:500; }
+.artist-profile .questions { margin-top:clamp(48px,5vw,68px); display:grid; grid-template-columns:.34fr 1fr; gap:5%; }
+.artist-profile .questions h3 { font:400 clamp(34px,3.5vw,44px)/1.2 var(--serif); letter-spacing:-.036em; }
+.artist-profile details { border-top:1px solid #d7ccd3; }
+.artist-profile details:last-of-type { border-bottom:1px solid #d7ccd3; }
+.artist-profile summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:18px; padding-block:20px; font-weight:630; font-size:16px; line-height:1.45; scroll-margin-bottom:var(--consent-bar-h); }
+.artist-profile summary:after { content:'+'; font-weight:450; font-size:24px; line-height:1; color:var(--plum); }
+.artist-profile details[open] summary:after { content:'−'; }
+.artist-profile summary:focus-visible { color:var(--plum); outline:2px solid var(--plum); }
+.artist-profile .answers details .body { font-size:14px; max-width:71ch; margin:0 22px 21px 0; }
+.artist-profile .answers a { color:#533467; text-decoration:underline; text-underline-offset:3px; }
+.artist-profile .ceremony { padding:16px 0 0; border-top:1px solid #eacbea44; margin:18px 0 23px; font-size:14px; color:#f8ebfc; line-height:1.65; text-wrap:pretty; }
+.artist-profile .ceremony strong { color:white; }
+.artist-profile .closing-quote { border-left:2px solid #cda3d1; margin-top:35px; padding-left:20px; max-width:380px; }
+.artist-profile .closing-quote p { font:italic 400 25px/1.25 var(--serif); letter-spacing:-.015em; color:#f9eefa; }
+.artist-profile .closing-quote a { display:inline-block; color:#e4bdea; font-size:12px; margin-top:12px; font-weight:600; }
+.artist-profile .reply { font-size:11px; letter-spacing:.005em; color:#decfe4; margin-top:13px; line-height:1.5; text-wrap:pretty; }
+.artist-profile .lead-in { width:min(39vw,445px); font-size:clamp(15px,1.37vw,18px); line-height:1.58; color:#f5ecf5; margin:20px 0 0; text-wrap:pretty; }
+.artist-profile .lead-in em { color:#fff4ff; font-weight:650; font-style:normal; white-space:nowrap; }
+.artist-profile .origin { background:var(--light); color:var(--night); padding-top:0; padding-bottom:clamp(62px,6.3vw,84px); }
+.artist-profile .career { border-top:1px solid #dccfd9; padding-top:clamp(45px,5vw,70px); display:grid; grid-template-columns:.65fr 1.2fr; align-items:start; gap:8%; }
+.artist-profile .career em { color:var(--plum); display:block; }
+.artist-profile .career h2 { font-size:clamp(38px,4.12vw,53px); }
+.artist-profile .career .body { color:#413749; }
+.artist-profile .career .body+.body { margin-top:14px; }
+html:has(.artist-profile) { scroll-padding-top:18px; }
+.artist-profile h3, .artist-profile h4 { font-family:var(--sans); letter-spacing:normal; }
+.artist-profile .watch.video-facade { border-radius:13px; background:none; box-shadow:none; }
+.artist-profile .moregrid .caption { align-items:start; }
+.artist-profile .moregrid .caption .arrow { margin-top:5px; }
+
+@media (max-width:980px) {
+  .artist-profile { --pad:5vw; }
+  .artist-profile .reels { gap:9px; }
+  .artist-profile .reelcopy { left:10px; right:10px; font-size:11px; bottom:12px; }
+  .artist-profile .caption p, .artist-profile .featured .caption p { font-size:11px; }
+  .artist-profile .caption h4 { font-size:14px; }
+  .artist-profile .featured .caption { left:17px; bottom:14px; right:13px; }
+  .artist-profile .featured .caption h4 { font-size:26px; }
+  .artist-profile .photog { font-size:8px; right:7px; top:7px; }
+  .artist-profile .about { gap:5%; }
+  .artist-profile .quote { padding-left:8%; }
+  .artist-profile nav div { gap:16px; }
+  .artist-profile nav a { font-size:12px; }
+}
+
+@media (max-width:720px) {
+  .artist-profile { --pad:5vw; }
+  .artist-profile nav { padding:10px 0; min-height:62px; }
+  .artist-profile nav img { width:73px; }
+  header.artist-profile figure { width:100%; height:clamp(344px,80vw,478px); top:18px; mask-image:linear-gradient(transparent,black 18%,black 78%,transparent 94%); }
+  .artist-profile .title .k { color:#ffdbfa; font-size:9.5px; letter-spacing:.17em; }
+  .artist-profile h1 em, .artist-profile .journal-head h2 em { display:block; }
+  .artist-profile section { padding-block:48px; }
+  .artist-profile .films { grid-template-columns:1fr; gap:21px; padding-top:0; }
+  .artist-profile .reels, .artist-profile nav div { gap:12px; }
+  .artist-profile .featured .caption h4 { font-size:clamp(21px,5.9vw,28px); }
+  .artist-profile .featured .ytplay { width:58px; height:42px; border-radius:11px; top:45%; }
+  .artist-profile .featured .ytplay svg { width:22px; }
+  .artist-profile .rplay { width:48px; height:48px; }
+  .artist-profile .moregrid { grid-template-columns:1fr; gap:22px; margin-top:26px; }
+  .artist-profile .moregrid .caption { margin-top:10px; }
+  .artist-profile .moregrid .caption p { margin-top:3px; font-size:12px; }
+  .artist-profile .moregrid .caption h4 { font-size:16px; }
+  .artist-profile .photog { font-size:9px; }
+  .artist-profile .about { padding-block:49px; grid-template-columns:1fr; gap:29px; padding-bottom:39px; }
+  .artist-profile .quote { padding:23px 0 0; border-left:0; border-top:1px solid #ffffff3d; }
+  .artist-profile .body, .artist-profile .role, .artist-profile .book .body, .artist-profile .ceremony { font-size:14px; }
+  .artist-profile .k { font-size:10px; }
+  .artist-profile .book, .artist-profile .withdrew { grid-template-columns:1fr; gap:25px; }
+  .artist-profile .book .inquire { font-size:13px; display:flex; width:100%; }
+  header.artist-profile { padding-bottom:38px; }
+  header.artist-profile figure img { object-position:40% 24%; }
+  header.artist-profile:before { height:clamp(345px,80vw,479px); background:linear-gradient(#100b18ed,transparent 37%,#100b1822 47%,#100b18ba 71%,#100b18 98%),linear-gradient(90deg,#100b1855,transparent 65%); }
+  .artist-profile .title { padding-top:clamp(150px,38vw,222px); }
+  .artist-profile h1 { font-size:clamp(68px,17.8vw,106px); line-height:.9; margin:14px 0 22px -.03em; }
+  .artist-profile .role span { font-size:13px; margin-top:4px; line-height:1.5; }
+  .artist-profile .hero-credit { bottom:auto; top:clamp(172px,42vw,232px); font-size:8px; right:var(--pad); padding:4px 7px; }
+  .artist-profile .jump { min-height:43px; font-size:12px; gap:5px; }
+  .artist-profile .story { padding-block:49px; display:grid; grid-template-columns:minmax(0,1fr); }
+  .artist-profile .livegallery, .artist-profile .planning { padding-block:49px; }
+  .artist-profile .livegallery h2 { margin-bottom:25px; }
+  .artist-profile .watchgroup>h3, .artist-profile .insta>h3 { font-size:14px; gap:8px; margin-bottom:10px; }
+  .artist-profile .insta h3 a { font-size:11px; }
+  .artist-profile nav .onpage { display:none; }
+  .artist-profile nav .artists { font-size:11px; padding:7px 12px; }
+  .artist-profile .hero-actions { gap:18px; margin-top:19px; }
+  .artist-profile .hero-actions .inquire { font-size:12px; padding:12px 16px; gap:7px; min-height:47px; }
+  .artist-profile .about .quote { padding:30px 0 0; padding-left:0; }
+  .artist-profile .about .body { max-width:100%; }
+  .artist-profile blockquote:before { display:inline; font:inherit; color:inherit; margin:0; }
+  .artist-profile blockquote { font-size:clamp(23px,6vw,30px); margin-bottom:15px; }
+  .artist-profile .posts { grid-template-columns:1fr; gap:35px; }
+  .artist-profile .journal-head, .artist-profile .mixcopy { display:contents; }
+  .artist-profile .index-link { grid-row:3; justify-self:start; margin-top:19px; }
+  .artist-profile .journal-head h2 { font-size:clamp(39px,8.5vw,53px); margin:14px 0 26px; }
+  .artist-profile .wedding h3 { font-size:clamp(28px,7.4vw,35px); }
+  .artist-profile .wedding-date { font-size:11px; margin-top:16px; }
+  .artist-profile .wedding .byline { font-size:9px; bottom:10px; right:10px; }
+  .artist-profile .wedding .body { max-width:100%; margin-bottom:10px; }
+  .artist-profile .midcheck { display:grid; text-align:center; gap:18px; margin-top:32px; padding-top:32px; }
+  .artist-profile .midcheck .inquire { width:100%; max-width:355px; justify-self:center; }
+  .artist-profile .dock:not([hidden]) { position:fixed; display:flex; align-items:center; justify-content:space-between; gap:7px; bottom:0; left:0; right:0; z-index:8; padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background:#160f21fa; border-top:1px solid #ffffff38; box-shadow:0 -6px 20px #10091c18; }
+  .artist-profile .dock p { font:19px/1.2 var(--serif); letter-spacing:-.02em; }
+  .artist-profile .dock small { display:block; color:#eacfef; font:500 11px/1.4 var(--sans); letter-spacing:0; margin-top:3px; }
+  .artist-profile .dock .inquire { font-size:12px; min-height:46px; padding:12px 15px; gap:8px; }
+  html:has(.artist-profile) { scroll-padding-bottom:78px; }
+  .artist-profile .about blockquote { font-size:clamp(20px,5.25vw,25px); }
+  .artist-profile .sound { padding-block:49px; grid-template-columns:1fr; gap:0; }
+  .artist-profile .questions { grid-template-columns:1fr; margin-top:36px; gap:18px; }
+  .artist-profile .sound h2, .artist-profile .planning h2 { font-size:clamp(38px,7vw,49px); }
+  .artist-profile .mixcopy .k { order:1; }
+  .artist-profile .mixcopy h2 { order:2; }
+  .artist-profile .mixcopy .body { order:3; }
+  .artist-profile .record { order:4; width:min(100%,390px); margin:27px 0 0; }
+  .artist-profile .art-credit { font-size:10px; margin-top:10px; }
+  .artist-profile .listen { order:5; justify-self:start; margin:19px 0 10px; gap:9px; }
+  .artist-profile .chart { order:6; }
+  .artist-profile .withdrew figure { aspect-ratio:1.33; height:auto; min-height:0; }
+  .artist-profile .questions h3 { font-size:36px; }
+  .artist-profile summary { font-size:14px; padding-block:16px; gap:14px; }
+  .artist-profile .answers details .body { margin-right:0; font-size:13.5px; }
+  .artist-profile .closing-quote { margin-top:23px; padding-left:15px; }
+  .artist-profile .closing-quote p { font-size:21px; }
+  .artist-profile .closing-quote a { margin-top:7px; }
+  .artist-profile .price { font-size:27px; }
+  .artist-profile .lead-in { width:100%; max-width:44ch; font-size:14px; margin-top:15px; }
+  .artist-profile .origin { padding-bottom:49px; }
+  .artist-profile .career { grid-template-columns:1fr; gap:20px; padding-top:39px; }
+  .artist-profile .career h2 { font-size:clamp(36px,7.6vw,49px); }
+  .artist-profile .career em { display:inline; }
+  .artist-profile .book h2 { font-size:44px; }
+  .artist-profile .featured .caption p { margin-top:2px; }
+  .artist-profile nav a { font-size:11px; min-height:38px; }
+}
+
+@media (max-width:370px) {
+  .artist-profile .reels, .artist-profile nav div { gap:9px; }
+  .artist-profile .reelcopy { font-size:11px; }
+  .artist-profile .featured .caption { left:14px; bottom:12px; }
+  .artist-profile .films { gap:17px; }
+  .artist-profile .role { font-size:13px; }
+  .artist-profile .role span { font-size:12px; }
+  .artist-profile .insta h3 a { font-size:10px; }
+  .artist-profile .hero-credit { font-size:7.5px; }
+  .artist-profile .artists { padding:6px 9px; }
+}
+
+@media (min-width:561px) and (max-width:720px) {
+  .artist-profile .films { grid-template-columns:1.52fr 1fr; gap:15px; }
+  .artist-profile .reels { gap:7px; }
+  .artist-profile .reelcopy { font-size:9px; left:8px; right:8px; }
+  .artist-profile .featured .caption { bottom:12px; left:13px; right:9px; }
+  .artist-profile .featured .caption h4 { font-size:20px; }
+  .artist-profile .rplay { width:40px; height:40px; }
+  .artist-profile .featured .photog { font-size:8px; }
+  .artist-profile .moregrid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .artist-profile .moregrid .caption h4 { font-size:14px; }
+  .artist-profile .moregrid .caption p { font-size:11px; }
+  .artist-profile .moregrid .photog { font-size:9px; }
+  .artist-profile .featured .caption p { font-size:10px; }
+}
+
+@media (max-width:360px) {
+  .artist-profile nav img { width:68px; }
+}
+
+@media (min-width:1540px) {
+  header.artist-profile figure { width:max(58%,calc(50% + 245px)); }
+  header.artist-profile figure img { object-position:48% 19%; }
+  header.artist-profile:before { background:linear-gradient(90deg,#100b18 0,#100b18 calc(50% - 245px),#100b18ab 48%,transparent 64%),linear-gradient(180deg,#100b18ed,transparent 27%,transparent 63%,#100b18cc); }
+}
+
+@media (min-width:721px) and (max-width:980px) {
+  header.artist-profile figure { width:70%; }
+  header.artist-profile figure img { object-position:40% 29%; }
+  header.artist-profile:before { background:linear-gradient(90deg,#100b18 30%,#100b18c2 42%,transparent 66%),linear-gradient(180deg,#100b18ed,transparent 30%,transparent 58%,#100b18cf); }
+  .artist-profile h1 { font-size:10.8vw; }
+  .artist-profile .title { padding-top:55px; }
+  .artist-profile .insta h3 a { font-size:10px; }
+  .artist-profile .moregrid .ytplay { width:43px; height:43px; }
+  .artist-profile .hero-actions { gap:17px; }
+  .artist-profile .hero-actions .inquire { font-size:12px; min-height:46px; padding:12px 16px; gap:7px; }
+  .artist-profile .jump { font-size:12px; gap:5px; }
+  .artist-profile .wedding-date { font-size:11px; gap:6px; }
+  .artist-profile .about .body, .artist-profile .sound .body, .artist-profile .planning .body, .artist-profile .career .body { font-size:14px; }
+  .artist-profile .journal-head h2 { font-size:5.25vw; }
+  .artist-profile nav div { gap:18px; }
+  .artist-profile .about { grid-template-columns:1.1fr 1fr; gap:5%; }
+  .artist-profile .sound, .artist-profile .withdrew { gap:5%; grid-template-columns:1fr 1fr; }
+  .artist-profile .book { grid-template-columns:1fr 1fr; }
+  .artist-profile .sound h2, .artist-profile .planning h2 { font-size:4.9vw; }
+  .artist-profile .questions { grid-template-columns:.3fr 1fr; }
+  .artist-profile .closing-quote p { font-size:22px; }
+  .artist-profile .lead-in { width:43vw; }
+}
+
+@media (max-width:830px) and (min-width:561px) {
+  .artist-profile .insta h3 a { display:none; }
+  .artist-profile .watchgroup>h3, .artist-profile .insta>h3 { font-size:14px; gap:7px; }
+}
+
+@media (max-width:560px) {
+  .artist-profile .films { gap:25px; }
+  .artist-profile .insta .reel { aspect-ratio:9/14; height:auto; max-height:365px; }
+  .artist-profile .moregrid { gap:28px; }
+}
+
+@media (max-width:379px) {
+  .artist-profile .hero-actions { gap:11px; }
+  .artist-profile .hero-actions .inquire, .artist-profile .dock .inquire { font-size:11px; padding-inline:12px; gap:6px; }
+  .artist-profile .jump { font-size:11px; gap:3px; }
+  .artist-profile .dock p { font-size:17px; }
+  .artist-profile .wedding-date { font-size:10px; gap:6px; }
+}
+
+@media (max-width:342px) {
+  .artist-profile .jump { font-size:10.5px; }
+  .artist-profile .hero-actions .inquire { font-size:10.75px; }
+  .artist-profile .hero-actions .arrow { display:none; }
+  .artist-profile .dock .inquire { font-size:10.7px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .artist-profile .wedding img, .artist-profile .vinyl { transition:none; }
+}
+
+@media print {
+  .artist-profile .dock { display:none; }
+  .artist-profile summary:after { content:''; }
+}

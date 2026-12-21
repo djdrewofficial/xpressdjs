@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { exclusiveArtists } from '../lib/dj-lineup';
+import ArtistDock from '../components/ArtistDock.astro';
 import ArtistFilm from '../components/ArtistFilm.astro';
-import '../styles/drew-profile.css';
+import '../styles/artist-profile.css';
 
 const drew = exclusiveArtists.find(artist => artist.id === 'drew')!;
 const inquiry = '/check-availability/?artist=' + drew.id;
@@ -24,7 +25,7 @@ const reels = [
   description="Meet Drew Segura, founder of Xpress Entertainment. Hear his live wedding mix, see real South Florida weddings and check his availability to DJ and host in English and Spanish."
   image="/images/heroes/dj-drew-hero.jpg"
 >
-  <header class="drew-profile" slot="navigation">
+  <header class="artist-profile" slot="navigation">
     <figure><img src="/images/heroes/dj-drew-hero-1280.webp" width="1280" height="720" fetchpriority="high" alt="Drew Segura hosting a wedding" /></figure>
     <nav aria-label="Drew Segura">
       <a href="/"><img src="/logo.svg" alt="Xpress Entertainment" /></a>
@@ -55,7 +56,7 @@ const reels = [
     <a class="hero-credit" href="https://theschau.com/">Photo · The Schau Photography</a>
   </header>
 
-  <div class="drew-profile">
+  <div class="artist-profile">
     <section class="about" aria-labelledby="roots">
       <div>
         <p class="k">From Drew</p>
@@ -237,29 +238,6 @@ const reels = [
         <p class="reply">The Xpress team will confirm Drew’s availability for your date.</p>
       </div>
     </section>
-    <aside class="dock" hidden aria-label="Drew Segura availability">
-      <p>Drew Segura <small>From ${drew.rate}</small></p>
-      <a class="inquire" href={inquiry}>Check Drew’s availability <i class="arrow"></i></a>
-    </aside>
+    <ArtistDock artist={drew} inquiry={inquiry} />
   </div>
 </Base>
-
-<script>
-  // Keep one mobile action within reach between the three in-page links.
-  const dock = document.querySelector<HTMLElement>('.drew-profile .dock')!;
-  const hero = document.querySelector('.hero-actions .inquire')!;
-  const middle = document.querySelector('.midcheck .inquire')!;
-  const last = document.querySelector('.book .inquire')!;
-  const phone = matchMedia('(max-width: 720px) and (min-height: 425px)');
-  function updateDock() {
-    const center = middle.getBoundingClientRect();
-    dock.hidden = !phone.matches || hero.getBoundingClientRect().bottom >= 0
-      || (center.top <= innerHeight && center.bottom >= 0)
-      || last.getBoundingClientRect().top <= innerHeight;
-  }
-  addEventListener('scroll', updateDock, { passive: true });
-  addEventListener('resize', updateDock);
-  addEventListener('pageshow', updateDock);
-  new ResizeObserver(updateDock).observe(document.querySelector('main')!);
-  updateDock();
-</script>
