@@ -37,7 +37,7 @@ The practical decision: if you want a single intimate moment on camera, the clou
 
 ## What affects the cost in South Florida
 
-The cost depends on your venue, your timeline and how the effect fits with the rest of your entertainment, so we price it after a quick [date check](/check-availability/).
+Xpress charges $450 for one use. [Ask about your first dance](/check-availability/?service=dancing-on-the-clouds) so we can check the layout and rules at your venue.
 
 The main factors:
 

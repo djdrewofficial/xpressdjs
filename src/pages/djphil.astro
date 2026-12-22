@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CTA from '../components/CTA.astro';
-import Credit from '../components/Credit.astro';
 
 const why = [
   ['🎤 Charismatic MC & crowd motivator', 'Brings the energy and keeps your guests engaged from the first announcement to the last song.'],
@@ -18,7 +17,9 @@ const why = [
     langTag="Trilingual"
     titleHtml={`DJ Phil`}
     sub="Across South Florida weddings, corporate events, and private celebrations, DJ Phil brings 12+ years of multicultural experience and high-energy vibes to every event."
-    image="/images/heroes/dj-phil-hero.jpg"
+    image="/images/dj-phil-packed-dance-floor.jpg"
+    creditName="Jupiter Wedding Photo"
+    creditHref="https://www.jupiterweddingphoto.com/"
     alt="DJ Phil performing at a South Florida wedding reception"
     ctaText="Check Your Date"
   />
@@ -46,12 +47,6 @@ const why = [
         ))}
       </div>
     </div>
-  </section>
-
-  <section class="showcase">
-    <img src="/images/dj-phil-packed-dance-floor.jpg" alt="DJ Phil rocking a packed wedding dance floor in South Florida" />
-    <Credit variant="overlay" name="Jupiter Wedding Photo" href="https://www.jupiterweddingphoto.com/" />
-    <div class="wrap" style="max-width:900px;"><blockquote class="reveal" style="max-width:none; font-size:clamp(1.4rem,3vw,2.4rem);">A World of Sound, One Packed Dance Floor, Reggaeton, top 40 hits, hip-hop, and classics from the 80s, 90s, and 2000s.</blockquote></div>
   </section>
 
   <section class="pad bg-ink">

@@ -378,3 +378,10 @@ html:has(.artist-profile) { scroll-padding-top:18px; }
   .artist-profile .dock { display:none; }
   .artist-profile summary:after { content:''; }
 }
+
+.artist-profile :is(.photog, .hero-credit, .byline, .art-credit), .artist-profile .moregrid .photog {
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  font-size:11px;
+}

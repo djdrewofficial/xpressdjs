@@ -10,7 +10,8 @@ interface Props { kind:'glam'|'keychain' }
 const {kind}=Astro.props;
 const {t,locale,L}=language(Astro.url);
 const glam=kind==='glam';
-const item=weddingPricing(locale).booths[kind];
+const {booths}=weddingPricing(locale);
+const item=booths[kind];
 const gallery=boothGalleries(locale)[glam?'glam':'lux'];
 const href=L('/check-availability')+'?booth='+kind;
 const intro=glam
@@ -32,7 +33,7 @@ const details=glam ? [
  [t('After the wedding','Después de la boda'),t('You’ll have the full gallery in high resolution, including every group you missed while you were dancing.','Recibirás la galería completa en alta resolución, incluso las fotos de los grupos que pasaron mientras bailabas.')],
 ] : [
  [t('Booth + station','Cabina y estación')+' · '+t('From ','Desde ')+money(item.price),item.note],
- [t('Station add-on · From $795','Estación adicional · Desde $795'),t('Already booking a photo booth? Add the assembly station. We’ll confirm the number of keychains and final price with you.','¿Ya vas a reservar una cabina? Agrega la estación de montaje. Confirmamos contigo la cantidad de llaveros y el precio final.')],
+ [t('Station add-on · From ','Estación adicional · Desde ')+money(booths.station.price),booths.station.note],
  [t('The finishing touch','El toque final'),t('Choose a second photo or a monogram for the reverse before the wedding. We’ll assemble each piece on site.','Antes de la boda, elige una segunda foto o tu monograma para el reverso. Armamos cada pieza en el evento.')],
 ];
 ---
@@ -63,14 +64,18 @@ const details=glam ? [
     <div class="prose">
       <p class="w-tag">{glam ? item.note : t('Your options','Opciones')}</p>
       <h2>{glam?t('Four hours of','Cuatro horas de'):t('Two ways','Dos formas de')} <em>{glam?t('portraits.','retratos.'):t('to book.','reservar.')}</em></h2>
-      <div class="ed-rows">{details.map(([title,copy])=><div><span><strong>{title}</strong><small>{copy}</small></span></div>)}</div>
+      <div class="ed-rows">{details.map(([title,copy],i)=><div><span><strong>{title}</strong><small>{copy}</small>
+        {!glam && i<2 && <a class="feature-link" href={i===0?href:L('/check-availability')+'?booth=station'}>
+          {i===0?t('Ask about the booth + station','Consultar por la cabina y la estación'):t('Ask about the station add-on','Consultar por la estación adicional')} <Arrow />
+        </a>}
+      </span></div>)}</div>
     </div>
     <figure class="output">
       <button class="gallery-card" data-gallery={gallery.id} data-title={gallery.title+' · Xpress Photo Booths'} type="button">
         <img {...gallery.images[0]} loading="lazy" /><span>{t('See all 10 photos','Ver las 10 fotos')} <Arrow /></span>
       </button>
       <div hidden id={'gsrc-'+gallery.id}>{gallery.images.map(im=><img {...im} loading="lazy" />)}</div>
-      <figcaption>{gallery.title} · Xpress Photo Booths</figcaption>
+      <figcaption>{glam?gallery.title:t('Sample inserts from Lux','Ejemplos de fotos de Lux')} · Xpress Photo Booths</figcaption>
     </figure>
   </section>
   <Questions items={faq} heading={item.name} />

@@ -6,6 +6,7 @@ import Picture from './Picture.astro';
 import Arrow from '../home/Arrow.astro';
 import {production} from '../../lib/production';
 import {language,pictures as p} from '../../lib/editorial';
+import {inquiryFrom} from '../../lib/dj-lineup';
 import {money} from '../../lib/wedding-pricing';
 type Kind=keyof ReturnType<typeof production>;
 interface Props {kind:Kind}
@@ -16,9 +17,9 @@ const d=all[kind];
 const more=d.next.map(key=>all[key as Kind]);
 ---
 <Page title={d.name+t(' in South Florida',' en el sur de Florida')+' | Xpress Entertainment'} description={d.intro} image={d.hero}>
-  <Hero tag={'Epic Extras · '+d.name} title={d.title} accent={d.accent} intro={d.intro} image={d.hero}
+  <Hero href={inquiryFrom(Astro.url)} tag={'Epic Extras · '+d.name} title={d.title} accent={d.accent} intro={d.intro} image={d.hero}
     focus={kind==='co2'?'34% center':'center'} wide={kind==='clouds'||kind==='sparks'}>
-    <a class="feature-link" href="#rates">{d.rates.length===1 ? money(d.rates[0].price)+' · '+d.rates[0].name : d.rates.length ? t('Lighting rates','Ver tarifas') : t('Coverage','Cobertura')} ↓</a>
+    <a class="feature-link" href="#rates">{kind==='live' ? t('Sax & violin options','Opciones de saxo y violín') : d.rates.length===1 ? money(d.rates[0].price)+' · '+d.rates[0].name : d.rates.length ? t('Lighting rates','Ver tarifas') : t('Coverage','Cobertura')} ↓</a>
   </Hero>
   <section class="w-wrap w-section ed-grid">
     <Picture src={d.photo} alt={d.label} />
@@ -26,16 +27,26 @@ const more=d.next.map(key=>all[key as Kind]);
       <p class="w-tag">{d.label}</p>
       <h2>{d.heading} <em>{d.end}</em></h2>
       <p>{d.text}</p>
-      <a class="feature-link" href={L(d.article)}>{kind==='live' ? t('Read the reviews','Ver reseñas') : t('Read the wedding story','Lee la historia en inglés')} <Arrow /></a>
+      <a class="feature-link" href={L(d.article)}>{kind==='hora' ? t('Meet the DJs','Conoce a los DJs') : kind==='live' ? t('Read the reviews','Ver reseñas') : t('Read the wedding story','Lee la historia en inglés')} <Arrow /></a>
     </div>
   </section>
   <section id="rates" class="blush">
     <div class="w-wrap w-section ed-grid">
       <div class="prose"><p class="w-tag">{d.name}</p><h2>{t('Plan the','Prepara el')} <em>{t('moment.','momento.')}</em></h2>
         <p>{d.note}</p>
-        <a class="feature-link" href={L('/pricing')+'#'+(kind==='live'||kind==='hora'?'music':kind==='content'?'catalog':'effects')}>{t('All wedding pricing','Todas las tarifas')} <Arrow /></a>
+        {kind==='content'
+          ? <a class="feature-link" href={inquiryFrom(Astro.url)}>{t('Request a custom quote','Pide una cotización a tu medida')} <Arrow /></a>
+          : <a class="feature-link" href={L('/pricing')+'#'+(kind==='live'||kind==='hora'?'music':'effects')}>{t('All wedding pricing','Todas las tarifas')} <Arrow /></a>}
       </div>
-      {d.rates.length ? <dl class="ed-rows">{d.rates.map(rate=><div><dt><strong>{rate.name}</strong><small>{rate.note}</small></dt><dd>{money(rate.price)}</dd></div>)}</dl>
+      {d.rates.length ? <dl class="ed-rows">
+        {kind==='live' && <div><dt><strong>{t('Live saxophone','Saxofón en vivo')}</strong>
+          <small>{t('Tell us when you want the sax to join the DJ and for how long.','Dinos cuándo quieres que el saxofonista acompañe al DJ y por cuánto tiempo.')}</small>
+          <a class="feature-link" href={L('/check-availability')+'?service=sax'}>{t('Request a sax quote','Cotiza el saxo')} <Arrow /></a>
+        </dt><dd>{t('By request','A consultar')}</dd></div>}
+        {d.rates.map(rate=><div><dt><strong>{rate.name}</strong><small>{rate.note}</small>
+          {kind==='live' && <a class="feature-link" href={L('/check-availability')+'?service=violin'}>{t('Ask about violin','Consulta por el violín')} <Arrow /></a>}
+        </dt><dd>{money(rate.price)}</dd></div>)}
+      </dl>
        : <Picture src={p.entrance} alt={t('The couple making their entrance','La entrada de la pareja')} />}
     </div>
   </section>
@@ -43,7 +54,7 @@ const more=d.next.map(key=>all[key as Kind]);
     <div class="chapter"><h2>{t('More','Más')} <em>Epic Extras.</em></h2><a class="feature-link" href={L('/epic-extras-1')}>{t('Explore all extras','Ver todos los extras')} <Arrow /></a></div>
     <div class="ed-tiles">{more.map(m=><Picture src={m.hero}><a class="photo-link" href={L(m.path)}><h3>{m.name} <Arrow /></h3></a></Picture>)}</div>
   </section>
-  <Close title={t('Have a date','¿Ya tienes')} accent={t('in mind?','fecha?')} link={L('/the-experience')} secondary={t('Weddings','Bodas')} />
+  <Close href={inquiryFrom(Astro.url)} title={t('Have a date','¿Ya tienes')} accent={t('in mind?','fecha?')} link={L('/the-experience')} secondary={t('Weddings','Bodas')} />
 </Page>
 <style>
   .chapter a { justify-self:end; }

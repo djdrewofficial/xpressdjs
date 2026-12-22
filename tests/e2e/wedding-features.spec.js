@@ -52,18 +52,21 @@ for (const lang of ["/", "/es/"]) {
     }
     await page.locator("#lux .feature-link").click();
     const notes=page.locator("#notes");
-    await expect(notes).toHaveValue(/Lux/);
+    await expect(page.locator("#booth")).toHaveValue("lux");
+    await expect(notes).toHaveValue("");
     await page.locator("#artist").selectOption("drew");
-    await notes.fill(await notes.inputValue()+"\nOutdoor reception");
+    await notes.fill("Outdoor reception");
     await open(page,booths);
     await page.locator("#glam .feature-link").first().click();
-    await expect(notes).toHaveValue(/Glam.*\nOutdoor reception/);
-    await expect(notes).not.toHaveValue(/Lux/);
+    await expect(page.locator("#booth")).toHaveValue("glam");
+    await expect(notes).toHaveValue("Outdoor reception");
     await expect(page.locator("#artist")).toHaveValue("drew");
     await page.reload();
-    await expect(notes).toHaveValue(/Glam.*\nOutdoor reception/);
+    await expect(page.locator("#booth")).toHaveValue("glam");
+    await expect(notes).toHaveValue("Outdoor reception");
     await page.goto(lang+"check-availability/?booth=invalid");
-    await expect(notes).toHaveValue(/Glam.*\nOutdoor reception/);
+    await expect(page.locator("#booth")).toHaveValue("glam");
+    await expect(notes).toHaveValue("Outdoor reception");
   });
 
   test("App downloads, web sign-in and keyboard walkthrough " + lang, async ({page}) => {

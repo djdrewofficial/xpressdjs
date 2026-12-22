@@ -1,10 +1,17 @@
 // Central photographer-credit lookup, keyed by image path. Lets any page
 // (blog hero, blog cards, etc.) show the right credit for a reused photo.
-export interface Credit { name: string; href?: string; }
+export interface Credit { name: string; href?: string; second?: {name:string; href:string} }
+
+const eastpointe = {
+  name: 'Jupiter Wedding Photo', href: 'https://www.jupiterweddingphoto.com/',
+  second: { name: '@kristinashleyphotography_', href: 'https://www.instagram.com/kristinashleyphotography_/' },
+};
 
 const leo = { name: 'Leo Photographer', href: 'https://leophotographer.com/' };
 const gc = { name: 'GC Media Miami', href: 'https://www.gcmediamiami.com' };
 export const imageCredits: Record<string, Credit> = {
+  '/images/eastpointe/sax.jpg': eastpointe,
+  '/images/eastpointe/dance.jpg': eastpointe,
   '/images/blog/anita-abia-briza/aisle.webp': leo,
   '/images/blog/anita-abia-briza/vows.webp': leo,
   '/images/blog/anita-abia-briza/recessional.webp': leo,

@@ -15,6 +15,7 @@ const t = (en: string, spanish: string) => es ? spanish : en;
   </div>
   <select id="artist" name="artist">
     <option value="">{t(djChoices[''].name, 'Aún no tengo preferencia')}</option>
+    <option value="none" hidden>{t('No DJ needed','No necesito DJ')}</option>
     <option value="recommend">{t(djChoices.recommend.name, 'Quiero una recomendación')}</option>
     <optgroup label={t('Exclusive to Xpress','En exclusiva con Xpress')}>
       {exclusiveArtists.map(dj => <option value={dj.id} data-rate={'$' + dj.rate}

@@ -40,14 +40,14 @@ for (const path of ["/", "/es/"]) {
     const roles = page.locator("#grp-relation input");
     const next = page.locator('[data-nav="next"]');
     await expect(page.locator("#grp-relation")).toBeVisible();
-    await expect(page.locator("#grp-relation input:required")).toHaveCount(4);
+    await expect(page.locator("#grp-relation input:required")).toHaveCount(5);
     await expect(page.locator("#grp-relation input:checked")).toHaveCount(0);
     await expect(page.locator("#startTime, #endTime, #planning-details")).toHaveCount(0);
     await fillEvent(page);
     await next.click();
     await expect(page.locator("#form-error")).toContainText(/role in the wedding|relación con la boda/);
     await expect(page.locator("#firstName")).toBeHidden();
-    for (const i of [1, 0, 2, 3]) {
+    for (const i of [1, 0, 2, 4, 3]) {
       await roles.nth(i).check();
       await expect(page.locator("#form-error")).toBeEmpty();
       await next.click();
@@ -71,7 +71,9 @@ for (const path of ["/", "/es/"]) {
     await next.click();
     await expect(page.locator(staging ? "#staging-result" : "#form-success")).toBeVisible();
     expect(requests).toHaveLength(staging ? 0 : 1);
-    if (!staging) {
+    if (staging) {
+      await expect(page.locator("#preview-relation")).toHaveText("I'm a Wedding Planner / Coordinator");
+    } else {
       expect(requests[0]).toMatchObject({ relation: "I'm a Wedding Planner / Coordinator", firstName: "Test", artist: "" });
       expect(Object.keys(requests[0]).filter(k => k.startsWith("partner"))).toEqual([]);
     }
@@ -203,4 +205,121 @@ test("non-wedding inquiry never offers ceremony rates or a consultation calendar
   await expect(page.locator(".consult-next:visible, #booking-embed iframe")).toHaveCount(0);
   expect(requests).toHaveLength(staging ? 0 : 1);
   if (!staging) expect(requests[0].eventTypeOther).toBe("Private Party");
+});
+
+for (const lang of ["/", "/es/"]) {
+  const form = lang + "check-availability/";
+  for (const reverse of [false, true]) {
+    test("new and resumed inquiries keep events separate " + lang + (reverse ? " AV to wedding" : " wedding to AV"), async ({page}) => {
+      const requests = await mockSubmission(page);
+      const wedding = form + "?artist=atomic&ceremony=1", av = form + "?event=corporate&service=av";
+      const sid = () => page.evaluate(() => sessionStorage.getItem("xe-lead-sid"));
+      await page.goto(reverse ? av : wedding);
+      await closeBanner(page);
+      const original = await sid();
+      expect(original).toBeTruthy();
+      await fillEvent(page);
+      if (reverse) await page.locator("#organization").fill("Example");
+      else await page.locator("#grp-relation input").last().check();
+      await page.locator("#notes").fill("First request");
+      await page.locator('[data-nav="next"]').click();
+      await fillContact(page);
+      const target = reverse ? wedding : av;
+      await page.goto(target);
+      const dialog = page.locator("#draft-choice");
+      await expect(dialog).toBeVisible();
+      await dialog.locator('[value="resume"]').click();
+      expect(await sid()).toBe(original);
+      await expect(page.locator("#eventType")).toHaveValue(reverse ? "Corporate Event" : "Wedding");
+      await expect(page.locator("#service")).toHaveValue(reverse ? "av" : "");
+      await expect(page.locator("#notes")).toHaveValue("First request");
+      await expect(page.locator("#venueName")).toHaveValue("Example Hall");
+      await expect(page.locator("#firstName")).toHaveValue("Test");
+      await expect(page.locator("#organization")).toHaveValue(reverse ? "Example" : "");
+      await page.goto(target);
+      await dialog.locator('[value="new"]').click();
+      await expect(page.locator("#eventType")).toHaveValue(reverse ? "Wedding" : "Corporate Event");
+      await expect(page.locator("#artist")).toHaveValue(reverse ? "atomic" : "none");
+      await expect(page.locator("#service")).toHaveValue(reverse ? "" : "av");
+      await expect(page.locator("#ceremony")).toBeChecked({checked:reverse});
+      expect(await sid()).not.toBe(original);
+      for (const id of ["eventDate","venueName","venueCity","firstName","lastName","phone","email","notes","organization","guests"]) {
+        await expect(page.locator("#" + id)).toHaveValue("");
+      }
+      await expect(page.locator("#grp-relation input:checked")).toHaveCount(0);
+      await page.reload();
+      await expect(page.locator("#draft-choice")).toBeHidden();
+      await expect(page.locator("#notes")).toHaveValue("");
+      expect(requests).toHaveLength(0);
+    });
+  }
+
+  test("same wedding keeps its answers and changes DJs " + lang, async ({page}) => {
+    await page.goto(form + "?artist=drew");
+    await closeBanner(page);
+    await fillEvent(page);
+    await page.locator("#grp-relation input").last().check();
+    await page.locator("#notes").fill("Merengue");
+    await page.goto(form + "?artist=atomic&ceremony=1");
+    await expect(page.locator("#draft-choice")).toBeHidden();
+    await expect(page.locator("#artist")).toHaveValue("atomic");
+    await expect(page.locator("#ceremony")).toBeChecked();
+    await expect(page.locator("#venueName")).toHaveValue("Example Hall");
+    await expect(page.locator("#notes")).toHaveValue("Merengue");
+    await expect(page.locator("#grp-relation input").last()).toBeChecked();
+  });
+
+  for (const av of [true,false]) {
+    test("service in recap and CRM notes without requesting a DJ " + lang + (av ? " AV" : " station"), async ({page}) => {
+      const requests = await mockSubmission(page);
+      await page.goto(form + (av ? "?event=corporate&service=av" : "?booth=keychain"));
+      await closeBanner(page);
+      if (av) {
+        await page.locator("#organization").fill("Example Co");
+      } else {
+        await expect(page.locator("#eventType")).toHaveValue("");
+        await page.locator("#eventType").selectOption("Other");
+        await page.locator("#eventTypeOther").selectOption("Birthday Party");
+        await page.locator("#booth").selectOption("station");
+        await page.locator("#artist").selectOption("none");
+      }
+      const selected = await page.locator((av ? "#service" : "#booth") + " option:checked").innerText();
+      await expect(page.locator("#artist")).toHaveValue("none");
+      await page.locator("#venuePending").check();
+      await page.locator("#venueCity").fill("Miami");
+      await page.locator("#guestsPending").check();
+      await page.locator("#eventDate").fill((new Date().getFullYear()+1)+"-06-15");
+      await page.locator("#notes").fill("Test note");
+      await page.reload();
+      await expect(page.locator("#notes")).toHaveValue("Test note");
+      await page.locator('[data-nav="next"]').click();
+      await expect(page.locator(".form-step [data-recap]")).toContainText(selected);
+      await fillContact(page);
+      await page.locator('[data-nav="next"]').click();
+      const staging = await page.locator("#staging-result").count();
+      const result = page.locator(staging ? "#staging-result" : "#form-thanks");
+      await expect(result).toBeVisible();
+      await expect(result.locator("[data-recap]")).toContainText(selected);
+      await expect(page.locator(".consult-next:visible, #booking-embed iframe")).toHaveCount(0);
+      expect(requests).toHaveLength(staging ? 0 : 1);
+      const notes = staging ? await page.locator("#preview-notes").textContent() : requests[0].notes;
+      expect(notes).toContain(selected+"\nNo DJ needed\n"+(av ? "Organization: Example Co\n" : "")+"Test note");
+      if (!staging) expect(requests[0]).toMatchObject({artist:"", venueCity:"Miami",venuePending:true,guestsPending:true});
+    });
+  }
+}
+
+test("switching language translates the booth without touching the visitor’s text", async ({page}) => {
+  await page.goto("/check-availability/?booth=glam");
+  await closeBanner(page);
+  await page.locator("#notes").fill("Black tie");
+  await page.goto("/es/check-availability/");
+  await expect(page.locator("#eventType")).toHaveValue("");
+  await expect(page.locator("#booth option:checked")).toContainText("Cabina Glam");
+  await expect(page.locator("#notes")).toHaveValue("Black tie");
+  await page.goto("/es/check-availability/?event=corporate");
+  await expect(page.locator("#draft-choice")).toBeVisible();
+  await page.locator('#draft-choice [value="new"]').click();
+  await expect(page.locator("#booth")).toHaveValue("");
+  await expect(page.locator("#notes")).toHaveValue("");
 });

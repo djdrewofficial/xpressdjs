@@ -13,7 +13,7 @@ export const pictures = {
   house:'/images/heroes/about-hero-1280.webp', dj:'/images/dj-drew-djing.jpg',
   drew:'/images/heroes/dj-drew-hero-1280.webp', atomic:'/images/heroes/dj-atomic-hero-1280.webp',
   club:'/images/club-style-light-show.jpg', live:'/images/sax-live-dance-floor.jpg',
-  tables:zd+'06-tablescape-553.webp', tent:zd+'05-tent-zd-floor-583.webp', hora:zd+'11-hora-loca-859.webp',
+  tables:zd+'06-tablescape-553.webp', tent:zd+'05-tent-zd-floor-583.webp',
   rain:zd+'01-umbrellas-gazebo-309.webp', lasers:zd+'09-magenta-lighting-878.webp',
   setup:sa+'04-dj-setup-monogram-748.webp', first:sa+'05-first-dance-clouds-close-858.webp',
   sparks:sa+'06-cold-sparks-dance-floor-862.webp', co2:sa+'07-co2-cannon-1199.webp',

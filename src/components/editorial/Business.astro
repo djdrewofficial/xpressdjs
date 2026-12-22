@@ -1,4 +1,5 @@
 ---
+import {inquiryFrom} from '../../lib/dj-lineup';
 import Page from './Page.astro';
 import Hero from './Hero.astro';
 import Picture from './Picture.astro';
@@ -12,7 +13,7 @@ const {t,L}=language(Astro.url);
 const title=av?t('AV rentals in Fort Lauderdale','Alquiler audiovisual en Fort Lauderdale'):t('Corporate DJs & event production in South Florida','DJs y producción para empresas en el sur de Florida');
 const hero=av?p.lighting:p.club;
 const intro=av?t('One wireless mic for a toast or a full panel with projection and a technician. Send us the room layout and the number of people speaking at once.','Un micrófono inalámbrico para un brindis o un panel con proyección y un técnico. Envíanos el plano del salón y cuántas personas hablarán a la vez.'):t('Your MC calls the award. Your DJ hits the walk-up track. By the time the winner reaches the stage, the mic is live and the room can hear every word.','El presentador anuncia el premio y el DJ lanza la canción de entrada. Cuando el ganador llega al escenario, el micrófono está listo y todos pueden escuchar cada palabra.');
-const href=L('/check-availability')+'?event=corporate';
+const href=inquiryFrom(Astro.url);
 const link=L(av?'/corporate-events':'/services/av-rentals');
 const secondary=av?t('Corporate events','Eventos corporativos'):t('AV rentals','Alquiler audiovisual');
 const button=t('Request a quote','Pide una cotización');

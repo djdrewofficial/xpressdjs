@@ -83,7 +83,9 @@
       if (top < 94 || top > window.innerHeight * 0.5) stepper.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" });
     }
     if (!opts || !opts.noFocus) {
-      var f = steps[i].querySelector("input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled])");
+      var f = Array.from(steps[i].querySelectorAll("input,select,textarea")).find(function (field) {
+        return !field.disabled && !field.closest("[hidden]") && field.type !== "hidden";
+      });
       if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
     }
     saveDraft();
@@ -112,6 +114,7 @@
   function fieldCode(el) {
     if (el.disabled) return "";
     var v = (el.value || "").trim();
+    if (el.id === "notes" && inquiryNotes().length > el.maxLength) return "notes_too_long";
     if (el.id === "smsConsent") return wantsSms() && !el.checked ? "consent_required_for_sms" : "";
     if (el.type === "radio") {
       if (!el.required || radioVal(el.name)) return "";
@@ -146,7 +149,7 @@
     var fields = steps[i].querySelectorAll("input, select, textarea");
     for (var k = 0; k < fields.length; k++) {
       var el = fields[k];
-      if (el.disabled || el.id === "company") continue;
+      if (el.disabled || el.id === "formWebsite") continue;
       var code = fieldCode(el);
       flag(el, code);
       if (code) {
@@ -220,9 +223,9 @@
 
   function syncPending() {
     var wedding = isWeddingValue(eventType.value);
-    $("pending-options").hidden = $("consult-info").hidden = !wedding;
-    var venue = wedding && $("venuePending").checked;
-    var guests = wedding && $("guestsPending").checked;
+    $("consult-info").hidden = !wedding;
+    var venue = $("venuePending").checked;
+    var guests = $("guestsPending").checked;
     $("venueName").disabled = venue;
     $("venueName").required = $("venueCity").required = !venue;
     $("city-optional").hidden = !venue;
@@ -237,6 +240,7 @@
   function syncEventType() {
     syncPending();
     var v = eventType.value;
+    $("organization-field").hidden = $("organization").disabled = v !== "Corporate Event";
     setGroup(grpOther, [otherSelect], isOtherValue(v));
     setGroup(grpRelation, relationRadios, isWeddingValue(v));
   }
@@ -251,9 +255,9 @@
   }
 
   // ---- Draft persistence -----------------------------------------------------
-  var boothLine = "";
+  var booth = $("booth"), service = $("service");
   var DRAFT_FIELDS = ["artist", "firstName", "lastName", "phone", "email", "eventType", "eventTypeOther", "eventDate",
-    "guests", "venueName", "venueCity", "notes"];
+    "guests", "venueName", "venueCity", "notes", "organization", "booth", "service"];
   var DRAFT_RADIOS = ["commLanguage", "preferredMethod", "relation"];
 
   function radioVal(name) { return (form.querySelector('input[name="' + name + '"]:checked') || {}).value || ""; }
@@ -266,7 +270,8 @@
     var d = { step: current, inquiryVersion: 2, ceremony: ceremony.checked && !ceremony.disabled };
     DRAFT_FIELDS.forEach(function (id) { var el = $(id); if (el && !el.disabled && el.value) d[id] = el.value; });
     DRAFT_RADIOS.forEach(function (n) { var v = radioVal(n); if (v) d[n] = v; });
-    if (boothLine && d.notes && d.notes.split("\n")[0] === boothLine) d.boothLine = boothLine;
+    // An unanswered event type on a booth inquiry must stay unanswered on reload.
+    d.eventType = eventType.value;
     d.venuePending = $("venueName").disabled;
     d.guestsPending = $("guests").disabled;
     d.savedAt = Date.now();
@@ -284,10 +289,20 @@
     delete d.smsConsent;
     delete d.consentText;
     var setVal = function (id) { var el = $(id); if (el && !el.disabled && d[id] != null) el.value = d[id]; };
-    ["artist", "firstName", "lastName", "phone", "email", "eventType"].forEach(setVal);
+    ["artist", "firstName", "lastName", "phone", "email", "eventType", "booth", "service"].forEach(setVal);
+    if (booth.selectedIndex < 0) booth.value = "";
+    if (service.selectedIndex < 0) service.value = "";
     if (artist.selectedIndex < 0) artist.value = "";
     if (eventType.selectedIndex < 0) eventType.value = "Wedding";
-    if (typeof d.boothLine === "string") boothLine = d.boothLine;
+    // Remove only the exact, unedited auto-fill from drafts saved by the old form.
+    if (d.boothLine && typeof d.notes === "string" && d.notes.split("\n")[0] === d.boothLine) {
+      var oldLabel = d.boothLine.replace(/^(Interested in|Me interesa): /, "");
+      var prior = cfg.legacyBoothNames && cfg.legacyBoothNames[oldLabel];
+      if (typeof prior === "string") {
+        booth.value = prior;
+        d.notes = d.notes.split("\n").slice(1).join("\n");
+      }
+    }
     ceremony.checked = d.ceremony === true;
     $("venuePending").checked = d.venuePending === true;
     $("guestsPending").checked = d.guestsPending === true;
@@ -295,12 +310,12 @@
     if (["SMS", "Email"].includes(d.preferredMethod)) setRadio("preferredMethod", d.preferredMethod);
     setRadio("relation", d.relation);
     syncEventType();
-    ["eventTypeOther", "eventDate", "guests", "venueName", "venueCity", "notes"].forEach(setVal);
+    ["eventTypeOther", "eventDate", "guests", "venueName", "venueCity", "notes", "organization"].forEach(setVal);
     // Draft fields survive a redesign. A step number from the old order cannot.
     var target = d.inquiryVersion === 2 && d.step === 1 ? 1 : 0;
     for (var i = 0; i < target; i++) {
       var ok = [].every.call(steps[i].querySelectorAll("input, select, textarea"), function (el) {
-        return el.disabled || el.id === "company" || !fieldCode(el);
+        return el.disabled || el.id === "formWebsite" || !fieldCode(el);
       });
       if (!ok) return i;
     }
@@ -359,6 +374,21 @@
   }
 
   // ---- Submit ----------------------------------------------------------------
+  function interests() {
+    return [booth, service].filter(function (el) { return el.value; })
+      .map(function (el) { return el.selectedOptions[0].text; });
+  }
+  // Keep the existing HighLevel note mapping. Only compose the selected labels
+  // at submit time, so editing a comment never erases or duplicates a service.
+  function inquiryNotes() {
+    var lines = [], selected = interests();
+    if (selected.length) lines.push((es ? "Me interesa: " : "Interested in: ") + selected.join(" · "));
+    if (artist.value === "none") lines.push("No DJ needed");
+    var company = $("organization");
+    if (!company.disabled && company.value.trim()) lines.push("Organization: " + company.value.trim());
+    if ($("notes").value.trim()) lines.push($("notes").value.trim());
+    return lines.join("\n");
+  }
   function buildPayload() {
     var tsEl = cfg.turnstileKey ? form.querySelector('[name="cf-turnstile-response"]') : null;
     var val = function (id) { var el = $(id); return el && !el.disabled ? el.value : ""; };
@@ -382,11 +412,11 @@
       guestsPending: $("guests").disabled,
       guests: $("guests").disabled ? "" : val("guests"),
       relation: radioVal("relation"),
-      artist: val("artist"),
+      artist: artist.value === "none" ? "" : val("artist"),
       ceremony: !ceremony.disabled && ceremony.checked,
       venueName: $("venueName").disabled ? "" : val("venueName").trim(),
       venueCity: val("venueCity").trim(),
-      notes: val("notes").trim(),
+      notes: inquiryNotes(),
       turnstileToken: tsEl ? tsEl.value : "",
       // Attribution: the page the visitor came from before the form.
       sourcePage: document.referrer || "",
@@ -404,10 +434,10 @@
   function submitComplete() {
     if (inFlight) return; // double click / double Enter
     hideError();
-    if ($("company") && $("company").value) return; // honeypot tripped
+    if ($("formWebsite") && $("formWebsite").value) return; // honeypot tripped
     for (var i = 0; i <= lastIndex; i++) {
       var ok = [].every.call(steps[i].querySelectorAll("input, select, textarea"), function (el) {
-        return el.disabled || el.id === "company" || !fieldCode(el);
+        return el.disabled || el.id === "formWebsite" || !fieldCode(el);
       });
       if (!ok) { if (i !== current) show(i, { scroll: true, noFocus: true }); validStep(i); return; }
     }
@@ -416,7 +446,12 @@
     var testResult = $("staging-result");
     if (testResult) {
       inFlight = true;
-      $("preview-dj").textContent = cfg.previewDjNames[buildPayload().artist];
+      var payload = buildPayload();
+      $("preview-dj").textContent = cfg.previewDjNames[payload.artist];
+      $("preview-relation").textContent = payload.relation;
+      $("preview-relation").parentElement.hidden = !payload.relation;
+      $("preview-notes").textContent = payload.notes;
+      $("preview-notes").parentElement.hidden = !payload.notes;
       testResult.querySelector(".consult-next").hidden = !isWeddingValue(eventType.value);
       clearEnteredFields();
       ssDel(DRAFT_KEY); ssDel(SID_KEY);
@@ -604,8 +639,8 @@
       year: "numeric", month: "short", day: "numeric"
     });
     var eventLabel = isOtherValue(eventType.value) && otherSelect.value ? otherSelect.selectedOptions[0].text : eventType.selectedOptions[0].text;
-    var caption = [artist.value ? artist.selectedOptions[0].text : eventLabel,
-      date, $("venueName").disabled ? "" : $("venueName").value.trim(), rate && (es ? "Desde " : "From ") + rate];
+    var caption = [eventLabel, artist.value && artist.selectedOptions[0].text].concat(interests(), [
+      $("organization").disabled ? "" : $("organization").value.trim(), date, $("venueName").disabled ? "" : $("venueName").value.trim(), rate && (es ? "Desde " : "From ") + rate]);
     if (rate && artist.selectedOptions[0].dataset.coverage === "included") caption.push(es ? "Ceremonia en el lugar incluida" : "On-site ceremony included");
     if (rate && artist.selectedOptions[0].dataset.coverage === "optional" && ceremony.checked) caption.push(es ? "Con ceremonia en el lugar" : "With on-site ceremony");
     document.querySelectorAll("[data-recap]").forEach(function (el) {
@@ -623,9 +658,18 @@
   }
 
   function syncPreference() {
+    var wedding = isWeddingValue(eventType.value);
+    var business = eventType.value === "Corporate Event";
+    var av = service.value === "av";
+    var boothRequest = !!booth.value;
+    var noDJ = artist.querySelector('[value="none"]');
+    noDJ.hidden = wedding && !boothRequest && !service.value;
+    if (noDJ.hidden && artist.value === "none") artist.value = "";
     var option = artist.selectedOptions[0];
     var choice = artist.value;
-    var wedding = isWeddingValue(eventType.value);
+    if (boothRequest) $("booth-field").hidden = false;
+    if (service.value || business) $("service-field").hidden = false;
+    var mode = av ? "av" : boothRequest ? "booth" : business ? "corporate" : "";
     var featured = !!option.dataset.coverage;
     var match = choice === "recommend";
     var canAdd = wedding && option.dataset.coverage === "optional";
@@ -633,7 +677,7 @@
     if (!canAdd) ceremony.checked = false;
     $("add-ceremony").hidden = !canAdd;
     var rate = selectedRate();
-    $("choice-panel").hidden = !choice;
+    $("choice-panel").hidden = !choice || choice === "none";
     $("artist-rate").textContent = match ? (es ? "Te recomendamos un DJ" : "We’ll match you with a DJ")
       : rate ? (es ? "Desde " : "From ") + rate : (es ? "Cotización personalizada" : "Custom event quote");
     $("choice-detail").textContent = match
@@ -644,15 +688,28 @@
     $("help-choose").setAttribute("aria-pressed", String(match));
     $("notes-label").textContent = match ? (es ? "¿Qué música les gusta?" : "What do your guests love dancing to?") : noteLabel;
     $("notes").placeholder = match ? (es ? "Artistas, géneros, idiomas, tradiciones…" : "Artists, genres, languages or family traditions…") : notePlaceholder;
+    if (!match && (mode || service.value || !wedding)) {
+      $("notes-label").textContent = es ? "¿Qué más debemos saber?" : "Anything else we should know?";
+      $("notes").placeholder = business || av
+        ? (es ? "Agenda, salones, micrófonos, equipo del lugar…" : "Agenda, rooms, microphones, equipment on site…")
+        : boothRequest ? (es ? "Horario, diseño, cantidad de fotos…" : "Hours, print design, quantities…")
+        : (es ? "Qué tienes en mente para tu evento…" : "What you have in mind for your event…");
+    }
+    var scene = featured ? choice : mode === "booth" ? "booth" : business || av ? "production" : "";
     document.querySelectorAll("[data-scene]").forEach(function (el) {
-      el.hidden = el.dataset.scene !== (featured ? choice : "");
+      el.hidden = el.dataset.scene !== scene;
     });
     document.querySelectorAll("[data-title]").forEach(function (el) {
-      el.hidden = el.dataset.title !== (featured || match ? choice : "");
+      el.hidden = el.dataset.title !== (featured || match ? choice : mode);
     });
     $("inquiry-intro").textContent = match
       ? (es ? "Comparte tus gustos. Te recomendaremos un artista disponible para tu fecha." : "Tell us about your crowd. We’ll recommend an artist who fits your music and is available on your date.")
-      : choice ? (es ? "Consultaremos la agenda de " + option.text + " y te contactaremos para confirmar disponibilidad y precios." : "We’ll check " + option.text + "’s calendar and get back to you with availability and pricing.") : intro;
+      : choice && choice !== "none" ? (es ? "Consultaremos la agenda de " + option.text + " y te contactaremos para confirmar disponibilidad y precios." : "We’ll check " + option.text + "’s calendar and get back to you with availability and pricing.") : intro;
+    if ((!choice || choice === "none") && mode) {
+      $("inquiry-intro").textContent = mode === "booth"
+        ? (es ? "Elige tu cabina y cuéntanos qué celebras. Puedes pedir una cotización sin DJ." : "Choose your booth and tell us what you’re celebrating. You can request a quote without a DJ.")
+        : (es ? "Comparte la fecha y la agenda. Te enviaremos una cotización detallada." : "Share the date and your program. We’ll follow up with an itemized quote.");
+    }
     document.querySelectorAll("[data-portrait]").forEach(function (el) { el.hidden = el.dataset.portrait !== choice; });
   }
 
@@ -663,56 +720,69 @@
     $("smsConsent").required = sms;
     if (!sms) $("smsConsent").checked = false;
   }
-  var startStep = restoreDraft();
-  var url = new URL(window.location.href);
-  var requested = url.searchParams.get("artist");
-  if (requested && [].some.call(artist.options, function (o) { return o.value === requested; })) {
-    artist.value = requested;
-    eventType.value = "Wedding";
-    ceremony.checked = requested === "atomic" && url.searchParams.get("ceremony") === "1";
-    startStep = 0;
-  }
-  if (url.searchParams.get("event") === "corporate") {
-    eventType.value = "Corporate Event";
-    artist.value = "";
-    startStep = 0;
-  }
-  // Booth inquiries use editable notes, leaving the DJ choice and CRM fields intact.
-  var booth = url.searchParams.get("booth");
-  if (booth && cfg.boothNames && Object.prototype.hasOwnProperty.call(cfg.boothNames, booth)) {
-    var notes = $("notes");
-    var line = (es ? "Me interesa: " : "Interested in: ") + cfg.boothNames[booth];
-    var lines = notes.value.split("\n");
-    if (!lines.includes(line)) {
-      if (boothLine && lines[0] === boothLine) lines.shift();
-      var combined = lines.join("\n") ? [line].concat(lines).join("\n") : line;
-      if (combined.length <= notes.maxLength) {
-        notes.value = combined;
-        boothLine = line;
-      }
-    }
-    startStep = 0;
-  }
-  // Remove the initial selection so a refresh respects later changes.
-  ["artist","ceremony","event","booth"].forEach(function (key) { url.searchParams.delete(key); });
-  if (url.href !== window.location.href) history.replaceState(history.state, "", url.href);
   $("help-choose").addEventListener("click", function () {
     artist.value = artist.value === "recommend" ? "" : "recommend";
     artist.dispatchEvent(new Event("change", { bubbles:true }));
   });
-  [artist, eventType, ceremony].forEach(function (el) { el.addEventListener("change", syncPreference); });
+  [artist, eventType, ceremony, booth, service].forEach(function (el) { el.addEventListener("change", syncPreference); });
   form.querySelectorAll('[name="preferredMethod"]').forEach(function (el) { el.addEventListener("change", syncSms); });
-  // A date or venue change may mean a different wedding. Keep the original
-  // draft and submission ID until the visitor explicitly starts over.
-  function finishStart(entry) {
-    if (entry) {
-      ["eventDate", "venueName", "firstName", "email"].forEach(function (key) {
-        if (typeof entry[key] === "string" && entry[key]) $(key).value = entry[key];
-      });
-      if (entry.venueName) $("venuePending").checked = false;
-      eventType.value = "Wedding";
-      startStep = 0;
+  var startStep = restoreDraft();
+  var url = new URL(window.location.href);
+  function requestedOption(select, key) {
+    var value = url.searchParams.get(key);
+    return value && Array.from(select.options).some(function (o) { return o.value === value; }) ? value : "";
+  }
+  var requested = requestedOption(artist, "artist");
+  if (requested === "none") requested = "";
+  var requestedBooth = requestedOption(booth, "booth");
+  var requestedService = requestedOption(service, "service");
+  var corporate = url.searchParams.get("event") === "corporate" || requestedService === "av";
+  var starter = ssGet("xe-wedding-start"), entry = null;
+  ssDel("xe-wedding-start");
+  try {
+    var parsed = JSON.parse(starter);
+    if (parsed && parsed.eventDate && Date.now() - parsed.at >= 0 && Date.now() - parsed.at < 120000) entry = parsed;
+  } catch { /* Expired or unreadable handoff. */ }
+
+  // Resolve conflicts before changing the stored event, its ID or its answers.
+  // A booth can accompany any event. An artist or wedding extra comes from a
+  // wedding page. Changing artists for the same wedding keeps the other fields.
+  var targetEvent = corporate ? "Corporate Event" : (entry || requested || requestedService) ? "Wedding" : "";
+  var priorVenue = $("venueName").value.trim();
+  var conflict = targetEvent && targetEvent !== eventType.value && hasAnswers();
+  var differentWedding = entry && ((dateEl.value && dateEl.value !== entry.eventDate) ||
+    (entry.venueName && priorVenue && fold(entry.venueName) !== fold(priorVenue)));
+
+  function hasAnswers() {
+    return DRAFT_FIELDS.some(function (id) { return id !== "eventType" && $(id).value; }) ||
+      radioVal("relation") || $("venuePending").checked || $("guestsPending").checked;
+  }
+  function finishStart(resume) {
+    if (!resume) {
+      if (requested || requestedService || requestedBooth || corporate || entry) startStep = 0;
+      if (requestedBooth && !targetEvent && !hasAnswers() && eventType.value === "Wedding") {
+        eventType.value = "";
+      }
+      if (targetEvent) eventType.value = targetEvent;
+      if (requested && !corporate) {
+        artist.value = requested;
+        ceremony.checked = requested === "atomic" && url.searchParams.get("ceremony") === "1";
+      }
+      if (requestedBooth && (requestedBooth !== "any" || !booth.value)) booth.value = requestedBooth;
+      if (requestedService && !(requestedService === "live-musicians" && ["sax","violin"].includes(service.value))) {
+        service.value = requestedService;
+      }
+      if (requestedService === "av" && !artist.value) artist.value = "none";
+      if (entry) {
+        ["eventDate", "venueName", "firstName", "email"].forEach(function (key) {
+          if (typeof entry[key] === "string" && entry[key]) $(key).value = entry[key];
+        });
+        if (entry.venueName) $("venuePending").checked = false;
+      }
     }
+    // Drop routing hints only after the visitor has chosen a draft.
+    ["artist","ceremony","event","booth","service"].forEach(function (key) { url.searchParams.delete(key); });
+    if (url.href !== window.location.href) history.replaceState(history.state, "", url.href);
     syncEventType();
     syncPreference();
     $("smsConsent").checked = false;
@@ -720,30 +790,19 @@
     show(startStep, { noFocus: true });
     nextBtn.disabled = false;
   }
-  var starter = ssGet("xe-wedding-start"), entry = null;
-  ssDel("xe-wedding-start");
-  try {
-    var parsed = JSON.parse(starter);
-    if (parsed && parsed.eventDate && Date.now() - parsed.at >= 0 && Date.now() - parsed.at < 120000) entry = parsed;
-  } catch { /* Expired or unreadable handoff. */ }
-  var priorVenue = $("venueName").value.trim();
-  if (entry && ((dateEl.value && dateEl.value !== entry.eventDate)
-      || (entry.venueName && priorVenue && fold(entry.venueName) !== fold(priorVenue))
-      || !isWeddingValue(eventType.value))) {
+  if (conflict || differentWedding) {
     var dialog = $("draft-choice");
     dialog.addEventListener("close", function () {
-      if (dialog.returnValue === "new") {
+      var resume = dialog.returnValue !== "new";
+      startStep = 0;
+      if (!resume) {
         form.reset();
-        boothLine = "";
         submissionId = uuid();
         ssSet(SID_KEY, submissionId);
-        finishStart(entry);
-      } else {
-        startStep = 0;
-        finishStart(null);
       }
+      finishStart(resume);
       dateEl.focus();
     }, { once: true });
     dialog.showModal();
-  } else finishStart(entry);
+  } else finishStart(false);
 })();

@@ -43,13 +43,13 @@ export function production(url: URL) {
       article:articles.first,rates:[s.co2],next:['hora','lighting','sparks'],
     },
     hora:{
-      path:route+'hora-loca',name:'Hora Loca',hero:p.hora,photo:p.lasers,
+      path:route+'hora-loca',name:'Hora Loca',hero:p.floor,photo:p.dj,
       title:t('Make way for','Que empiece'),accent:t('Hora Loca.','la Hora Loca.'),
       intro:t('Two entertainers and an LED robot on stilts join the crowd for a 45-minute show. Your DJ sets up the entrance with a song everyone knows.','Dos animadores y un robot LED en zancos se unen a la pista por 45 minutos. Tu DJ prepara la entrada con un tema que todos conocen.'),
-      label:'Zianny & Dominic · Villa Toscana Miami',heading:t('A surprise','Una sorpresa'),end:t('under the tent.','bajo la carpa.'),
-      text:t('At Villa Toscana, a towering LED performer stepped into the reception. The entrance starts with the DJ, but the fun is seeing who in your family steps forward to dance first.','En Villa Toscana, un artista en zancos iluminado con luces LED entró a la recepción. El DJ da la señal y la sorpresa es ver quién de la familia sale a bailar primero.'),
+      label:t('Behind the decks','En la cabina'),heading:t('Who gives','¿Quién da'),end:t('the cue?','la señal?'),
+      text:t('Your DJ can hear when the whole room is singing. That’s the moment to let the chorus run, give the performers their cue and bring them right through the crowd. Pick the song with your DJ and leave the entrance to our crew.','Tu DJ escucha cuándo todo el salón está cantando. Ahí deja que siga el coro y da la señal para que los artistas entren entre los invitados. Elige la canción con tu DJ y deja la entrada en manos de nuestro equipo.'),
       note:t('We check ceiling height and the entrance route with your venue. Leave time at the end for photos with the performers.','Revisamos la altura del techo y la ruta de entrada con el lugar. Reserva tiempo al final para las fotos con los artistas.'),
-      article:articles.rain,rates:[s.hora],next:['co2','live','lighting'],
+      article:'/djs',rates:[s.hora],next:['co2','live','lighting'],
     },
     live:{
       path:route+'live-musicians',name:t('Live musicians','Músicos en vivo'),hero:p.live,photo:p.crowd,

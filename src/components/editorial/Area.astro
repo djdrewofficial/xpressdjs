@@ -14,19 +14,21 @@ interface Props {kind:keyof ReturnType<typeof areas>}
 const {t,L,locale}=language(Astro.url);
 const all=areas(Astro.url);
 const d=all[Astro.props.kind];
+const palm=Astro.props.kind==='palm';
 ---
 <Page title={d.title+' | Xpress Entertainment'} description={d.intro} image={d.hero}>
-  <Hero tag={d.title} title={d.line} accent={d.accent} intro={d.intro} image={d.hero} belowNav={Astro.props.kind==='miami'}>
-    <a href="#artists" class="feature-link">{t('Watch the DJs','Ver a los DJs')} ↓</a>
+  <Hero tag={d.title} title={d.line} accent={d.accent} intro={d.intro} image={d.hero} belowNav={Astro.props.kind==='miami' || palm}
+    alt={palm ? t('Guests dancing at Eastpointe Country Club','Invitados bailando en Eastpointe Country Club') : ''}>
+    <a href={palm ? '#eastpointe' : '#artists'} class="feature-link">{palm ? t('A wedding at Eastpointe','Una boda en Eastpointe') : t('Watch the DJs','Ver a los DJs')} ↓</a>
   </Hero>
-  <section class="w-wrap w-section ed-grid">
-    <Picture src={d.photo} />
+  <section id={palm ? 'eastpointe' : undefined} class:list={['w-wrap w-section ed-grid',{eastpointe:palm}]}>
+    <Picture src={d.photo} alt={palm ? t('The newlyweds holding hands beside the saxophonist','Los novios de la mano junto al saxofonista') : ''} />
     <div class="prose">
       <p class="w-tag">{d.label}</p><h2>{d.heading} <em>{d.end}</em></h2>
-      <p>{d.text}</p><a class="feature-link" href={L(d.href)}>{d.link} <Arrow /></a>
+      <p>{d.text}</p><a class="feature-link" href={L(d.href)+(palm ? '#rates' : '')}>{d.link} <Arrow /></a>
     </div>
   </section>
-  <section id="artists" class="after-dark">
+  {!palm && <section id="artists" class="after-dark">
     <div class="w-wrap w-section">
       <div class="chapter">
         <div><p class="w-tag">{t('Exclusively at Xpress','Exclusivos de Xpress')}</p>
@@ -39,7 +41,7 @@ const d=all[Astro.props.kind];
         <a class="feature-link" href={L(dj.path)}><span><span class="sr-only">{dj.name} · </span>{t('From $','Desde $')+dj.rate}<small>{ceremonyLabel(dj,locale)}</small></span> <Arrow /></a>
       </div>)}</div>
     </div>
-  </section>
+  </section>}
   <Questions items={d.questions} heading={d.name}><a class="feature-link" href={L('/pricing')}>{t('Compare rates','Comparar tarifas')} <Arrow /></a></Questions>
   <nav class="w-wrap area-links" aria-label={t('More wedding guides','Más guías de bodas')}>
     {Object.values(all).filter(a=>a!==d).map(a=><a class="feature-link" href={L(a.path)}>{a.name} <Arrow /></a>)}

@@ -44,10 +44,10 @@ Drew and Atomic both include up to 25 [uplights](/epic-extras-1/lighting/) aroun
 - **[Club style light show](/epic-extras-1/lighting/)**, $750. Moving lights sized to your room.
 - **[Cold sparks](/epic-extras-1/cold-sparks/)**, $450. Two machines for your entrance, first dance or cake cutting. Your venue has to approve them.
 - **[Dancing on the Clouds](/epic-extras-1/dancing-on-the-clouds/)**, $450. One use, usually during your first dance.
-- **[CO2 gun or cannon](/epic-extras-1/)**, $375. One gun or cannon with one tank.
-- **[Laser experience](/epic-extras-1/)**, $750. Two lasers set about 10 feet up, timed to the night.
-- **Hora Loca**, $1,650. A 45 minute show with two party animators, an LED stilts robot dancer and a photo session at the end.
-- **Cocktail hour violinist**, $575. One hour of live violin while your guests mingle.
+- **[CO2 gun or cannon](/epic-extras-1/co2-cannon/)**, $375. One gun or cannon with one tank.
+- **[Laser experience](/epic-extras-1/lighting/)**, $750. Two lasers set about 10 feet up, timed to the night.
+- **[Hora Loca](/epic-extras-1/hora-loca/)**, $1,650. A 45 minute show with two party animators, an LED stilts robot dancer and a photo session at the end.
+- **[Cocktail hour violinist](/epic-extras-1/live-musicians/)**, $575. One hour of live violin while your guests mingle.
 
 ## Wedding DJ and photo booth packages in South Florida
 
@@ -57,21 +57,22 @@ You can add any of our photo booths to your DJ in the same booking agreement. Fo
 - **[Glam Black & White Booth](/glam-booth/)**, $1,200 for 4 hours. Black and white portraits with instant 4x6 prints and your monogram.
 - **[Roaming Booth](/south-florida-photo-booth-rental/)**, $750 for 4 hours, or $350 for cocktail hour. An attendant walks around and guests get photos by text or email.
 - **[Keychain Booth](/keychain-photo-booth-station/)**, from $1,500 for 4 hours. The Lux experience plus 50 custom keychains.
+- **[Keychain station add-on](/check-availability/?booth=station)**, from $795. Ask which booths qualify and how many pieces your quote includes.
 - **AI Photo Booth**, from $1,500 for 4 hours. Guest photos turned into themed images.
 
 ## ¿Cuánto cuesta un DJ para bodas en Miami?
 
-Nuestros DJs para bodas en el sur de Florida ofrecen tarifas desde $1,950. Drew Segura empieza en $2,750 y DJ Atomic en $2,500. Ambos incluyen una hora de cóctel, cuatro horas de recepción, hasta 25 luces ambientales y luces wash para la pista. Si la ceremonia es en el mismo lugar que la recepción, Drew incluye una hora de ceremonia y con Atomic puedes agregarla por $250. La cabina de fotos Lux cuesta $875 por 4 horas. Mira todos los precios en español en [/es/pricing/](/es/pricing/).
+Nuestros DJs para bodas en el sur de Florida ofrecen tarifas desde $1,950. Drew Segura empieza en $2,750 y DJ Atomic en $2,500. Ambos incluyen una hora de cóctel, cuatro horas de recepción, hasta 25 luces ambientales y luces wash para la pista. Si la ceremonia es en el mismo lugar que la recepción, Drew incluye una hora de ceremonia y con Atomic puedes agregarla por $250. La cabina de fotos Lux cuesta $875 por 4 horas. Consulta [las tarifas en español](/es/pricing/).
 
 ## What about corporate events?
 
 Corporate events are priced differently from weddings. We quote each one on its own, starting at $1,500. Your quote depends on the event itself: the timeline, the room, and whether you want lighting, a photo booth or effects. Tell us about your event and we'll send you a quote.
 
-[Request a quote →](/check-availability/)
+[Request a corporate quote →](/check-availability/?event=corporate)
 
 ## How to check your date
 
-Check your date at [/check-availability/](/check-availability/), talk with us for a few minutes, and we'll send a booking agreement with your DJ and everything you picked. Want to see every price side by side first? Head to [/pricing/](/pricing/).
+[Check your date](/check-availability/), talk with us for a few minutes, and we'll send a booking agreement with your DJ and everything you picked. Want to see every price side by side first? See [all wedding prices](/pricing/).
 
 [Check your date →](/check-availability/)
 

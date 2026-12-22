@@ -475,6 +475,17 @@ test("undecided wedding details are recorded in the note without sending placeho
   assert.match(notes()[0].body.body, /Guests: Undecided/);
   assert.equal(alerts()[0].body.requestedDj, "DJ Atomic");
   assert.equal(validateLead({ ...data, guests: "0" }).ok, false);
-  assert.equal(validateLead({ ...data, eventType: "Corporate Event" }).ok, false);
+  assert.equal(validateLead({ ...data, eventType: "Corporate Event" }).ok, true);
+  assert.equal(validateLead({ ...data, inquiryVersion: 1, eventType: "Corporate Event" }).ok, false);
   assert.equal(validateLead({ ...data, venueCity: "Miami" }).ok, true);
+});
+
+test("neutral wedding role and service details reach the pinned HighLevel text fields", async () => {
+  const data = wedding({ inquiryVersion: 2, relation: "I'm getting married",
+    notes: "Interested in: Keychain station add-on\nNo DJ needed\nOutdoor reception", artist: "" });
+  assert.equal((await post(data, env())).status, 200);
+  const contact = upserts()[0].body;
+  assert.equal(fieldValue(contact, "z2c8pTbP8aOIIHOJ7rp6"), data.relation);
+  assert.equal(fieldValue(contact, "wRyrPFfvHjgfJvu0x32G"), data.notes);
+  assert.equal(alerts()[0].body.requestedDj, "No preference yet");
 });

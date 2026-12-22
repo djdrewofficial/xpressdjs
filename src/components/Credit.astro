@@ -7,23 +7,24 @@
     variant="caption"  -> a line under the photo (for inline images)
 */
 import { getLocale } from '../i18n/ui';
-interface Props {
-  name?: string;
-  href?: string;
+import type { Credit } from '../lib/credits';
+interface Props extends Partial<Credit> {
   variant?: 'overlay' | 'caption';
   align?: 'left' | 'right';
   pos?: 'bottom' | 'top';
 }
-const { name, href, variant = 'caption', align = 'right', pos = 'bottom' } = Astro.props;
+const { name, href, second, variant = 'caption', align = 'right', pos = 'bottom' } = Astro.props;
 const show = name && name.trim() && name.trim().toUpperCase() !== 'N/A';
 const linked = href && href.trim() && href.trim().toUpperCase() !== 'N/A';
-const label = getLocale(Astro.url) === 'es' ? 'Foto:' : 'Photo:';
+const es = getLocale(Astro.url) === 'es';
+const label = second ? (es ? 'Galería' : 'Gallery') : (es ? 'Foto:' : 'Photo:');
 ---
 {show && (
-  <span class={`credit credit-${variant}`} data-align={align} data-pos={pos}>
+  <span class={`credit credit-${variant}`} data-pair={second ? true : undefined} data-align={align} data-pos={pos}>
     <span class="credit-label">{label}</span>{' '}
     {linked
       ? <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>
       : <span>{name}</span>}
+    {second && <span class="second">{es ? 'Segunda cámara' : 'Second photographer'}{' '}<a href={second.href} target="_blank" rel="noopener noreferrer">{second.name}</a></span>}
   </span>
 )}

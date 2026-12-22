@@ -68,3 +68,56 @@ for (const lang of ["/", "/es/"]) {
     await expect(page.locator("#faq-contingency")).toBeVisible();
   });
 }
+
+for (const lang of ["/", "/es/"]) {
+  test("each production page passes an editable service to the inquiry " + lang, async ({page}) => {
+    const services = ["lighting","hora-loca","co2-cannon","live-musicians","cold-sparks","dancing-on-the-clouds","content"];
+    for (const id of services) {
+      const slug = id === "content" ? "wedding-content-creator" : "epic-extras-1/" + id;
+      await open(page, lang + slug + "/");
+      await expect(page.locator('img[src*="11-hora-loca"]')).toHaveCount(0);
+      const request = lang + "check-availability/?service=" + id;
+      for (const button of await page.locator(".ed-hero .primary,.ending .primary,.home-nav .primary").all()) {
+        await expect(button).toHaveAttribute("href",request);
+      }
+      if (id === "live-musicians") {
+        await expect(page.locator("#rates dl dd")).toHaveText([/By request|A consultar/,"$575"]);
+        for (const instrument of ["sax","violin"]) {
+          await expect(page.locator('#rates a[href$="?service='+instrument+'"]')).toBeVisible();
+        }
+      }
+      await page.locator(".ed-hero .primary").click();
+      await expect(page.locator("#service")).toHaveValue(id);
+      await expect(page.locator("#service")).toBeVisible();
+    }
+  });
+
+  test("Eastpointe photos have both gallery credits and lead to live music " + lang, async ({page}) => {
+    await open(page,lang+"palm-beach-wedding-dj/");
+    await expect(page.locator('img[src^="/images/eastpointe/"]')).toHaveCount(2);
+    for (const credit of ["www.jupiterweddingphoto.com","kristinashleyphotography_"]) {
+      await expect(page.locator('.ed-photo .credit a[href*="'+credit+'"]')).toHaveCount(2);
+    }
+    await page.locator("#eastpointe .feature-link").click();
+    await expect(page.locator("#rates")).toContainText("$575");
+    await page.locator('#rates a[href$="?service=sax"]').click();
+    await expect(page.locator("#service")).toHaveValue("sax");
+  });
+}
+
+test("Drew in Spanish has his story, media, translated reviews and correct rate", async ({page}) => {
+  await open(page,"/es/dj-drew-segura/");
+  await expect(page.locator(".about")).toContainText("Barranquilla");
+  await expect(page.locator(".origin")).toContainText("13 años");
+  await expect(page.locator(".origin")).toContainText("2016");
+  await expect(page.locator(".planning")).toContainText("pastel");
+  await expect(page.getByText(/Traducción del inglés/)).toHaveCount(2);
+  await expect(page.locator("#sound .listen")).toHaveAttribute("href", /mixcloud\.com/);
+  await expect(page.locator("#live .video-facade")).toHaveCount(4);
+  await expect(page.locator("#live .reel")).toHaveCount(2);
+  await expect(page.locator(".post-link[hreflang=en]")).toHaveCount(2);
+  await expect(page.locator("#pricing .price")).toContainText("$2,750");
+  await page.locator("#pricing .inquire").click();
+  await expect(page.locator("#artist")).toHaveValue("drew");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+});

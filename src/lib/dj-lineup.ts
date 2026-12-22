@@ -68,7 +68,11 @@ export function inquiryFrom(url: URL) {
   const path = toEnPath(url.pathname);
   const dj = [...exclusiveArtists, ...additionalArtists].find(a => a.path === path);
   const form = localize('/check-availability', getLocale(url));
-  if (path === '/corporate-events' || path === '/services/av-rentals') return form + '?event=corporate';
+  if (path === '/corporate-events') return form + '?event=corporate';
+  if (path === '/services/av-rentals') return form + '?event=corporate&service=av';
+  if (path === '/south-florida-photo-booth-rental') return form + '?booth=any';
+  if (path === '/wedding-content-creator') return form + '?service=content';
+  if (path.startsWith('/epic-extras-1/')) return form + '?service=' + path.split('/').pop();
   if (path === '/glam-booth') return form + '?booth=glam';
   if (path === '/keychain-photo-booth-station') return form + '?booth=keychain';
   return form + (dj ? '?artist=' + dj.id : '');

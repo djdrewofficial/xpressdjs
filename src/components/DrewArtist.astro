@@ -1,0 +1,249 @@
+---
+import RateInclusions from './RateInclusions.astro';
+import Base from '../layouts/Base.astro';
+import { language } from '../lib/editorial';
+import { exclusiveArtists, inquiryFrom } from '../lib/dj-lineup';
+import ArtistDock from './ArtistDock.astro';
+import ArtistFilm from './ArtistFilm.astro';
+import '../styles/artist-profile.css';
+
+const drew = exclusiveArtists.find(artist => artist.id === 'drew')!;
+const { t, es, L, locale } = language(Astro.url);
+const inquiry = inquiryFrom(Astro.url);
+const request = t('Check Drew’s availability', 'Consultar por Drew');
+const translation = es ? ' · Traducción del inglés' : '';
+const mix = 'https://www.mixcloud.com/djdrewofficial/dominican-x-afrobeats-wedding-live-set-2026-reggaeton-merengue-dembow-salsa-miami-wedding/';
+const films = [
+  { id: drew.film, title: drew.venue, subtitle: t("Drew Segura · Live wedding film", "Drew Segura · Boda en vivo"), image: '/images/drew-newlyweds-dance-floor.jpg' },
+  { id: drew.set, title: t("Live wedding set", "Set en vivo"), subtitle: drew[locale].mix, image: '/images/vibing-on-the-dance-floor.webp' },
+  { id: '10994qjwqx8', title: 'Bella Banquet Hall', subtitle: t("Wedding film · Xpress Entertainment", "Video de boda · Xpress Entertainment"), image: '/images/atmosphere-lighting.jpg' },
+  { id: 'vub-gogjGhQ', title: t("Behind the booth", "En la cabina"), subtitle: t("Drew’s Gig Log #2 · The new DJ booth", "Diario de Drew #2 · La nueva cabina"), image: '/images/dj-drew-djing.jpg' },
+];
+const reels = [
+  { url: 'https://www.instagram.com/reel/DUw7-a3jepU/', image: '/images/social/drew-reel-1.jpg', label: t("On the LED dance floor", "En la pista LED") },
+  { url: 'https://www.instagram.com/reel/DT8j0FBERzN/', image: '/images/social/drew-reel-2.jpg', label: t("Drew in the studio", "Drew en el estudio") },
+];
+---
+
+<Base
+  title={t("Drew Segura | Bilingual South Florida Wedding DJ & MC | Xpress Entertainment", "Drew Segura | DJ y MC bilingüe para bodas en el sur de Florida | Xpress Entertainment")}
+  description={t("Meet Drew Segura, founder of Xpress Entertainment. Hear his live wedding mix, see real South Florida weddings and check his availability to DJ and host in English and Spanish.", "Conoce a Drew Segura, fundador de Xpress Entertainment. Escucha su mezcla en vivo, mira bodas reales y consulta su disponibilidad como DJ y MC en español e inglés.")}
+  image="/images/heroes/dj-drew-hero.jpg"
+>
+  <header class="artist-profile" slot="navigation">
+    <figure><img src="/images/heroes/dj-drew-hero-1280.webp" width="1280" height="720" fetchpriority="high" alt={t("Drew Segura hosting a wedding", "Drew Segura animando una boda")} /></figure>
+    <nav aria-label="Drew Segura">
+      <a href={L('/')}><img src="/logo.svg" alt="Xpress Entertainment" /></a>
+      <div>
+        <a class="onpage" href="#sound">{t('Live mix','Mezcla en vivo')}</a>
+        <a class="onpage" href="#weddings">{t('Real weddings','Bodas reales')}</a>
+        <a class="onpage" href="#live">Videos</a>
+        <a class="onpage" href="#pricing">{t('Pricing','Tarifas')}</a>
+        <a href={t('/es/dj-drew-segura/', '/dj-drew-segura/')} lang={t('es','en')} hreflang={t('es','en')}>{t('Español','English')}</a>
+        <a class="artists" href={L('/djs')}>{t('All artists','Ver DJs')} <i class="arrow"></i></a>
+      </div>
+    </nav>
+
+    <div class="title">
+      <p class="k">{t("Exclusive to Xpress", "Exclusivo de Xpress")}</p>
+      <h1>Drew <em>Segura</em></h1>
+      <p class="role">{t("Founder · DJ & MC", "Fundador · DJ y MC")} <span>{t("English & Spanish · South Florida", "Español e inglés · Sur de Florida")}</span></p>
+      <p class="lead-in">{t("When you tell me your families listen to completely different music, I get it.", "Si me dicen que en sus familias se escucha música muy distinta, los entiendo.")} <em>{t("So did mine.", "En la mía también.")}</em></p>
+      <div class="hero-actions">
+        <a class="inquire" href={inquiry}>{request} <i class="arrow"></i></a>
+        <a class="jump" href="#live">{t("Watch Drew live", "Ver a Drew en vivo")}
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+            <path d="M10 2v15m-6-6 6 6 6-6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <a class="hero-credit" href="https://theschau.com/">{t('Photo','Foto')} · The Schau Photography</a>
+  </header>
+
+  <div class="artist-profile">
+    <section class="about" aria-labelledby="roots">
+      <div>
+        <p class="k">{t("From Drew", "En mis palabras")}</p>
+        <h2 id="roots">{t('My','Mis')} <em>{t('roots.','raíces.')}</em></h2>
+        <p class="body">{t("I grew up between three cultures. My mom’s American, my dad’s Dominican, and my bonus mom is from Barranquilla, Colombia.", "Crecí entre tres culturas. Mi mamá es estadounidense, mi papá es dominicano y mi segunda mamá es de Barranquilla, Colombia.")}</p>
+        <p class="body">{t("Growing up in a Latin American household, I always knew being Latino was in my blood. Spending summers and winters with my mom reminded me how proud I am of my American side, too.", "En casa siempre supe que lo latino lo llevaba en la sangre. Y cada verano e invierno que pasaba con mi mamá me recordaba lo orgulloso que estoy también de mis raíces estadounidenses.")}</p>
+        <p class="body">{t("I went from singing along to Toby Keith, George Strait and Tim McGraw to knowing every word to songs by El Chaval, Oro Sólido, Kinito Méndez and Jorge Celedón.", "Pasaba de cantar a todo pulmón las de Toby Keith, George Strait y Tim McGraw a saberme de memoria las de El Chaval, Oro Sólido, Kinito Méndez y Jorge Celedón.")}</p>
+        <p class="body">{t("I wouldn’t trade that for anything in the world. And when I get to play a wedding where both sides of the family hear the music they grew up on, I get to do it all over again.", "No cambiaría eso por nada del mundo. Y cada vez que en una boda las dos familias escuchan la música con la que crecieron, vuelvo a vivirlo.")}</p>
+      </div>
+      <div class="quote">
+        <blockquote>{t("On our wedding day he was the hype man, the MC, and even grabbed me a chair so I could sit by the AC between songs. We had a mixed wedding (Mexican/Puerto Rican/American) with different traditions and he handled it like a pro, keeping the dance floor live all night.”", "El día de nuestra boda fue el alma de la fiesta, el maestro de ceremonias y hasta me consiguió una silla para sentarme junto al aire acondicionado entre canciones. Nuestra boda mezclaba tradiciones mexicanas, puertorriqueñas y estadounidenses. Lo manejó como todo un profesional y mantuvo la pista animada toda la noche.”")}</blockquote>
+        <cite><a href={L('/reviews')}>Diana Rendon &nbsp;·&nbsp; Google{translation} <i class="arrow"></i></a></cite>
+      </div>
+    </section>
+
+    <section class="origin" aria-labelledby="origin-title">
+      <div class="career">
+        <div>
+          <p class="k">{t("DJing since age 13", "DJ desde los 13 años")}</p>
+          <h2 id="origin-title">{t('From DJ Hero','De DJ Hero')} <em>{t('to Xpress.','a Xpress.')}</em></h2>
+        </div>
+        <div>
+          <p class="body">{t("I was obsessed with Guitar Hero on my PS2. Then my dad got me DJ Hero for Christmas. A little while later, he got me my first real DJ controller.", "Vivía pegado a mi PlayStation 2 jugando Guitar Hero. Una Navidad mi papá me regaló DJ Hero. Al poco tiempo me regaló mi primera controladora de verdad.")}</p>
+          <p class="body">{t("Birthdays and quinceañeras came first. In 2016, I graduated high school, DJed my first wedding and started Xpress out of a tiny office I rented inside a Pompano Beach banquet hall.", "Empecé con cumpleaños y quinceañeras. En 2016 me gradué de la secundaria, toqué en mi primera boda y fundé Xpress en una oficinita que alquilé dentro de un salón de fiestas en Pompano Beach.")}</p>
+          <p class="body">{t("A decade later, my team at Xpress plays more than 150 weddings a year. When you book me, I’m still the one sitting down with you to figure out which song your friends are going to lose it over.", "Diez años después, mi equipo en Xpress toca en más de 150 bodas al año. Cuando me contratan, sigo siendo yo quien se sienta con ustedes a descubrir con qué canción se van a volver locos sus amigos.")}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sound" id="sound" aria-labelledby="sound-title">
+      <div class="record">
+        <a class="sleeve" href={mix} title={t('Listen on Mixcloud','Escuchar en Mixcloud')} target="_blank" rel="noopener">
+          <span class="vinyl" aria-hidden="true"></span>
+          <span class="jacket">
+            <img src="/images/blog/saman-alejandro-villa-toscana/04-dj-setup-monogram-748.webp" loading="lazy" decoding="async" alt="" />
+            <span class="album-top">Drew Segura <span>Miami</span></span>
+            <span class="album-title">Dominican<br /><em>× Afrobeats</em></span>
+            <span class="album-bottom">{t('Live wedding set','Set en vivo')} <span>30:53</span></span>
+          </span>
+        </a>
+        <a class="art-credit" href="https://www.gcmediamiami.com/" target="_blank" rel="noopener">{t("Cover photo · GC Media Miami", "Foto de portada · GC Media Miami")}</a>
+      </div>
+      <div class="mixcopy">
+        <p class="k">{t("Behind the decks", "En la cabina")}</p>
+        <h2 id="sound-title">{t('Let the','Que siga')} <em>{t('salsa play.','la salsa.')}</em></h2>
+        <p class="body">{t("I still play clubs, and I love a fast mix. I’ll fly through a few reggaeton tracks. But if your parents just found each other on the floor for a salsa, I’m going to let them finish that dance.", "Todavía toco en discotecas y me encanta mezclar rápido. Puedo pasar por varios temas de reguetón en un ratito. Pero si tus papás acaban de encontrarse en la pista para bailar una salsa, esa se la dejo completa.")}</p>
+        <p class="body">{t("Listen for “Salgo Pa la Calle” in this live set from a Miami wedding. The next track is an edit of “Baile Inolvidable” that takes us from reggaeton straight into salsa.", "Escucha lo que pasa después de “Salgo Pa la Calle” en este set que grabé en una boda en Miami. Entra una versión de “Baile Inolvidable” que nos lleva del reguetón directo a la salsa.")}</p>
+        <a class="listen" href={mix} target="_blank" rel="noopener">
+          <svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M4 3.4c0-1.1 1-1.5 2-1l11 6.5c1 .6 1 1.6 0 2.2L6 17.6c-1 .6-2 .1-2-1z"/></svg>
+          {t('Listen on Mixcloud','Escuchar en Mixcloud')} <span>30:53</span><i class="arrow"></i>
+        </a>
+        <p class="chart">{t("This set peaked at", "Esta mezcla llegó al")} <strong>{t("No. 2", "puesto 2")}</strong> {t("on Mixcloud’s global merengue chart.", "en la lista mundial de merengue de Mixcloud.")}</p>
+      </div>
+    </section>
+
+    <section id="weddings" class="story" aria-labelledby="wed-title">
+      <div class="journal-head">
+        <div>
+          <p class="k"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg> {t("From the Xpress blog", "Del blog de Xpress")}</p>
+          <h2 id="wed-title">{t('Real weddings','Bodas reales')} <em>{t('with Drew.','con Drew.')}</em></h2>
+        </div>
+        <a class="index-link article-link" href={L('/wedding-blog')}>{t("All blog posts", "Ver el blog")} <i class="arrow"></i></a>
+      </div>
+      <div class="posts">
+        <article class="wedding">
+          <figure>
+            <img src="/images/blog/saman-alejandro-villa-toscana/06-cold-sparks-dance-floor-862.webp" loading="lazy" decoding="async" alt={t("Saman and Alejandro dancing between cold sparks on the lawn at Villa Toscana Miami", "Saman y Alejandro bailando entre chispas frías en el jardín de Villa Toscana Miami")} />
+            <a class="byline" href="https://www.gcmediamiami.com/" target="_blank" rel="noopener">{t('Photo','Foto')} · GC Media Miami</a>
+          </figure>
+          <p class="wedding-date">Villa Toscana Miami <span>·</span> <time datetime="2026-01-31">{t("January 31, 2026", "31 de enero de 2026")}</time></p>
+          <h3>{t("Saman & Alejandro’s open-air reception", "La recepción al aire libre de Saman y Alejandro")}</h3>
+          <p class="body">{t("Drew opened the first dance with Burna Boy’s “Sweet Love.” Later, a dhol drummer joined the crowd and Alejandro took over the CO₂ cannon.", "Saman y Alejandro abrieron la pista con “Sweet Love” de Burna Boy. Más tarde entró un músico con su tambor dhol y Alejandro tomó el cañón de CO₂.")}</p>
+          <a class="article-link post-link" hreflang="en" href="/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj/" aria-label={t("Read the blog post about Saman and Alejandro’s wedding", "Lee en inglés la historia de la boda de Saman y Alejandro")}>{t("Read the blog post", "Leer la historia en inglés")} <i class="arrow"></i></a>
+        </article>
+        <article class="wedding">
+          <figure>
+            <img src="/images/blog/zianny-dominic-villa-toscana/00-hero-first-dance-clouds-774.jpg" loading="lazy" decoding="async" alt={t("Zianny and Dominic’s first dance under the chandeliers in the Nuvola Tent", "Primer baile de Zianny y Dominic bajo los candelabros de la carpa Nuvola")} />
+            <a class="byline" href="https://mandyrosephotography.com/" target="_blank" rel="noopener">{t('Photo','Foto')} · Mandy Rose Photography</a>
+          </figure>
+          <p class="wedding-date">Villa Toscana Miami <span>·</span> <time datetime="2026-09-05">{t("September 5, 2026", "5 de septiembre de 2026")}</time></p>
+          <h3>{t("Zianny & Dominic’s rainy-day wedding", "La boda de Zianny y Dominic bajo la lluvia")}</h3>
+          <p class="body">{t("Rain moved the party into the Nuvola Tent. See how Drew and the Xpress crew took the room from a first dance under chandeliers to a laser-lit dance floor.", "La lluvia llevó la fiesta a la carpa Nuvola. Mira cómo Drew y el equipo de Xpress pasaron del primer baile bajo los candelabros a una pista iluminada con láseres.")}</p>
+          <a class="article-link post-link" hreflang="en" href="/wedding-blog/zianny-dominic-rainy-day-villa-toscana-wedding/" aria-label={t("Read the blog post about Zianny and Dominic’s wedding", "Lee en inglés la historia de la boda de Zianny y Dominic")}>{t("Read the blog post", "Leer la historia en inglés")} <i class="arrow"></i></a>
+        </article>
+      </div>
+      <div class="midcheck">
+        <p>{t('Have a date','¿Ya tienen')} <em>{t('in mind?','fecha?')}</em></p>
+        <a class="inquire" href={inquiry}>{request} <i class="arrow"></i></a>
+      </div>
+    </section>
+
+    <section class="livegallery" id="live" aria-labelledby="live-title" tabindex="-1">
+      <h2 id="live-title">Drew <em>{t('live.','en vivo.')}</em></h2>
+      <div class="films">
+        <div class="watchgroup">
+          <h3 class="youtube">
+            <svg aria-hidden="true" width="29" height="21" viewBox="0 0 29 21"><rect width="29" height="21" rx="6" fill="#ff1637"/><path fill="white" d="M11 5.7v9.6l8-4.8z"/></svg>
+            YouTube
+          </h3>
+          <ArtistFilm {...films[0]} featured />
+        </div>
+        <div class="insta">
+          <h3 class="instagram">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9bd4" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="6" /><circle cx="12" cy="12" r="4.5" />
+              <circle cx="18" cy="6" r=".7" fill="#ff9bd4" />
+            </svg>
+            Instagram Reels
+            <a href="https://www.instagram.com/djdrewofficial/" target="_blank" rel="noopener">@djdrewofficial</a>
+          </h3>
+          <div class="reels">
+            {reels.map(reel => (
+              <a class="reel watch" href={reel.url} target="_blank" rel="noopener" aria-label={t('Watch Reel · ', 'Ver reel · ') + reel.label + t(' on Instagram',' en Instagram')}>
+                <img src={reel.image} loading="lazy" decoding="async" alt="" />
+                <span class="rplay"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path fill="white" d="M6 3Q6 2 7 3l14 8.5q1 .5 0 1L7 21q-1 1-1 0Z" /></svg></span>
+                <span class="reelcopy">{t('Watch Reel','Ver reel')} <i class="arrow"></i></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="moregrid">
+        {films.slice(1).map(film => <ArtistFilm {...film} />)}
+      </div>
+    </section>
+
+    <section class="planning" id="planning" aria-labelledby="plan-title">
+      <div class="withdrew">
+        <div>
+          <p class="k">{t("Planning with Drew", "Planear con Drew")}</p>
+          <h2 id="plan-title">{t('Why I ask about','Por qué pregunto por')} <em>{t('the cake.','el pastel.')}</em></h2>
+          <p class="body">{t("About a month before your wedding, we sit down together. I want to know who’s giving the toasts, what your college friends used to dance to, and when you’re cutting the cake.", "Un mes antes de la boda nos sentamos a conversar. Quiero saber quiénes van a brindar, qué bailaban sus amigos en la universidad y a qué hora van a cortar el pastel.")}</p>
+          <p class="body">{t("Here’s why. While you two are cutting it, I can get everyone onto the dance floor for a group photo. You come right into the middle. Your photographer gets the shot. And while everyone’s still cheering, I drop the first song.", "Les cuento por qué. Mientras cortan el pastel, puedo reunir a todos en la pista para una foto de grupo. Ustedes llegan al centro, el fotógrafo toma la foto y, con todos todavía celebrando, suelto la primera canción.")}</p>
+          <p class="body">{t("Nobody has to be the first one on an empty dance floor. And we won’t have to stop the party for cake.", "Así nadie tiene que salir a bailar solo en una pista vacía. Y una vez que arranca la fiesta, ya no hay que pararla para cortar el pastel.")}</p>
+        </div>
+        <figure>
+          <img src="/images/home/party.webp" loading="lazy" decoding="async" alt={t("Newlyweds dancing in a circle of cheering friends and family", "Recién casados bailando rodeados de amigos y familiares")} />
+          <a class="byline" href="https://theschau.com/" target="_blank" rel="noopener">{t('Photo','Foto')} · The Schau Photography</a>
+        </figure>
+      </div>
+      <div class="questions">
+        <h3>{t('Ask','Pregúntale a')} <em>Drew.</em></h3>
+        <div class="answers">
+          <details open>
+            <summary>{t("What does bilingual hosting sound like?", "¿Cómo animas una boda en dos idiomas?")}</summary>
+            <p class="body">{es ? <> “<span lang="en">What’s up, everybody?</span> ¿Cómo estamos?” Ese es mi spanglish de Miami. Para un momento como el baile de la novia con su papá, me tomo mi tiempo y los presento en los dos idiomas para que todos sepan quiénes van a bailar.</> : <> “What’s up, everybody? <span lang="es">¿Cómo estamos?</span>” That’s my Miami Spanglish. For something like a father-daughter dance, I’ll slow down and introduce it in both languages so everyone knows who’s coming up.</>}</p>
+          </details>
+          <details>
+            <summary>{t("How much music do we have to pick?", "¿Cuánta música tenemos que escoger?")}</summary>
+            <p class="body">{es ? <> Empiecen por las que no pueden faltar y las que no quieren oír ni por equivocación. Pueden poner las dos listas en la <a href={L('/vibo')}>app de Xpress DJs</a>. Si la segunda es más larga, perfecto. Denme unos temas que sus amigos se sepan de memoria y de ahí me encargo yo.</> : <> Start with the songs you’d be upset to miss and the ones you’d hate to hear. You can put both in the <a href={L('/vibo')}>Xpress DJs App</a>. If your do-not-play list is longer, I’m good with that. Give me a few songs your friends will know every word to and I can build from there.</>}</p>
+          </details>
+          <details>
+            <summary>{t("What if we only want a minute of our first dance?", "¿Y si solo queremos bailar un minuto en el primer baile?")}</summary>
+            <p class="body">{t("Let’s pick the version together and decide which part you want to dance to. Tell me if there’s a chorus you have to get to. I’ll find a natural place to fade out, and we’ll cue your photographer before you step onto the floor.", "Escogemos la versión y qué parte quieren bailar. Si hay un coro al que sí o sí quieren llegar, díganmelo. Busco un final que suene natural y le aviso al fotógrafo antes de que salgan a la pista.")}</p>
+          </details>
+          <details>
+            <summary>{t("How do you know when to change the music?", "¿Cómo sabes cuándo cambiar de música?")}</summary>
+            <p class="body">{t("Some nights I play the first word of “Suavemente” and the whole room sings the rest. Other nights I can tell right away that it’s the wrong song for that crowd. If 2000s reggaeton had everyone dancing a minute ago, I’ll echo out of the track, go right back to that sound and try a different direction from there.", "Hay noches en que pongo la primera palabra de “Suavemente” y el salón entero canta el resto. Otras veces enseguida me doy cuenta de que esa canción no va con ese grupo. Si hace un minuto estaban todos bailando reguetón de los 2000, salgo del tema con un eco, vuelvo a lo que los tenía bailando y de ahí pruebo otra cosa.")}</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" id="pricing">
+      <div class="booking-head">
+        <p class="k">{t("Exclusive to Xpress", "Exclusivo de Xpress")}</p>
+        <h2>{t('Book','Reserva a')} <em>Drew Segura.</em></h2>
+        <div class="closing-quote">
+          <p>{t("“He made us feel like the priority all night and kept the dance floor packed.”", "“Nos hizo sentir que éramos su prioridad toda la noche y mantuvo la pista llena.”")}</p>
+          <a href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2" target="_blank" rel="noopener">Sara M. &nbsp;·&nbsp; Zola{translation} <i class="arrow"></i></a>
+        </div>
+      </div>
+      <div>
+        <p class="price">{t('Weddings from','Bodas desde')} ${drew.rate}</p>
+        <RateInclusions artist={drew} />
+        <p class="body">{t("You plan the music directly with Drew. He plays cocktail hour, mixes your reception live and hosts in English, Spanish or both.", "Planean la música directamente con Drew. Él se encarga del cóctel, mezcla en vivo durante la recepción y anima la fiesta en español, en inglés o en ambos idiomas.")}</p>
+        <p class="body">{t("Xpress handles sound, setup and coordination with your venue, planner and photographer.", "Xpress se encarga del sonido, el montaje y la coordinación con el lugar, su wedding planner y su fotógrafo.")}</p>
+        <p class="ceremony"><strong>{t("For your on-site ceremony", "Para la ceremonia en el mismo lugar")}</strong>{t(", we provide 30 minutes of prelude music, ceremony music, speakers and a mic for your officiant.", ", incluimos 30 minutos de música antes de la ceremonia, la música de la ceremonia, bocinas y un micrófono para el oficiante.")}</p>
+        <a class="inquire" href={inquiry}>{request} <i class="arrow"></i></a>
+        <p class="reply">{t("The Xpress team will confirm Drew’s availability for your date.", "El equipo de Xpress confirmará si Drew está disponible para su fecha.")}</p>
+      </div>
+    </section>
+    <ArtistDock artist={drew} inquiry={inquiry} />
+  </div>
+</Base>

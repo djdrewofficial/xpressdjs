@@ -85,6 +85,10 @@ export function weddingPricing(locale: Locale) {
       name: t('Keychain Booth', 'Cabina de llaveros'), price: 1500, minimum: true, path: '/keychain-photo-booth-station',
       note: t('Four hours with 50 custom photo keychains.', 'Cuatro horas con 50 llaveros personalizados con foto.'),
     },
+    station: {
+      name: t('Keychain station add-on', 'Estación de llaveros adicional'), price: 795, minimum: true, path: '/keychain-photo-booth-station',
+      note: t('Add assembly to a photo booth. We’ll confirm the quantity and final price in your quote.', 'Agrega el montaje de llaveros a una cabina. Confirmaremos la cantidad y el precio final en tu cotización.'),
+    },
     ai: {
       name: t('AI Photo Booth', 'Cabina de fotos con IA'), price: 1500, minimum: true,
       note: t('Four hours of themed portraits made with AI.', 'Cuatro horas de retratos temáticos creados con IA.'),
@@ -93,7 +97,7 @@ export function weddingPricing(locale: Locale) {
 
   const booths = {
     lux: services.lux, glam: services.glam, roaming: services.roaming,
-    cocktail: services.cocktail, keychain: services.keychain, ai: services.ai,
+    cocktail: services.cocktail, keychain: services.keychain, station: services.station, ai: services.ai,
   } satisfies Record<string, Service>;
   const groups: { id: string; title: string; image: string; by: 'gc' | 'amarena' | 'romina'; items: Service[] }[] = [
     { id: 'music', title: t('Ceremony & live entertainment', 'Ceremonia y música en vivo'),

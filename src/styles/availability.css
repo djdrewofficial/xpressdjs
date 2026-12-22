@@ -175,3 +175,19 @@
 #draft-choice .home-btn:not(.primary) { background:white; color:var(--plum); border:1px solid #baaecb; }
 
 .inquiry .pending-options[hidden] { display:none; }
+
+.inquiry .role-options label:last-child { grid-column:1/-1; }
+.inquiry .interest select { border-color:#ab95bb; color:#513577; font-weight:600; }
+.inquiry .interest { margin-bottom:20px; }
+@media (max-width:480px) {
+  .inquiry .q-row.q-event { grid-template-columns:1fr; }
+}
+.cover-scene[data-scene=production] {
+  color:#e6b3ff;
+  background:radial-gradient(ellipse at 70% 25%,#834371,transparent 52%),linear-gradient(155deg,#433364,#130b20 80%);
+}
+.cover-scene[data-scene=production] svg { height:60%; }
+@media (max-width:800px) {
+  .cover-scene[data-scene=production] svg { height:100%; opacity:.62; }
+}
+.inquiry #preview-notes { white-space:pre-line; overflow-wrap:anywhere; min-width:0; }

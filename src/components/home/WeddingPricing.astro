@@ -20,7 +20,7 @@ const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
 const inquiry = L('/check-availability');
 const hero = '/images/blog/saman-alejandro-villa-toscana/05-first-dance-clouds-close-858.webp';
-const { groups, faqs, offers, ceremony } = weddingPricing(locale);
+const { groups, faqs, offers, ceremony, services } = weddingPricing(locale);
 const from = t('From', 'Desde');
 const moreFrom = Math.min(...additionalArtists.map(artistRate));
 const baseUrl = 'https://xpressdjs.com' + L('/pricing');
@@ -154,7 +154,7 @@ const schema = {
             <dl>
               {group.items.map(item => (
                 <div>
-                  <dt>{item.path ? <a href={L(item.path)}>{item.name} <Arrow /></a> : item.name}</dt>
+                  <dt>{item.path ? <a href={item===services.station ? inquiry+'?booth=station' : L(item.path)}>{item.name} <Arrow /></a> : item.name}</dt>
                   <dd>{item.minimum && from + ' '}{money(item.price)}</dd>
                   <dd>{item === ceremony && t('Included with Drew. Optional with Atomic. ', 'Incluido con Drew. Opcional con Atomic. ')}{item.note}</dd>
                 </div>

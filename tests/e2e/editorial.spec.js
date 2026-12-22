@@ -45,7 +45,8 @@ for (const lang of ["/","/es/"]) {
       await page.keyboard.press("Escape");
       await expect(page.locator(".gallery-card")).toBeFocused();
       await page.locator(".studio .primary").click();
-      await expect(page.locator("#notes")).toHaveValue(key==="glam"?/Glam/:/Keychain|llaveros/i);
+      await expect(page.locator("#booth")).toHaveValue(key);
+      await expect(page.locator("#notes")).toHaveValue("");
     }
   });
   test("Corporate inquiry and desktop menu " + lang, async ({page})=>{

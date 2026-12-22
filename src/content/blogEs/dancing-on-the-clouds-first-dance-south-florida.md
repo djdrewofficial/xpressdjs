@@ -37,7 +37,7 @@ La decisión práctica: si quieres un solo momento íntimo en cámara, el efecto
 
 ## Qué influye en el costo en el sur de Florida
 
-El costo depende de tu salón, tu cronograma y cómo encaja el efecto con el resto del entretenimiento, así que lo cotizamos después de [verificar tu fecha](/es/check-availability/).
+En Xpress, el efecto cuesta $450 por un uso. [Consulta por tu primer baile](/es/check-availability/?service=dancing-on-the-clouds) para que revisemos el espacio y las normas del lugar.
 
 Los factores principales:
 

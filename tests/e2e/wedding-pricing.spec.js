@@ -36,7 +36,7 @@ for (const path of ["/", "/es/"]) {
     await ceremony.uncheck();
     await expect(rates).toHaveText(["$2,750", "$2,500"]);
     await expect(page.locator(".backstage + #catalog")).toBeVisible();
-    await expect(page.locator("#catalog .production-group dt")).toHaveCount(15);
+    await expect(page.locator("#catalog .production-group dt")).toHaveCount(16);
     await expect(page.locator("#catalog .credit a")).toHaveCount(3);
     await page.locator(".more-rates summary").click();
     await expect(page.locator(".supporting:visible")).toHaveCount(3);

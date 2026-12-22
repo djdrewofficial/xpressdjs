@@ -19,7 +19,7 @@ const printBooths = [
   { id:'lux', booth:booths.lux, gallery:galleries.lux, sample:0, name:'Lux' },
   { id:'glam', booth:booths.glam, gallery:galleries.glam, sample:3, name:'Glam' },
 ];
-const other = ['roaming','cocktail','keychain','ai'] as const;
+const other = ['roaming','cocktail','keychain','station','ai'] as const;
 const price = (o: {price:number;minimum?:boolean}) => (o.minimum ? t('From ','Desde ') : '')+money(o.price);
 const ask = (id:string) => L('/check-availability')+'?booth='+id;
 const faq = [
@@ -45,7 +45,7 @@ const faq = [
             'Una con todos tus primos. Otra con papá robándose las gafas de sol. Entre canción y canción, reúne a todos para la foto.')}</p>
           <div class="actions">
             <a href="#prints" class="home-btn primary">{t('Browse the booths','Ver las cabinas')} <Arrow /></a>
-            <a href={L('/check-availability')} class="feature-link">{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+            <a href={ask('any')} class="feature-link">{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
           </div>
         </div>
         <figure class="pile">
@@ -127,7 +127,7 @@ const faq = [
       <div class="w-wrap">
         <h2>{es ? <>¿Cabina para <em>tu fecha?</em></> : <>A booth for <em>your date?</em></>}</h2>
         <div class="actions">
-          <a class="home-btn primary" href={L('/check-availability')}>{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+          <a class="home-btn primary" href={ask('any')}>{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
           <a class="feature-link" href={L('/epic-extras-1')}>{t('Explore Epic Extras','Explora los extras')} <Arrow /></a>
         </div>
       </div>

@@ -20,9 +20,25 @@ const locale = getLocale(Astro.url);
 const es = locale === 'es';
 const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
+const { booths, services } = weddingPricing(locale);
+const boothOptions = { any: t('Help me choose a booth', 'Ayúdame a elegir cabina'),
+  ...Object.fromEntries(Object.entries(booths).map(([id,b]) => [id,b.name])),
+  keychain: t('Keychain Booth + station', 'Cabina con llaveros'),
+};
+const serviceOptions = {
+  lighting: t('Wedding lighting','Iluminación de boda'),
+  'cold-sparks': services.sparks.name, 'dancing-on-the-clouds': services.clouds.name,
+  'co2-cannon': services.co2.name, 'hora-loca': services.hora.name,
+  'live-musicians': t('Live musicians','Músicos en vivo'),
+  sax: t('Live saxophone','Saxofón en vivo'), violin: services.violin.name,
+  content: t('Wedding content creator','Creación de contenido para bodas'),
+  av: t('AV rentals and production','Servicios audiovisuales'),
+};
+const legacyBoothNames = Object.fromEntries((['en','es'] as const).flatMap(lang =>
+  Object.entries(weddingPricing(lang).booths).map(([id,b]) => [b.name,id])));
 const leadCfg = {
+  legacyBoothNames,
   locale, consentText: consentText[locale],
-  boothNames: Object.fromEntries(Object.entries(weddingPricing(locale).booths).map(([id,b]) => [id,b.name])),
   turnstileKey: isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '',
   bookingUrl: isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5',
   weddingAliases: WEDDING_ALIASES, otherAliases: OTHER_PARENT_ALIASES,
@@ -43,6 +59,15 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
         <img src={hero + '-1280.webp'} alt="" width="1280" height="720" fetchpriority="high" />
         <Credit variant="overlay" pos="top" {...creditFor(hero + '.jpg')} />
       </div>
+      <div class="cover-scene" data-scene="booth" hidden>
+        <img src="/images/home/photo-booth.webp" alt="" loading="lazy" />
+        <Credit variant="overlay" pos="top" {...creditFor('/images/home/photo-booth.webp')} />
+      </div>
+      <div class="cover-scene" data-scene="production" hidden>
+        <svg viewBox="0 0 600 360" aria-hidden="true" width="100%" fill="none" preserveAspectRatio="xMidYMid slice">
+          {Array.from({length:36}, (_,i)=><path d={`M-30 ${190+3*i} C120 ${-65+8*i} 220 ${445-i*9} 330 ${200-i*3} S490 ${-80+i*12} 660 ${105+i*3}`} stroke="currentColor" opacity={0.2+i/55} />)}
+        </svg>
+      </div>
       {exclusiveArtists.map(dj => (
         <div class="cover-scene" data-scene={dj.id} hidden>
           <img src={'/images/heroes/dj-' + dj.id + '-hero-1280.webp'} alt={dj[locale].alt} width="1280" height="720" loading="lazy" />
@@ -53,6 +78,9 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
         <p class="w-tag">{t('Xpress Entertainment · South Florida','Xpress Entertainment · Sur de Florida')}</p>
         <h1>
           <span data-title="">{es ? <>Consulta <em>tu fecha.</em></> : <>Check <em>your date.</em></>}</span>
+          <span data-title="booth" hidden>{es ? <>Tu <em>cabina.</em></> : <>Your <em>photo booth.</em></>}</span>
+          <span data-title="corporate" hidden>{es ? <>Tu <em>evento.</em></> : <>Your <em>event.</em></>}</span>
+          <span data-title="av" hidden>{es ? <>Producción <em>audiovisual.</em></> : <>Audio <em>&amp; video.</em></>}</span>
           <span data-title="recommend" hidden>{es ? <>Encuentra <em>tu DJ.</em></> : <>Find <em>your DJ.</em></>}</span>
           {exclusiveArtists.map(dj => <span data-title={dj.id} hidden>{dj.name.split(' ')[0]} <em>{dj.name.split(' ')[1]}</em></span>)}
         </h1>
@@ -77,14 +105,29 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
         </div>
         <noscript><p>{t('Please enable JavaScript or call us at 954-833-1196.', 'Activa JavaScript o llámanos al 954-833-1196.')}</p></noscript>
         <form id="lead-form" method="post" novalidate>
-          <div aria-hidden="true" class="q-trap"><label>Company<input type="text" id="company" name="company" tabindex="-1" autocomplete="off" /></label></div>
+          <div aria-hidden="true" class="q-trap"><label>Website<input type="text" id="formWebsite" name="formWebsite" tabindex="-1" autocomplete="off" /></label></div>
           <div class="form-step" data-step="1">
-            <h2>{es ? <>Cuéntanos de <em>tu evento.</em></> : <>Tell us about <em>your night.</em></>}</h2>
-            <div class="q-row">
+            <h2>{es ? <>Cuéntanos de <em>tu evento.</em></> : <>Tell us about <em>your event.</em></>}</h2>
+            <div class="q-field interest" id="booth-field" hidden>
+              <label for="booth">{t('Photo booth','Cabina de fotos')}</label>
+              <select id="booth">
+                <option value="">{t('No booth requested','Sin cabina')}</option>
+                {Object.entries(boothOptions).map(([value,label])=><option {value}>{label}</option>)}
+              </select>
+            </div>
+            <div class="q-field interest" id="service-field" hidden>
+              <label for="service">{t('Service to include in your quote','Servicio para tu cotización')}</label>
+              <select id="service">
+                <option value="">{t('No additional service','Sin servicio adicional')}</option>
+                {Object.entries(serviceOptions).map(([value,label])=><option {value}>{label}</option>)}
+              </select>
+            </div>
+            <div class="q-row q-event">
               <div class="q-field">
                 <label for="eventType">{t('Event type','Tipo de evento')}</label>
                 <select id="eventType" name="eventType" required>
-                  <option value="Wedding">{t('Wedding','Boda')}</option>
+                  <option value="" disabled>{t('Choose an event','Elige un evento')}</option>
+                  <option value="Wedding" selected>{t('Wedding','Boda')}</option>
                   <option value="Corporate Event">{t('Corporate event','Evento corporativo')}</option>
                   <option value="Other">{t('Other event','Otro evento')}</option>
                 </select>
@@ -93,6 +136,10 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
                 <label for="eventDate">{t('Event date','Fecha del evento')}</label>
                 <input type="date" id="eventDate" name="eventDate" required />
               </div>
+            </div>
+            <div class="q-field" id="organization-field" hidden>
+              <label for="organization">{t('Organization','Empresa u organización')} <small>({t('optional','opcional')})</small></label>
+              <input id="organization" maxlength="120" autocomplete="organization" disabled />
             </div>
             <div class="q-field" id="grp-other" hidden>
               <label for="eventTypeOther">{t('Occasion','Celebración')}</label>
@@ -192,11 +239,19 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
               <span>{t('HighLevel preview', 'Vista previa de HighLevel')} · <span lang="en">Requested DJ</span></span>
               <strong id="preview-dj" lang="en"></strong>
             </p>}
+            {isStaging && <p class="q-note crm-preview" hidden>
+              <span>{t('Wedding role','Relación con la boda')}</span>
+              <strong id="preview-relation" lang="en"></strong>
+            </p>}
+            {isStaging && <p class="q-note crm-preview" hidden>
+              <span>{t('Booking comments','Comentarios de la solicitud')}</span>
+              <strong id="preview-notes"></strong>
+            </p>}
             {isStaging && <p class="test-receipt">{t('Test complete. No inquiry was sent or booking made.', 'Prueba completada. No se envió ninguna solicitud ni se hizo una reserva.')}</p>}
-            <p>{t('Our team will check the artist’s calendar and follow up about availability and pricing. This inquiry doesn’t reserve your date.', 'Nuestro equipo revisará la agenda del artista y te contactará para confirmar disponibilidad y precios. La fecha solo se reserva al contratar.')}</p>
+            <p>{t('Our team will follow up with availability and pricing. Your date stays open until you book.', 'Te contactaremos para confirmar disponibilidad y precios. Tu fecha queda libre hasta que reserves.')}</p>
             {id !== 'form-thanks' && <div class="consult-next">
-              <h3>{t('Let’s talk music','Hablemos por Google Meet')}</h3>
-              <p>{t('Pick a time for a 20-minute Google Meet. Tell us about your guests, the room and the songs you want to hear.', 'Elige una videollamada de 20 minutos para hablar de la música, el lugar y tus invitados.')}</p>
+              <h3>{t('Let’s talk about your wedding','Hablemos de tu boda')}</h3>
+              <p>{t('Pick a time for a 20-minute Google Meet. Tell us about your guests and what you have in mind.', 'Elige una videollamada de 20 minutos para hablar del lugar y tus invitados.')}</p>
               {isStaging ? <p class="q-note">{t('The live consultation calendar is disabled on staging.', 'El calendario de consultas está desactivado en pruebas.')}</p> : <>
                 <p class="q-note">{t('Enter your contact details in the calendar to confirm the call. A consultation doesn’t reserve your wedding date.', 'Ingresa tus datos en el calendario para confirmar la llamada. La consulta no reserva tu fecha de boda.')}</p>
                 <div id="booking-embed" class="booking-embed"></div>

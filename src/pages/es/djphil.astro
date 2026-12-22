@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import CTA from '../../components/CTA.astro';
-import Credit from '../../components/Credit.astro';
 import { localize } from '../../i18n/ui';
 const L = (p) => localize(p, 'es');
 
@@ -20,7 +19,9 @@ const why = [
     langTag="Trilingüe"
     titleHtml={`DJ Phil`}
     sub="A lo largo de bodas, eventos corporativos y celebraciones privadas en el sur de Florida, DJ Phil aporta más de 12 años de experiencia multicultural y vibras llenas de energía a cada evento."
-    image="/images/heroes/dj-phil-hero.jpg"
+    image="/images/dj-phil-packed-dance-floor.jpg"
+    creditName="Jupiter Wedding Photo"
+    creditHref="https://www.jupiterweddingphoto.com/"
     alt="DJ Phil actuando en una recepción de boda en el sur de Florida"
     ctaText="Consulta tu Fecha"
   />
@@ -48,12 +49,6 @@ const why = [
         ))}
       </div>
     </div>
-  </section>
-
-  <section class="showcase">
-    <img src="/images/dj-phil-packed-dance-floor.jpg" alt="DJ Phil encendiendo una pista de baile llena en una boda del sur de Florida" />
-    <Credit variant="overlay" name="Jupiter Wedding Photo" href="https://www.jupiterweddingphoto.com/" />
-    <div class="wrap" style="max-width:900px;"><blockquote class="reveal" style="max-width:none; font-size:clamp(1.4rem,3vw,2.4rem);">Un mundo de sonido, una pista de baile llena, Reggaeton, éxitos de Top 40, hip-hop y clásicos de los 80, 90 y 2000.</blockquote></div>
   </section>
 
   <section class="pad bg-ink">
