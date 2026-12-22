@@ -1,0 +1,20 @@
+---
+import Picture from './Picture.astro';
+import Arrow from '../home/Arrow.astro';
+import {language} from '../../lib/editorial';
+interface Props { tag:string; title:string; accent:string; intro:string; image:string; alt?:string; focus?:string; primary?:string; href?:string; wide?:boolean; belowNav?:boolean; }
+const {tag,title,accent,intro,image,alt,focus,primary,href,wide,belowNav}=Astro.props;
+const {t,L} = language(Astro.url);
+---
+<header class:list={['ed-hero','after-dark',{wide,belowNav}]}>
+  <Picture src={image} {alt} {focus} eager />
+  <div class="w-wrap">
+    <p class="w-tag">{tag}</p>
+    <h1>{title} <em>{accent}</em></h1>
+    <p class="leadtext">{intro}</p>
+    <div class="actions">
+      <a class="home-btn primary" href={href ?? L('/check-availability')}>{primary ?? t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+      <slot />
+    </div>
+  </div>
+</header>

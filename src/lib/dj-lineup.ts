@@ -67,5 +67,9 @@ export const additionalArtists = [
 export function inquiryFrom(url: URL) {
   const path = toEnPath(url.pathname);
   const dj = [...exclusiveArtists, ...additionalArtists].find(a => a.path === path);
-  return localize('/check-availability', getLocale(url)) + (dj ? '?artist=' + dj.id : '');
+  const form = localize('/check-availability', getLocale(url));
+  if (path === '/corporate-events' || path === '/services/av-rentals') return form + '?event=corporate';
+  if (path === '/glam-booth') return form + '?booth=glam';
+  if (path === '/keychain-photo-booth-station') return form + '?booth=keychain';
+  return form + (dj ? '?artist=' + dj.id : '');
 }

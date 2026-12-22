@@ -34,11 +34,11 @@ export function weddingPricing(locale: Locale) {
       note: t('For ceremonies at your reception venue. We provide 30 minutes of prelude music, ceremony music, speakers and a mic for your officiant.', 'Para ceremonias en el mismo lugar que la recepción. Incluye 30 minutos de música previa, la música de la ceremonia, altavoces y un micrófono para el oficiante.'),
     },
     violin: {
-      name: t('Cocktail hour violinist', 'Violinista para el cóctel'), price: 575,
+      name: t('Cocktail hour violinist', 'Violinista para el cóctel'), price: 575, path: '/epic-extras-1/live-musicians',
       note: t('One hour of live violin. Ask us about sax or violin for the ceremony or dinner.', 'Una hora de violín en vivo. Pregúntanos por saxofón o violín para la ceremonia o la cena.'),
     },
     hora: {
-      name: 'Hora Loca', price: 1650,
+      name: 'Hora Loca', price: 1650, path: '/epic-extras-1/hora-loca',
       note: t('A 45-minute show with two entertainers, an LED robot on stilts and photos at the end.', '45 minutos de show con dos animadores, un robot LED en zancos y fotos al final.'),
     },
     clouds: {
@@ -50,7 +50,7 @@ export function weddingPricing(locale: Locale) {
       note: t('Two machines. Requires venue approval.', 'Dos máquinas. Requiere autorización del lugar.'),
     },
     co2: {
-      name: t('CO₂ gun or cannon', 'Pistola o cañón de CO₂'), price: 375, path: '/epic-extras-1',
+      name: t('CO₂ gun or cannon', 'Pistola o cañón de CO₂'), price: 375, path: '/epic-extras-1/co2-cannon',
       note: t('Includes one tank.', 'Incluye un tanque.'),
     },
     monogram: {
@@ -62,7 +62,7 @@ export function weddingPricing(locale: Locale) {
       note: t('A moving light show designed for your dance floor.', 'Un show de luces móviles diseñado para tu pista.'),
     },
     lasers: {
-      name: t('Laser experience', 'Show de láser'), price: 750, path: '/epic-extras-1',
+      name: t('Laser experience', 'Show de láser'), price: 750, path: lighting,
       note: t('Two overhead lasers timed to the music.', 'Dos láseres elevados al ritmo de la música.'),
     },
     lux: {
@@ -165,5 +165,5 @@ export function weddingPricing(locale: Locale) {
     ...additionalArtists.map(artist => offer(artist.name, artistRate(artist), true)),
     ...groups.flatMap(g => g.items.map(item => offer(item.name, item.price, item.minimum))),
   ];
-  return { groups, faqs, offers, booths, ceremony: services.ceremony };
+  return { groups, faqs, offers, booths, services, ceremony: services.ceremony };
 }

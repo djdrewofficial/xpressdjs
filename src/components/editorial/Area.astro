@@ -1,0 +1,54 @@
+---
+import Page from './Page.astro';
+import Picture from './Picture.astro';
+import Hero from './Hero.astro';
+import Questions from './Questions.astro';
+import Close from './Close.astro';
+import Arrow from '../home/Arrow.astro';
+import LivePlay from '../home/LivePlay.astro';
+import {language} from '../../lib/editorial';
+import {areas} from '../../lib/areas';
+import {exclusiveArtists} from '../../lib/dj-lineup';
+import {ceremonyLabel} from '../../lib/wedding-pricing';
+interface Props {kind:keyof ReturnType<typeof areas>}
+const {t,L,locale}=language(Astro.url);
+const all=areas(Astro.url);
+const d=all[Astro.props.kind];
+---
+<Page title={d.title+' | Xpress Entertainment'} description={d.intro} image={d.hero}>
+  <Hero tag={d.title} title={d.line} accent={d.accent} intro={d.intro} image={d.hero} belowNav={Astro.props.kind==='miami'}>
+    <a href="#artists" class="feature-link">{t('Watch the DJs','Ver a los DJs')} ↓</a>
+  </Hero>
+  <section class="w-wrap w-section ed-grid">
+    <Picture src={d.photo} />
+    <div class="prose">
+      <p class="w-tag">{d.label}</p><h2>{d.heading} <em>{d.end}</em></h2>
+      <p>{d.text}</p><a class="feature-link" href={L(d.href)}>{d.link} <Arrow /></a>
+    </div>
+  </section>
+  <section id="artists" class="after-dark">
+    <div class="w-wrap w-section">
+      <div class="chapter">
+        <div><p class="w-tag">{t('Exclusively at Xpress','Exclusivos de Xpress')}</p>
+          <h2>{t('Watch them','Míralos')} <em>{t('play live.','en vivo.')}</em></h2>
+        </div>
+        <p>{t('See Drew at Vista Lago Ballroom and Atomic at Briza on the Bay. Choose an artist to hear a longer set.','Mira a Drew en Vista Lago Ballroom y a Atomic en Briza on the Bay. Elige un artista para escuchar una mezcla más larga.')}</p>
+      </div>
+      <div class="ed-rows">{exclusiveArtists.map(dj=><div>
+        <LivePlay video={dj.film} title={dj.name} detail={dj.venue}/>
+        <a class="feature-link" href={L(dj.path)}><span><span class="sr-only">{dj.name} · </span>{t('From $','Desde $')+dj.rate}<small>{ceremonyLabel(dj,locale)}</small></span> <Arrow /></a>
+      </div>)}</div>
+    </div>
+  </section>
+  <Questions items={d.questions} heading={d.name}><a class="feature-link" href={L('/pricing')}>{t('Compare rates','Comparar tarifas')} <Arrow /></a></Questions>
+  <nav class="w-wrap area-links" aria-label={t('More wedding guides','Más guías de bodas')}>
+    {Object.values(all).filter(a=>a!==d).map(a=><a class="feature-link" href={L(a.path)}>{a.name} <Arrow /></a>)}
+  </nav>
+  <Close />
+</Page>
+<style>
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .area-links { display:flex; gap:20px 32px; flex-wrap:wrap; padding-block:40px; }
+  .ed-rows a { text-align:right; }
+  @media(max-width:540px){ .ed-rows > div { flex-direction:column; align-items:start; gap:12px; } .ed-rows a { text-align:left; margin-left:48px; } }
+</style>

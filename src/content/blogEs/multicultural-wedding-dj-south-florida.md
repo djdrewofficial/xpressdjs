@@ -36,13 +36,13 @@ Imagina a tu abuela colombiana sentada en la Mesa 3 mientras cada gran entrada, 
 
 La solución no es complicada, pero requiere intención. Los MC bilingües necesitan leer el salón en tiempo real, decidiendo qué momentos reciben tratamiento en dos idiomas y cuáles pueden quedarse en uno solo según quién esté realmente en el público. Los primeros bailes, los brindis, la gran entrada, el corte del pastel: esos son los momentos donde la entrega bilingüe hace que los invitados se sientan incluidos en lugar de tolerados.
 
-En Xpress Entertainment, nuestros MCs bilingües hablan español de verdad, no con un acordeón en la mano. [Drew Segura](https://xpressdjs.com/es/dj-drew-segura) es bilingüe en inglés y español y ha pasado años haciendo sets de formato abierto que se mueven entre reggaetón, pop latino y Top 40 sin perder la pista. Esa es una habilidad que toma años en desarrollarse, y es algo que deberías evaluar específicamente al entrevistar a cualquier DJ para un evento culturalmente mixto.
+En Xpress Entertainment, nuestros MCs bilingües hablan español de verdad, no con un acordeón en la mano. [Drew Segura](/es/dj-drew-segura/) es bilingüe en inglés y español y ha pasado años haciendo sets de formato abierto que se mueven entre reggaetón, pop latino y Top 40 sin perder la pista. Esa es una habilidad que toma años en desarrollarse, y es algo que deberías evaluar específicamente al entrevistar a cualquier DJ para un evento culturalmente mixto.
 
 ## Cómo construimos tu plan musical multicultural con la Xpress DJs App
 
 La mayoría de las parejas no se da cuenta de cuánta coordinación previa lleva una recepción multicultural fluida. No basta con enviarle a tu DJ una playlist de Spotify dos semanas antes de la boda. Necesitas un proceso de planeación estructurado que conecte cada canción con un momento específico del cronograma.
 
-La [Xpress DJs App](https://xpressdjs.com/es/vibo) hace que ese proceso sea genuinamente colaborativo. Así funciona en la práctica:
+La [Xpress DJs App](/es/vibo/) hace que ese proceso sea genuinamente colaborativo. Así funciona en la práctica:
 
 Tú y tu pareja inician sesión y empiezan a construir el cronograma del evento momento por momento: procesional de la ceremonia, fondo de la hora del cóctel, gran entrada, primer baile, bailes con los padres, corte del pastel, hora loca, baile abierto, último baile. Bajo cada momento, fijan canciones específicas, marcan qué temas son imperdibles frente a los prohibidos, y señalan cualquier tradición cultural que el DJ deba conocer.
 
@@ -60,7 +60,7 @@ Cada parte del día pide un enfoque musical y de conducción diferente.
 
 **Cena y primeros bailes:** La secuencia importa muchísimo aquí. El primer baile de la pareja marca el tono emocional. Seguirlo con bailes con los padres que honren la herencia musical de cada familia (un bolero para una familia, una canción más contemporánea para otra, por ejemplo) manda un mensaje claro: ambas culturas pertenecen aquí por igual. Tu DJ necesita marcar el ritmo con cuidado, evitando el silencio muerto entre momentos y nunca cortando una canción culturalmente significativa antes de tiempo.
 
-**Baile abierto:** Aquí es donde ocurre el verdadero trabajo. Un DJ multicultural hábil no cambia de género al azar cada canción. En cambio, construye bloques: 20 a 30 minutos de energía latina/caribeña, luego un segmento cruzado de favoritos compartidos por todos, luego un regreso a una tradición específica, y de vuelta al material Top 40 de hora pico. Los invitados tienen suficiente tiempo en cada género para de verdad sentirse cómodos en la pista. Lee más sobre esto en nuestra guía para [mantener la pista de baile llena toda la noche](https://xpressdjs.com/es/wedding-blog/how-to-keep-the-dance-floor-packed-all-night).
+**Baile abierto:** Aquí es donde ocurre el verdadero trabajo. Un DJ multicultural hábil no cambia de género al azar cada canción. En cambio, construye bloques: 20 a 30 minutos de energía latina/caribeña, luego un segmento cruzado de favoritos compartidos por todos, luego un regreso a una tradición específica, y de vuelta al material Top 40 de hora pico. Los invitados tienen suficiente tiempo en cada género para de verdad sentirse cómodos en la pista. Lee más sobre esto en nuestra guía para [mantener la pista de baile llena toda la noche](/es/wedding-blog/how-to-keep-the-dance-floor-packed-all-night/).
 
 ## Una estrategia de set multicultural de ejemplo que puedes personalizar
 
@@ -76,17 +76,17 @@ Este es el marco que a la mayoría de las parejas con públicos divididos entre 
 
 **Últimos 15 min:** Reúne a todos con 3 o 4 himnos universales que todos conocen, y luego cierra con algo significativo para la pareja.
 
-Donde los DJs se equivocan: cambios de género al azar cada dos canciones, cortar temas de Soca o merengue antes de que suban, o ignorar que la abuela bailó todo el primer bloque y se sentó en el momento en que empezó el hip-hop. Una buena estrategia de set reconoce que ambos lados de la familia merecen tiempo ininterrumpido en la pista, no solo una o dos canciones simbólicas metidas en el set de otro. [DJ Phil](https://xpressdjs.com/es/djphil), por ejemplo, es trilingüe (inglés, portugués y español) y lleva más de 12 años tocando en formato abierto para este tipo de públicos mezclados.
+Donde los DJs se equivocan: cambios de género al azar cada dos canciones, cortar temas de Soca o merengue antes de que suban, o ignorar que la abuela bailó todo el primer bloque y se sentó en el momento en que empezó el hip-hop. Una buena estrategia de set reconoce que ambos lados de la familia merecen tiempo ininterrumpido en la pista, no solo una o dos canciones simbólicas metidas en el set de otro. [DJ Phil](/es/djphil/), por ejemplo, es trilingüe (inglés, portugués y español) y lleva más de 12 años tocando en formato abierto para este tipo de públicos mezclados.
 
 ## Momentos especiales y mejoras que elevan la noche
 
 Sincronizar tus momentos de producción con tu flujo cultural importa. Las chispas frías o un efecto de entrada dramático caen distinto si interrumpen un bolero tranquilo frente a un set de merengue en plena energía.
 
-En Xpress Entertainment, nuestros [Extras Épicos](https://xpressdjs.com/es/epic-extras-1) incluyen:
+En Xpress Entertainment, nuestros [Extras Épicos](/es/epic-extras-1/) incluyen:
 
-- [Bailando en las Nubes](https://xpressdjs.com/es/epic-extras-1/dancing-on-the-clouds): una máquina profesional de hielo seco crea un efecto de nube baja para tu primer baile. Se fotografía hermosamente y crea un recuerdo instantáneo sin importar el trasfondo cultural.
-- [Máquinas de chispas frías](https://xpressdjs.com/es/epic-extras-1/cold-sparks): sin pirotecnia, seguras para salones interiores. Perfectas sincronizadas con una gran entrada o un momento cultural específico donde quieras un signo de exclamación visual.
-- [Iluminación inalámbrica y de pista de baile](https://xpressdjs.com/es/epic-extras-1/lighting): a juego con tu paleta de colores, con la opción de iluminación estilo club durante las horas pico de baile.
+- [Bailando en las Nubes](/es/epic-extras-1/dancing-on-the-clouds/): una máquina profesional de hielo seco crea un efecto de nube baja para tu primer baile. Se fotografía hermosamente y crea un recuerdo instantáneo sin importar el trasfondo cultural.
+- [Máquinas de chispas frías](/es/epic-extras-1/cold-sparks/): sin pirotecnia, seguras para salones interiores. Perfectas sincronizadas con una gran entrada o un momento cultural específico donde quieras un signo de exclamación visual.
+- [Iluminación inalámbrica y de pista de baile](/es/epic-extras-1/lighting/): a juego con tu paleta de colores, con la opción de iluminación estilo club durante las horas pico de baile.
 
 La clave es planear estos momentos junto con tu cronograma cultural, no meterlos al azar. Una gran entrada con chispas frías que se dispara durante un brindis familiar serio es chocante. ¿El mismo efecto sincronizado con la apertura de tu bloque de Soca? Eso es un recuerdo.
 
@@ -100,13 +100,13 @@ El permiso de eventos especiales de la Ciudad de Miami Beach establece explícit
 
 El tiempo de traslado y montaje también importa. Un DJ que maneja equipo para una ceremonia en Miami y una recepción en Coral Gables necesita tiempo de margen. Cuando las familias viajan desde distintos lugares y la ceremonia se alarga (y casi siempre lo hace), tener un DJ que conozca la logística del sur de Florida y pueda ajustar el cronograma sobre la marcha es genuinamente valioso.
 
-Xpress Entertainment presta servicio en los condados de Miami-Dade, Broward y Palm Beach, con más de 150 bodas al año. Nuestras páginas de [servicios de DJ para bodas en Fort Lauderdale](https://xpressdjs.com/es/services/fort-lauderdale-wedding-dj) y [DJ para bodas en Miami](https://xpressdjs.com/es/wedding-dj-miami) cubren detalles específicos de cada zona si quieres profundizar en la logística local.
+Xpress Entertainment presta servicio en los condados de Miami-Dade, Broward y Palm Beach, con más de 150 bodas al año. Nuestras páginas de [servicios de DJ para bodas en Fort Lauderdale](/es/services/fort-lauderdale-wedding-dj/) y [DJ para bodas en Miami](/es/wedding-dj-miami/) cubren detalles específicos de cada zona si quieres profundizar en la logística local.
 
 ## Precios y paquetes: qué preguntar
 
 Cada boda multicultural se arma de forma distinta, así que la respuesta honesta sobre el costo sale de una consulta corta, no de una tabla. Lo que mueve el número: cuántas horas necesitas, si la ceremonia lleva su propio sonido, la iluminación, efectos especiales como Bailando en las Nubes o chispas frías, una cabina de fotos y si quieres un MC bilingüe.
 
-Si prefieres todo con un solo equipo, podemos juntar el DJ, el MC, el audio de la ceremonia, la iluminación y los efectos en un solo paquete, planeado en un mismo cronograma en la Xpress DJs App. [Verifica tu fecha](https://xpressdjs.com/es/check-availability) y te mostramos las opciones.
+Si prefieres todo con un solo equipo, podemos juntar el DJ, el MC, el audio de la ceremonia, la iluminación y los efectos en un solo paquete, planeado en un mismo cronograma en la Xpress DJs App. [Verifica tu fecha](/es/check-availability/) y te mostramos las opciones.
 
 **Preguntas que deberías hacerle a cualquier DJ antes de contratar:**
 
@@ -148,18 +148,18 @@ Las recepciones al aire libre requieren montajes de bocinas resistentes al clima
 
 **¿Dónde prestan servicio?**
 
-Xpress Entertainment cubre Miami, Fort Lauderdale, el Condado de Broward y Palm Beach. [DJ Naqeeb](https://xpressdjs.com/es/djnaqeeb), nuestro especialista caribeño y de las Indias Occidentales, tiene base en Miami y Fort Lauderdale y es una excelente opción para bodas que mezclan soca, dancehall, Afrobeats o tradiciones de raíz caribeña con otros géneros. Él trabaja solo como DJ, así que las parejas que lo reservan traen su propio MC o suman uno de nuestro equipo.
+Xpress Entertainment cubre Miami, Fort Lauderdale, el Condado de Broward y Palm Beach. [DJ Naqeeb](/es/djnaqeeb/), nuestro especialista caribeño y de las Indias Occidentales, tiene base en Miami y Fort Lauderdale y es una excelente opción para bodas que mezclan soca, dancehall, Afrobeats o tradiciones de raíz caribeña con otros géneros. Él trabaja solo como DJ, así que las parejas que lo reservan traen su propio MC o suman uno de nuestro equipo.
 
 ## Cómo se ve en la práctica
 
 No hay dos bodas multiculturales iguales, porque no hay dos familias iguales. Empezamos contigo: qué tradiciones hay en el salón, las canciones que cada lado no puede dejar de oír y los momentos que le tocan a cada familia. En la Xpress DJs App marcas esas canciones y momentos, y armamos tu noche alrededor de ellos, para que la cumbia, el compás, la soca, la bachata o lo que más le guste a tu familia tenga su propio tiempo en la pista antes de mezclarse con el Top 40 y el hip hop. Tu MC se encarga de los anuncios, y Drew Segura y DJ Phil pueden conducir en inglés y en español si necesitas los dos. Tu DJ repasa contigo antes de la boda cualquier canción con peso cultural.
 
-Lee lo que dicen de nosotros las parejas del sur de Florida en nuestra [página de reseñas](https://xpressdjs.com/es/reviews).
+Lee lo que dicen de nosotros las parejas del sur de Florida en nuestra [página de reseñas](/es/reviews/).
 
 ## ¿Todo listo para construir el cronograma de tu boda multicultural?
 
 La música de tu boda es el único elemento que afecta a cada invitado, toda la noche. Hacerlo bien para un público multicultural significa planear de forma deliberada, no solo esperar que el DJ lo resuelva cuando llegue el momento.
 
-Si estás planeando una boda en Miami, Fort Lauderdale, Broward o Palm Beach y quieres trabajar con un DJ que de verdad tiene un proceso para esto, [consulta la disponibilidad de Xpress Entertainment](https://xpressdjs.com/es/check-availability) para tu fecha. Empezaremos con una consulta, te guiaremos por la Xpress DJs App y construiremos un cronograma multicultural que haga que ambas familias se sientan en casa en la misma pista de baile.
+Si estás planeando una boda en Miami, Fort Lauderdale, Broward o Palm Beach y quieres trabajar con un DJ que de verdad tiene un proceso para esto, [consulta la disponibilidad de Xpress Entertainment](/es/check-availability/) para tu fecha. Empezaremos con una consulta, te guiaremos por la Xpress DJs App y construiremos un cronograma multicultural que haga que ambas familias se sientan en casa en la misma pista de baile.
 
 Esa es la meta. Una noche. Cada cultura bienvenida.

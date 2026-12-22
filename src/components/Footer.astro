@@ -1,62 +1,72 @@
 ---
-import { inquiryFrom } from '../lib/dj-lineup';
-import { getLocale, localize, t } from '../i18n/ui';
-const locale = getLocale(Astro.url);
-const L = (p) => localize(p, locale);
-const f = t(locale).foot;
+import {inquiryFrom} from '../lib/dj-lineup';
+import {t as dictionary} from '../i18n/ui';
+import {language} from '../lib/editorial';
+import Arrow from './home/Arrow.astro';
+const {locale,L,t}=language(Astro.url);
+const f=dictionary(locale).foot;
+const columns=[
+  {heading:t('Weddings','Bodas'),links:[
+    ['/the-experience',f.theExperience],['/djs',t('Meet the DJs','Nuestros DJs')],['/pricing',f.pricing],
+    ['/reviews',t('Reviews','Reseñas')],['/vibo','Xpress DJs App'],['/wedding-blog',f.weddingBlog],
+  ]},
+  {heading:t('Production','Producción'),links:[
+    ['/epic-extras-1',f.epicExtras],['/south-florida-photo-booth-rental',f.photoBooths],['/wedding-content-creator',f.contentCreator],
+    ['/corporate-events',t('Corporate events','Eventos corporativos')],['/services/av-rentals',f.avRentals],['/services',t('All services','Todos los servicios')],
+  ]},
+  {heading:t('Where we play','Dónde tocamos'),links:[
+    ['/services/djs',t('South Florida','Sur de Florida')],['/wedding-dj-miami','Miami'],['/services/fort-lauderdale-wedding-dj','Fort Lauderdale'],
+    ['/palm-beach-wedding-dj','Palm Beach'],['/lgbtq-wedding-dj-south-florida',t('LGBTQ+ weddings','Bodas LGBTQ+')],
+  ]},
+];
 ---
-<footer class="site-footer">
-  <div class="foot-grid">
-    <div class="foot-col">
-      <img class="brand-logo foot-logo" src="/logo.svg" alt="Xpress Entertainment" width="180" height="74" />
-      <p style="color:var(--muted); max-width:34ch;">{f.tagline}</p>
+<footer class="house-footer">
+  <div class="inner">
+    <div class="signature">
+      <a href={L('/')}><img class="brand-logo" src="/logo.svg" alt="Xpress Entertainment" width="118" height="52" /></a>
+      <a class="inquire" href={inquiryFrom(Astro.url)}>{f.checkAvailability} <Arrow /></a>
     </div>
-    <div class="foot-col">
-      <h2 class="foot-label">{f.explore}</h2>
-      <a href={L('/')}>{f.home}</a>
-      <a href={L('/the-experience')}>{f.theExperience}</a>
-      <a href={L('/djs')}>{locale === 'es' ? 'Nuestros DJs' : 'Meet the DJs'}</a>
-      <a href={L('/services')}>{f.services}</a>
-      <a href={L('/pricing')}>{f.pricing}</a>
-      <a href={L('/wedding-blog')}>{f.weddingBlog}</a>
-      <a href={L('/about-xpress-entertainment')}>{f.about}</a>
+    <div class="directory">
+      {columns.map(c=><div>
+        <h2>{c.heading}</h2>
+        {c.links.map(([url,text])=><a href={L(url)}>{text}</a>)}
+      </div>)}
+      <div>
+        <h2>{f.contact}</h2>
+        <a href={L('/about-xpress-entertainment')}>{f.about}</a>
+        <a href="tel:+19548331196">954 · 833 · 1196</a>
+        <a href="mailto:events@xpressdjs.com">events@xpressdjs.com</a>
+        <a href="https://www.instagram.com/xpressdjs" target="_blank" rel="noopener">Instagram</a>
+        <a href={L('/lgbtq-wedding-dj-south-florida')}><img src="/images/all-are-welcome-here-badge.png" alt={t('All are welcome here','Aquí todos son bienvenidos')} width="147" height="32" loading="lazy" /></a>
+      </div>
     </div>
-    <div class="foot-col">
-      <h2 class="foot-label">{f.servicesHead}</h2>
-      <a href={L('/services/djs')}>{f.weddingDjs}</a>
-      <a href={L('/services/av-rentals')}>{f.avRentals}</a>
-      <a href={L('/south-florida-photo-booth-rental')}>{f.photoBooths}</a>
-      <a href={L('/epic-extras-1')}>{f.epicExtras}</a>
-      <a href={L('/wedding-content-creator')}>{f.contentCreator}</a>
-      <a href={L('/vibo')}>{f.planningApp}</a>
-      <a href={L('/services/fort-lauderdale-wedding-dj')}>{f.ftlWedding}</a>
-      <a href={L('/wedding-dj-miami')}>{f.miamiWedding}</a>
-    </div>
-    <div class="foot-col">
-      <h2 class="foot-label">{f.contact}</h2>
-      <address class="foot-address">
-        Xpress Entertainment Corp<br />
-        {f.serviceArea}
-      </address>
-      <a href="tel:9548331196">954·833·1196</a>
-      <a href="mailto:events@xpressdjs.com">events@xpressdjs.com</a>
-      <a href={inquiryFrom(Astro.url)}>{f.checkAvailability}</a>
-      <a href="https://www.instagram.com/xpressdjs" target="_blank" rel="noopener">Instagram</a>
-    </div>
-  </div>
-  <div class="foot-welcome-row">
-    <a href="/lgbtq-wedding-dj-south-florida" aria-label="LGBTQ wedding DJ in South Florida, all are welcome here">
-      <img class="foot-welcome" src="/images/all-are-welcome-here-badge.png" alt="All are welcome here, Xpress Entertainment is a proud, inclusive wedding vendor that warmly serves all LGBTQ couples." width="200" height="44" loading="lazy" />
-    </a>
-  </div>
-  <div class="foot-bottom">
-    <span>© <span data-year>2026</span> Xpress Entertainment Corp. {f.rightsSuffix}</span>
-    <span class="foot-legal">
+    <div class="legal">
+      <span>© <span data-year>2026</span> Xpress Entertainment Corp.</span>
       <a href={L('/privacy-policy')}>{f.privacy}</a>
       <a href={L('/delete-account')}>{f.deleteAccount}</a>
       <a href={L('/terms-of-service')}>{f.terms}</a>
       <button type="button" class="consent-manage" data-consent-open>{f.privacyChoices}</button>
-    </span>
-    <span>{f.tagline2}</span>
+    </div>
   </div>
 </footer>
+<style>
+  .house-footer { color:#efe6f1; background:#0e0919; font:500 .8rem/1.5 var(--sans); padding:40px 0 calc(34px + var(--mobile-booking-h,0px)); border-top:1px solid #ffffff21; }
+  .inner { width:min(90%,1010px); margin:auto; }
+  .signature,.legal { display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; }
+  .signature { justify-content:space-between; }
+  .signature img { height:52px; }
+  .signature .inquire { display:inline-flex; align-items:center; gap:10px; font:400 clamp(1.38rem,3vw,2rem)/1.1 var(--serif); color:#edbaee; }
+  .inquire :global(svg) { width:21px; height:21px; }
+  .directory { margin:34px 0 24px; padding:34px 0; border-block:1px solid #ffffff27; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px; }
+  .directory h2 { color:#e3ade6; font:700 .66rem/1.5 var(--sans); letter-spacing:.13em; text-transform:uppercase; margin-bottom:14px; }
+  .directory a { display:block; width:fit-content; max-width:100%; padding:6px 0; overflow-wrap:anywhere; }
+  .directory img { margin-top:4px; height:auto; }
+  .legal { color:#cdc2d6; font-size:.7rem; }
+  .legal > span { margin-right:auto; }
+  .legal .consent-manage { font:inherit; color:inherit; }
+  a:hover,button:hover { text-decoration:underline; text-underline-offset:4px; }
+  .house-footer :focus-visible { outline:3px solid #ffe798; outline-offset:3px; }
+  @media(max-width:840px) { .directory { grid-template-columns:1fr 1fr; gap:30px 15px; } .legal > span { width:100%; } }
+  @media(max-width:480px) { .directory { font-size:.76rem; } .signature img { height:39px; } .legal { gap:16px; } }
+  @media(max-width:360px) { .directory { grid-template-columns:1fr; } }
+</style>

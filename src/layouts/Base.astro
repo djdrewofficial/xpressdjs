@@ -4,7 +4,6 @@ import { isStaging } from '../lib/staging';
 import StagingNotice from '../components/StagingNotice.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import LangToggle from '../components/LangToggle.astro';
 import MobileBookingBar from '../components/MobileBookingBar.astro';
 import { getLocale, toEnPath, hasES, withTrailingSlash } from '../i18n/ui';
 
@@ -13,6 +12,7 @@ const {
   description,
   image = '/images/og-default.png',
   noindex = false,
+  article = false,
   // Inquiry pages keep name, email, and phone in the DOM. Session replay stays off there
   // even after analytics is allowed.
   noReplay = false,
@@ -163,7 +163,7 @@ const businessSchema = {
   <title>{isStaging ? '[Staging] ' : ''}{title}</title>
   <meta name="description" content={description} />
   {(isStaging || noindex) && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="canonical" href={Astro.url.href} />
+  {enPath !== '/404' && <link rel="canonical" href={Astro.url.href} />}
   {hasES(enPath) && (
     <>
       <link rel="alternate" hreflang="en" href={altEn} />
@@ -175,7 +175,7 @@ const businessSchema = {
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={article ? "article" : "website"} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -212,7 +212,7 @@ const businessSchema = {
     <slot />
   </main>
   <Footer />
-  {!Astro.slots.has('navigation') && <><MobileBookingBar /><LangToggle /></>}
+  {!Astro.slots.has('navigation') && <MobileBookingBar />}
   <script>
     import { bootConsent } from '../scripts/consent-ui.js';
     bootConsent();

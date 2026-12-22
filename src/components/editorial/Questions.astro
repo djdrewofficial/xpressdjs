@@ -1,0 +1,14 @@
+---
+import FaqSchema from '../FaqSchema.astro';
+import {language} from '../../lib/editorial';
+const {t}=language(Astro.url);
+interface Props { items:string[][]; heading?:string; }
+const {items, heading=t('Before you book','Antes de reservar')}=Astro.props;
+---
+<FaqSchema items={items.map(([q,a])=>({q,a}))} />
+<section class="ed-questions">
+  <div class="w-wrap w-section ed-grid">
+    <div><p class="w-tag">{heading}</p><h2>{t('A few','Algunas')} <em>{t('questions.','preguntas.')}</em></h2><slot /></div>
+    <div>{items.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div>
+</section>

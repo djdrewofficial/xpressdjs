@@ -1,0 +1,107 @@
+---
+import {getCollection} from 'astro:content';
+import Page from './Page.astro';
+import Picture from './Picture.astro';
+import Close from './Close.astro';
+import Arrow from '../home/Arrow.astro';
+import {language,pictures as p} from '../../lib/editorial';
+const {es,t,L}=language(Astro.url);
+const posts=(await getCollection('blog')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+const translations=new Map((await getCollection('blogEs')).map(post=>[post.slug,post]));
+const leads=posts.filter(post=>post.data.tag==='Real Weddings');
+const guides=posts.filter(post=>!leads.includes(post)).map(post=>({
+  slug:post.slug,tag:post.data.tag,translated:es && translations.has(post.slug),
+  data:es ? translations.get(post.slug)?.data ?? post.data : post.data,
+})).sort((a,b)=>Number(b.translated)-Number(a.translated));
+const categories=new Map([
+ ['Music Tips',t('Music','Música')],['Planning',t('Planning','Planificación')],
+ ['Wedding Tips',t('Wedding tips','Consejos')],['South Florida Wedding Venues',t('Venues','Lugares')],
+]);
+const suffix=t('',' · En inglés');
+---
+<Page title={t('South Florida Wedding Blog | Real Weddings & DJ Advice','Blog de bodas del sur de Florida | Bodas reales y consejos')+' | Xpress Entertainment'}
+  description={t('Go inside South Florida weddings with Drew Segura and DJ Atomic. Browse real wedding galleries and planning guides for venues, music and more.','Descubre bodas reales con Drew Segura y DJ Atomic. Explora las galerías y nuestras guías sobre música, salones y planificación en el sur de Florida.')} image={p.briza}>
+  <header class="after-dark">
+    <div class="w-wrap">
+      <p class="w-tag">{t('The Xpress wedding blog','El blog de bodas de Xpress')}</p>
+      <div class="masthead">
+        <h1>{t('Real','Bodas')} <em>{t('weddings.','reales.')}</em></h1>
+        <a class="feature-link" href="#guides">{t('Wedding guides','Guías de bodas')} ↓</a>
+      </div>
+      <div class="ed-tiles">
+        {leads.map(({data,slug})=><Picture src={data.image!} alt={data.imageAlt} eager>
+          <a class="photo-link" href={L('/wedding-blog/'+slug)} hreflang="en">
+            <h2 lang="en">{data.title}</h2><span>{t('Read the story','Leer la historia')+suffix} <Arrow /></span>
+          </a>
+        </Picture>)}
+      </div>
+    </div>
+  </header>
+  <section class="w-wrap w-section" id="guides">
+    <h2>{t('Planning','Guías de')} <em>{t('guides.','bodas.')}</em></h2>
+    <div class="finder" hidden data-finder>
+      <label>{t('Search the blog','Buscar en el blog')}<input type="search" placeholder={t('First dance, Miami…','Música, Miami…')} /></label>
+      <label>{t('Topic','Tema')}<select><option value="">{t('All topics','Todos los temas')}</option>
+        {Array.from(categories).map(([key,name])=><option value={key}>{name}</option>)}
+      </select></label>
+      <output aria-live="polite" data-unit={t('guides','guías')} data-empty={t('No matches. Try another topic.','Sin resultados. Prueba otro tema.')}></output>
+    </div>
+    <div class="guides">
+      {guides.map(({data,tag,slug,translated})=><article data-guide={tag}>
+        <Picture src={data.image!} alt={data.imageAlt}>
+          <a class="guide-photo" href={L('/wedding-blog/'+slug)} aria-hidden="true" tabindex="-1"></a>
+        </Picture>
+        <p class="w-tag">{categories.get(tag) ?? tag}{!translated && suffix}</p>
+        <h3 lang={translated?'es':'en'}><a href={L('/wedding-blog/'+slug)}>{data.title} <Arrow /></a></h3>
+      </article>)}
+    </div>
+  </section>
+  <Close />
+</Page>
+<script>
+  const finder=document.querySelector<HTMLElement>('[data-finder]');
+  if(finder){
+    const input=finder.querySelector('input')!;
+    const topic=finder.querySelector('select')!;
+    const status=finder.querySelector('output')!;
+    const cards=Array.from(document.querySelectorAll<HTMLElement>('[data-guide]'));
+    const clean=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    const filter=()=>{
+      let count=0;
+      cards.forEach(card=>{
+        card.hidden=!!(topic.value && topic.value!==card.dataset.guide) || !clean(card.textContent||'').includes(clean(input.value));
+        if(!card.hidden) count++;
+      });
+      status.value=count ? count+' / '+cards.length+' '+status.dataset.unit : status.dataset.empty!;
+    };
+    finder.hidden=false;
+    finder.addEventListener('input',filter);
+    filter();
+  }
+</script>
+<style>
+  header { padding:136px 0 70px; }
+  .masthead { display:flex; align-items:end; gap:18px; flex-wrap:wrap; justify-content:space-between; margin-bottom:36px; }
+  .masthead a { padding-bottom:7px; }
+  .ed-tiles .photo-link h2 { font-size:clamp(1.65rem,2.2vw,2rem); }
+  .ed-tiles .photo-link { background:linear-gradient(transparent 10%,#0e0716d1 72%,#0e0716f2); }
+  .ed-tiles .photo-link:hover h2 { color:var(--pink); }
+  .ed-tiles span { display:flex; gap:6px; align-items:center; }
+  .ed-tiles :global(.ed-photo) { aspect-ratio:.78; }
+  .finder:not([hidden]) { display:flex; gap:16px; align-items:end; flex-wrap:wrap; padding:30px 0; }
+  label,output { font:600 .8rem var(--sans); }
+  label { flex:1; min-width:min(100%,220px); }
+  output { align-self:center; color:var(--plum); }
+  input,select { display:block; margin-top:8px; padding:13px; border-radius:9px; background:white; border:1px solid #968d9d; width:100%; color:var(--ink); font:500 .94rem var(--sans); }
+  .guides { margin-top:20px; display:grid; gap:38px 22px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .guides article { position:relative; }
+  .guides :global(.ed-photo) { aspect-ratio:1.52; }
+  .guide-photo { display:block; position:absolute; inset:0; }
+  .guide-photo:hover { background:#ffffff14; }
+  .guides .w-tag { margin:16px 0 8px; font-size:.63rem; }
+  .guides h3 { font-size:1.52rem; }
+  .guides a:hover { color:var(--plum); }
+  @media(max-width:900px){ .guides { grid-template-columns:1fr 1fr; } }
+  @media(max-width:720px){ header { padding:105px 0 44px; } .masthead { margin-bottom:20px; } .ed-tiles :global(.ed-photo) { aspect-ratio:1.23; } }
+  @media(max-width:530px){ .guides { grid-template-columns:1fr; } }
+</style>

@@ -1,0 +1,13 @@
+---
+import Credit from '../Credit.astro';
+import { creditFor } from '../../lib/credits';
+interface Props { src:string; alt?:string; focus?:string; eager?:boolean; class?:string; }
+const {src, alt='', focus='50% 50%', eager, class:cls} = Astro.props;
+const credit=creditFor(src);
+if (!credit) throw new Error('Missing photo credit for '+src);
+---
+<figure class:list={['ed-photo',cls]}>
+  <img {src} {alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" style={{objectPosition:focus}} />
+  <Credit variant="overlay" {...credit} />
+  <slot />
+</figure>

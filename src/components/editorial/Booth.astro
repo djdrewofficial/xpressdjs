@@ -1,0 +1,108 @@
+---
+import Questions from './Questions.astro';
+import Page from './Page.astro';
+import Close from './Close.astro';
+import Arrow from '../home/Arrow.astro';
+import {boothGalleries} from '../../lib/booth-galleries';
+import {language} from '../../lib/editorial';
+import {weddingPricing,money} from '../../lib/wedding-pricing';
+interface Props { kind:'glam'|'keychain' }
+const {kind}=Astro.props;
+const {t,locale,L}=language(Astro.url);
+const glam=kind==='glam';
+const item=weddingPricing(locale).booths[kind];
+const gallery=boothGalleries(locale)[glam?'glam':'lux'];
+const href=L('/check-availability')+'?booth='+kind;
+const intro=glam
+ ? t('A little direction, soft light and a black-and-white print you’ll want to frame. We finish each 4×6 portrait with your monogram.','Un poco de dirección, luz suave y un retrato en blanco y negro para enmarcar. Cada impresión de 4×6 lleva tu monograma.')
+ : t('Step into the booth together. While you’re picking your favorite shot, our attendant gets the gold hardware and strap ready. You leave with a photo on your keys.','Entren juntos a la cabina. Mientras eligen su foto favorita, nuestro asistente prepara la correa y el aro dorado. Se llevan un recuerdo en sus llaves.');
+const colors=[['#a45761',t('Rose','Rosa')],['#87b9ad',t('Mint','Menta')],['#415982',t('Blue','Azul')],['#dda787',t('Peach','Durazno')]];
+const faq=glam ? [
+ [t('How does Glam differ from Lux?','¿En qué se diferencian Glam y Lux?'),t('Glam uses studio lighting and a light skin-smoothing effect for black-and-white 4×6 portraits. Lux prints in color and offers both strips and 4×6 photos.','Glam usa luz de estudio y un filtro suave para retratos en blanco y negro de 4×6. Lux imprime en color y ofrece tiras o fotos de 4×6.')],
+ [t('Can we customize the print?','¿Podemos personalizar la impresión?'),t('Yes. Share your monogram or event logo and we’ll coordinate the print design and backdrop with you.','Sí. Envíanos tu monograma o el logo del evento y coordinamos contigo el diseño y el fondo.')],
+ [t('Where do you offer Glam?','¿Dónde ofrecen Glam?'),t('We serve Miami, Fort Lauderdale, Palm Beach and the Florida Keys. Send the venue address for a quote.','Trabajamos en Miami, Fort Lauderdale, Palm Beach y los Cayos de Florida. Envíanos la dirección para cotizar.')],
+] : [
+ [t('How many should we order?','¿Cuántos pedimos?'),t('Plan for one per guest. The four-hour booth starts with 50. Let us know your guest count so we can confirm supply and quote any extras.','Calcula uno por invitado. La cabina de cuatro horas incluye 50. Dinos cuántos invitados esperan para confirmar disponibilidad y cotizar los adicionales.')],
+ [t('Can guests choose the color?','¿Pueden elegir el color?'),t('Yes. Guests pick from the leather-style straps on display at the station. Colors depend on availability.','Sí. Cada invitado elige una de las correas de imitación de cuero que tenemos en la estación. Los colores dependen de la disponibilidad.')],
+ [t('What do we need to set up?','¿Qué debemos preparar?'),t('Leave room beside your booth for the display and assembly table. We bring the station, the inserts and a dedicated attendant.','Deja espacio junto a la cabina para la mesa de exhibición y montaje. Llevamos la estación, las piezas y un asistente dedicado.')],
+];
+const details=glam ? [
+ [t('At the booth','En la cabina'),t('Your attendant helps with posing and framing against the backdrop. Soft lighting and a smoothing filter give everyone the same studio finish.','El asistente ayuda con la pose y el encuadre frente al fondo. La iluminación suave y el filtro de piel dan un acabado de estudio.')],
+ [t('On the way out','Al salir'),t('Take the print back to your table and send a digital copy to your phone.','Llévate la foto impresa a la mesa y recibe una copia digital en tu celular.')],
+ [t('After the wedding','Después de la boda'),t('You’ll have the full gallery in high resolution, including every group you missed while you were dancing.','Recibirás la galería completa en alta resolución, incluso las fotos de los grupos que pasaron mientras bailabas.')],
+] : [
+ [t('Booth + station','Cabina y estación')+' · '+t('From ','Desde ')+money(item.price),item.note],
+ [t('Station add-on · From $795','Estación adicional · Desde $795'),t('Already booking a photo booth? Add the assembly station. We’ll confirm the number of keychains and final price with you.','¿Ya vas a reservar una cabina? Agrega la estación de montaje. Confirmamos contigo la cantidad de llaveros y el precio final.')],
+ [t('The finishing touch','El toque final'),t('Choose a second photo or a monogram for the reverse before the wedding. We’ll assemble each piece on site.','Antes de la boda, elige una segunda foto o tu monograma para el reverso. Armamos cada pieza en el evento.')],
+];
+---
+<Page title={item.name+t(' in South Florida | Xpress Entertainment',' en el sur de Florida | Xpress Entertainment')} description={intro} image={gallery.images[glam?7:8].src}>
+  <header class="after-dark studio">
+    <div class="w-wrap ed-grid">
+      <div>
+        <p class="w-tag">{item.name}</p>
+        <h1>{glam?t('Everyone looks','Todos se ven'):t('A photo for','Una foto para')} <em>{glam?t('this good.','así de bien.'):t('the road.','llevar.')}</em></h1>
+        <p class="leadtext">{intro}</p>
+        <div class="actions">
+          <a class="home-btn primary" href={href}>{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+          <a class="feature-link" href="#details">{!glam && t('From ','Desde ')}{money(item.price)} · {t('4 hours','4 horas')} ↓</a>
+        </div>
+      </div>
+      {glam ? <figure class="prints">
+        <img {...gallery.images[3]} /><img {...gallery.images[7]} fetchpriority="high" />
+        <figcaption>Xpress Photo Booths</figcaption>
+      </figure> : <fieldset class="sample">
+        <legend>{t('Preview a strap color','Prueba un color de correa')}</legend>
+        {colors.map(([c,name],i)=><label style={{'--tone':c}}><input type="radio" name="color" checked={i===0} aria-label={name} /><span></span></label>)}
+        <div class="fob"><i></i><img {...gallery.images[8]} fetchpriority="high" /></div>
+        <small>{t('Illustration · Colors vary','Ilustración · Colores sujetos a disponibilidad')}<br/>Xpress Photo Booths</small>
+      </fieldset>}
+    </div>
+  </header>
+  <section class="w-wrap w-section ed-grid" id="details">
+    <div class="prose">
+      <p class="w-tag">{glam ? item.note : t('Your options','Opciones')}</p>
+      <h2>{glam?t('Four hours of','Cuatro horas de'):t('Two ways','Dos formas de')} <em>{glam?t('portraits.','retratos.'):t('to book.','reservar.')}</em></h2>
+      <div class="ed-rows">{details.map(([title,copy])=><div><span><strong>{title}</strong><small>{copy}</small></span></div>)}</div>
+    </div>
+    <figure class="output">
+      <button class="gallery-card" data-gallery={gallery.id} data-title={gallery.title+' · Xpress Photo Booths'} type="button">
+        <img {...gallery.images[0]} loading="lazy" /><span>{t('See all 10 photos','Ver las 10 fotos')} <Arrow /></span>
+      </button>
+      <div hidden id={'gsrc-'+gallery.id}>{gallery.images.map(im=><img {...im} loading="lazy" />)}</div>
+      <figcaption>{gallery.title} · Xpress Photo Booths</figcaption>
+    </figure>
+  </section>
+  <Questions items={faq} heading={item.name} />
+  <Close title={t('Save a spot for','Reserva espacio para')} accent={t('the booth.','la cabina.')} {href} link={L('/south-florida-photo-booth-rental')} secondary={t('Compare booths','Compara cabinas')} />
+</Page>
+<style>
+  .studio { background:radial-gradient(ellipse at 80% 36%,#482e4f,transparent 54%),#140e21; overflow:hidden; }
+  .studio .ed-grid { padding-block:136px 76px; }
+  .studio em { display:block; }
+  .prints { position:relative; aspect-ratio:1; }
+  .prints img { width:83%; border:clamp(7px,1vw,14px) solid white; box-shadow:0 18px 38px #10051580; position:absolute; transform:rotate(-9deg); top:5%; }
+  .prints img+img { right:4%; top:auto; bottom:7%; transform:rotate(6deg); }
+  .prints figcaption { position:absolute; bottom:-4%; right:6%; font-size:.71rem; }
+  .sample { --strap:#a45761; position:relative; border:0; min-width:0; text-align:center; padding-top:303px; }
+  .sample legend { position:absolute; inset:271px 0 auto; font:600 .85rem var(--sans); }
+  .sample label { position:relative; display:inline-grid; place-items:center; width:46px; height:46px; }
+  .sample input { cursor:pointer; position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+  .sample span { background:var(--tone); width:30px; height:30px; border-radius:50%; }
+  .sample input:checked + span { outline:2px solid white; outline-offset:3px; }
+  .sample input:focus-visible + span { box-shadow:0 0 0 8px #ca99ff; }
+  .sample:has(label:nth-of-type(2) input:checked) { --strap:#87b9ad; }
+  .sample:has(label:nth-of-type(3) input:checked) { --strap:#415982; }
+  .sample:has(label:nth-of-type(4) input:checked) { --strap:#dda787; }
+  .sample small { display:block; font-size:.71rem; margin-top:10px; }
+  .fob { position:absolute; top:-50px; left:50%; transform:translateX(-50%) rotate(28deg); filter:drop-shadow(16px 20px 12px #0c071693); pointer-events:none; }
+  .fob i { background:linear-gradient(90deg,#150a1526,#fff3,#0001),var(--strap); display:block; margin:auto; width:46px; height:100px; border-radius:9px; box-shadow:inset 0 0 2px #fff8,3px 3px 0 #0004; position:relative; z-index:1; }
+  .fob i:before,.fob:before,.fob img { background:linear-gradient(130deg,#96662c,#fff6cd,#a87939,#fff4c1,#ab7844); border-radius:50%; }
+  .fob i:before { content:''; position:absolute; bottom:12px; left:17px; width:12px; height:12px; }
+  .fob:before { content:''; position:absolute; top:92px; left:51px; width:57px; height:57px; mask:radial-gradient(transparent 58%,black 60%); }
+  .fob img { width:155px; height:155px; object-fit:cover; padding:6px; margin-top:39px; box-shadow:0 0 0 5px #fff6; }
+  .output .gallery-card { width:100%; aspect-ratio:1.45; }
+  .output span { position:absolute; right:16px; bottom:16px; display:flex; gap:10px; align-items:center; padding:11px 16px; border-radius:30px; font:600 .8rem var(--sans); background:#150c25eb; color:white; }
+  .output figcaption { font-size:.76rem; margin-top:14px; color:var(--copy); }
+  @media(max-width:720px){ .studio .ed-grid { padding-block:108px 50px; } .sample { margin-top:75px; } .prints { max-width:360px; width:94%; margin:auto; } }
+</style>

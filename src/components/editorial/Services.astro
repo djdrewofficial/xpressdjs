@@ -1,0 +1,52 @@
+---
+import Page from './Page.astro';
+import Hero from './Hero.astro';
+import Picture from './Picture.astro';
+import Arrow from '../home/Arrow.astro';
+import Close from './Close.astro';
+import {production} from '../../lib/production';
+import {language,pictures as p} from '../../lib/editorial';
+import {areas} from '../../lib/areas';
+const {t,L}=language(Astro.url);
+const intro=t('Book Drew Segura or DJ Atomic exclusively through Xpress. Our South Florida team handles the sound, lighting and logistics around their sets.','Reserva a Drew Segura o DJ Atomic exclusivamente con Xpress. Nuestro equipo del sur de Florida se encarga del sonido, las luces y la logística.');
+const services=[
+  [t('Weddings','Bodas'),'/the-experience',p.first],
+  [t('Photo booths','Cabinas de fotos'),'/south-florida-photo-booth-rental','/images/home/photo-booth.webp'],
+  [t('Corporate events','Eventos corporativos'),'/corporate-events',p.club],
+];
+const extras=Object.values(production(Astro.url));
+const booths=[
+ [t('Black & white portraits','Retratos en blanco y negro'),'/glam-booth'],
+ [t('Photo keychains','Llaveros con foto'),'/keychain-photo-booth-station'],
+ [t('Compare photo booths','Comparar cabinas'),'/south-florida-photo-booth-rental'],
+ [t('AV rentals','Alquiler audiovisual'),'/services/av-rentals'],
+];
+---
+<Page title={t('South Florida DJs, Photo Booths & Production','DJs, cabinas y producción en el sur de Florida')+' | Xpress Entertainment'} description={intro} image={p.atomic}>
+  <Hero tag={t('Xpress Entertainment · Services','Xpress Entertainment · Servicios')} title={t('Choose your DJ.','Elige tu DJ.')} accent={t('Build your night.','Arma tu fiesta.')} {intro} image={p.atomic} href={L('/djs')} primary={t('Meet the DJs','Conoce a los DJs')}>
+    <a class="feature-link" href={L('/pricing')}>{t('Wedding prices','Precios de bodas')} <Arrow /></a>
+  </Hero>
+  <section class="w-wrap w-section">
+    <p class="w-tag">{t('Explore services','Explora los servicios')}</p>
+    <div class="ed-tiles">{services.map(([name,path,src])=><Picture {src}><a class="photo-link" href={L(path)}><h2>{name} <Arrow /></h2></a></Picture>)}</div>
+  </section>
+  <section class="blush"><div class="w-wrap w-section ed-grid">
+    <div><h2>Epic <em>Extras.</em></h2>
+      <div class="ed-rows">{extras.map(d=><a href={L(d.path)}><strong>{d.name}</strong> <Arrow /></a>)}</div>
+    </div>
+    <div><h2>{t('Booths','Cabinas')} <em>{t('& AV.','y sonido.')}</em></h2>
+      <div class="ed-rows">{booths.map(([name,path])=><a href={L(path)}><strong>{name}</strong> <Arrow /></a>)}</div>
+    </div>
+  </div></section>
+  <section class="w-wrap w-section ed-grid">
+    <Picture src={p.brides} />
+    <div><h2>{t('South','Sur de')} <em>Florida.</em></h2>
+      <div class="ed-rows">{Object.values(areas(Astro.url)).map(a=><a href={L(a.path)}><strong>{a.name}</strong> <Arrow /></a>)}</div>
+    </div>
+  </section>
+  <Close />
+</Page>
+<style>
+  .blush .ed-grid { align-items:start; }
+  .ed-tiles .photo-link h2 { font-size:clamp(1.75rem,2.6vw,2.3rem); }
+</style>

@@ -15,7 +15,7 @@ El efecto es una capa densa y baja de vapor blanco que abraza el piso a una altu
 
 Se usa casi exclusivamente para el primer baile (en lugar de toda la recepción) porque la densidad importa. Una nube bien producida es espesa y opaca durante una ventana definida, no una neblina delgada que persiste toda la noche. Quieres impacto para el momento, no un salón de recepción lleno de humo.
 
-Una distinción crítica: el efecto debe producirse con equipo profesional de niebla baja a base de hielo seco o CO2, no una máquina de niebla de fluido estándar. Las máquinas de niebla estándar llenan el salón verticalmente y activan los detectores de humo con mucha más frecuencia. La niebla baja de hielo seco se queda cerca del piso porque el gas frío de CO2 es más denso que el aire cálido. Esa propiedad física es lo que hace que el efecto funcione visualmente y lo que normalmente lo mantiene por debajo del umbral de los detectores de humo del salón, aunque igual se requiere confirmación. El servicio de [bailando en las nubes](https://xpressdjs.com/es/epic-extras-1/dancing-on-the-clouds) de Xpress Entertainment usa una máquina profesional de hielo seco precisamente por esta razón.
+Una distinción crítica: el efecto debe producirse con equipo profesional de niebla baja a base de hielo seco o CO2, no una máquina de niebla de fluido estándar. Las máquinas de niebla estándar llenan el salón verticalmente y activan los detectores de humo con mucha más frecuencia. La niebla baja de hielo seco se queda cerca del piso porque el gas frío de CO2 es más denso que el aire cálido. Esa propiedad física es lo que hace que el efecto funcione visualmente y lo que normalmente lo mantiene por debajo del umbral de los detectores de humo del salón, aunque igual se requiere confirmación. El servicio de [bailando en las nubes](/es/epic-extras-1/dancing-on-the-clouds/) de Xpress Entertainment usa una máquina profesional de hielo seco precisamente por esta razón.
 
 ## Cómo funciona el efecto: hielo seco + agua caliente produce la nube baja
 
@@ -33,11 +33,11 @@ Cada efecto cumple un propósito visual diferente:
 - **Chispas frías:** Ráfagas verticales tipo fuente de chispas sin pirotecnia (polvo de titanio, no fuego real). Alto dramatismo, ideal para una gran entrada, el corte del pastel o un momento de mucha energía. Combina bien con el efecto de nube porque ocupan planos visuales distintos.
 - **Máquinas de niebla estándar (bruma química):** Efecto de llenado del salón usado para ambiente y realce de iluminación durante la recepción. Los salones las manejan de forma diferente y es más probable que estén restringidas cerca de los detectores de humo.
 
-La decisión práctica: si quieres un solo momento íntimo en cámara, el efecto de nube por sí solo lo entrega de forma limpia. Si quieres varios picos visuales durante la noche, combinar el efecto de nube para el primer baile con [máquinas de chispas frías](https://xpressdjs.com/es/epic-extras-1/cold-sparks) para una gran entrada o el corte del pastel crea quiebres de capítulo distintos y memorables en el video de tu recepción, sin redundancia.
+La decisión práctica: si quieres un solo momento íntimo en cámara, el efecto de nube por sí solo lo entrega de forma limpia. Si quieres varios picos visuales durante la noche, combinar el efecto de nube para el primer baile con [máquinas de chispas frías](/es/epic-extras-1/cold-sparks/) para una gran entrada o el corte del pastel crea quiebres de capítulo distintos y memorables en el video de tu recepción, sin redundancia.
 
 ## Qué influye en el costo en el sur de Florida
 
-El costo depende de tu salón, tu cronograma y cómo encaja el efecto con el resto del entretenimiento, así que lo cotizamos después de [verificar tu fecha](https://xpressdjs.com/es/check-availability).
+El costo depende de tu salón, tu cronograma y cómo encaja el efecto con el resto del entretenimiento, así que lo cotizamos después de [verificar tu fecha](/es/check-availability/).
 
 Los factores principales:
 
@@ -72,7 +72,7 @@ La ventana máxima (aproximadamente de 3 a 5 minutos) requiere coordinación ent
 
 Para salones más grandes, dos unidades colocadas en lados opuestos de la pista de baile producen una cobertura más uniforme que una sola unidad intentando llenar un espacio amplio.
 
-La [Xpress DJs App](https://xpressdjs.com/es/vibo) que Xpress Entertainment usa para gestionar el cronograma de la boda es particularmente útil aquí. Las parejas pueden especificar las canciones y marcar el momento del primer baile con precisión en la app, y el DJ usa ese cronograma durante el evento para dar la señal al técnico sin adivinanzas.
+La [Xpress DJs App](/es/vibo/) que Xpress Entertainment usa para gestionar el cronograma de la boda es particularmente útil aquí. Las parejas pueden especificar las canciones y marcar el momento del primer baile con precisión en la app, y el DJ usa ese cronograma durante el evento para dar la señal al técnico sin adivinanzas.
 
 ## Cómo lograr que el efecto se vea bien en cámara
 
@@ -80,7 +80,7 @@ Producir la nube es una cosa. Lograr que salga en cámara como lo imaginaste es 
 
 **Posición:** Párense en el centro de la pista de baile, no cerca del borde. La densidad de la nube es mayor en el medio del área de distribución, y pararse ahí asegura que ambos queden rodeados de forma pareja.
 
-**Iluminación:** La nube blanca contra un salón oscuro se ve hermosa, pero el efecto mejora significativamente con color. La [iluminación de ambiente](https://xpressdjs.com/es/epic-extras-1/lighting) en ámbar cálido o blanco suave alrededor del perímetro del salón se refleja en la nube y agrega profundidad a las fotos. Evita la iluminación de ambiente con gel de color que choque con el blanco de la nube, a menos que la hayas probado con tu fotógrafo.
+**Iluminación:** La nube blanca contra un salón oscuro se ve hermosa, pero el efecto mejora significativamente con color. La [iluminación de ambiente](/es/epic-extras-1/lighting/) en ámbar cálido o blanco suave alrededor del perímetro del salón se refleja en la nube y agrega profundidad a las fotos. Evita la iluminación de ambiente con gel de color que choque con el blanco de la nube, a menos que la hayas probado con tu fotógrafo.
 
 **Tiempo de la canción:** Elige una canción con un pico emocional claro, un momento donde la música crece o llega un coro. Explícale a tu fotógrafo esa parte de la canción para que sepa cuándo anticipar el mejor momento visual y pueda posicionarse.
 
@@ -98,7 +98,7 @@ Un proveedor que no pueda responder con claridad las preguntas 2 y 3 es un riesg
 
 ## Cómo Xpress Entertainment está preparado para este momento
 
-Xpress Entertainment presta servicio a parejas en todo el sur de Florida, incluyendo los condados de Miami-Dade, Broward y Palm Beach, y realiza más de 150 bodas al año. El efecto de bailando en las nubes es parte de la suite de [extras épicos](https://xpressdjs.com/es/epic-extras-1) de la empresa, junto con las máquinas de chispas frías, la iluminación inalámbrica y las opciones de cabina de fotos.
+Xpress Entertainment presta servicio a parejas en todo el sur de Florida, incluyendo los condados de Miami-Dade, Broward y Palm Beach, y realiza más de 150 bodas al año. El efecto de bailando en las nubes es parte de la suite de [extras épicos](/es/epic-extras-1/) de la empresa, junto con las máquinas de chispas frías, la iluminación inalámbrica y las opciones de cabina de fotos.
 
 La ventaja práctica es la integración. El DJ, el MC y el técnico de efectos se coordinan a través de un solo equipo en lugar de proveedores separados operando en cronogramas independientes. La Xpress DJs App permite a las parejas marcar la canción exacta del primer baile y señalar los momentos clave semanas antes del evento, así el cronograma de la noche está confirmado, no improvisado.
 

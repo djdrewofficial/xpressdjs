@@ -15,7 +15,7 @@ The effect is a dense, low-lying layer of white vapor that hugs the floor at rou
 
 It's used almost exclusively for the first dance (rather than the entire reception) because density matters. A properly produced cloud is thick and opaque for a defined window, not a thin haze that lingers throughout the night. You want impact for the moment, not a foggy reception hall.
 
-One critical distinction: the effect must be produced with professional dry-ice or CO2-based low-lying fog equipment, not a standard fluid fog machine. Standard fog machines fill a room vertically and trigger smoke detectors far more reliably. Dry-ice low-lying fog stays near the floor because cold CO2 gas is denser than warm air. That physical property is what makes the effect work visually and what typically keeps it below the threshold of venue smoke detectors, though confirmation is still required. Xpress Entertainment's [dancing on the clouds](https://xpressdjs.com/epic-extras-1/dancing-on-the-clouds) service uses a professional dry-ice machine specifically for this reason.
+One critical distinction: the effect must be produced with professional dry-ice or CO2-based low-lying fog equipment, not a standard fluid fog machine. Standard fog machines fill a room vertically and trigger smoke detectors far more reliably. Dry-ice low-lying fog stays near the floor because cold CO2 gas is denser than warm air. That physical property is what makes the effect work visually and what typically keeps it below the threshold of venue smoke detectors, though confirmation is still required. Xpress Entertainment's [dancing on the clouds](/epic-extras-1/dancing-on-the-clouds/) service uses a professional dry-ice machine specifically for this reason.
 
 ## How the effect works: dry ice + heated water produces the low-lying cloud
 
@@ -33,11 +33,11 @@ Each effect serves a different visual purpose:
 - **Cold sparks:** Vertical fountain-style bursts of non-pyrotechnic sparks (titanium powder, not real fire). High drama, suited to a grand entrance, cake cutting, or a high-energy moment. Pairs well with the cloud effect since they occupy different visual planes.
 - **Standard fog machines (chemical haze):** Room-fill effect used for atmosphere and lighting enhancement throughout a reception. These are handled differently by venues and are more likely to be restricted near smoke detectors.
 
-The practical decision: if you want a single intimate moment on camera, the cloud effect alone delivers it cleanly. If you want multiple visual peaks throughout the night, pairing the cloud effect for the first dance with [cold spark machines](https://xpressdjs.com/epic-extras-1/cold-sparks) for a grand entrance or cake cutting creates distinct, memorable chapter breaks in your reception footage without redundancy.
+The practical decision: if you want a single intimate moment on camera, the cloud effect alone delivers it cleanly. If you want multiple visual peaks throughout the night, pairing the cloud effect for the first dance with [cold spark machines](/epic-extras-1/cold-sparks/) for a grand entrance or cake cutting creates distinct, memorable chapter breaks in your reception footage without redundancy.
 
 ## What affects the cost in South Florida
 
-The cost depends on your venue, your timeline and how the effect fits with the rest of your entertainment, so we price it after a quick [date check](https://xpressdjs.com/check-availability).
+The cost depends on your venue, your timeline and how the effect fits with the rest of your entertainment, so we price it after a quick [date check](/check-availability/).
 
 The main factors:
 
@@ -72,7 +72,7 @@ The peak window (roughly 3 to 5 minutes) requires coordination between the techn
 
 For larger ballrooms, two units positioned at opposite sides of the dance floor produce more even coverage than a single unit attempting to fill a wide space.
 
-The [Xpress DJs App](https://xpressdjs.com/vibo) that Xpress Entertainment uses for wedding timeline management is particularly useful here. Couples can specify song choices and mark the first-dance moment precisely in the app, and the DJ uses that timeline during the event to cue the technician with no guesswork involved.
+The [Xpress DJs App](/vibo/) that Xpress Entertainment uses for wedding timeline management is particularly useful here. Couples can specify song choices and mark the first-dance moment precisely in the app, and the DJ uses that timeline during the event to cue the technician with no guesswork involved.
 
 ## How to make the effect look right on camera
 
@@ -80,7 +80,7 @@ Producing the cloud is one thing. Getting it on camera the way you imagined is a
 
 **Positioning:** Stand in the center of the dance floor, not near the edge. The cloud density is highest in the middle of the distribution area, and standing there ensures both partners are surrounded evenly.
 
-**Lighting:** White cloud against a dark room reads beautifully, but the effect improves significantly with color. Warm amber or soft white [wedding uplighting](https://xpressdjs.com/epic-extras-1/lighting) around the perimeter of the room reflects off the cloud and adds depth to photos. Avoid colored gel uplighting that conflicts with the white of the cloud unless you've tested it with your photographer.
+**Lighting:** White cloud against a dark room reads beautifully, but the effect improves significantly with color. Warm amber or soft white [wedding uplighting](/epic-extras-1/lighting/) around the perimeter of the room reflects off the cloud and adds depth to photos. Avoid colored gel uplighting that conflicts with the white of the cloud unless you've tested it with your photographer.
 
 **Song timing:** Pick a song with a clear emotional peak, a moment where the music swells or a chorus hits. Brief your photographer on that section of the song so they know when to anticipate the best visual moment and can position accordingly.
 
@@ -98,7 +98,7 @@ A vendor who can't answer questions 2 and 3 clearly is a practical risk at your 
 
 ## How Xpress Entertainment is set up for this moment
 
-Xpress Entertainment serves couples across South Florida, including Miami-Dade, Broward and Palm Beach counties, and plays 150+ weddings a year. The dancing on the clouds effect is part of the company's [epic extras suite](https://xpressdjs.com/epic-extras-1), alongside cold spark machines, wireless uplighting, and photo booth options.
+Xpress Entertainment serves couples across South Florida, including Miami-Dade, Broward and Palm Beach counties, and plays 150+ weddings a year. The dancing on the clouds effect is part of the company's [epic extras suite](/epic-extras-1/), alongside cold spark machines, wireless uplighting, and photo booth options.
 
 The practical advantage is integration. The DJ, MC, and effects technician are coordinated through one team rather than separate vendors operating on independent timelines. The Xpress DJs App lets couples mark the exact first-dance song and flag key moments weeks before the event, so the timeline on the night is confirmed, not improvised.
 

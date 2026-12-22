@@ -1,0 +1,15 @@
+---
+import Arrow from '../home/Arrow.astro';
+import {language} from '../../lib/editorial';
+const {t,L} = language(Astro.url);
+const {title=t('Who’s playing','¿Quién toca en'),accent=t('your wedding?','tu boda?'),button=t('Check Your Date','Consulta tu fecha'),href=L('/check-availability'),secondary=t('Meet the DJs','Conoce a los DJs'),link=L('/djs')}=Astro.props;
+---
+<section class="ending after-dark">
+  <div class="w-wrap">
+    <h2>{title} <em>{accent}</em></h2>
+    <div class="actions">
+      <a class="home-btn primary" href={href}>{button} <Arrow /></a>
+      <a class="feature-link" href={link}>{secondary} <Arrow /></a>
+    </div>
+  </div>
+</section>

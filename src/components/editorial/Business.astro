@@ -1,0 +1,48 @@
+---
+import Page from './Page.astro';
+import Hero from './Hero.astro';
+import Picture from './Picture.astro';
+import Close from './Close.astro';
+import Questions from './Questions.astro';
+import Arrow from '../home/Arrow.astro';
+import {language,pictures as p} from '../../lib/editorial';
+interface Props {kind:'corporate'|'av'}
+const av=Astro.props.kind==='av';
+const {t,L}=language(Astro.url);
+const title=av?t('AV rentals in Fort Lauderdale','Alquiler audiovisual en Fort Lauderdale'):t('Corporate DJs & event production in South Florida','DJs y producción para empresas en el sur de Florida');
+const hero=av?p.lighting:p.club;
+const intro=av?t('One wireless mic for a toast or a full panel with projection and a technician. Send us the room layout and the number of people speaking at once.','Un micrófono inalámbrico para un brindis o un panel con proyección y un técnico. Envíanos el plano del salón y cuántas personas hablarán a la vez.'):t('Your MC calls the award. Your DJ hits the walk-up track. By the time the winner reaches the stage, the mic is live and the room can hear every word.','El presentador anuncia el premio y el DJ lanza la canción de entrada. Cuando el ganador llega al escenario, el micrófono está listo y todos pueden escuchar cada palabra.');
+const href=L('/check-availability')+'?event=corporate';
+const link=L(av?'/corporate-events':'/services/av-rentals');
+const secondary=av?t('Corporate events','Eventos corporativos'):t('AV rentals','Alquiler audiovisual');
+const button=t('Request a quote','Pide una cotización');
+const rows=av ? [
+ [t('Sound','Sonido'),t('Wireless handhelds, lapel mics, lecterns, mixers and speakers sized for your audience.','Micrófonos de mano o solapa, atriles, consolas y altavoces según el público.')],
+ [t('Screens & lighting','Pantallas e iluminación'),t('Projection or LED displays for slides and video. Uplighting in your brand colors.','Proyección o pantallas LED para presentaciones y videos. Iluminación en los colores de tu marca.')],
+ [t('Crew','Equipo técnico'),t('Delivery, setup, sound check and breakdown. Ask for a technician to stay through the program.','Entrega, montaje, prueba de sonido y desmontaje. Puedes solicitar un técnico durante el evento.')],
+] : [
+ ['6:00 '+t('pm · Doors open','p. m. · Bienvenida'),t('The DJ plays under conversation. A photo booth by the entrance sends guests home with a branded print.','El DJ deja espacio para conversar. Una cabina junto a la entrada entrega fotos impresas con tu marca.')],
+ ['7:30 '+t('pm · Awards','p. m. · Premiación'),t('The MC checks names with your team. Each winner has a music cue, and the next presenter has a mic.','El presentador confirma los nombres. Cada ganador tiene su canción y el siguiente orador ya tiene micrófono.')],
+ ['8:30 '+t('pm · Open floor','p. m. · Fiesta'),t('The stage lights come down, the dance floor lights come up and the DJ takes over.','Bajan las luces del escenario, se ilumina la pista y el DJ toma el control.')],
+];
+const faq=[
+ [av?t('Can we rent a single item?','¿Podemos alquilar un solo equipo?'):t('How much does entertainment cost?','¿Cuánto cuesta el entretenimiento?'),av?t('Yes. Tell us what the hotel already supplies and what’s missing. We can quote the extra equipment separately.','Sí. Dinos qué incluye el hotel y qué falta. Podemos cotizar los equipos adicionales por separado.'):t('Corporate entertainment starts at $1,500. Hours, rooms, talent and production needs determine your quote.','El entretenimiento para empresas comienza en $1,500. La duración, los salones, los artistas y la producción determinan el precio final.')],
+ [t('Can you provide proof of insurance?','¿Tienen certificado de seguro?'),t('Yes. Send your venue’s certificate instructions and the deadline for submitting it.','Sí. Envíanos los requisitos del lugar y la fecha límite de entrega.')],
+ [t('What should we send for a quote?','¿Qué necesitan para cotizar?'),t('Start with your date, venue, guest count and agenda. Include the rooms in use, when we can load in and any equipment the venue provides. We’ll send an itemized quote.','Empieza con la fecha, el lugar, el número de invitados y la agenda. Incluye los salones, el horario de montaje y los equipos disponibles. Te enviaremos una cotización detallada.')],
+];
+---
+<Page title={title+' | Xpress Entertainment'} description={intro} image={hero}>
+  <Hero tag={title} title={av?t('Every seat','Que se escuche'):t('From awards','De los premios')} accent={av?t('hears it.','hasta el fondo.'):t('to the afterparty.','a la fiesta.')} {intro} image={hero} primary={button} {href}>
+    <a class="feature-link" href={link}>{secondary} <Arrow /></a>
+  </Hero>
+  <section class="w-wrap w-section ed-grid">
+    <div>
+      <p class="w-tag">{av?'Broward · Miami-Dade · Palm Beach':t('Sample gala program','Ejemplo de una gala')}</p>
+      <h2>{av?t('In the','En el'):t('One night,','Una noche,')} <em>{av?t('room.','salón.'):t('three cues.','tres momentos.')}</em></h2>
+      <div class="ed-rows">{rows.map(([a,b])=><div><span><strong>{a}</strong><small>{b}</small></span></div>)}</div>
+    </div>
+    <Picture src={av?p.club:p.lighting} alt={t('Xpress event lighting','Iluminación de eventos de Xpress')} />
+  </section>
+  <Questions items={faq} heading={t('For event planners','Para organizadores')} />
+  <Close title={t('Send us','Envíanos')} accent={t('your brief.','tu agenda.')} {button} {href} {secondary} {link} />
+</Page>

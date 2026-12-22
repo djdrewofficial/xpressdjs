@@ -38,7 +38,7 @@ const features = [
     photo: '/images/sax-live-dance-floor.jpg', alt: t('A saxophonist playing among dancing guests', 'Un saxofonista tocando entre los invitados'),
     copy: t('The DJ keeps the track going and a sax player picks up the melody on the floor. For an earlier start, bring in a violinist for cocktail hour.',
       'El DJ mantiene el ritmo y el saxofonista toma la melodía en plena pista. También puedes elegir un violinista para el cóctel.'),
-    link: t('Live musicians', 'Músicos en vivo'), path: '/services',
+    link: t('Live musicians', 'Músicos en vivo'), path: '/epic-extras-1/live-musicians',
   },
   {
     title: t('Sparks on the chorus', 'Chispas al llegar el coro'),
@@ -54,7 +54,7 @@ const features = [
     alt: t('Alejandro firing the CO₂ cannon with Saman beside him', 'Alejandro dispara el cañón de CO₂ junto a Saman'),
     copy: t('At Villa Toscana, Alejandro took the CO₂ cannon with Saman right beside him. Ask about the space your venue needs for a cannon or a Hora Loca entrance.',
       'En Villa Toscana, Alejandro tomó el cañón de CO₂ con Saman a su lado. Pregúntanos por el espacio necesario para un cañón o una entrada de Hora Loca.'),
-    link: t('See their wedding', 'Ver la boda en inglés'), path: '/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj',
+    link: t('CO₂ cannon','Cañón de CO₂'), path: '/epic-extras-1/co2-cannon',
   },
   {
     title: t('A photo to take home', 'Una foto para llevar'),
@@ -115,6 +115,10 @@ const features = [
             <h3>{f.title}</h3><p>{f.copy}</p>
             <a href={L(f.path)}>{f.link} <Arrow /></a>
           </article>)}
+        </div>
+        <div class="buttons">
+          <a href={L('/epic-extras-1/hora-loca')}>Hora Loca <Arrow /></a>
+          <a href={L('/wedding-content-creator')}>{t('Wedding content creator','Creación de contenido')} <Arrow /></a>
         </div>
       </div>
     </section>

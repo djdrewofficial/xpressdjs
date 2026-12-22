@@ -112,7 +112,7 @@ const faq = [
           return <article>
             <div class="row"><h3><a href={ask(id)}>{item.name} <Arrow /></a></h3><strong>{price(item)}</strong></div>
             <p>{item.note}</p>
-            {id === 'keychain' && <a class="feature-link" href={L('/keychain-photo-booth-station')}>{t('See the keychains','Ver los llaveros en inglés')} <Arrow /></a>}
+            {id === 'keychain' && <a class="feature-link" href={L('/keychain-photo-booth-station')}>{t('See the keychains','Ver los llaveros')} <Arrow /></a>}
           </article>;
         })}
       </div>

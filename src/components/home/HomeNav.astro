@@ -1,5 +1,6 @@
 ---
-import { getLocale, localize, toEnPath } from '../../i18n/ui';
+import { getLocale, localize, toEnPath, hasES } from '../../i18n/ui';
+import { inquiryFrom } from '../../lib/dj-lineup';
 import Arrow from './Arrow.astro';
 import { site } from '../../lib/site';
 const locale = getLocale(Astro.url);
@@ -7,6 +8,13 @@ const es = locale === 'es';
 const L = (path: string) => localize(path, locale);
 const path = toEnPath(Astro.url.pathname);
 const inquiry = path === '/check-availability';
+const otherPath = hasES(path) ? path : path.startsWith('/wedding-blog/') ? '/wedding-blog' : '/';
+const more = [
+  ['/about-xpress-entertainment', es ? 'Conoce a Xpress' : 'About Xpress'],
+  ['/wedding-blog', es ? 'Blog de bodas' : 'Wedding Blog'],
+  ['/corporate-events', es ? 'Eventos corporativos' : 'Corporate Events'],
+  ['/services', es ? 'Todos los servicios' : 'All Services'],
+];
 const links = [
   ['/the-experience', es ? 'Bodas' : 'Weddings'],
   ['/djs', 'DJs'],
@@ -21,12 +29,55 @@ const links = [
   <a href={L('/')} class="brand"><img class="brand-logo" src="/logo.svg" alt="Xpress Entertainment" width="92" height="40" /></a>
   <div class="nav-links" id="site-menu">
     {links.map(([url, text]) => <a href={L(url)} aria-current={url === path ? 'page' : undefined}>{text}</a>)}
-    <a href={localize(path, es ? 'en' : 'es')} class="switch-language" hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'}>{es ? 'English' : 'Español'}</a>
+    <details class="nav-more">
+      <summary>{es ? 'Más' : 'More'} <span aria-hidden="true">⌄</span></summary>
+      <div>{more.map(([url,text])=><a href={L(url)} aria-current={url===path?'page':undefined}>{text}</a>)}</div>
+    </details>
+    <a href={localize(otherPath, es ? 'en' : 'es')} class="switch-language" hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'}>{es ? 'English' : 'Español'}</a>
   </div>
   {inquiry
     ? <a href={'tel:+1'+site.phoneTel} class="home-btn primary">{es ? 'Llámanos' : 'Call Xpress'} <Arrow /></a>
-    : <a href={path === '/' ? '#availability' : L('/check-availability')} class="home-btn primary">{es ? 'Consulta tu fecha' : 'Check Your Date'}</a>}
+    : <a href={path === '/' ? '#availability' : inquiryFrom(Astro.url)} class="home-btn primary">{es ? 'Consulta tu fecha' : 'Check Your Date'}</a>}
   <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu"
     aria-label={es ? 'Abrir menú' : 'Open menu'} data-label-open={es ? 'Abrir menú' : 'Open menu'}
     data-label-close={es ? 'Cerrar menú' : 'Close menu'}><span></span><span></span><span></span></button>
 </nav>
+<script>
+  const more = document.querySelector<HTMLDetailsElement>('.nav-more');
+  if (more) {
+    document.addEventListener('click', e=>{
+      if (!more.contains(e.target as Node)) more.open=false;
+    });
+    document.addEventListener('focusin', e=>{
+      if (!more.contains(e.target as Node)) more.open=false;
+    });
+    more.addEventListener('keydown', e=>{
+      if (e.key==='Escape' && more.open){
+        more.open=false;
+        more.querySelector('summary')?.focus();
+        e.stopPropagation();
+      }
+    });
+  }
+</script>
+<style>
+  .nav.home-nav { --edge:max(5vw, (100vw - 1010px)/2); --pink:#e0a8e8; }
+  .nav-more { position:relative; }
+  summary { list-style:none; display:flex; align-items:center; justify-content:center; gap:5px; font:500 clamp(.7rem,1.06vw,.82rem)/1.5 var(--sans); letter-spacing:.02em; cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  summary span { transform:translateY(-2px); }
+  summary:hover,.nav-more[open] summary { color:var(--pink); }
+  .nav-more div { display:grid; gap:18px; min-width:200px; padding:22px; border:1px solid #eee0f339; border-radius:14px; background:#1b1128; box-shadow:0 20px 40px #11091f53; }
+  .home-nav .nav-more a { width:fit-content; }
+  @media(min-width:941px){
+    .nav.home-nav .nav-links { gap:clamp(10px,1.35vw,18px); margin-left:3px; }
+    .nav-more div { position:absolute; top:calc(100% + 15px); right:-25px; }
+  }
+  @media(max-width:940px){
+    .nav.home-nav .nav-links { gap:18px; }
+    .nav-more { text-align:center; }
+    summary { font:600 1.4rem var(--serif); }
+    .nav-more div { justify-items:center; margin-top:14px; }
+    .nav-more div a { font:600 1rem var(--sans); }
+  }
+</style>

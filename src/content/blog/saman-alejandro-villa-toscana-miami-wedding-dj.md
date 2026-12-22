@@ -36,7 +36,7 @@ Cocktail hour was at the Laguna. When guests moved to the lawn for the reception
 ![Villa Toscana Miami mansion lit pink at dusk behind reception tables on the lawn with string lights overhead](/images/blog/saman-alejandro-villa-toscana/03-mansion-lawn-744.webp)
 *Photo: GC Media Miami*
 
-Our setup sat beside the reception tables, with the couple's S and A monogram on the screen. If you are curious how we plan the music side of a night like this, [Drew's page](https://xpressdjs.com/dj-drew-segura/) explains how he works with couples, and the [Xpress DJs App](https://xpressdjs.com/vibo/) is where couples choose songs and mark key moments.
+Our setup sat beside the reception tables, with the couple's S and A monogram on the screen. If you are curious how we plan the music side of a night like this, [Drew's page](/dj-drew-segura/) explains how he works with couples, and the [Xpress DJs App](/vibo/) is where couples choose songs and mark key moments.
 
 ![DJ speaking into a microphone beside the Xpress setup, with the couple's S and A monogram on the screen](/images/blog/saman-alejandro-villa-toscana/04-dj-setup-monogram-748.webp)
 *Photo: GC Media Miami*
@@ -48,7 +48,7 @@ The first dance was to "Sweet Love" by Burna Boy. Dancing on the Clouds rolled a
 ![Close view of the couple's first dance with clouds rising around them at night](/images/blog/saman-alejandro-villa-toscana/05-first-dance-clouds-close-858.webp)
 *Photo: GC Media Miami*
 
-If you want to know how the effect works and what to ask your venue, read our guide to [dancing on the clouds first dances in South Florida](https://xpressdjs.com/wedding-blog/dancing-on-the-clouds-first-dance-south-florida/). The service itself is described on our [Dancing on the Clouds page](https://xpressdjs.com/epic-extras-1/dancing-on-the-clouds/).
+If you want to know how the effect works and what to ask your venue, read our guide to [dancing on the clouds first dances in South Florida](/wedding-blog/dancing-on-the-clouds-first-dance-south-florida/). The service itself is described on our [Dancing on the Clouds page](/epic-extras-1/dancing-on-the-clouds/).
 
 ## Cold sparks, CO2 and club lighting
 
@@ -60,7 +60,7 @@ Once the formal dances were done, the lawn became the dance floor. Cold sparks w
 ![Groom firing a CO2 cannon into the night sky while the bride stands beside him on the lawn](/images/blog/saman-alejandro-villa-toscana/07-co2-cannon-1199.webp)
 *Photo: GC Media Miami*
 
-Cold sparks and CO2 do different jobs. Cold sparks are a fountain of sparks at floor level that gives you a bright moment on camera. CO2 is a quick, cold burst of fog. You can read more about [cold sparks](https://xpressdjs.com/epic-extras-1/cold-sparks/) and our [club style lighting](https://xpressdjs.com/epic-extras-1/lighting/) on their own pages.
+Cold sparks and CO2 do different jobs. Cold sparks are a fountain of sparks at floor level that gives you a bright moment on camera. CO2 is a quick, cold burst of fog. You can read more about [cold sparks](/epic-extras-1/cold-sparks/) and our [club style lighting](/epic-extras-1/lighting/) on their own pages.
 
 ![Guests dancing in purple club lighting in front of the mansion's arched windows](/images/blog/saman-alejandro-villa-toscana/08-purple-lighting-1080.webp)
 *Photo: GC Media Miami*
@@ -82,7 +82,7 @@ An open lawn changes the checklist. Ceiling smoke detectors and air conditioning
 
 If you are planning a wedding at Villa Toscana Miami, we play there often. We plan the effects around your venue rules, your timeline and how you want the night to feel, so the details of Saman and Alejandro's wedding are an example of what is possible, not a template for yours.
 
-To see whether your date is open, [check availability](https://xpressdjs.com/check-availability/). If you are still choosing a venue, our list of [outdoor wedding venues in South Florida](https://xpressdjs.com/wedding-blog/30-stunning-outdoor-wedding-venues-in-south-florida/) includes Villa Toscana, and our [Miami wedding DJ page](https://xpressdjs.com/wedding-dj-miami/) covers how we work across Miami-Dade.
+To see whether your date is open, [check availability](/check-availability/). If you are still choosing a venue, our list of [outdoor wedding venues in South Florida](/wedding-blog/30-stunning-outdoor-wedding-venues-in-south-florida/) includes Villa Toscana, and our [Miami wedding DJ page](/wedding-dj-miami/) covers how we work across Miami-Dade.
 
 ## The team behind the day
 

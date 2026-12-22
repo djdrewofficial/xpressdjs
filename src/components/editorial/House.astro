@@ -1,0 +1,95 @@
+---
+import Page from './Page.astro';
+import Hero from './Hero.astro';
+import Picture from './Picture.astro';
+import Close from './Close.astro';
+import Arrow from '../home/Arrow.astro';
+import LivePlay from '../home/LivePlay.astro';
+import { language,pictures as p,articles } from '../../lib/editorial';
+import { plannerReviews,reviewSites } from '../../lib/reviews';
+const {locale,es,L,t}=language(Astro.url);
+const crew=[
+  ['Laura Del Gordo',t('Office management','Administración')],
+  ['Ruben Catero',t('Logistics & photo booths','Logística y cabinas de fotos')],
+  ['Naqeeb Mohamed',t('Logistics & lighting','Logística e iluminación')],
+  ['Isabella Hernandez',t('Social media & marketing','Redes y marketing')],
+  ['Stephanie Estrada',t('Social media & content','Redes y contenido')],
+];
+const planner=plannerReviews[1];
+---
+<Page title={t('About Xpress Entertainment | South Florida DJs & Event Production','Conoce a Xpress Entertainment | DJs y producción en el sur de Florida')}
+  description={t('Meet the people behind Drew Segura and DJ Atomic, from a Pompano Beach banquet hall in 2016 to more than 150 South Florida weddings a year.','Desde un salón de Pompano Beach en 2016 hasta más de 150 bodas al año. Conoce a Drew, Atomic y al equipo de producción de Xpress.')} image={p.setup}>
+  <Hero tag={t('About Xpress Entertainment · Since 2016','Xpress Entertainment · Desde 2016')} title={t('The house of','La casa de')} accent="Xpress." image={p.setup}
+    alt={t('Drew on the mic at a monogrammed DJ booth','Drew al micrófono en la cabina con monograma')}
+    intro={t('Drew Segura and DJ Atomic play weddings exclusively through Xpress. Behind them is a South Florida crew that takes care of the sound, the lighting and the timing.','Drew Segura y DJ Atomic tocan en bodas exclusivamente con Xpress. Detrás de ellos hay un equipo del sur de Florida que se encarga del sonido, las luces y los tiempos.')}
+    primary={t('Meet our artists','Conoce a los DJs')} href={L('/djs')}>
+    <a class="feature-link" href="#crew">{t('Meet the crew','El equipo')} ↓</a>
+  </Hero>
+  <section class="w-wrap w-section ed-grid">
+    <Picture src={p.dj} alt={t('Drew checking his laptop at the decks','Drew frente a su equipo de DJ')} class="gig">
+      <LivePlay video="vub-gogjGhQ" title={t('Behind the booth with Drew','En la cabina con Drew')} detail="Gig Log #2" />
+    </Picture>
+    <div class="prose">
+      <p class="w-tag">Pompano Beach · 2016</p>
+      <h2>{es ? <>Un DJ y <em>una oficina diminuta.</em></> : <>One DJ and <em>a tiny office.</em></>}</h2>
+      <p>{t('The year Drew graduated high school, he played his first wedding and rented a little office inside a banquet hall in Pompano Beach. That’s where he started Xpress.','El año que terminó la secundaria, Drew tocó en su primera boda y alquiló una pequeña oficina dentro de un salón de fiestas en Pompano Beach. Allí nació Xpress.')}</p>
+      <p>{t('His American mom, Dominican dad and Colombian bonus mom gave him a record collection that could take a room from George Strait to Kinito Méndez. Bringing different families onto the same dance floor came naturally.','Entre su mamá estadounidense, su papá dominicano y su segunda mamá colombiana, Drew creció escuchando desde George Strait hasta Kinito Méndez. Reunir a distintas familias en una sola pista le sale natural.')}</p>
+      <p>{t('Today the team plays more than 150 weddings a year. Drew still takes the mic.','Hoy el equipo toca en más de 150 bodas al año. Drew sigue al micrófono.')}</p>
+      <a class="feature-link" href={L('/dj-drew-segura')}>{t('Drew’s story','La historia de Drew')} <Arrow /></a>
+    </div>
+  </section>
+  <section class="after-dark">
+    <div class="w-wrap w-section">
+      <div class="chapter">
+        <div><p class="w-tag">Zianny &amp; Dominic · Villa Toscana Miami</p>
+          <h2>{es ? <>La lluvia cambió <em>el plan.</em></> : <>When the rain <em>moved the party.</em></>}</h2>
+        </div>
+        <p>{t('The reception moved into the Nuvola Tent. With Ruben and Naqeeb on production and Drew mixing, the same floor went from low clouds under the chandeliers to lasers over the crowd.','La recepción pasó a la carpa Nuvola. Con Ruben y Naqeeb en producción y Drew en la cabina, la misma pista pasó de nubes bajas bajo los candelabros a láseres sobre los invitados.')}</p>
+      </div>
+      <div class="frames">
+        <Picture src={p.rain} alt={t('Umbrellas at the ceremony','Paraguas en la ceremonia')} />
+        <Picture src={p.clouds} alt={t('The first dance inside the tent','El primer baile en la carpa')} />
+        <Picture src={p.lasers} alt={t('Magenta beams above the dance floor','Luces magenta sobre la pista')} />
+      </div>
+      <a class="feature-link rain-story" href={L(articles.rain)}>{t('Read their wedding story','Lee la historia en inglés')} <Arrow /></a>
+    </div>
+  </section>
+  <section class="w-wrap w-section ed-grid" id="crew">
+    <div class="prose">
+      <p class="w-tag">{t('Behind the artists','Detrás de los artistas')}</p>
+      <h2>{es ? <>El equipo de <em>producción.</em></> : <>The people <em>behind the party.</em></>}</h2>
+      <p>{t('Before the doors open, we work with your planner and venue on the floor plan, sound check and running order. On the night, your DJ can watch the crowd while the crew handles the next cue.','Antes de abrir las puertas, revisamos la distribución, el sonido y el horario con tu organizador y el lugar. Durante la fiesta, tu DJ se concentra en la pista mientras el equipo coordina la próxima señal.')}</p>
+      <a class="feature-link" href={L('/the-experience')}>{t('How we run a wedding','Así trabajamos en tu boda')} <Arrow /></a>
+    </div>
+    <dl>{crew.map(([name,role])=><div><dt>{name}</dt><dd>{role}</dd></div>)}</dl>
+  </section>
+  <figure class="blush">
+    <div class="w-wrap w-section quote">
+      <p class="w-tag">{t('A planner on working with Drew','Una organizadora sobre Drew')}</p>
+      <blockquote>“{planner[locale]}”</blockquote>
+      <figcaption>{planner.name} · <a href={reviewSites.Zola} target="_blank" rel="noopener">Zola <Arrow /></a>{es && ' · Traducción del inglés'}</figcaption>
+    </div>
+  </figure>
+  <Close />
+</Page>
+<style>
+  #crew { scroll-margin-top:0; }
+  :global(.ed-photo.gig) { display:flex; align-items:end; padding:25px 23px 54px; color:#fff; }
+  :global(.ed-photo.gig)::before { content:''; position:absolute; inset:0; background:linear-gradient(transparent 43%,#13081bef); z-index:-1; }
+  .frames { display:grid; grid-template-columns:1fr 1.9fr 1fr; gap:14px; }
+  .frames :global(figure) { height:clamp(270px,31vw,380px); }
+  .rain-story { margin-top:25px; }
+  dl div { border-block-start:1px solid var(--rule); padding:17px 0; }
+  dl div:last-child { border-bottom:1px solid var(--rule); }
+  dt { font:400 1.34rem/1.23 var(--serif); }
+  dd { font:500 .82rem/1.45 var(--sans); color:var(--copy); margin-top:4px; }
+  .quote { text-align:center; }
+  blockquote { max-width:36ch; margin:24px auto; font:400 clamp(1.65rem,3vw,2.43rem)/1.17 var(--serif); letter-spacing:-.02em; }
+  figcaption { font-size:.81rem; font-weight:600; }
+  figcaption a { text-decoration:underline; }
+  @media(max-width:720px) {
+    .frames { grid-template-columns:1fr 1fr; gap:10px; }
+    .frames :global(figure) { height:58vw; }
+    .frames :global(figure):nth-child(2) { grid-area:1/1/2/3; }
+  }
+</style>

@@ -49,14 +49,14 @@ Tables had tall candle centerpieces with white roses. Fuego Production supplied 
 
 ## Dancing on the Clouds under the chandeliers
 
-The first dance happened in deep clouds inside the tent, with spotlights cutting through them and the chandeliers glowing above. If you want to know how the effect works, our guide to [dancing on the clouds first dances in South Florida](https://xpressdjs.com/wedding-blog/dancing-on-the-clouds-first-dance-south-florida/) covers it, and the [Dancing on the Clouds page](https://xpressdjs.com/epic-extras-1/dancing-on-the-clouds/) describes the service.
+The first dance happened in deep clouds inside the tent, with spotlights cutting through them and the chandeliers glowing above. If you want to know how the effect works, our guide to [dancing on the clouds first dances in South Florida](/wedding-blog/dancing-on-the-clouds-first-dance-south-florida/) covers it, and the [Dancing on the Clouds page](/epic-extras-1/dancing-on-the-clouds/) describes the service.
 
 ![Couple dancing in a wide field of low clouds on the dance floor inside the tent](/images/blog/zianny-dominic-villa-toscana/07-first-dance-clouds-wide-765.webp)
 *Photo: Mandy Rose Photography*
 
 ## Lasers and club lighting over the dance floor
 
-On the dance floor, green and blue lasers cut over the mirror ball and magenta club style lighting filled the tent. You can read about our [club style lighting](https://xpressdjs.com/epic-extras-1/lighting/) if you want to know what goes into a room like this.
+On the dance floor, green and blue lasers cut over the mirror ball and magenta club style lighting filled the tent. You can read about our [club style lighting](/epic-extras-1/lighting/) if you want to know what goes into a room like this.
 
 ![Green and blue laser beams above a mirror ball and chandelier in the dark tent](/images/blog/zianny-dominic-villa-toscana/08-lasers-mirror-ball-916.webp)
 *Photo: Mandy Rose Photography*
@@ -66,7 +66,7 @@ On the dance floor, green and blue lasers cut over the mirror ball and magenta c
 
 ## The Lux Photo Booth
 
-The photo booth was booked for four hours. Guests found a "Welcome to the Photo Booth" sign and a table of props, with a prompt to grab a prop and strike a pose. If you are weighing photo booth options, see our [South Florida photo booth rental page](https://xpressdjs.com/south-florida-photo-booth-rental/).
+The photo booth was booked for four hours. Guests found a "Welcome to the Photo Booth" sign and a table of props, with a prompt to grab a prop and strike a pose. If you are weighing photo booth options, see our [South Florida photo booth rental page](/south-florida-photo-booth-rental/).
 
 ![Table with a Welcome to the Photo Booth sign and a pile of props on the grass beside the booth](/images/blog/zianny-dominic-villa-toscana/10-photo-booth-props-723.webp)
 *Photo: Mandy Rose Photography*
@@ -92,7 +92,7 @@ The couple cut a tall white cake, and the night included a sparkler send off in 
 
 If you are marrying at Villa Toscana Miami in rainy season, ask your venue coordinator what the rain plan is for your date and tell your DJ early. Power, lighting and effects are planned for the space you actually end up in, so a moved reception means a different setup, not the same one in a new spot. We plan each wedding around the couple and the room.
 
-To see whether your date is open, [check availability](https://xpressdjs.com/check-availability/). If you are comparing tent and indoor options, our list of [indoor wedding venues in South Florida](https://xpressdjs.com/wedding-blog/10-best-indoor-wedding-venues-in-south-florida/) includes The Tent at Villa Toscana Miami, and our [wedding day timeline guide](https://xpressdjs.com/wedding-blog/planning-your-wedding-day-timeline-with-your-dj/) helps with building a schedule that survives a change of plans.
+To see whether your date is open, [check availability](/check-availability/). If you are comparing tent and indoor options, our list of [indoor wedding venues in South Florida](/wedding-blog/10-best-indoor-wedding-venues-in-south-florida/) includes The Tent at Villa Toscana Miami, and our [wedding day timeline guide](/wedding-blog/planning-your-wedding-day-timeline-with-your-dj/) helps with building a schedule that survives a change of plans.
 
 ## The team behind the day
 

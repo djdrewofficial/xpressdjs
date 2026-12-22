@@ -2,6 +2,9 @@
 # Format: <from>  <to>  <status>
 
 # --- Pages that moved / were renamed ---
+/about                                                /about-xpress-entertainment/                    301
+/about/                                               /about-xpress-entertainment/                    301
+/es/about/                                            /es/about-xpress-entertainment/                 301
 /services/wedding-djs-in-miami/                       /wedding-dj-miami/                              301
 /epic-extras-1/epic-extras-2/cold-sparks/            /epic-extras-1/cold-sparks/                     301
 /epic-extras-1/epic-extras-2/dancing-on-the-clouds/  /epic-extras-1/dancing-on-the-clouds/           301

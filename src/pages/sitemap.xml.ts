@@ -12,10 +12,6 @@ const SITE = 'https://xpressdjs.com';
 // Unlisted/private pages to keep out of the sitemap.
 const exclude = new Set(['/photobooth-templates']);
 
-// Indexable English-only pages (no Spanish translation), emitted without
-// hreflang alternates so we never point search engines at a missing /es page.
-const enOnly = ['/lgbtq-wedding-dj-south-florida', '/keychain-photo-booth-station'];
-
 const loc = (path: string) => SITE + withTrailingSlash(path);
 
 const BLOG_EN = /^\/wedding-blog\/([^/]+)\/$/;
@@ -72,8 +68,6 @@ export const GET: APIRoute = async () => {
     blocks.push(`<url><loc>${en}</loc>${lastmodTag(en)}${alts}</url>`);
     blocks.push(`<url><loc>${es}</loc>${lastmodTag(es)}${alts}</url>`);
   };
-
-  for (const r of enOnly) addEnOnly(loc(r));
 
   for (const r of routes) {
     addPair(loc(r), loc(r === '/' ? '/es/' : '/es' + r));
