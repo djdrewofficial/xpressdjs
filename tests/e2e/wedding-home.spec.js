@@ -26,7 +26,7 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator(".w-actions a").last()).toHaveAttribute("href", path + "djs/");
     await expect(page.locator("#djs h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
     await expect(page.locator("#djs .artist-photo .credit a")).toHaveCount(2);
-    await expect(page.locator(".stories .credit a")).toHaveText(["GC Media Miami", "Mandy Rose Photography"]);
+    await expect(page.locator(".stories .credit a")).toHaveText(["Leo Photographer", "GC Media Miami", "Mandy Rose Photography"]);
     await expect(page.locator(".experience .live-play")).toHaveCount(2);
     await expect(page.locator("#djs")).not.toContainText("$");
 
@@ -128,7 +128,7 @@ test("the mobile hero rotates automatically and pauses on swipe", async ({ page 
   const hero = page.locator(".w-hero");
   const credit = hero.locator('figure[aria-hidden="false"] .credit a');
   await expect(hero.locator("[data-play]")).toHaveAttribute("aria-label", "Pause slideshow");
-  await expect(credit).toHaveText("@gcmediamiami");
+  await expect(credit).toHaveText("@gcmediamiami", { timeout: 10000 });
   await hero.evaluate((element) => {
     const touch = (clientX) => new Touch({ identifier: 1, target: element, clientX, clientY: 140 });
     element.dispatchEvent(new TouchEvent("touchstart", { touches: [touch(300)] }));

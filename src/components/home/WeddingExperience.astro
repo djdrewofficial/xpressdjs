@@ -7,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import Credit from '../Credit.astro';
 import Arrow from './Arrow.astro';
 import HomeNav from './HomeNav.astro';
+import PlannerVoice from './PlannerVoice.astro';
 import LivePlay from './LivePlay.astro';
 import '../../styles/wedding-home.css';
 
@@ -136,6 +137,7 @@ const tent = [
                 : t('Originally from Saint Lucia, Atomic brings soca, Afrobeats and hip-hop to the same dance floor. His career spans international cruise ships and Miami weddings.',
                   'Originario de Santa Lucía, Atomic mezcla soca, afrobeats y hip-hop en una misma pista. Ha tocado en cruceros internacionales y bodas en Miami.')}</p>
               <p class="fee">{t('From', 'Desde')} ${dj.rate} · {ceremonyLabel(dj, locale)}</p>
+              <a class="text-link" href={L(dj.id === 'atomic' ? '/wedding-blog/anita-abia-briza-on-the-bay' : '/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj')}>{dj.id === 'atomic' ? t('Anita & Abia at Briza on the Bay', 'Anita y Abia en Briza on the Bay · En inglés') : t('Saman & Alejandro at Villa Toscana', 'Saman y Alejandro en Villa Toscana · En inglés')} <Arrow /></a>
               <a class="text-link" href={inquiry + '?artist=' + dj.id}>{t('Request ', 'Solicita a ') + dj.short} <Arrow /></a>
             </article>;
           })}
@@ -190,6 +192,7 @@ const tent = [
       </div>
     </section>
 
+    <PlannerVoice alternate />
     <section class="closing night">
       <img class="scene" src="/images/heroes/services-hero-1280.webp" width="1280" height="720" loading="lazy"
         alt={t('The bride and her friends dancing with their hands in the air', 'La novia y sus amigas bailan con las manos en alto')} />

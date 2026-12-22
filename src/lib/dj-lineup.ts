@@ -1,3 +1,4 @@
+import { getLocale, localize, toEnPath } from '../i18n/ui';
 import { djChoices } from '../../lib/dj-choices.js';
 
 // The wedding films and longer sets are the same performances as on the artist pages.
@@ -62,3 +63,9 @@ export const additionalArtists = [
     es: 'Reguetón y electrónica. Anima en español, inglés y portugués.',
   },
 ];
+
+export function inquiryFrom(url: URL) {
+  const path = toEnPath(url.pathname);
+  const dj = [...exclusiveArtists, ...additionalArtists].find(a => a.path === path);
+  return localize('/check-availability', getLocale(url)) + (dj ? '?artist=' + dj.id : '');
+}

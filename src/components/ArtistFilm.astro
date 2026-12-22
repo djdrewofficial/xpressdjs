@@ -1,4 +1,5 @@
 ---
+import { getLocale } from '../i18n/ui';
 import { creditFor } from '../lib/credits';
 
 interface Props {
@@ -11,20 +12,21 @@ interface Props {
   playLabel?: string;
 }
 const {id, title, subtitle, image, featured = false} = Astro.props;
-const credit = creditFor(image?.replace(/(-1280)?\.webp$/, '.jpg'));
+const es = getLocale(Astro.url) === 'es';
+const credit = creditFor(image) ?? creditFor(image?.replace(/(-1280)?\.webp$/, '.jpg'));
 const Heading = Astro.props.heading ?? 'h4';
 ---
 <article class:list={['video', { featured }]}>
   <button type="button" class="watch video-facade"
     data-video-src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1`}
-    aria-label={Astro.props.playLabel ?? ('Play ' + title + ' · ' + subtitle)}>
+    aria-label={Astro.props.playLabel ?? ((es ? 'Reproducir ' : 'Play ') + title + ' · ' + subtitle)}>
     <span class:list={['poster', { artwork: Astro.slots.has('default') }]} aria-hidden="true">
       {image ? <img alt="" src={image} loading="lazy" decoding="async" /> : <slot />}
       <span class="ytplay"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path fill="white" d="M6 3Q6 2 7 3l14 8.5q1 .5 0 1L7 21q-1 1-1 0Z" /></svg></span>
     </span>
   </button>
-  <a class="caption" href={'https://www.youtube.com/watch?v=' + id} target="_blank" rel="noopener" title={'Open ' + title + ' on YouTube'}>
+  <a class="caption" href={'https://www.youtube.com/watch?v=' + id} target="_blank" rel="noopener" title={es ? 'Abrir ' + title + ' en YouTube' : 'Open ' + title + ' on YouTube'}>
     <div><Heading>{title}</Heading><p>{subtitle}</p></div><i class="arrow"></i>
   </a>
-  {credit && <a class="photog" href={credit.href} target="_blank" rel="noopener">Cover · {credit.name}</a>}
+  {credit && <a class="photog" href={credit.href} target="_blank" rel="noopener">{es ? 'Foto' : 'Cover'} · {credit.name}</a>}
 </article>

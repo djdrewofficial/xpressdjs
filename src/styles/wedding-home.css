@@ -14,7 +14,7 @@
 .wedding-home :is(.w-hero,.w-services,.w-finale) { background:#120c1e; color:white; }
 .wedding-home :is(.w-hero,.w-services,.w-finale) :is(.w-tag,em) { color:var(--pink); }
 .wedding-home :is(.w-hero,.w-services,.w-finale) p:not(.w-tag,.date-note) { color:#eee9ef; }
-.wedding-home .credit-overlay { font-size:.66rem; line-height:1.4; background:#110c1dc9; color:white; z-index:3; padding:4px 9px; letter-spacing:0; }
+.wedding-home .credit-overlay { font-size:.66rem; line-height:1.4; background:#110c1de0; -webkit-backdrop-filter:none; backdrop-filter:none; color:white; z-index:3; padding:4px 9px; letter-spacing:0; }
 .wedding-home .credit-label { opacity:1; }
 .wedding-home .credit a:hover { opacity:1; color:var(--pink); }
 .home-btn { display:inline-flex; gap:10px; align-items:center; justify-content:center; min-height:51px; border-radius:60px; font:600 .81rem/1.2 var(--sans); padding:12px 24px; cursor:pointer; transition:background .2s, transform .2s, box-shadow .2s; text-align:center; }

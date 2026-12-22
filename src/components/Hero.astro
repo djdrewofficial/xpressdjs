@@ -1,4 +1,5 @@
 ---
+import { inquiryFrom } from '../lib/dj-lineup';
 import fs from 'node:fs';
 import Credit from './Credit.astro';
 const {
@@ -8,7 +9,7 @@ const {
   image,
   alt = '',
   ctaText,
-  ctaHref = '/check-availability/',
+  ctaHref = inquiryFrom(Astro.url),
   ctaText2,
   ctaHref2,
   size = 'tall',

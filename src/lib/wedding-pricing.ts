@@ -4,7 +4,6 @@ import { additionalArtists, exclusiveArtists } from './dj-lineup';
 
 export { artistRate, ceremonyPrice, rateWithCeremony };
 export const money = (price: number) => '$' + price.toLocaleString('en-US');
-export const corporateRate = 1500;
 export const standardLighting = {
   en: 'up to 25 uplights and wash lights for the dance floor',
   es: 'hasta 25 luces ambientales y luces wash para la pista de baile',
@@ -54,10 +53,6 @@ export function weddingPricing(locale: Locale) {
       name: t('CO₂ gun or cannon', 'Pistola o cañón de CO₂'), price: 375, path: '/epic-extras-1',
       note: t('Includes one tank.', 'Incluye un tanque.'),
     },
-    uplights: {
-      name: t('Uplighting rental', 'Alquiler de iluminación ambiental'), price: 450, path: lighting,
-      note: t('Included with Drew and Atomic. This price applies when you rent uplights separately.', 'Incluida con Drew y Atomic. Este precio aplica si alquilas las luces por separado.'),
-    },
     monogram: {
       name: t('Monogram projection', 'Proyección de monograma'), price: 375, path: lighting,
       note: t('Your initials, names, date or logo projected onto a wall or the floor.', 'Tus iniciales, nombres, fecha o logo en la pared o la pista.'),
@@ -100,7 +95,7 @@ export function weddingPricing(locale: Locale) {
     { id: 'music', title: t('Ceremony & live entertainment', 'Ceremonia y música en vivo'),
       image: 'ceremony', by: 'gc', items: [services.ceremony, services.violin, services.hora] },
     { id: 'effects', title: t('Lighting & effects', 'Iluminación y efectos'),
-      image: 'lighting', by: 'amarena', items: [services.clouds, services.sparks, services.co2, services.uplights, services.monogram, services.club, services.lasers] },
+      image: 'lighting', by: 'amarena', items: [services.clouds, services.sparks, services.co2, services.monogram, services.club, services.lasers] },
     { id: 'booths', title: t('Photo booths', 'Cabinas de fotos'),
       image: 'photo-booth', by: 'romina', items: [services.lux, services.glam, services.roaming, services.cocktail, services.keychain, services.ai] },
   ];
@@ -134,9 +129,19 @@ export function weddingPricing(locale: Locale) {
         `Sí. El DJ y la cabina van en un solo contrato. La cabina Lux incluye un asistente e impresiones al instante por ${money(services.lux.price)} por cuatro horas.`),
     },
     {
-      id: 'faq-corporate', q: t('What about corporate events?', '¿Cuánto cuesta un evento corporativo?'),
-      a: t(`Corporate events start at ${money(corporateRate)}. We quote each company party, gala or brand event individually based on the venue, hours and production.`,
-        `Los eventos corporativos empiezan en ${money(corporateRate)}. Cotizamos cada fiesta de empresa, gala o evento de marca según el lugar, el horario y la producción.`),
+      id: 'faq-reserve', q: t('What secures our date?', '¿Cómo se reserva la fecha?'),
+      a: t('An inquiry or a call leaves your date open. Your booking is confirmed once you sign the agreement and pay any required retainer. Review the payment schedule and cancellation terms in your agreement before signing.',
+        'Una consulta o llamada no reserva la fecha. La reserva se confirma al firmar el contrato y pagar el anticipo requerido, si corresponde. Revisa el calendario de pagos y las condiciones de cancelación antes de firmar.'),
+    },
+    {
+      id: 'faq-contingency', q: t('What if our DJ can’t perform or equipment fails?', '¿Qué pasa si el DJ no puede asistir o falla el equipo?'),
+      a: t('Xpress has arrangements with alternate DJs and brings backup equipment, including microphones and cables. Ask us to walk you through the backup arrangements for your artist before you sign.',
+        'Xpress cuenta con DJs de respaldo y lleva equipo de repuesto, incluidos micrófonos y cables. Antes de firmar, podemos explicarte el plan de respaldo para tu artista.'),
+    },
+    {
+      id: 'faq-insurance', q: t('Can our venue request proof of insurance?', '¿Pueden enviar un certificado de seguro al lugar de la boda?'),
+      a: t('Yes. Xpress carries liability insurance. Send us the venue’s insurance requirements and the name to put on the certificate.',
+        'Sí. Xpress tiene seguro de responsabilidad civil. Envíanos los requisitos del lugar y el nombre que debe figurar en el certificado.'),
     },
     {
       id: 'faq-book', q: t('How do we book our DJ?', '¿Cómo reservamos a nuestro DJ?'),
@@ -155,7 +160,6 @@ export function weddingPricing(locale: Locale) {
     })),
     ...additionalArtists.map(artist => offer(artist.name, artistRate(artist), true)),
     ...groups.flatMap(g => g.items.map(item => offer(item.name, item.price, item.minimum))),
-    offer(t('Corporate event DJ', 'DJ para evento corporativo'), corporateRate, true),
   ];
   return { groups, faqs, offers, ceremony: services.ceremony };
 }

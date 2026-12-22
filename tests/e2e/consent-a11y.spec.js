@@ -458,7 +458,10 @@ test("consent boot clears leftover chat storage keys and does not delete unrelat
 });
 
 test("video dialog tab order reaches the player iframe and returns to close", async ({ page }) => {
-  await page.route(/youtube|googlevideo|ytimg/, (route) => route.abort());
+  // A failed embed has no player controls for keyboard users to focus.
+  await page.route(/youtube|googlevideo|ytimg/, (route) => route.fulfill({
+    contentType: "text/html", body: "<button>Play video</button>",
+  }));
   await page.goto("/dj-drew-segura");
   await page.getByRole("button", { name: "Decline" }).click();
   const play = page.locator(".video-facade").first();
@@ -466,8 +469,11 @@ test("video dialog tab order reaches the player iframe and returns to close", as
   await play.click();
   const close = page.getByRole("button", { name: "Close video" });
   await expect(close).toBeFocused();
+  const control = page.frameLocator(".video-modal iframe").getByRole("button", { name: "Play video" });
+  await expect(control).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.locator(".video-modal iframe")).toBeFocused();
+  await expect(control).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(close).toBeFocused();
 });

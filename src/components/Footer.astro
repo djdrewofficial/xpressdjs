@@ -1,4 +1,5 @@
 ---
+import { inquiryFrom } from '../lib/dj-lineup';
 import { getLocale, localize, t } from '../i18n/ui';
 const locale = getLocale(Astro.url);
 const L = (p) => localize(p, locale);
@@ -39,7 +40,7 @@ const f = t(locale).foot;
       </address>
       <a href="tel:9548331196">954·833·1196</a>
       <a href="mailto:events@xpressdjs.com">events@xpressdjs.com</a>
-      <a href={L('/check-availability')}>{f.checkAvailability}</a>
+      <a href={inquiryFrom(Astro.url)}>{f.checkAvailability}</a>
       <a href="https://www.instagram.com/xpressdjs" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>

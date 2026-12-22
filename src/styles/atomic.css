@@ -15,18 +15,6 @@ header.atomic figure img { object-position: 30% 34%; }
 .atomic .caption h3 { font: 400 clamp(24px, 2.55vw, 34px)/1.1 var(--serif); letter-spacing: -.024em; }
 .atomic .caption p { margin-top: 8px; color: #e0d5e9; font-size: 14px; line-height: 1.65; max-width: 47ch; text-wrap: pretty; }
 .atomic .poster:after { pointer-events: none; background: linear-gradient(180deg, #1b0b2312, #19092240); z-index: -1; }
-.atomic .poster.artwork { text-align: left; font-family: var(--sans); background: linear-gradient(125deg, #dda18a, #cd8798 30%, #984873 66%, #45253c); color: #210e21; isolation: isolate; }
-.atomic .poster.artwork:after { background: linear-gradient(145deg, #ffffff2e 8%, transparent 40%, #2d0b3c22); z-index: -1; }
-.atomic .wax { position: absolute; aspect-ratio: 1; width: 87%; right: -33%; top: -25%; border-radius: 100%; box-shadow: -5px 8px 15px #3613286e, 0 0 0 1px #26182b;
-  background:radial-gradient(circle at center,#100d17 0 1.1%,#f6c6ae 1.25% 2%,#f1a584 2.2% 11%,#22202a 11.2% 12%,#f5b693 12.2% 28%,#120e1b 28.2% 32%,transparent 32.1%),
-    repeating-radial-gradient(#eeccf011 0 1px,#16141baa 1.38px 2.2px,transparent 2.3px 3px),
-    conic-gradient(from 26deg,#120d1a,#4e3c52 12%,#0a0912 27%,#1f1225 40%,#765663 48%,#161020 55%,#17101e 65%,#705967 76%,#100b16 86%,#120d1a);
-}
-.atomic .sleevename, .atomic .edition { position: absolute; top: 10%; left: 6%; font-size: 2.3cqw; letter-spacing: .19em; font-weight: 750; text-transform: uppercase; }
-.atomic .edition { top: auto; bottom: 10%; font-size: 1.6cqw; }
-.atomic .sleeveside { position: absolute; left: 6%; top: 49%; transform: translateY(-50%); font: 400 8.4cqw/.95 var(--serif); letter-spacing: -.042em; }
-.atomic .sleeveside em { font-size: .94em; color: #31152f; }
-.atomic .artwork .ytplay { left: 56%; }
 .atomic .midcheck { border-top-color: #e3d1ef40; padding-top: 32px; margin-top: 42px; }
 .atomic .hosting { display: grid; grid-template-columns: 1.16fr 1fr; align-items: center; gap: 9%; }
 .atomic .hosting .quote { color: #311f42; border-color: #cbb8d0; }
@@ -92,4 +80,15 @@ header.atomic figure img { object-position: 30% 34%; }
 }
 @media (max-width:413px) {
   .atomic .optional { display: none; }
+}
+.atomic .bay { display:grid; grid-template-columns:1.1fr 1fr; gap:6%; margin-top:62px; align-items:center; }
+.atomic .bay figure { position:relative; }
+.atomic .bay img { width:100%; height:auto; border-radius:14px; }
+.atomic .bay .article-link { margin-top:18px; }
+.atomic .listeners { display:grid; grid-template-columns:1fr 1fr; gap:6%; margin-top:46px; padding:34px 0 0; border-top:1px solid #cbb8d0; }
+.atomic .listeners blockquote { font:400 clamp(1.3rem,2.2vw,1.7rem)/1.23 var(--serif); color:var(--night); }
+.atomic .listeners figcaption { margin-top:14px; color:var(--plum); font:650 .77rem/1.4 var(--sans); }
+@media(max-width:720px) {
+  .atomic .bay,.atomic .listeners { grid-template-columns:1fr; gap:22px; margin-top:35px; }
+  .artist-profile.atomic .dock .inquire { font-size:11px; padding-inline:12px; }
 }

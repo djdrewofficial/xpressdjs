@@ -62,7 +62,9 @@ const faqSchema = faqItems.length
     </div>
   </article>
 
-  <CTA />
+  {post.slug === 'anita-abia-briza-on-the-bay'
+    ? <CTA eyebrow="DJ Atomic" titleHtml="Your night with Atomic." text="Send your wedding date to the Xpress team. We’ll check Atomic’s calendar and follow up with pricing." ctaText="Check Atomic’s availability" ctaHref="/check-availability/?artist=atomic" />
+    : <CTA />}
 
   <style>
     .post-body :global(h2) { font-family: var(--serif); font-size: 1.9rem; margin: 38px 0 14px; color: #fff; line-height: 1.1; }

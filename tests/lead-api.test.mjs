@@ -462,3 +462,19 @@ test("preview URLs reject inquiries and readiness checks before touching any bin
   }
   assert.equal(mock.calls.length, 0);
 });
+
+test("undecided wedding details are recorded in the note without sending placeholders to HighLevel", async () => {
+  const data = wedding({ inquiryVersion: 2, venuePending: true, guestsPending: true,
+    venueName: "", venueCity: "", guests: "", artist: "atomic" });
+  assert.equal((await post(data, env())).status, 200);
+  const ids = resolveFields(PINNED_FIELDS);
+  for (const key of ["guests", "venueName", "venueCity"]) {
+    assert.ok(!upserts()[0].body.customFields.some(f => f.id === ids[key].id));
+  }
+  assert.match(notes()[0].body.body, /Venue: Still choosing/);
+  assert.match(notes()[0].body.body, /Guests: Undecided/);
+  assert.equal(alerts()[0].body.requestedDj, "DJ Atomic");
+  assert.equal(validateLead({ ...data, guests: "0" }).ok, false);
+  assert.equal(validateLead({ ...data, eventType: "Corporate Event" }).ok, false);
+  assert.equal(validateLead({ ...data, venueCity: "Miami" }).ok, true);
+});

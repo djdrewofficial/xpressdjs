@@ -1,13 +1,15 @@
 ---
+import { getLocale } from '../i18n/ui';
+const es = getLocale(Astro.url) === 'es';
 interface Props {
   artist: { name: string; short: string; rate: string };
   inquiry: string;
 }
 const { artist, inquiry } = Astro.props;
 ---
-<aside class="dock" hidden aria-label={artist.name + ' availability'}>
-  <p>{artist.name} <small>From ${artist.rate}</small></p>
-  <a class="inquire" href={inquiry}>Check {artist.short}’s availability <i class="arrow"></i></a>
+<aside class="dock" hidden aria-label={es ? 'Disponibilidad de ' + artist.name : artist.name + ' availability'}>
+  <p>{artist.name} <small>{es ? 'Desde' : 'From'} ${artist.rate}</small></p>
+  <a class="inquire" href={inquiry}>{es ? 'Consultar por ' + artist.short : 'Check ' + artist.short + '’s availability'} <i class="arrow"></i></a>
 </aside>
 
 <script>

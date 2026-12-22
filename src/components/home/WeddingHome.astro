@@ -3,6 +3,7 @@ import Arrow from './Arrow.astro';
 import Base from '../../layouts/Base.astro';
 import { getLocale, localize } from '../../i18n/ui';
 import LiveFilms from './LiveFilms.astro';
+import PlannerVoice from './PlannerVoice.astro';
 import RealWeddings from './RealWeddings.astro';
 import Credit from '../Credit.astro';
 import { creditFor } from '../../lib/credits';
@@ -45,7 +46,7 @@ const quotes = [
     <div class="w-wrap">
       <p class="w-tag">{t('South Florida Wedding DJs & MCs','DJs y MCs de bodas en el sur de Florida')}</p>
       <h1>{es ? <>La mejor <br/>experiencia <br/><em>de bodas.</em></> : <>The ultimate <br/>wedding <br/><em>experience</em></>}</h1>
-      <p class="w-copy">{t('Exceptional DJs. Extraordinary celebrations. Full-scale entertainment production for weddings across South Florida.', 'DJs excepcionales. Celebraciones extraordinarias. Música y producción integral para bodas en el sur de Florida.')}</p>
+      <p class="w-copy">{t('Choose your DJ and plan the music together. Our crew handles sound, lighting and timing with your planner, from your walk down the aisle to the last song.', 'Elige a tu DJ y planeen juntos la música. Nuestro equipo coordina el sonido, las luces y los tiempos con tu wedding planner, desde la ceremonia hasta la última canción.')}</p>
       <div class="w-actions">
         <a class="home-btn primary" href="#availability">{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
         <a class="home-btn outline" href={L('/djs')}>{t('Discover Our Artists','Descubre a los artistas')}</a>
@@ -62,15 +63,28 @@ const quotes = [
   <div class="w-wrap">
     <div id="availability"><DateCheck /></div>
     <section class="experience" aria-labelledby="experience-title">
-      <img src="/images/heroes/pricing-hero-1280.webp" alt="" loading="lazy" />
+      <img src="/images/blog/anita-abia-briza/dance.webp" alt="" loading="lazy" />
       <div>
         <p class="w-tag">{t('Wedding films','Bodas en vivo')}</p>
         <h2 id="experience-title">{es ? <>La experiencia <em>Xpress.</em></> : <>The Xpress <em>experience.</em></>}</h2>
         <LiveFilms />
       </div>
-      <Credit variant="overlay" {...creditFor('/images/heroes/pricing-hero.jpg')} />
+      <Credit variant="overlay" {...creditFor('/images/blog/anita-abia-briza/dance.webp')} />
     </section>
     <DJIntro />
+    <section class="house-note">
+      <div>
+        <p class="w-tag">{t('Inside Xpress','Así trabaja Xpress')}</p>
+        <h2>{es ? <>Tu DJ y <em>su equipo.</em></> : <>Your DJ and <em>the crew.</em></>}</h2>
+      </div>
+      <div>
+        <p>{t('Drew hosts in English and Spanish. Atomic brings his Saint Lucian roots to the mix. Tell us what gets each side of your family dancing and we’ll help you choose.',
+          'Drew anima en inglés y español. Atomic lleva sus raíces de Santa Lucía a la pista. Cuéntanos qué baila cada familia y te ayudamos a elegir.')}</p>
+        <p>{t('While your DJ is mixing, the Xpress crew checks in with your planner, gets the mic to the next person giving a toast and cues the lights for your first dance.',
+          'Mientras tu DJ mezcla, el equipo de Xpress coordina con tu wedding planner, prepara el micrófono para el brindis y sincroniza las luces con tu primer baile.')}</p>
+        <a href={L('/the-experience')}>{t('See how the night comes together','Descubre cómo preparamos tu boda')} <Arrow /></a>
+      </div>
+    </section>
   </div>
 
   <section class="w-services w-section">
@@ -87,11 +101,12 @@ const quotes = [
           {by ? <PhotoCredit by={by} /> : <Credit variant="overlay" {...creditFor('/images/sax-live-dance-floor.jpg')} />}
         </figure>)}
       </div>
-      <a class="home-btn outline" href={L('/services')}>{t('Explore Wedding Services','Ver servicios para bodas')} <Arrow /></a>
+      <a class="home-btn outline" href={L('/epic-extras-1')}>{t('Explore Epic Extras','Explora los extras')} <Arrow /></a>
     </div>
   </section>
 
   <RealWeddings />
+  <PlannerVoice />
 
   <section class="w-app w-section">
     <div class="w-wrap w-columns">
@@ -156,3 +171,10 @@ const quotes = [
   {!es && <><script type="application/json" id="xe-tm-config" is:inline set:html={JSON.stringify(site)}></script>
   <script is:inline type="module" src="/js/xe-time-machine-boot.js"></script></>}
 </Base>
+<style>
+  .house-note { border-top:1px solid #e5dcd9; display:grid; grid-template-columns: .93fr 1.07fr; align-items:start; gap:6%; padding-block:clamp(46px,5vw,72px); }
+  .house-note p+p { margin-top:14px; }
+  .house-note a { display:inline-flex; align-items:center; gap:7px; margin-top:18px; font-size:.84rem; font-weight:650; color:var(--plum); }
+  .house-note a:hover { text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:720px){ .house-note { grid-template-columns:1fr; gap:20px; } }
+</style>

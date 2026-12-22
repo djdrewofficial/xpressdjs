@@ -1,7 +1,7 @@
 ---
 import { getLocale, localize } from '../../i18n/ui';
 import { exclusiveArtists } from '../../lib/dj-lineup';
-import { ceremonyLabel, standardLighting } from '../../lib/wedding-pricing';
+import { ceremonyLabel } from '../../lib/wedding-pricing';
 import { creditFor } from '../../lib/credits';
 import Arrow from './Arrow.astro';
 import Credit from '../Credit.astro';
@@ -18,9 +18,9 @@ const L = (path: string) => localize(path, locale);
     <h2 id="dj-title">{es ? <>En exclusiva <em>con Xpress.</em></> : <>Exclusive <em>to Xpress.</em></>}</h2>
     {!detailed && <a class="artist-link all" href={L('/djs')}>{es ? 'Ver todos los artistas' : 'Explore All Artists'} <Arrow /></a>}
   </div>
-  {detailed && <p class="included-lighting">{es
-    ? `Las tarifas de Drew y Atomic incluyen ${standardLighting.es}.`
-    : `Drew and Atomic both include ${standardLighting.en}.`}</p>}
+  {detailed && <p class="exclusive-intro">{es
+    ? 'Solo puedes reservar a Drew y Atomic para tu boda a través de Xpress. Escucha cómo mezcla cada uno y cómo anima a los invitados.'
+    : 'Drew and Atomic book weddings exclusively through Xpress. Watch how each one mixes, hosts and brings your guests onto the floor.'}</p>}
   <div class="duo">
     {exclusiveArtists.map(dj => {
       const image = '/images/heroes/dj-' + dj.id + '-hero';
@@ -73,7 +73,7 @@ const L = (path: string) => localize(path, locale);
   .artist-photo :global(.credit) { right:12px; }
   .artist-photo :global(:focus-visible) { outline-color:#ffe798; }
   .detailed .artist-heading { margin-bottom:14px; }
-  .detailed .included-lighting { font-size:.91rem; color:#e2dbe9; margin-bottom:26px; }
+  .detailed .exclusive-intro { font-size:.91rem; color:#e2dbe9; margin-bottom:26px; }
   .detailed .artist-heading em { color:var(--pink); }
   .detailed .bio { font-size:.9rem; color:#e2dbe9; margin:24px 0; }
   blockquote { padding:0 12px 0 20px; border-left:2px solid #cb96cc; margin-bottom:26px; font:italic 1.34rem/1.32 var(--serif); color:#f6e9f5; }
@@ -98,7 +98,7 @@ const L = (path: string) => localize(path, locale);
     .all { order:2; align-self:center; padding:8px; }
     .artist-photo { aspect-ratio:1.04; max-height:450px; }
     .detailed .duo { gap:48px; }
-    .detailed .included-lighting { margin:-8px 0 0; }
+    .detailed .exclusive-intro { margin:-8px 0 0; }
     .artist-photo :global(.credit) { font-size:.58rem; }
     .artist-caption h3 { margin-bottom:12px; }
     .artist-caption .w-tag { font-size:.6rem; }

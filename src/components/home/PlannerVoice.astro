@@ -1,0 +1,41 @@
+---
+import { getLocale, localize } from '../../i18n/ui';
+import Arrow from './Arrow.astro';
+interface Props { alternate?: boolean }
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const review = Astro.props.alternate ? {
+  name: 'Weddings by Blanca',
+  en: 'He was in charge and took care of all the details, ensuring the couple was happy and the timeline was followed to a T.',
+  es: 'Estuvo al mando y cuidó todos los detalles, asegurándose de que la pareja estuviera feliz y de que se siguiera el itinerario al pie de la letra.',
+} : {
+  name: 'Felicia Ramirez Events',
+  en: 'His calm nature helps as a planner with the overall production. He is a great team player and definitely has the desire for the event itself to go smoothly.',
+  es: 'Como organizadora, su tranquilidad me ayuda con toda la producción. Trabaja muy bien en equipo y se nota que de verdad quiere que todo salga bien en el evento.',
+};
+---
+<section class:list={['planner-voice', {alternate:Astro.props.alternate}]}>
+  <div class="w-wrap">
+    <div>
+      <h2 class="w-tag">{es ? 'Los organizadores sobre Drew' : 'A planner on working with Drew'}</h2>
+      <a class="reviews" href={localize('/reviews',locale)}>{es ? 'Más reseñas' : 'More reviews'} <Arrow /></a>
+    </div>
+    <figure>
+      <blockquote>“{review[locale]}”</blockquote>
+      <figcaption>{review.name} · <a href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2" target="_blank" rel="noopener">Zola</a>{es && ' · Traducción del inglés'}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .planner-voice { background:#201331; color:white; padding:clamp(48px,5vw,72px) 0; }
+  .planner-voice .w-wrap { display:grid; grid-template-columns:1fr 2.6fr; gap:6%; }
+  .planner-voice .w-wrap h2 { color:var(--pink); line-height:1.7; max-width:25ch; }
+  .reviews,figcaption { font:600 .8rem/1.6 var(--sans); }
+  .reviews { display:inline-flex; align-items:center; gap:6px; }
+  figcaption { margin-top:18px; }
+  figcaption a,.reviews:hover { text-decoration:underline; text-underline-offset:4px; }
+  blockquote { font:400 clamp(1.55rem,2.5vw,2.05rem)/1.22 var(--serif); letter-spacing:-.018em; }
+  .alternate { background:var(--paper); color:var(--ink); }
+  .alternate .w-wrap h2 { color:var(--plum); }
+  @media(max-width:720px){ .planner-voice .w-wrap { grid-template-columns:1fr; gap:20px; } .planner-voice .w-wrap h2 { max-width:none; margin-bottom:0; } .reviews { display:none; } }
+</style>

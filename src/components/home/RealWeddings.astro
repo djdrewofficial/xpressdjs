@@ -8,14 +8,21 @@ const locale = getLocale(Astro.url);
 const es = locale === 'es';
 const stories = [
   {
-    couple: 'Saman & Alejandro',
+    couple: 'Anita & Abia', artist: 'DJ Atomic', venue: 'Briza on the Bay',
+    path: '/wedding-blog/anita-abia-briza-on-the-bay',
+    image: '/images/blog/anita-abia-briza/recessional.webp',
+    alt: es ? 'Anita y Abia salen de la ceremonia entre flores de colores' : 'Anita and Abia walking back up the aisle past bright pink flowers',
+    copy: es ? 'De los votos junto a la bahía al círculo de baile con el novio en el centro. Mira la boda de Miami con DJ Atomic.' : 'Vows by the bay, a toast at the table and the groom in the middle of a dance circle. Go inside Atomic’s Miami wedding.',
+  },
+  {
+    couple: 'Saman & Alejandro', artist: 'Drew Segura', venue: 'Villa Toscana Miami',
     path: '/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj',
     image: '/images/blog/saman-alejandro-villa-toscana/06-cold-sparks-dance-floor-862.webp',
     alt: es ? 'Primer baile entre chispas frías al aire libre' : 'Cold sparks framing the newlyweds on the lawn',
     copy: es ? 'Una pista al aire libre para 115 invitados. Chispas frías para el primer baile y un cañón de CO₂ en manos del novio para la fiesta.' : 'An open-air dance floor for 115. Cold sparks framed the first dance. Later, the groom took over the CO₂ cannon.',
   },
   {
-    couple: 'Zianny & Dominic',
+    couple: 'Zianny & Dominic', artist: 'Drew Segura', venue: 'Villa Toscana Miami',
     path: '/wedding-blog/zianny-dominic-rainy-day-villa-toscana-wedding',
     image: '/images/blog/zianny-dominic-villa-toscana/00-hero-first-dance-clouds-774.jpg',
     alt: es ? 'Primer baile entre nubes bajo los candelabros de la carpa Nuvola' : 'The couple dancing on clouds beneath the Nuvola Tent chandeliers',
@@ -24,8 +31,8 @@ const stories = [
 ];
 ---
 <section class="w-wrap w-section stories" aria-labelledby="stories-title">
-  <p class="w-tag">{es ? 'Bodas reales' : 'Real weddings'} · Villa Toscana Miami</p>
-  <h2 id="stories-title">{es ? <>Un lugar. <em>Dos noches distintas.</em></> : <>One venue. <em>Two very different nights.</em></>}</h2>
+  <p class="w-tag">{es ? 'Del blog de Xpress' : 'From the Xpress blog'}</p>
+  <h2 id="stories-title">{es ? <>Bodas reales <em>en el sur de Florida.</em></> : <>Real weddings <em>in South Florida.</em></>}</h2>
   <div class="pair">
     {stories.map(story => <article>
       <figure>
@@ -33,24 +40,26 @@ const stories = [
         <Credit variant="overlay" {...creditFor(story.image)} />
       </figure>
       <h3><a href={localize(story.path, locale)}>{story.couple} <Arrow /></a></h3>
-      <p class="w-tag">DJ · Drew Segura {es && ' · Historia en inglés'}</p>
+      <p class="w-tag">{story.artist} · {story.venue}</p>
       <p>{story.copy}</p>
+      <span class="story-link">{es ? 'Leer la historia en inglés' : 'Read the wedding story'} <Arrow /></span>
     </article>)}
   </div>
 </section>
 <style>
-  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,2.5vw,34px); margin-top:34px; }
+  .pair { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,2.5vw,34px); margin-top:34px; }
   article { position:relative; }
   figure { position:relative; border-radius:15px; overflow:hidden; }
   img { width:100%; aspect-ratio:1.5; object-fit:cover; transition:transform .6s var(--ease); }
-  .pair h3 { font-size:clamp(1.75rem,2.5vw,2.15rem); margin:20px 0 10px; }
+  .pair h3 { font-size:clamp(1.4rem,2.16vw,1.85rem); margin:20px 0 10px; }
   a { display:flex; align-items:center; gap:12px; }
   a::after { content:""; position:absolute; inset:0; }
   a:hover { color:var(--plum); }
   article:has(a:hover) img { transform:scale(1.04); }
   .pair .w-tag { font-size:.62rem; letter-spacing:.14em; margin-bottom:10px; }
-  .pair article p:last-child { font-size:.9rem; }
-  @media(max-width:720px) {
+  .story-link { display:inline-flex; gap:7px; align-items:center; font-size:.79rem; font-weight:650; color:var(--plum); margin-top:12px; }
+  .pair article p:not(.w-tag) { font-size:.9rem; }
+  @media(max-width:790px) {
     .pair { grid-template-columns:1fr; gap:34px; margin-top:24px; }
   }
 </style>

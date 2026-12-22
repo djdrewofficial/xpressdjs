@@ -218,7 +218,24 @@
     return !!(j && j.bookConsult === true && payload && isWeddingValue(payload.eventType));
   }
 
+  function syncPending() {
+    var wedding = isWeddingValue(eventType.value);
+    $("pending-options").hidden = $("consult-info").hidden = !wedding;
+    var venue = wedding && $("venuePending").checked;
+    var guests = wedding && $("guestsPending").checked;
+    $("venueName").disabled = venue;
+    $("venueName").required = $("venueCity").required = !venue;
+    $("city-optional").hidden = !venue;
+    $("guests").disabled = guests;
+    $("guests").required = !guests;
+    ["venueName","venueCity","guests"].forEach(function (id) {
+      var input = $(id);
+      if (!input.required && input.hasAttribute("aria-invalid")) { flag(input, ""); hideError(); }
+    });
+  }
+  ["venuePending", "guestsPending"].forEach(function (id) { $(id).addEventListener("change", syncPending); });
   function syncEventType() {
+    syncPending();
     var v = eventType.value;
     setGroup(grpOther, [otherSelect], isOtherValue(v));
     setGroup(grpRelation, relationRadios, isWeddingValue(v));
@@ -248,6 +265,8 @@
     var d = { step: current, inquiryVersion: 2, ceremony: ceremony.checked && !ceremony.disabled };
     DRAFT_FIELDS.forEach(function (id) { var el = $(id); if (el && !el.disabled && el.value) d[id] = el.value; });
     DRAFT_RADIOS.forEach(function (n) { var v = radioVal(n); if (v) d[n] = v; });
+    d.venuePending = $("venueName").disabled;
+    d.guestsPending = $("guests").disabled;
     d.savedAt = Date.now();
     delete d.smsConsent;
     delete d.consentText;
@@ -267,6 +286,8 @@
     if (artist.selectedIndex < 0) artist.value = "";
     if (eventType.selectedIndex < 0) eventType.value = "Wedding";
     ceremony.checked = d.ceremony === true;
+    $("venuePending").checked = d.venuePending === true;
+    $("guestsPending").checked = d.guestsPending === true;
     if (["English", "Spanish"].includes(d.commLanguage)) setRadio("commLanguage", d.commLanguage);
     if (["SMS", "Email"].includes(d.preferredMethod)) setRadio("preferredMethod", d.preferredMethod);
     setRadio("relation", d.relation);
@@ -284,7 +305,7 @@
   }
 
   // ---- Analytics -------------------------------------------------------------
-  var started = false;
+  var started = false, reachedContact = false;
   function markStart() {
     if (started) return;
     started = true;
@@ -354,11 +375,13 @@
       eventType: eventType ? eventType.value : "",
       eventTypeOther: val("eventTypeOther"),
       eventDate: val("eventDate"),
-      guests: val("guests"),
+      venuePending: $("venueName").disabled,
+      guestsPending: $("guests").disabled,
+      guests: $("guests").disabled ? "" : val("guests"),
       relation: radioVal("relation"),
       artist: val("artist"),
       ceremony: !ceremony.disabled && ceremony.checked,
-      venueName: val("venueName").trim(),
+      venueName: $("venueName").disabled ? "" : val("venueName").trim(),
       venueCity: val("venueCity").trim(),
       notes: val("notes").trim(),
       turnstileToken: tsEl ? tsEl.value : "",
@@ -546,7 +569,13 @@
     if (inFlight) return;
     hideError();
     if (!validStep(current)) return;
-    if (current < lastIndex) show(current + 1, { scroll: true });
+    if (current < lastIndex) {
+      show(current + 1, { scroll: true });
+      if (!reachedContact) {
+        reachedContact = true;
+        try { if (window.track) window.track("form_step_two", { form: "check_availability" }); } catch (e) {}
+      }
+    }
     else submitComplete();
   });
   if (backBtn) backBtn.addEventListener("click", function () {
@@ -573,7 +602,7 @@
     });
     var eventLabel = isOtherValue(eventType.value) && otherSelect.value ? otherSelect.selectedOptions[0].text : eventType.selectedOptions[0].text;
     var caption = [artist.value ? artist.selectedOptions[0].text : eventLabel,
-      date, $("venueName").value.trim(), rate && (es ? "Desde " : "From ") + rate];
+      date, $("venueName").disabled ? "" : $("venueName").value.trim(), rate && (es ? "Desde " : "From ") + rate];
     if (rate && artist.selectedOptions[0].dataset.coverage === "included") caption.push(es ? "Ceremonia en el lugar incluida" : "On-site ceremony included");
     if (rate && artist.selectedOptions[0].dataset.coverage === "optional" && ceremony.checked) caption.push(es ? "Con ceremonia en el lugar" : "With on-site ceremony");
     document.querySelectorAll("[data-recap]").forEach(function (el) {
@@ -582,10 +611,11 @@
     var choice = artist.value;
     document.querySelectorAll("[data-listen]").forEach(function (link) {
       var featured = choice === "drew" || choice === "atomic";
-      var destination = featured && !es ? (choice === "drew" ? "/dj-drew-segura/" : "/djatomic/") : (es ? "/es/djs/" : "/djs/");
-      link.href = destination + "#live";
-      link.querySelector("span").textContent = featured && !es
-        ? "Watch " + artist.selectedOptions[0].text + " live" : (es ? "Escucha a nuestros DJs" : "Listen to our DJs");
+      var destination = choice === "drew" ? "/dj-drew-segura/" : choice === "atomic" ? "/djatomic/" : "/djs/";
+      link.href = (es ? "/es" : "") + destination + "#live";
+      link.querySelector("span").textContent = featured
+        ? (es ? "Ver a " : "Watch ") + artist.selectedOptions[0].text + (es ? " en vivo" : " live")
+        : (es ? "Escucha a nuestros DJs" : "Listen to our DJs");
     });
   }
 
@@ -653,27 +683,47 @@
   });
   [artist, eventType, ceremony].forEach(function (el) { el.addEventListener("change", syncPreference); });
   form.querySelectorAll('[name="preferredMethod"]').forEach(function (el) { el.addEventListener("change", syncSms); });
-  // The homepage starter supplies just the fields the couple filled in.
-  // Keep unrelated draft answers and always let them review step one.
-  var starter = ssGet("xe-wedding-start");
-  if (starter) {
-    ssDel("xe-wedding-start");
-    try {
-      var entry = JSON.parse(starter);
-      if (Date.now() - entry.at >= 0 && Date.now() - entry.at < 120000) {
-        ["eventDate", "venueName", "firstName", "email"].forEach(function (key) {
-          if (typeof entry[key] === "string" && entry[key]) $(key).value = entry[key];
-        });
-        eventType.value = "Wedding";
-        syncEventType();
-        startStep = 0;
-      }
-    } catch { /* Ignore an unreadable or expired starter. */ }
+  // A date or venue change may mean a different wedding. Keep the original
+  // draft and submission ID until the visitor explicitly starts over.
+  function finishStart(entry) {
+    if (entry) {
+      ["eventDate", "venueName", "firstName", "email"].forEach(function (key) {
+        if (typeof entry[key] === "string" && entry[key]) $(key).value = entry[key];
+      });
+      if (entry.venueName) $("venuePending").checked = false;
+      eventType.value = "Wedding";
+      startStep = 0;
+    }
+    syncEventType();
+    syncPreference();
+    $("smsConsent").checked = false;
+    syncSms();
+    show(startStep, { noFocus: true });
+    nextBtn.disabled = false;
   }
-  syncEventType();
-  syncPreference();
-  $("smsConsent").checked = false;
-  syncSms();
-  show(startStep, { noFocus: true });
-  nextBtn.disabled = false;
+  var starter = ssGet("xe-wedding-start"), entry = null;
+  ssDel("xe-wedding-start");
+  try {
+    var parsed = JSON.parse(starter);
+    if (parsed && parsed.eventDate && Date.now() - parsed.at >= 0 && Date.now() - parsed.at < 120000) entry = parsed;
+  } catch { /* Expired or unreadable handoff. */ }
+  var priorVenue = $("venueName").value.trim();
+  if (entry && ((dateEl.value && dateEl.value !== entry.eventDate)
+      || (entry.venueName && priorVenue && fold(entry.venueName) !== fold(priorVenue))
+      || !isWeddingValue(eventType.value))) {
+    var dialog = $("draft-choice");
+    dialog.addEventListener("close", function () {
+      if (dialog.returnValue === "new") {
+        form.reset();
+        submissionId = uuid();
+        ssSet(SID_KEY, submissionId);
+        finishStart(entry);
+      } else {
+        startStep = 0;
+        finishStart(null);
+      }
+      dateEl.focus();
+    }, { once: true });
+    dialog.showModal();
+  } else finishStart(entry);
 })();

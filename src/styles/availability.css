@@ -163,3 +163,15 @@
   .inquiry .inquiry-box h2 { font-size:1.9rem; }
   .inquiry fieldset .role-options { column-gap:7px; }
 }
+
+.inquiry .pending-options { display:flex; flex-wrap:wrap; gap:6px 18px; margin:-3px 0 12px; }
+.inquiry .pending-options label { display:flex; align-items:center; gap:7px; min-height:34px; cursor:pointer; font-size:.77rem; font-weight:550; }
+.pending-options input { accent-color:var(--plum); width:17px; height:17px; }
+.inquiry .q-field input:disabled { opacity:.65; background:#eee9ed; }
+.inquiry .inquiry-box .consult-info { font-size:.83rem; margin:-6px 0 20px; }
+.inquiry #draft-choice { margin:auto; padding:clamp(22px,5vw,38px); width:min(90%,450px); border:none; border-radius:20px; background:var(--paper); color:var(--ink); }
+#draft-choice::backdrop { background:#14091dbf; }
+#draft-choice form { display:grid; margin-top:20px; gap:10px; }
+#draft-choice .home-btn:not(.primary) { background:white; color:var(--plum); border:1px solid #baaecb; }
+
+.inquiry .pending-options[hidden] { display:none; }

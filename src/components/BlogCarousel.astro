@@ -4,6 +4,7 @@
   prev/next arrows on desktop. No auto-motion. (Arrow scrolling is wired in
   /js/main.js.)
 */
+import { creditFor } from '../lib/credits';
 const { title, posts = [], hrefBase = '/wedding-blog' } = Astro.props;
 ---
 {posts.length > 0 && (
@@ -21,6 +22,7 @@ const { title, posts = [], hrefBase = '/wedding-blog' } = Astro.props;
           {posts.map((p) => (
             <a class="card blog-card" href={`${hrefBase.replace(/\/$/, '')}/${p.slug}/`}>
               <img src={p.data.image} alt={p.data.imageAlt || p.data.title} loading="lazy" decoding="async" />
+              {creditFor(p.data.image) && <span class="blog-credit">Photo · {creditFor(p.data.image)?.name}</span>}
               <span class="tag">{p.data.tag}</span>
               <div class="card-body"><h3 style="font-size:1.2rem;">{p.data.title}</h3></div>
             </a>
@@ -30,3 +32,6 @@ const { title, posts = [], hrefBase = '/wedding-blog' } = Astro.props;
     </div>
   </section>
 )}
+<style>
+  .blog-credit { position:absolute; right:10px; top:54px; z-index:2; padding:4px 9px; border-radius:20px; background:#140b20d9; font-size:.7rem; color:white; }
+</style>

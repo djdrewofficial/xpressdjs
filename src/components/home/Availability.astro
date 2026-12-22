@@ -60,6 +60,14 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
     </header>
     <div class="inquiry-inner">
       <div class="inquiry-box">
+        <dialog id="draft-choice" aria-labelledby="draft-title">
+          <h2 id="draft-title">{t('Planning a different event?', '¿Estás planeando otro evento?')}</h2>
+          <p>{t('You have a saved inquiry in this tab. Starting over will replace those answers.', 'Tienes una consulta guardada en esta pestaña. Si empiezas de nuevo, se reemplazarán tus respuestas.')}</p>
+          <form method="dialog">
+            <button class="home-btn primary" value="new">{t('Start a new inquiry','Nueva consulta')}</button>
+            <button class="home-btn" value="resume" autofocus>{t('Continue saved inquiry','Continuar consulta guardada')}</button>
+          </form>
+        </dialog>
         <div id="lead-stepper" role="list" aria-label={t('Inquiry steps','Pasos de la consulta')}>
           {steps.map((name,i) => <span class:list={['step-dot',{active:!i}]} role="listitem" aria-current={!i ? 'step' : undefined}>
             <b>0{i+1}</b> {name}
@@ -102,13 +110,17 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
                 ))}
               </div>
             </fieldset>
+            <div class="pending-options" id="pending-options">
+              <label><input type="checkbox" id="venuePending" />{t('Still choosing a venue', 'Aún no elegimos el lugar')}</label>
+              <label><input type="checkbox" id="guestsPending" />{t('Guest count undecided', 'Sin número de invitados')}</label>
+            </div>
             <div class="q-row">
               <div class="q-field">
                 <label for="venueName">{t('Venue','Lugar')}</label>
                 <input type="text" id="venueName" name="venueName" maxlength="200" placeholder={t('Venue name','Nombre del lugar')} required />
               </div>
               <div class="q-field">
-                <label for="venueCity">{t('City','Ciudad')}</label>
+                <label for="venueCity">{t('City','Ciudad')} <small id="city-optional" hidden>({t('optional', 'opcional')})</small></label>
                 <input type="text" id="venueCity" name="venueCity" maxlength="120" placeholder={t('Venue city','Ciudad del evento')} required />
               </div>
             </div>
@@ -126,6 +138,8 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
           </div>
           <div class="form-step" data-step="2" hidden>
             <h2>{es ? <>¿Cómo <em>te contactamos?</em></> : <>How can we <em>reach you?</em></>}</h2>
+            <p class="consult-info" id="consult-info">{t('We’ll check your date and follow up with pricing. Once you send your inquiry, you can schedule a 20-minute Google Meet. Your date stays open until you book.',
+              'Confirmaremos la disponibilidad y los precios. Al enviar tu consulta podrás agendar una videollamada de 20 minutos por Google Meet. La consulta no reserva tu fecha.')}</p>
             <div class="q-recap" data-recap></div>
             <div class="q-row">
               <div class="q-field"><label for="firstName">{t('Your first name','Tu nombre')}</label><input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required /></div>

@@ -13,7 +13,7 @@ for (const root of ["/", "/es/"]) {
       "Sid Rashlich", "GC Media Miami", "GC Media Miami", "The Schau Photography",
       "Mandy Rose Photography", "Mandy Rose Photography", "Jupiter Wedding Photo",
     ]);
-    await expect(page.locator('main a[href^="/wedding-blog/"]')).toHaveCount(2);
+    await expect(page.locator('main a[href^="/wedding-blog/"]')).toHaveCount(4);
     await expect(page.locator(".opening .primary")).toHaveAttribute("href", root + "check-availability/");
     await expect(page.locator(".coverage a")).toHaveAttribute("href", root + "pricing/");
 

@@ -1,5 +1,6 @@
 ---
-import { getLocale, localize } from '../i18n/ui';
+import { inquiryFrom } from '../lib/dj-lineup';
+import { getLocale } from '../i18n/ui';
 const locale = getLocale(Astro.url);
 const d = locale === 'es'
   ? {
@@ -19,7 +20,7 @@ const {
   titleHtml = d.titleHtml,
   text = d.text,
   ctaText = d.ctaText,
-  ctaHref = localize('/check-availability', locale),
+  ctaHref = inquiryFrom(Astro.url),
 } = Astro.props;
 ---
 <section class="cta pad">

@@ -9,7 +9,7 @@ import PhotoCredit from './PhotoCredit.astro';
 import { creditFor } from '../../lib/credits';
 import { getLocale, localize } from '../../i18n/ui';
 import { additionalArtists, exclusiveArtists } from '../../lib/dj-lineup';
-import { artistRate, ceremonyLabel, corporateRate, money, rateWithCeremony, standardLighting, weddingPricing } from '../../lib/wedding-pricing';
+import { artistRate, ceremonyLabel, money, rateWithCeremony, standardLighting, weddingPricing } from '../../lib/wedding-pricing';
 import { site } from '../../lib/site';
 import '../../styles/wedding-home.css';
 import '../../styles/wedding-pricing.css';
@@ -19,7 +19,7 @@ const es = locale === 'es';
 const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
 const inquiry = L('/check-availability');
-const hero = '/images/heroes/pricing-hero.jpg';
+const hero = '/images/blog/saman-alejandro-villa-toscana/05-first-dance-clouds-close-858.webp';
 const { groups, faqs, offers, ceremony } = weddingPricing(locale);
 const from = t('From', 'Desde');
 const moreFrom = Math.min(...additionalArtists.map(artistRate));
@@ -45,9 +45,7 @@ const schema = {
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   <div class="pricing-page">
     <header class="price-hero night">
-      <img src="/images/heroes/pricing-hero-1280.webp" fetchpriority="high" alt=""
-        srcset="/images/heroes/pricing-hero-1280.webp 1280w, /images/heroes/pricing-hero.webp 2560w"
-        sizes="(max-width: 720px) 100vw, 72vw" width="1280" height="720" />
+      <img src={hero} fetchpriority="high" alt={t('Saman and Alejandro dancing on the lawn at Villa Toscana','Saman y Alejandro bailando en el jardín de Villa Toscana')} />
       <div class="w-wrap">
         <div class="price-intro">
           <p class="w-tag">{t('South Florida · Wedding pricing', 'Sur de Florida · Precios para bodas')}</p>
@@ -144,16 +142,15 @@ const schema = {
       <h2 id="catalog-title">{es ? <>Elige <em>los detalles.</em></> : <>The <em>extras.</em></>}</h2>
       <p class="explain">{t('Choose each service individually. We’ll confirm the setup with your venue and put everything on one agreement.',
         'Elige los servicios por separado. Confirmamos el montaje con el lugar y reunimos todo en un solo contrato.')}</p>
+      <a class="text-action" href={L('/epic-extras-1')}>{t('See the effects at real weddings', 'Ver los efectos en bodas reales')} <Arrow /></a>
       {groups.map(group => (
-        <article class="production-group" id={group.id}>
-          <div>
+        <details class="production-group" id={group.id}>
+          <summary>{group.title}</summary>
+          <div class="options">
             <figure>
               <img src={'/images/home/' + group.image + '.webp'} loading="lazy" alt="" />
               <PhotoCredit by={group.by} />
             </figure>
-          </div>
-          <div>
-            <h3>{group.title}</h3>
             <dl>
               {group.items.map(item => (
                 <div>
@@ -164,7 +161,7 @@ const schema = {
               ))}
             </dl>
           </div>
-        </article>
+        </details>
       ))}
     </section>
 
@@ -173,8 +170,7 @@ const schema = {
         <div>
           <p class="w-tag">{t('Good to know', 'Antes de reservar')}</p>
           <h2>{es ? <>Preguntas <em>frecuentes.</em></> : <>Pricing <em>questions.</em></>}</h2>
-          <p class="corporate-rate">{t('Corporate events from', 'Eventos corporativos desde')} {money(corporateRate)}</p>
-          <a href={inquiry + '?event=corporate'} class="text-action">{t('Get a corporate quote','Cotiza tu evento corporativo')} <Arrow /></a>
+          <a class="text-action" href={L('/terms-of-service')}>{t('Read our terms', 'Ver condiciones')} <Arrow /></a>
         </div>
         <div>
           {faqs.map(f => (
@@ -204,6 +200,13 @@ const schema = {
 </Base>
 
 <script>
+  // Deep links from Epic Extras open the matching rate list.
+  function openRates() {
+    const list = document.getElementById(location.hash.slice(1));
+    if (list?.matches('details.production-group')) list.setAttribute('open', '');
+  }
+  openRates();
+  window.addEventListener('hashchange', openRates);
   document.querySelectorAll<HTMLInputElement>('.coverage-switch input').forEach(toggle => {
     const card = toggle.closest('article')!;
     const rates = card.querySelectorAll<HTMLElement>('.artist-rate [data-regular]');
