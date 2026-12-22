@@ -22,8 +22,13 @@ export const imageCredits: Record<string, Credit> = {
   '/images/heroes/dj-atomic-hero.jpg': { name: 'Leo Photographer', href: 'https://leophotographer.com' },
   '/images/heroes/check-availability-hero.jpg': { name: 'Leo Photographer', href: 'https://leophotographer.com' },
   '/images/blog/saman-alejandro-villa-toscana/06-cold-sparks-dance-floor-862.webp': { name: 'GC Media Miami', href: 'https://www.gcmediamiami.com' },
+  '/images/blog/saman-alejandro-villa-toscana/10-string-lights-dance-1128.webp': { name: 'GC Media Miami', href: 'https://www.gcmediamiami.com' },
+  '/images/home/ceremony.webp': { name: 'GC Media Miami', href: 'https://www.gcmediamiami.com' },
+  '/images/blog/saman-alejandro-villa-toscana/04-dj-setup-monogram-748.webp': { name: 'GC Media Miami', href: 'https://www.gcmediamiami.com' },
   '/images/blog/saman-alejandro-villa-toscana/00-hero-first-dance-clouds-853.jpg': { name: 'GC Media Miami', href: 'https://www.gcmediamiami.com' },
   '/images/blog/zianny-dominic-villa-toscana/00-hero-first-dance-clouds-774.jpg': { name: 'Mandy Rose Photography', href: 'https://mandyrosephotography.com' },
+  '/images/blog/zianny-dominic-villa-toscana/07-first-dance-clouds-wide-765.webp': { name: 'Mandy Rose Photography', href: 'https://mandyrosephotography.com' },
+  '/images/blog/zianny-dominic-villa-toscana/09-magenta-lighting-878.webp': { name: 'Mandy Rose Photography', href: 'https://mandyrosephotography.com' },
 };
 
 export function creditFor(src?: string): Credit | undefined {
