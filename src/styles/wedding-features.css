@@ -1,0 +1,36 @@
+/* Shared type and actions for reviews, booths and planning. */
+.feature-page { --rule:#ddd5d6; --blush:#f3e9e5; }
+.feature-page .after-dark { background:#140e21; color:#fff; }
+.feature-page .after-dark :is(.w-tag,em,.feature-link) { color:var(--pink); }
+.feature-page .after-dark p:not(.w-tag) { color:#f1eaf3; }
+.feature-page .after-dark :focus-visible, .feature-page figure :focus-visible { outline-color:#ffe798; }
+.feature-page .after-dark .home-btn.outline { color:white; }
+.feature-page h1 { font-size:clamp(3.75rem,6.3vw,5.4rem); line-height:1; letter-spacing:-.035em; }
+.feature-page :is(h1,h2,h3,blockquote) { text-wrap:balance; }
+.feature-page p { text-wrap:pretty; }
+.feature-page .actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px 22px; }
+.feature-page .feature-link { display:inline-flex; gap:7px; align-items:center; font:650 .82rem/1.4 var(--sans); color:var(--plum); }
+.feature-page .feature-link:hover, .feature-page figcaption a:hover { text-decoration:underline; text-underline-offset:4px; }
+.feature-page .feature-link svg { flex:none; }
+.feature-page .leadtext { max-width:45ch; margin:20px 0 28px; font-size:1rem; }
+.feature-page .ending { padding-block:clamp(54px,6vw,80px); }
+.feature-page .ending .w-wrap { display:flex; justify-content:space-between; align-items:center; gap:28px; }
+.feature-page .ending h2 { max-width:21ch; }
+.feature-page .ending .actions { flex:none; }
+.feature-page details { border-top:1px solid var(--rule); }
+.feature-page details:last-child { border-bottom:1px solid var(--rule); }
+.feature-page summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:19px 0; font:600 .92rem/1.5 var(--sans); list-style:none; }
+.feature-page summary::-webkit-details-marker { display:none; }
+.feature-page summary::after { content:'+'; font:400 23px/1 var(--sans); color:var(--plum); }
+.feature-page details[open] summary::after { content:'−'; }
+.feature-page details p { padding-bottom:21px; font-size:.91rem; }
+@media(max-width:850px) {
+  .feature-page .ending .w-wrap { flex-direction:column; align-items:start; }
+}
+@media(max-width:720px) {
+  .feature-page h1 { font-size:clamp(2.8rem,11.8vw,4rem); }
+  .feature-page .leadtext { font-size:.93rem; margin:16px 0 23px; }
+  .feature-page .home-btn { padding-inline:17px; font-size:.78rem; min-height:47px; }
+  .feature-page .actions { gap:12px 16px; }
+  .feature-page .credit-overlay { font-size:.59rem; }
+}

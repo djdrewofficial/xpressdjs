@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import Credit from '../Credit.astro';
+import HomeNav from './HomeNav.astro';
+import Arrow from './Arrow.astro';
+import LivePlay from './LivePlay.astro';
+import PhotoCredit from './PhotoCredit.astro';
+import { getLocale, localize } from '../../i18n/ui';
+import { creditFor } from '../../lib/credits';
+import { exclusiveArtists } from '../../lib/dj-lineup';
+import { enReviews, esReviews, plannerReviews, atomicReviews, reviewSites, writeGoogleReview } from '../../lib/reviews';
+import '../../styles/wedding-home.css';
+import '../../styles/wedding-features.css';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
+const L = (path: string) => localize(path, locale);
+const drew = es ? esReviews : enReviews;
+const editorial = exclusiveArtists.map(dj => {
+  const row = dj.id === 'drew'
+    ? drew.slice(0,3)
+    : atomicReviews.map(review => ({ ...review, quote:review[locale] }));
+  const [first,...more] = row;
+  // Lead with the wedding-day portion of Diana’s review.
+  const excerpt = dj.id === 'drew' ? first.quote.replace(/^.*?(?=On our wedding day|El día de la boda)/,'') : first.quote;
+  return { dj, first, excerpt, more, hero:'/images/heroes/dj-' + dj.id + '-hero' };
+});
+const source = (name:string) => name === 'Zola' ? reviewSites.Zola : reviewSites.Google;
+const sara = exclusiveArtists.find(artist => artist.id === 'drew')!;
+const quote = sara[locale].quote;
+const split = quote.lastIndexOf(es ? 'la pista' : 'the dance');
+---
+<Base title={t('Wedding DJ Reviews | Xpress Entertainment South Florida','Reseñas de DJs para bodas | Xpress Entertainment')}
+  description={t('Read reviews of Drew Segura and DJ Atomic from South Florida couples and wedding planners. Watch each artist at a real reception and check your date.',
+    'Lee opiniones de parejas y organizadores de bodas sobre Drew Segura y DJ Atomic. Mira a cada DJ en una boda y consulta tu fecha.')}
+  image="/images/home/toast.webp">
+  <HomeNav slot="navigation" />
+  <div class="feature-page voices">
+    <header class="cover after-dark">
+      <img class="scene" src="/images/home/toast.webp" fetchpriority="high" alt={t('Guests raising their glasses on the dance floor','Invitados brindando en la pista de baile')} />
+      <div class="w-wrap">
+        <p class="w-tag">{t('South Florida wedding DJ reviews','Reseñas de bodas · Sur de Florida')}</p>
+        <h1>“{quote.slice(0,split)}<em>{quote.slice(split)}”</em></h1>
+        <p class="byline">{sara.reviewer} &nbsp;·&nbsp; {t('On Drew Segura','Sobre Drew Segura')} &nbsp;·&nbsp; <a href={reviewSites.Zola} target="_blank" rel="noopener">Zola <Arrow /></a></p>
+        <nav aria-label={t('Jump to reviews','Ir a las reseñas')} class="actions">
+          {editorial.map(({dj}) => <a href={'#'+dj.id}>{dj.name} <span aria-hidden="true">↓</span></a>)}
+          <a href="#planners">{t('Planners','Organizadores')} <span aria-hidden="true">↓</span></a>
+        </nav>
+      </div>
+      <PhotoCredit by="schau" />
+    </header>
+
+    <section class="sources">
+      <div class="w-wrap">
+        <h2>{es ? <>Reseñas <em>originales.</em></> : <>Read the <em>originals.</em></>}</h2>
+        {Object.entries(reviewSites).map(([name,url]) => (
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <strong>{name} <Arrow /></strong>
+            <span><b aria-hidden="true">★★★★★</b> 5.0 · {name === 'Google' ? '100+' : '15+'} {t('reviews','reseñas')}</span>
+          </a>
+        ))}
+      </div>
+      {es && <p class="w-wrap translated">Las reseñas de esta página se tradujeron del inglés.</p>}
+    </section>
+
+    <div class="w-wrap artists">
+      {editorial.map(({dj,first,excerpt,more,hero}) => (
+        <article id={dj.id}>
+          <div class="film after-dark">
+            <img src={hero+'-1280.webp'} alt={dj[locale].alt} loading="lazy" width="1280" height="720" />
+            <Credit variant="overlay" pos="top" {...creditFor(hero+'.jpg')} />
+            <LivePlay video={dj.film} title={t('Watch '+dj.short+' live','Ver a '+dj.short+' en vivo')} detail={dj.venue} />
+          </div>
+          <div class="words">
+            <p class="w-tag">{t('From the couples','En palabras de las parejas')}</p>
+            <h2>{dj.name}</h2>
+            <figure>
+              <blockquote>“{excerpt}”</blockquote>
+              <figcaption>{first.name} &nbsp;·&nbsp; <a href={source(first.source)} target="_blank" rel="noopener">{first.source} <Arrow /></a></figcaption>
+            </figure>
+            <details>
+              <summary>{t('Two more reviews for '+dj.short,'Dos reseñas más de '+dj.short)}</summary>
+              {more.map(r => <figure>
+                <blockquote>“{r.quote}”</blockquote>
+                <figcaption>{r.name} &nbsp;·&nbsp; <a href={source(r.source)} target="_blank" rel="noopener">{r.source} <Arrow /></a></figcaption>
+              </figure>)}
+            </details>
+            <div class="actions">
+              <a class="home-btn primary" href={L('/check-availability')+'?artist='+dj.id}>{t('Check '+dj.short+'’s availability','Consultar por '+dj.short)} <Arrow /></a>
+              <a class="feature-link" href={L(dj.path)}>{t('Meet ','Conoce a ')+dj.short} <Arrow /></a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <section class="planners w-section after-dark" id="planners">
+      <div class="w-wrap">
+        <p class="w-tag">{t('Working with Drew','Trabajar con Drew')}</p>
+        <h2>{es ? <>Desde la perspectiva de <em>los organizadores.</em></> : <>From the <em>wedding planners.</em></>}</h2>
+        <div class="pair">
+          {plannerReviews.map(r => <figure>
+            <blockquote>“{r[locale]}”</blockquote>
+            <figcaption>{r.name} &nbsp;·&nbsp; <a href={reviewSites.Zola} target="_blank" rel="noopener">Zola <Arrow /></a></figcaption>
+          </figure>)}
+        </div>
+        <a class="feature-link" href={L('/the-experience')}>{t('See how we run a wedding','Así organizamos tu boda')} <Arrow /></a>
+      </div>
+    </section>
+    <section class="ending">
+      <div class="w-wrap">
+        <h2>{es ? <>¿Quién toca en <em>tu boda?</em></> : <>Who’s playing <em>your wedding?</em></>}</h2>
+        <div class="actions">
+          <a class="home-btn primary" href={L('/check-availability')}>{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+          <a class="feature-link" href={L('/pricing')}>{t('See pricing','Ver precios')} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+    <div class="write">
+      <div class="w-wrap actions">
+        <p>{t('Already celebrated with us? Leave a review on','¿Ya celebraste con nosotros? Deja tu reseña en')}</p>
+        <a class="feature-link" href={writeGoogleReview} target="_blank" rel="noopener">Google <Arrow /></a>
+        <a class="feature-link" href={reviewSites.Zola} target="_blank" rel="noopener">Zola <Arrow /></a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .cover { position:relative; isolation:isolate; }
+  .scene { position:absolute; inset:0 0 0 auto; width:76%; height:100%; object-fit:cover; z-index:-2; }
+  .cover::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#120b1e 24%,#150e24cc 42%,#180f250c 80%),linear-gradient(#130a22ed,transparent 35%,#10081d10 67%,#10081d9e); }
+  .cover .w-wrap { padding-block:146px 74px; }
+  .cover h1 { font-size:clamp(3.05rem,4.62vw,4.2rem); max-width:16ch; line-height:1.045; }
+  .cover .byline { margin:24px 0 40px; font-weight:550; font-size:.88rem; }
+  .cover nav a { font-size:.8rem; font-weight:600; border-bottom:1px solid #ffffff61; padding:10px 0; }
+  .cover nav span { color:var(--pink); margin-left:4px; }
+  .cover a:hover { border-color:var(--pink); color:var(--pink); }
+  .cover :global(.credit) { right:var(--edge); bottom:19px; }
+  .sources { background:var(--blush); padding:34px 0; }
+  .sources div { display:grid; grid-template-columns:1.2fr 1fr 1fr; align-items:center; gap:24px; }
+  .sources h2 { font-size:clamp(1.75rem,2.5vw,2.2rem); }
+  .sources a { padding-left:clamp(24px,4vw,64px); border-left:1px solid #d7c8cb; }
+  .sources strong { display:block; font:400 1.42rem/1.35 var(--serif); margin-bottom:5px; }
+  .sources a:hover strong,figcaption a { color:var(--plum); }
+  .sources span,.translated { font-size:.78rem; color:var(--copy); }
+  .translated { margin-top:18px; }
+  .sources b { color:var(--plum); letter-spacing:.08em; margin-right:.3em; }
+  .artists article { display:grid; grid-template-columns:43fr 51fr; gap:6%; align-items:start; padding:78px 0; }
+  .artists article+article { border-top:1px solid var(--rule); grid-template-columns:51fr 43fr; }
+  .artists article+article .film { order:2; }
+  .film { position:relative; overflow:hidden; border-radius:16px; min-height:420px; align-self:stretch; max-height:540px; isolation:isolate; display:flex; align-items:end; padding:32px; }
+  .film img,.film::after { position:absolute; inset:0; width:100%; height:100%; z-index:-2; object-fit:cover; }
+  .film::after { z-index:-1; content:''; background:linear-gradient(transparent 46%,#10081be3); }
+  .words h2 { margin-bottom:22px; }
+  blockquote { overflow-wrap:anywhere; font:400 clamp(1.28rem,1.65vw,1.52rem)/1.32 var(--serif); letter-spacing:-.013em; }
+  figcaption a,.byline a { text-decoration:underline; text-underline-offset:4px; }
+  figcaption { margin-top:15px; font:600 .79rem/1.5 var(--sans); }
+  details { margin:24px 0; border-bottom:1px solid var(--rule); }
+  .words summary { font-size:.83rem; }
+  details figure { padding-bottom:24px; }
+  details blockquote { font:400 .94rem/1.65 var(--sans); color:var(--copy); }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:7%; margin:40px 0; }
+  .pair figure { border-top:1px solid #ffffff46; padding-top:26px; }
+  .pair figcaption a { color:var(--pink); }
+  .write { background:var(--blush); padding:26px 0; }
+  .write p { font-size:.88rem; }
+  @media(max-width:860px) {
+    .sources a { padding-left:20px; }
+    .sources span { display:block; }
+    .sources b { display:block; }
+  }
+  @media(max-width:720px) {
+    .scene { width:100%; height:350px; }
+    .cover::before { background:linear-gradient(#130a22dc,transparent 120px,#140e214d 170px,#140e21 348px); }
+    .cover .w-wrap { padding-block:249px 38px; }
+    .cover h1 { font-size:clamp(2.18rem,8.7vw,3.12rem); }
+    .cover .byline { margin:18px 0 15px; font-size:.77rem; }
+    .cover :global(.credit) { right:15px; top:185px; bottom:auto; }
+    .cover nav a { font-size:.75rem; }
+    .cover nav { gap:4px 15px; }
+    .sources div { grid-template-columns:1fr 1fr; gap:19px 10px; }
+    .sources h2 { grid-column:1/-1; }
+    .sources a:first-of-type { border:0; padding:0; }
+    .sources strong { font-size:1.25rem; }
+    .sources span { font-size:.74rem; }
+    .artists article,.artists article+article,.pair { grid-template-columns:1fr; gap:26px; }
+    .artists article { padding:46px 0; }
+    .artists article+article .film { order:0; }
+    .film { min-height:0; aspect-ratio:1.28; padding:20px; }
+    .words h2 { margin-bottom:15px; }
+    .words blockquote { font-size:1.26rem; }
+    .words details blockquote { font-size:.92rem; }
+    .words .actions { gap:13px; }
+    .words .actions a { font-size:.75rem; }
+    .pair { margin:28px 0; }
+    .pair figure { padding-top:20px; }
+    .write .actions p { width:100%; }
+  }
+</style>

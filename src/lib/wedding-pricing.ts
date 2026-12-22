@@ -91,13 +91,17 @@ export function weddingPricing(locale: Locale) {
     },
   } satisfies Record<string, Service>;
 
+  const booths = {
+    lux: services.lux, glam: services.glam, roaming: services.roaming,
+    cocktail: services.cocktail, keychain: services.keychain, ai: services.ai,
+  } satisfies Record<string, Service>;
   const groups: { id: string; title: string; image: string; by: 'gc' | 'amarena' | 'romina'; items: Service[] }[] = [
     { id: 'music', title: t('Ceremony & live entertainment', 'Ceremonia y música en vivo'),
       image: 'ceremony', by: 'gc', items: [services.ceremony, services.violin, services.hora] },
     { id: 'effects', title: t('Lighting & effects', 'Iluminación y efectos'),
       image: 'lighting', by: 'amarena', items: [services.clouds, services.sparks, services.co2, services.monogram, services.club, services.lasers] },
     { id: 'booths', title: t('Photo booths', 'Cabinas de fotos'),
-      image: 'photo-booth', by: 'romina', items: [services.lux, services.glam, services.roaming, services.cocktail, services.keychain, services.ai] },
+      image: 'photo-booth', by: 'romina', items: Object.values(booths) },
   ];
 
   const drew = exclusiveArtists.find(artist => artist.id === 'drew')!;
@@ -161,5 +165,5 @@ export function weddingPricing(locale: Locale) {
     ...additionalArtists.map(artist => offer(artist.name, artistRate(artist), true)),
     ...groups.flatMap(g => g.items.map(item => offer(item.name, item.price, item.minimum))),
   ];
-  return { groups, faqs, offers, ceremony: services.ceremony };
+  return { groups, faqs, offers, booths, ceremony: services.ceremony };
 }

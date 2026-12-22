@@ -251,6 +251,7 @@
   }
 
   // ---- Draft persistence -----------------------------------------------------
+  var boothLine = "";
   var DRAFT_FIELDS = ["artist", "firstName", "lastName", "phone", "email", "eventType", "eventTypeOther", "eventDate",
     "guests", "venueName", "venueCity", "notes"];
   var DRAFT_RADIOS = ["commLanguage", "preferredMethod", "relation"];
@@ -265,6 +266,7 @@
     var d = { step: current, inquiryVersion: 2, ceremony: ceremony.checked && !ceremony.disabled };
     DRAFT_FIELDS.forEach(function (id) { var el = $(id); if (el && !el.disabled && el.value) d[id] = el.value; });
     DRAFT_RADIOS.forEach(function (n) { var v = radioVal(n); if (v) d[n] = v; });
+    if (boothLine && d.notes && d.notes.split("\n")[0] === boothLine) d.boothLine = boothLine;
     d.venuePending = $("venueName").disabled;
     d.guestsPending = $("guests").disabled;
     d.savedAt = Date.now();
@@ -285,6 +287,7 @@
     ["artist", "firstName", "lastName", "phone", "email", "eventType"].forEach(setVal);
     if (artist.selectedIndex < 0) artist.value = "";
     if (eventType.selectedIndex < 0) eventType.value = "Wedding";
+    if (typeof d.boothLine === "string") boothLine = d.boothLine;
     ceremony.checked = d.ceremony === true;
     $("venuePending").checked = d.venuePending === true;
     $("guestsPending").checked = d.guestsPending === true;
@@ -674,8 +677,24 @@
     artist.value = "";
     startStep = 0;
   }
+  // Booth inquiries use editable notes, leaving the DJ choice and CRM fields intact.
+  var booth = url.searchParams.get("booth");
+  if (booth && cfg.boothNames && Object.prototype.hasOwnProperty.call(cfg.boothNames, booth)) {
+    var notes = $("notes");
+    var line = (es ? "Me interesa: " : "Interested in: ") + cfg.boothNames[booth];
+    var lines = notes.value.split("\n");
+    if (!lines.includes(line)) {
+      if (boothLine && lines[0] === boothLine) lines.shift();
+      var combined = lines.join("\n") ? [line].concat(lines).join("\n") : line;
+      if (combined.length <= notes.maxLength) {
+        notes.value = combined;
+        boothLine = line;
+      }
+    }
+    startStep = 0;
+  }
   // Remove the initial selection so a refresh respects later changes.
-  ["artist","ceremony","event"].forEach(function (key) { url.searchParams.delete(key); });
+  ["artist","ceremony","event","booth"].forEach(function (key) { url.searchParams.delete(key); });
   if (url.href !== window.location.href) history.replaceState(history.state, "", url.href);
   $("help-choose").addEventListener("click", function () {
     artist.value = artist.value === "recommend" ? "" : "recommend";
@@ -715,6 +734,7 @@
     dialog.addEventListener("close", function () {
       if (dialog.returnValue === "new") {
         form.reset();
+        boothLine = "";
         submissionId = uuid();
         ssSet(SID_KEY, submissionId);
         finishStart(entry);

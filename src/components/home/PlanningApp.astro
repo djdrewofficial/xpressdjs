@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeNav from './HomeNav.astro';
+import Arrow from './Arrow.astro';
+import Credit from '../Credit.astro';
+import { getLocale,localize } from '../../i18n/ui';
+import { creditFor } from '../../lib/credits';
+import '../../styles/wedding-home.css';
+import '../../styles/wedding-features.css';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const t = (en:string,spanish:string) => es ? spanish : en;
+const L = (path:string) => localize(path,locale);
+const apple = 'https://apps.apple.com/us/app/xpress-entertainment/id6788780432';
+const google = 'https://play.google.com/store/apps/details?id=com.xpressentertainment.client';
+const portal = 'https://xos.xpressdjs.com/portal';
+const photo = '/images/blog/saman-alejandro-villa-toscana/05-first-dance-clouds-close-858.webp';
+// Xpress Entertainment's published iPhone screenshots. Keep one export per screen.
+const screens = {
+  welcome: '/images/app/01-welcome.webp',
+  music: '/images/app/03-music.webp',
+  questions: '/images/app/04-planning-questions.webp',
+  timeline: '/images/app/05-timeline.webp',
+  dance: '/images/app/06-first-dance.webp',
+};
+const tour = [
+  { label:t('Music','Música'), img:screens.music,
+    alt:t('Music screen with Add music, Import playlist, Must Play and Do Not Play','Pantalla de música con opciones para importar listas, marcar favoritas y excluir canciones'),
+    title:t('Bring your playlists','Trae tus listas'),
+    description:t('Paste a public Spotify, Apple Music or YouTube link. Preview songs, mark your must-plays and tell your DJ what to skip, even if someone requests it.',
+      'Pega un enlace público de Spotify, Apple Music o YouTube. Escucha fragmentos, marca las imprescindibles y dile al DJ qué canciones evitar aunque alguien las pida.') },
+  { label:t('Timeline','Itinerario'), img:screens.timeline,
+    alt:t('Wedding timeline from getting ready to the grand entrance','Itinerario desde los preparativos hasta la gran entrada'),
+    title:t('Time the walk down the aisle','Elige tu canción de entrada'),
+    description:t('Choose separate tracks for your wedding party, your entrance and your walk back up the aisle. You can adjust the order and timing as plans change.',
+      'Elige la música del cortejo, de tu entrada y de la salida de la ceremonia. Ajusta los horarios y el orden a medida que cambien tus planes.') },
+  { label:t('Cocktails','Cóctel'), img:screens.questions,
+    alt:t('Cocktail hour questions about music and announcements','Preguntas sobre el ambiente y los anuncios del cóctel'),
+    title:t('Give your DJ the details','Cuéntale los detalles al DJ'),
+    description:t('Set the mood for cocktails and leave notes for the mic. If you want everyone out on the terrace for a group photo, this is where you tell your DJ.',
+      'Define el ambiente del cóctel y deja notas para los anuncios. Si quieres reunir a todos en la terraza para una foto, aquí puedes avisarle al DJ.') },
+  { label:t('First dance','Primer baile'), img:screens.dance,
+    alt:t('First dance question about playing the whole song or fading out','Pregunta del primer baile sobre si tocar la canción completa o bajar el volumen antes'),
+    title:t('The whole song or a shorter cut?','¿Completa o más corta?'),
+    description:t('Choose the version you practiced to. Tell your DJ if you want to dance through the last note or fade out after the second chorus.',
+      'Elige la versión con la que ensayaron. Dile al DJ si quieren bailar hasta la última nota o terminar después del segundo coro.') },
+];
+const faq = [
+  [t('How do we get access?', '¿Cómo conseguimos acceso?'),t('After you book, Xpress sets up your account and connects it to your event. Sign in with the email you used to book, or use your host link.','Después de reservar, Xpress crea tu cuenta y la vincula con tu evento. Inicia sesión con el correo de tu reserva o usa tu enlace de anfitrión.')],
+  [t('Can we plan together?','¿Podemos planear juntos?'),t('Yes. In My Event, share a host link with your partner. The guest link lets friends and family suggest songs in the sections you open to them.', 'Sí. En Mi evento, comparte el enlace de anfitrión con tu pareja. Con el enlace de invitados, tus amigos y familiares pueden sugerir canciones en las secciones que habilites.')],
+  [t('Is the app available in Spanish?','¿La app está disponible en español?'),t('Yes. Choose English or Español on the welcome screen. You can switch later in My Event.','Sí. Elige English o Español en la pantalla de bienvenida. Puedes cambiar el idioma después en Mi evento.')],
+  [t('When does our DJ review the plan?','¿Cuándo revisamos el plan con el DJ?'),t('Before the wedding, you and your DJ walk through the timeline, check song versions and go over the announcements together.','Antes de la boda, repasan con su DJ el itinerario, las versiones de las canciones y los anuncios.')],
+];
+---
+<Base title={t('Xpress DJs App | Plan Your Wedding Music & Timeline','Xpress DJs App | Música e itinerario para tu boda')}
+  description={t('Download the Xpress DJs App or sign in on the web. See how couples choose songs, invite guests and plan a wedding timeline with their DJ.',
+    'Descarga la app de Xpress DJs o inicia sesión en la web. Elige canciones, invita a tus amigos y organiza el itinerario de la boda con tu DJ.')}
+  image={photo}>
+  <HomeNav slot="navigation" />
+  <div class="feature-page planning">
+    <header class="after-dark launch" id="get-the-app">
+      <div class="w-wrap">
+        <div class="intro">
+          <p class="w-tag">Xpress DJs App</p>
+          <h1>{es ? <>Tu boda, <em>canción por canción.</em></> : <>Your wedding, <em>song by song.</em></>}</h1>
+          <p class="leadtext">{t('Build your playlist, set the order of the night and share the little details with your DJ. Once you book with Xpress, we connect your event to the app.',
+            'Crea tu lista, organiza los momentos de la noche y comparte los detalles con tu DJ. Al reservar con Xpress, vinculamos tu evento con la app.')}</p>
+          <div class="actions stores">
+            <a href={apple} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="23" height="25" fill="currentColor" aria-hidden="true"><path d="M17 1c.1 1.5-.5 2.8-1.3 3.7-.8.9-2 1.5-3.4 1.4-.1-1.3.5-2.7 1.3-3.5C14.4 1.7 15.9 1.1 17 1ZM20.9 17c-.4 1.2-1 2.3-1.8 3.4-1 1.4-1.8 2.5-3.3 2.4-1.3 0-1.8-.8-3.5-.8-1.6 0-2.3.8-3.5.8-1.4.1-2.4-1.2-3.3-2.5C3 16.8 1.6 10.7 5.3 7.9c1.7-1.3 3.4-1.4 5.4-.6 1.4.6 1.7.6 3.2 0 1.8-.8 4.7-1 6.5 1.6-3.6 2.1-3.3 6.5.5 8.1Z"/></svg>
+              <span><small>{t('Download on the','Descargar en')}</small>App Store</span>
+            </a>
+            <a href={google} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="22" height="24" aria-hidden="true" fill="currentColor"><path d="m3 2 10 10-10 10zM5 1l12 7-3.3 3.2zM5 23l8.7-10.2L17 16zm13-14.5 4.5 2.6q1.2.9 0 1.8L18 15.4 14.6 12Z"/></svg>
+              <span><small>{t('Get it on','Disponible en')}</small>Google Play</span>
+            </a>
+          </div>
+          <a href={portal} target="_blank" rel="noopener" class="feature-link">{t('Sign in on the web','Iniciar sesión en la web')} <Arrow /></a>
+        </div>
+        <div class="devices" aria-hidden="true">
+          <img class="phone back" src={screens.welcome} alt="" width="459" height="998" />
+          <img class="phone front" src={screens.music} alt="" width="459" height="998" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+
+    <section class="w-wrap w-section tour" id="tour">
+      <p class="w-tag">{t('Inside the app','Dentro de la app')}</p>
+      <h2>{es ? <>Lo que ve <em>tu DJ.</em></> : <>What your DJ <em>needs to know.</em></>}</h2>
+      <fieldset>
+        <legend>{t('Explore a planning screen','Explora una pantalla')}</legend>
+        {tour.map((s,i) => <input type="radio" name="screen" id={'view-'+i} checked={i===0} />)}
+        <div class="choices">{tour.map((s,i) => <label for={'view-'+i}>{s.label}</label>)}</div>
+        {tour.map((s,i) => <div class={'sample screen-'+i}>
+          <div class="preview"><img class="phone" src={s.img} alt={s.alt} width="459" height="998" loading="lazy" /></div>
+          <div class="about">
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+          </div>
+        </div>)}
+      </fieldset>
+    </section>
+    <section class="after-dark story">
+      <div class="w-wrap w-section">
+        <figure>
+          <img src={photo} loading="lazy" alt={t('Saman and Alejandro dancing in the clouds at Villa Toscana Miami','Saman y Alejandro bailan entre nubes en Villa Toscana Miami')} />
+          <Credit variant="overlay" {...creditFor(photo)} />
+        </figure>
+        <div>
+          <p class="w-tag">Saman &amp; Alejandro · Villa Toscana Miami</p>
+          <h2>{es ? <>Dos canciones <em>de su boda.</em></> : <>Two songs <em>from their wedding.</em></>}</h2>
+          <p>{t('Drew started “Sweet Love” as the clouds rolled in for Saman and Alejandro. Later that night, he cued Sade for the mother-son dance.',
+            'Drew puso «Sweet Love» mientras las nubes rodeaban a Saman y Alejandro. Más tarde llegó el turno de Sade para el baile del novio con su mamá.')}</p>
+          <dl>
+            <div><dt>{t('First dance','Primer baile')}</dt><dd>Sweet Love · Burna Boy</dd></div>
+            <div><dt>{t('Mother-son dance','Novio y mamá')}</dt><dd>By Your Side · Sade</dd></div>
+          </dl>
+          <a class="feature-link" href={L('/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj')}>{t('Read their wedding story','Lee su historia en inglés')} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+    <section class="w-wrap w-section support">
+      <div>
+        <p class="w-tag">{t('For booked couples','Para parejas con reserva')}</p>
+        <h2>{es ? <>¿Por dónde <em>empezamos?</em></> : <>Getting <em>started.</em></>}</h2>
+        <a class="feature-link" href="#get-the-app">{t('Get the app','Descargar la app')} <span aria-hidden="true">↑</span></a>
+        <a class="feature-link" href={portal} target="_blank" rel="noopener">{t('Web sign-in','Acceso web')} <Arrow /></a>
+      </div>
+      <div>{faq.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    </section>
+    <section class="ending">
+      <div class="w-wrap">
+        <h2>{es ? <>¿Buscas <em>DJ?</em></> : <>Still choosing <em>your DJ?</em></>}</h2>
+        <div class="actions">
+          <a class="home-btn primary" href={L('/check-availability')}>{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+          <a class="feature-link" href={L('/djs')}>{t('Meet our artists','Conoce a los DJs')} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .planning .launch { isolation:isolate; overflow:hidden; background:radial-gradient(ellipse 52% 78% at 77% 52%,#704784 0%,#3a234b 46%,transparent 95%),#120c1e; }
+  .launch .w-wrap { display:grid; grid-template-columns:50fr 43fr; gap:7%; align-items:center; padding-block:133px 86px; }
+  .launch h1 { font-size:clamp(3rem,5.52vw,4.8rem); }
+  .launch h1 em { display:block; }
+  .stores { gap:12px; margin-bottom:21px; }
+  .stores a { display:flex; align-items:center; gap:9px; font:600 1.05rem/1.1 var(--sans); letter-spacing:-.025em; padding:9px 15px; background:#08070a; border:1px solid #ddd4deaa; border-radius:10px; }
+  .stores a:hover { border-color:white; background:#241633; }
+  .stores small { display:block; font-size:.64rem; letter-spacing:0; line-height:1.35; font-weight:500; }
+  .devices { position:relative; aspect-ratio:1/1.09; }
+  .devices::before { content:''; position:absolute; inset:-39% -50%; z-index:-1; border-radius:100%; background:repeating-radial-gradient(circle,#fff1 0 1px,transparent 1.6px 28px); mask-image:radial-gradient(circle,black 33%,transparent 70%); }
+  .phone { box-sizing:content-box; background:#111; border:6px solid #100f12; border-radius:15% / 7%; display:block; height:auto; box-shadow:0 0 0 1.5px #978d9a, 0 0 0 3px #261c2b,0 22px 38px -6px #0f041d52; }
+  .devices img { position:absolute; width:46%; }
+  .devices .back { top:1%; left:4%; transform:rotate(-10deg); }
+  .devices .front { top:7%; right:6%; transform:rotate(9deg); }
+  .tour fieldset { border:0; padding:0; min-width:0; position:relative; margin:38px 0 0; border-radius:20px; background:#efe6f0; overflow:hidden; }
+  .tour legend,.tour input { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .choices { display:flex; flex-wrap:wrap; gap:7px; position:absolute; z-index:1; top:18%; left:46%; right:4%; }
+  .choices label { padding:12px 15px; border-radius:30px; cursor:pointer; font:600 .79rem/1.15 var(--sans); background:#fff9; color:#3c2458; }
+  .choices label:hover { background:white; }
+  #view-0:checked~.choices [for="view-0"],#view-1:checked~.choices [for="view-1"],#view-2:checked~.choices [for="view-2"],#view-3:checked~.choices [for="view-3"] { color:white; background:#372054; }
+  #view-0:focus-visible~.choices [for="view-0"],#view-1:focus-visible~.choices [for="view-1"],#view-2:focus-visible~.choices [for="view-2"],#view-3:focus-visible~.choices [for="view-3"] { outline:3px solid var(--plum); outline-offset:3px; }
+  .sample { display:none; grid-template-columns:46% 1fr; align-items:center; }
+  #view-0:checked~.screen-0,#view-1:checked~.screen-1,#view-2:checked~.screen-2,#view-3:checked~.screen-3 { display:grid; }
+  .preview { padding-block:46px; display:grid; justify-items:center; background:radial-gradient(closest-side,#cbb3db,transparent); }
+  .preview img { width:208px; }
+  .about { margin:73px 11% 0 0; }
+  .about h3 { font-size:clamp(2rem,3.1vw,2.7rem); line-height:1.04; margin-bottom:17px; }
+  .story .w-wrap { display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center; }
+  .story figure { position:relative; border-radius:15px; overflow:hidden; }
+  .story img { width:100%; aspect-ratio:1; object-fit:cover; }
+  .story h2 { margin-bottom:18px; }
+  dl { margin:22px 0; font-size:.85rem; }
+  dl div { display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; border-top:1px solid #ffffff35; padding:14px 0; }
+  dt { color:var(--pink); }
+  dd { font-weight:600; margin:0; }
+  .support { display:grid; grid-template-columns:38fr 55fr; gap:7%; }
+  .support a { margin:24px 23px 0 0; }
+  .ending { background:var(--blush); }
+  @media(max-width:980px) {
+    .launch .w-wrap { gap:4%; }
+    .launch h1 { font-size:5.8vw; }
+    .choices { top:13%; }
+    .choices label { padding:12px; }
+    .preview img { width:196px; }
+    .story img { aspect-ratio:.82; }
+  }
+  @media(max-width:720px) {
+    .launch .w-wrap,.story .w-wrap,.support { grid-template-columns:1fr; gap:30px; }
+    .launch .w-wrap { padding:109px 0 51px; gap:38px; }
+    .devices { width:min(85%,340px); margin:auto; }
+    .phone { border-width:4px; }
+    .launch h1 { font-size:clamp(2.42rem,11vw,3.8rem); }
+    .intro .stores { gap:8px; margin-bottom:16px; }
+    .stores a { padding:9px 11px; font-size:.92rem; gap:7px; }
+    .stores svg { width:19px; }
+    .tour fieldset { margin-top:25px; }
+    .choices { position:static; display:grid; grid-template-columns:1fr 1fr; padding:19px 18px 0; }
+    .choices label { text-align:center; font-size:.76rem; padding:13px 6px; }
+    .sample { grid-template-columns:1fr; }
+    .about { margin:24px 7% 0; min-height:190px; order:-1; }
+    .about h3 { font-size:1.85rem; margin-bottom:12px; }
+    .about p { font-size:.88rem; }
+    .preview { padding:24px 0 40px; }
+    .preview img { width:184px; }
+    .story img { aspect-ratio:1.17; }
+    .support a { margin-top:17px; }
+  }
+  @media(max-width:365px) {
+    .about { min-height:230px; }
+    .stores a { padding-inline:8px; font-size:.83rem; }
+    .stores small { font-size:.57rem; }
+  }
+</style>

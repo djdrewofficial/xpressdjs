@@ -1,18 +1,11 @@
 ---
 import { getLocale, localize } from '../../i18n/ui';
 import Arrow from './Arrow.astro';
+import { plannerReviews } from '../../lib/reviews';
 interface Props { alternate?: boolean }
 const locale = getLocale(Astro.url);
 const es = locale === 'es';
-const review = Astro.props.alternate ? {
-  name: 'Weddings by Blanca',
-  en: 'He was in charge and took care of all the details, ensuring the couple was happy and the timeline was followed to a T.',
-  es: 'Estuvo al mando y cuidó todos los detalles, asegurándose de que la pareja estuviera feliz y de que se siguiera el itinerario al pie de la letra.',
-} : {
-  name: 'Felicia Ramirez Events',
-  en: 'His calm nature helps as a planner with the overall production. He is a great team player and definitely has the desire for the event itself to go smoothly.',
-  es: 'Como organizadora, su tranquilidad me ayuda con toda la producción. Trabaja muy bien en equipo y se nota que de verdad quiere que todo salga bien en el evento.',
-};
+const review = plannerReviews[Astro.props.alternate ? 1 : 0];
 ---
 <section class:list={['planner-voice', {alternate:Astro.props.alternate}]}>
   <div class="w-wrap">

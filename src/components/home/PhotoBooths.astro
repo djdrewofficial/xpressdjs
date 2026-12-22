@@ -1,0 +1,191 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeNav from './HomeNav.astro';
+import Arrow from './Arrow.astro';
+import PhotoCredit from './PhotoCredit.astro';
+import { getLocale,localize } from '../../i18n/ui';
+import { money,weddingPricing } from '../../lib/wedding-pricing';
+import { boothGalleries } from '../../lib/booth-galleries';
+import '../../styles/wedding-home.css';
+import '../../styles/wedding-features.css';
+
+const locale = getLocale(Astro.url);
+const es = locale === 'es';
+const t = (en:string,spanish:string) => es ? spanish : en;
+const L = (path:string) => localize(path,locale);
+const { booths } = weddingPricing(locale);
+const galleries = boothGalleries(locale);
+const printBooths = [
+  { id:'lux', booth:booths.lux, gallery:galleries.lux, sample:0, name:'Lux' },
+  { id:'glam', booth:booths.glam, gallery:galleries.glam, sample:3, name:'Glam' },
+];
+const other = ['roaming','cocktail','keychain','ai'] as const;
+const price = (o: {price:number;minimum?:boolean}) => (o.minimum ? t('From ','Desde ') : '')+money(o.price);
+const ask = (id:string) => L('/check-availability')+'?booth='+id;
+const faq = [
+  [t('Can we book our DJ and booth together?','¿Podemos reservar el DJ y la cabina juntos?'),t('Yes. We put both on one agreement and coordinate setup with your venue. Tell us which booth you like when you check your date.','Sí. Van en un mismo contrato y coordinamos el montaje con el lugar. Cuéntanos qué cabina te gusta al consultar tu fecha.')],
+  [t('What can we customize?','¿Qué podemos personalizar?'),t('Choose a backdrop to suit your colors. We can put your names, date or monogram on the print. Ask about custom fabric backdrops, frames and magnets.','Elige un fondo en los colores de tu boda. Podemos incluir sus nombres, la fecha o un monograma en la foto. Pregunta por fondos de tela personalizados, marcos e imanes.')],
+  [t('How does the guest book work?','¿Cómo funciona el libro de firmas?'),t('With the guest book option, your guests keep one print and stick a second copy in an album. They leave you a note beside their photo.','Con esta opción, cada invitado se lleva una copia y pega otra en el álbum, donde te deja una dedicatoria junto a la foto.')],
+  [t('Can we get digital copies?','¿Nos envían las fotos digitales?'),t('Yes. Guests can share photos from the booth and you get the full digital gallery after the event.','Sí. Tus invitados pueden compartir fotos desde la cabina y después del evento recibes la galería digital completa.')],
+  [t('Do you offer a mirror booth?','¿También tienen una cabina espejo?'),t('Yes. The full-length mirror lets guests pose and sign their photos. Ask us about availability, space and pricing for your venue.','Sí. Los invitados posan frente a un espejo de cuerpo entero y pueden firmar sus fotos. Consulta el espacio necesario, el precio y la disponibilidad.')],
+];
+---
+<Base title={t('Wedding Photo Booth Rentals in Miami & Fort Lauderdale | Xpress Entertainment','Alquiler de cabinas de fotos para bodas en Miami y Fort Lauderdale | Xpress')}
+  description={t('Browse Lux color photos, Glam portraits and custom prints. Compare wedding photo booth rates for Miami, Fort Lauderdale and Palm Beach.',
+  'Explora fotos en color, retratos Glam y tiras personalizadas. Compara tarifas de cabinas de fotos para bodas en Miami, Fort Lauderdale y Palm Beach.')}
+  image={galleries.lux.images[2].src}>
+  <HomeNav slot="navigation" />
+  <div class="feature-page booths">
+    <header class="studio after-dark">
+      <div class="w-wrap">
+        <div class="intro">
+          <p class="w-tag">{t('South Florida photo booths','Cabinas de fotos · Sur de Florida')}</p>
+          <h1>{es ? <>Haz espacio <em>en la nevera.</em></> : <>Save room <em>on the fridge.</em></>}</h1>
+          <p class="leadtext">{t('The one with your cousins. The one where Dad steals the sunglasses. Take a few minutes between songs and get everyone in the picture.',
+            'Una con todos tus primos. Otra con papá robándose las gafas de sol. Entre canción y canción, reúne a todos para la foto.')}</p>
+          <div class="actions">
+            <a href="#prints" class="home-btn primary">{t('Browse the booths','Ver las cabinas')} <Arrow /></a>
+            <a href={L('/check-availability')} class="feature-link">{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+          </div>
+        </div>
+        <figure class="pile">
+          <img class="black" {...galleries.glam.images[4]} />
+          <img class="color" {...galleries.lux.images[2]} fetchpriority="high" />
+          <img class="strip" {...galleries.strips.images[5]} />
+          <figcaption>{t('Photos','Fotos')} · Xpress Photo Booths</figcaption>
+        </figure>
+      </div>
+    </header>
+    <section class="w-wrap w-section" id="prints">
+      <p class="w-tag">{t('Wedding photo booths · Four hours','Cabinas para bodas · Cuatro horas')}</p>
+      <h2>{es ? <>¿Color o <em>blanco y negro?</em></> : <>Color or <em>black and white?</em></>}</h2>
+      <div class="pair">
+        {printBooths.map(({id,booth,gallery,sample,name}) => (
+          <article id={id}>
+            <button type="button" class="gallery-card" data-gallery={gallery.id} data-title={gallery.title}
+              aria-label={t('View ','Ver ')+gallery.images.length+t(' photos',' fotos')+' · '+gallery.title}>
+              <img {...gallery.images[sample]} loading="lazy" />
+              <span>{t('View ','Ver ')}{gallery.images.length}{t(' photos',' fotos')} <Arrow /></span>
+            </button>
+            <div class="row"><h3>{name}</h3><strong>{price(booth)}</strong></div>
+            <p>{booth.note}{id === 'lux' && t(' Prints are unlimited.', ' Las impresiones son ilimitadas.')}</p>
+            <div class="actions">
+              <a class="feature-link" href={ask(id)}>{t('Ask about ','Consultar por ')+name} <Arrow /></a>
+              {id==='glam' && <a class="feature-link" href={L('/glam-booth')}>{t('About Glam','Conoce Glam')} <Arrow /></a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="keepsakes after-dark">
+      <div class="w-wrap w-section">
+        <figure>
+          <img src="/images/home/photo-booth.webp" loading="lazy" alt={t('Two custom wedding photo strips on a table','Dos tiras personalizadas sobre una mesa')} />
+          <PhotoCredit by="romina" />
+        </figure>
+        <div>
+          <p class="w-tag">{t('The print studio','Diseño de impresiones')}</p>
+          <h2>{es ? <>Una para ti. <em>Otra para el álbum.</em></> : <>One for you. <em>One for the guest book.</em></>}</h2>
+          <p class="leadtext">{t('Go with classic 2×6 strips or give everyone room in a 4×6 print. Add a guest book and your friends can leave a copy with a handwritten note.',
+            'Elige tiras de 2×6 o reúne al grupo en una foto de 4×6. Agrega un libro de firmas para que tus amigos te dejen una copia con una dedicatoria.')}</p>
+          {[galleries.designs,galleries.strips].map(g => (
+            <button type="button" class="gallery-card samples" data-gallery={g.id} data-title={g.title}>
+              {g.title} <small>{g.images.length} {t('samples','ejemplos')} <Arrow /></small>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+    {Object.values(galleries).map(g => <div hidden id={'gsrc-'+g.id}>
+      {g.images.map(img => <img {...img} loading="lazy" decoding="async" />)}
+    </div>)}
+    <section class="w-wrap w-section split" id="options">
+      <div>
+        <p class="w-tag">{t('More options','Más opciones')}</p>
+        <h2>{es ? <>De mesa en mesa <em>o en un llavero.</em></> : <>At the table <em>or on a keychain.</em></>}</h2>
+        <p class="leadtext">{t('Bring the camera to cocktail hour, turn a portrait into a favor or try a themed AI booth.','Lleva la cámara al cóctel, convierte una foto en un recuerdo o prueba una cabina temática con IA.')}</p>
+        <a class="feature-link" href={L('/pricing')+'#booths'}>{t('All wedding rates','Ver todas las tarifas')} <Arrow /></a>
+      </div>
+      <div class="rates">
+        {other.map(id => {
+          const item = booths[id];
+          return <article>
+            <div class="row"><h3><a href={ask(id)}>{item.name} <Arrow /></a></h3><strong>{price(item)}</strong></div>
+            <p>{item.note}</p>
+            {id === 'keychain' && <a class="feature-link" href={L('/keychain-photo-booth-station')}>{t('See the keychains','Ver los llaveros en inglés')} <Arrow /></a>}
+          </article>;
+        })}
+      </div>
+    </section>
+    <section class="answers">
+      <div class="w-wrap w-section split">
+        <div><p class="w-tag">Miami · Fort Lauderdale · Palm Beach</p><h2>{es ? <>Antes de <em>reservar.</em></> : <>Before <em>you book.</em></>}</h2></div>
+        <div>{faq.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </div>
+    </section>
+    <section class="ending after-dark">
+      <div class="w-wrap">
+        <h2>{es ? <>¿Cabina para <em>tu fecha?</em></> : <>A booth for <em>your date?</em></>}</h2>
+        <div class="actions">
+          <a class="home-btn primary" href={L('/check-availability')}>{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
+          <a class="feature-link" href={L('/epic-extras-1')}>{t('Explore Epic Extras','Explora los extras')} <Arrow /></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .booths .studio { overflow:hidden; background:radial-gradient(ellipse at 78% 58%,#654066,#271731 43%,#120d1e 73%); }
+  .studio .w-wrap { padding:126px 0 84px; display:grid; grid-template-columns:45fr 53fr; align-items:center; gap:2%; }
+  .intro em { display:block; }
+  .pile { position:relative; aspect-ratio:1.12; }
+  .pile img { position:absolute; width:65%; background:white; border:clamp(6px,.8vw,11px) solid #fff; box-shadow:0 20px 32px #0a00185e; }
+  .pile .black { left:6%; top:4%; transform:rotate(-9deg); }
+  .pile .color { left:19%; top:42%; transform:rotate(6deg); }
+  .pile .strip { border-width:3px; width:21%; right:0; top:5%; transform:rotate(12deg); }
+  .pile figcaption { position:absolute; bottom:-6%; right:1%; font-size:.66rem; color:#f0e4ef; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:5%; margin-top:38px; }
+  .pair article { display:flex; flex-direction:column; }
+  .pair .gallery-card { width:100%; aspect-ratio:1.48; border-radius:14px; box-shadow:none; }
+  .pair .gallery-card span { display:inline-flex; align-items:center; gap:8px; position:absolute; bottom:16px; right:16px; padding:11px 16px; background:#1a0e27e8; font:600 .76rem var(--sans); border-radius:28px; }
+  .pair .row { margin:24px 0 10px; }
+  .pair h3 { font-size:2.18rem; }
+  .row { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .row strong { color:var(--plum); font-weight:650; font-size:1.02rem; flex:none; }
+  .pair p { margin-bottom:14px; }
+  .pair .actions { margin-top:auto; }
+  .keepsakes .w-wrap { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7%; }
+  .keepsakes figure { overflow:hidden; border-radius:14px; position:relative; }
+  .keepsakes img { width:100%; display:block; aspect-ratio:1.19; object-fit:cover; }
+  .gallery-card.samples { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; border-radius:0; aspect-ratio:auto; background:none; box-shadow:none; padding:18px 0; border-top:1px solid #ffffff42; text-align:left; font:400 1.38rem/1.14 var(--serif); }
+  .samples:last-child { border-bottom:1px solid #ffffff42; }
+  .samples small { display:inline-flex; gap:6px; align-items:center; font:600 .78rem/1.3 var(--sans); color:var(--pink); flex:none; }
+  .samples:hover,.rates a:hover { color:var(--plum); text-decoration:underline; }
+  .keepsakes .samples:hover { color:var(--pink); }
+  .booths .split { display:grid; grid-template-columns:36fr 56fr; gap:8%; align-items:start; }
+  .rates article { padding:22px 0; border-top:1px solid var(--rule); }
+  .rates article:first-child { border:0; padding-top:0; }
+  .rates article:last-child { padding-bottom:0; }
+  .rates h3 { font-size:1.49rem; }
+  .rates p { margin-top:8px; font-size:.91rem; }
+  .rates .feature-link { margin-top:10px; }
+  .answers { background:var(--blush); }
+  @media(max-width:850px) { .studio h1 { font-size:3.35rem; } }
+  @media(max-width:720px) {
+    .studio .w-wrap,.pair,.keepsakes .w-wrap,.booths .split { grid-template-columns:1fr; gap:32px; }
+    .studio .w-wrap { padding:108px 0 50px; }
+    .studio h1 { font-size:clamp(2.75rem,12.5vw,3.9rem); }
+    .studio .actions { gap:12px 17px; }
+    .studio .feature-link { font-size:.76rem; }
+    .pile { width:min(94%,425px); margin-inline:auto; }
+    .pile figcaption { bottom:-6%; font-size:.61rem; }
+    .pair { gap:44px; margin-top:26px; }
+    .pair .row { margin-top:17px; }
+    .pair .gallery-card { aspect-ratio:4/3; }
+    .keepsakes img { aspect-ratio:1.42; }
+    .rates h3 { font-size:1.3rem; }
+    .rates strong { font-size:.86rem; }
+    .samples small { font-size:.7rem; }
+    .gallery-card.samples { font-size:1.2rem; }
+  }
+</style>

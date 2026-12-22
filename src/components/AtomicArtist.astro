@@ -1,5 +1,6 @@
 ---
 import RateInclusions from './RateInclusions.astro';
+import { atomicReviews } from '../lib/reviews';
 import Base from '../layouts/Base.astro';
 import Credit from './Credit.astro';
 import { getLocale, localize } from '../i18n/ui';
@@ -104,7 +105,7 @@ const heroCredit = creditFor('/images/heroes/dj-atomic-hero.jpg')!;
           <p class="body">{t('Then he calls your names. You walk in to your closest friends already dancing, with a spot in the middle waiting for you.', 'Entonces anuncia sus nombres. Cuando entran, sus amigos ya están bailando y les han guardado un espacio en el centro.')}</p>
         </div>
         <div class="quote">
-          <blockquote>{t('They asked lots of questions about what we liked, and brought our vision to life effortlessly. DJ Atomic understood our taste in music, and set the vibe for the crowd to dance all night.”', 'Nos hicieron muchas preguntas sobre nuestros gustos y lograron lo que imaginamos. DJ Atomic entendió nuestro gusto musical y creó el ambiente para que todos bailaran toda la noche.”')}</blockquote>
+          <blockquote>{atomicReviews[0][locale]}”</blockquote>
           <cite><a target="_blank" rel="noopener" href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2">Ralph D. · Zola{es && " · Traducción del inglés"} <i class="arrow"></i></a></cite>
         </div>
       </div>
@@ -121,14 +122,10 @@ const heroCredit = creditFor('/images/heroes/dj-atomic-hero.jpg')!;
         </div>
       </div>
       <div class="listeners">
-        <figure>
-          <blockquote>{t('Xpress Entertainment and DJ Atomic hit it out of the park with our wedding.', 'Xpress Entertainment y DJ Atomic se lucieron en nuestra boda.')}”</blockquote>
-          <figcaption>Tyler R. · Google{es && ' · Traducción del inglés'}</figcaption>
-        </figure>
-        <figure>
-          <blockquote>{t('DJ Atomic and DJ Drew were great to work with. They made our wedding come to life even more.', 'Fue un gusto trabajar con DJ Atomic y DJ Drew. Le dieron aún más vida a nuestra boda.')}”</blockquote>
-          <figcaption>Dornesha C. · Google{es && ' · Traducción del inglés'}</figcaption>
-        </figure>
+        {atomicReviews.slice(1).map(review => <figure>
+          <blockquote>{review[locale]}”</blockquote>
+          <figcaption>{review.name} · {review.source}{es && ' · Traducción del inglés'}</figcaption>
+        </figure>)}
       </div>
       <div class="questions">
         <h3>{t('Planning with','Planifica con')} <em>Atomic.</em></h3>

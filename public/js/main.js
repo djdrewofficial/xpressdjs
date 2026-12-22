@@ -243,6 +243,7 @@
   if (galleryCards.length) {
     var gModal = null, gImg = null, gTitleEl = null, gPrev = null, gNext = null, gLast = null;
     var gItems = [], gIndex = 0;
+    var gallerySpanish = document.documentElement.lang === "es";
     function buildGModal() {
       gModal = document.createElement("div");
       gModal.className = "gallery-modal";
@@ -252,12 +253,12 @@
       gModal.innerHTML =
         '<div class="gallery-modal-backdrop"></div>' +
         '<div class="gallery-modal-inner">' +
-        '<button class="gallery-modal-close" type="button" aria-label="Close gallery">&times;</button>' +
+        '<button class="gallery-modal-close" type="button" aria-label="' + (gallerySpanish ? "Cerrar galería" : "Close gallery") + '">&times;</button>' +
         '<h3 class="gallery-modal-title" id="gallery-dialog-title"></h3>' +
         '<div class="gallery-stage">' +
-        '<button class="gallery-nav gallery-prev" type="button" aria-label="Previous photo">‹</button>' +
+        '<button class="gallery-nav gallery-prev" type="button" aria-label="' + (gallerySpanish ? "Foto anterior" : "Previous photo") + '">‹</button>' +
         '<div class="gallery-viewport"><img class="gallery-current" alt="" /></div>' +
-        '<button class="gallery-nav gallery-next" type="button" aria-label="Next photo">›</button>' +
+        '<button class="gallery-nav gallery-next" type="button" aria-label="' + (gallerySpanish ? "Foto siguiente" : "Next photo") + '">›</button>' +
         '</div>' +
         "</div>";
       document.body.appendChild(gModal);
@@ -284,6 +285,7 @@
         if (multi) btn.removeAttribute("tabindex");
         else btn.setAttribute("tabindex", "-1");
       });
+      gTitleEl.textContent = gTitleEl.dataset.title + (multi ? " · " + (gIndex+1) + " / " + gItems.length : "");
       if (!gItems.length) return;
       var it = gItems[gIndex];
       gImg.src = it.src; gImg.alt = it.alt || "";
@@ -298,7 +300,7 @@
       if (!source) return;
       if (!gModal) buildGModal();
       gLast = document.activeElement;
-      gTitleEl.textContent = title || "Sample Gallery";
+      gTitleEl.dataset.title = title || (gallerySpanish ? "Galería" : "Sample gallery");
       gItems = Array.prototype.map.call(source.querySelectorAll("img"), function (im) {
         return { src: im.getAttribute("src"), alt: im.getAttribute("alt") };
       });

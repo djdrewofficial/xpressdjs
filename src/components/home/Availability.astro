@@ -8,6 +8,7 @@ import { getLocale, localize } from '../../i18n/ui';
 import { isStaging } from '../../lib/staging';
 import { site } from '../../lib/site';
 import { creditFor } from '../../lib/credits';
+import { weddingPricing } from '../../lib/wedding-pricing';
 import { exclusiveArtists } from '../../lib/dj-lineup';
 import { consentText, eventTypeOther, relations, inquiryCopy } from '../../lib/inquiry';
 import { djChoices } from '../../../lib/dj-choices.js';
@@ -21,6 +22,7 @@ const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
 const leadCfg = {
   locale, consentText: consentText[locale],
+  boothNames: Object.fromEntries(Object.entries(weddingPricing(locale).booths).map(([id,b]) => [id,b.name])),
   turnstileKey: isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '',
   bookingUrl: isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5',
   weddingAliases: WEDDING_ALIASES, otherAliases: OTHER_PARENT_ALIASES,
