@@ -9,11 +9,17 @@ import { language,pictures as p,articles } from '../../lib/editorial';
 import { plannerReviews,reviewSites } from '../../lib/reviews';
 const {locale,es,L,t}=language(Astro.url);
 const crew=[
-  ['Laura Del Gordo',t('Office management','Administración')],
-  ['Ruben Cantero',t('Logistics & photo booths','Logística y cabinas de fotos')],
-  ['Naqeeb Mohamed',t('Logistics & lighting','Logística e iluminación')],
-  ['Isabella Hernandez',t('Social media & marketing','Redes y marketing')],
-  ['Stephanie Estrada',t('Social media & content','Redes y contenido')],
+  ['Laura Del Gordo',t('Runs the day-to-day operations of the Xpress office.','Coordina el trabajo diario de la oficina de Xpress.')],
+  ['Ruben Cantero',t('Coordinates load-in and photo booth setup.','Coordina la entrada de equipos y el montaje de las cabinas de fotos.')],
+  ['Naqeeb Mohamed',t('Coordinates equipment setup and dance floor lighting.','Coordina el montaje de los equipos y la iluminación de la pista.')],
+  ['Isabella Hernandez',t('Manages Xpress marketing and social channels.','Gestiona el marketing y las redes de Xpress.')],
+  ['Stephanie Estrada',t('Captures behind-the-scenes footage for Xpress.','Graba lo que pasa detrás de escena para Xpress.')],
+];
+const cues = [
+  ['6:30', t('Sound crew','Sonido'), t('Test the wireless mic from the spot where the couple’s parents will give their toast.', 'Probar el micrófono inalámbrico desde la mesa donde los padres darán el brindis.')],
+  ['6:55', t('Planner & MC','Coordinación y MC'), t('Line up the wedding party. Check name pronunciations and confirm the photographer is in position.', 'Organizar el cortejo. Repasar la pronunciación de los nombres y confirmar que el fotógrafo esté listo.')],
+  ['7:00', t('DJ & MC','DJ y MC'), t('On the planner’s signal, start the entrance track at the chorus. Announce the couple as the doors open.', 'A la señal de la coordinadora, empezar la canción por el coro. Anunciar a los novios al abrir las puertas.')],
+  ['7:03', t('DJ & lighting crew','DJ e iluminación'), t('Wait for the couple to reach the center of the floor. Bring the lights down and start their first dance.', 'Esperar a que lleguen al centro de la pista. Bajar las luces y empezar la canción del primer baile.')],
 ];
 const planner=plannerReviews[1];
 ---
@@ -63,6 +69,22 @@ const planner=plannerReviews[1];
     </div>
     <dl>{crew.map(([name,role])=><div><dt>{name}</dt><dd>{role}</dd></div>)}</dl>
   </section>
+  <section class="after-dark" id="cues" aria-labelledby="cue-title">
+    <div class="w-wrap w-section ed-grid">
+      <div class="prose">
+        <p class="w-tag">{t('Sample cue sheet · Reception', 'Ejemplo de guion · Recepción')}</p>
+        <h2 id="cue-title">{es ? <>Su entrada, <em>minuto a minuto.</em></> : <>Your entrance, <em>minute by minute.</em></>}</h2>
+        <p>{t('You want to walk in on the chorus and go straight into your first dance. Here’s how we’d plan that with your team for a 7 p.m. entrance.', 'Quieren entrar justo en el coro y pasar directo al primer baile. Así lo coordinaríamos con su equipo para una entrada a las siete de la noche.')}</p>
+        <a class="feature-link" href={L('/pricing') + '#faq-insurance'}>{t('Insurance for your venue','Seguro para el lugar de la boda')} <Arrow /></a>
+      </div>
+      <ol>
+        {cues.map(([time, team, action]) => <li>
+          <span>{time}</span>
+          <div><strong>{team}</strong><p>{action}</p></div>
+        </li>)}
+      </ol>
+    </div>
+  </section>
   <figure class="blush">
     <div class="w-wrap w-section quote">
       <p class="w-tag">{t('A planner on working with Drew','Una organizadora sobre Drew')}</p>
@@ -83,6 +105,12 @@ const planner=plannerReviews[1];
   dl div:last-child { border-bottom:1px solid var(--rule); }
   dt { font:400 1.34rem/1.23 var(--serif); }
   dd { font:500 .82rem/1.45 var(--sans); color:var(--copy); margin-top:4px; }
+  #cues .ed-grid { align-items:start; }
+  #cues ol { list-style:none; }
+  #cues li { display:grid; grid-template-columns:4rem 1fr; gap:12px; padding:18px 0; border-top:1px solid #ffffff35; }
+  #cues li span { font:400 1.5rem/1 var(--serif); color:var(--pink); }
+  #cues li strong { font-size:.88rem; font-weight:600; }
+  #cues li p { margin-top:4px; font-size:.86rem; }
   .quote { text-align:center; }
   blockquote { max-width:36ch; margin:24px auto; font:400 clamp(1.65rem,3vw,2.43rem)/1.17 var(--serif); letter-spacing:-.02em; }
   figcaption { font-size:.81rem; font-weight:600; }

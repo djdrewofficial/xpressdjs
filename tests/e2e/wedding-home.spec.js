@@ -25,9 +25,10 @@ for (const path of ["/", "/es/"]) {
     expect(await headline.boundingBox()).toEqual(titlePosition);
     await expect(page.locator(".w-actions a").last()).toHaveAttribute("href", path + "djs/");
     await expect(page.locator("#djs h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
+    await expect(page.locator(".w-copy a")).toHaveText(["Drew Segura", "DJ Atomic"]);
     await expect(page.locator("#djs .artist-photo .credit a")).toHaveCount(2);
     await expect(page.locator(".stories .credit a")).toHaveText(["Leo Photographer", "GC Media Miami", "Mandy Rose Photography"]);
-    await expect(page.locator(".experience .live-play")).toHaveCount(2);
+    await expect(page.locator("#djs .live-play")).toHaveCount(2);
     await expect(page.locator("#djs")).not.toContainText("$");
 
     const form = page.locator(".date-check-full");
@@ -63,6 +64,10 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator(".included a")).toHaveAttribute("href", path + "pricing/");
     await expect(page.locator("#djs h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
     await expect(page.locator("#djs .credit a")).toHaveText(["The Schau Photography", "Leo Photographer"]);
+    await expect(page.locator("#live .live-play")).toHaveCount(2);
+    await expect(page.locator(".additional ul")).toBeHidden();
+    await page.locator(".additional summary").click();
+    await expect(page.locator(".additional ul")).toBeVisible();
     await expect(page.locator(".additional h3")).toHaveText(["DJ Naqeeb", "DJ ReRe", "DJ Phil"]);
     await expect(page.locator(".additional .portrait img")).toHaveCount(3);
     const links = page.locator(".profile-line a, .additional li a");
@@ -80,7 +85,7 @@ for (const path of ["/", "/es/"]) {
       const consent = page.locator(".consent-region");
       if (await consent.isVisible()) await consent.locator("button").last().click();
       const ids = ["IfiDx2t5OZI", "VZIEL4B_y4c"];
-      if (url !== path) ids.push(...ids, "8jkro4IHl2g", "kH4JBmuWiHc");
+      if (url !== path) ids.unshift("8jkro4IHl2g", "kH4JBmuWiHc");
       const buttons = page.locator(".live-play");
       const frame = page.locator(".video-modal iframe");
       await expect(buttons).toHaveCount(ids.length);

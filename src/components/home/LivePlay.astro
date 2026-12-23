@@ -1,13 +1,13 @@
 ---
 import { getLocale } from '../../i18n/ui';
-interface Props { video: string; title: string; detail?: string }
-const { video, title, detail } = Astro.props;
+interface Props { video: string; title: string; detail?: string; artist?: string }
+const { video, title, detail, artist } = Astro.props;
 const play = getLocale(Astro.url) === 'es' ? 'Reproducir' : 'Play';
 const src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&cc_load_policy=1`;
 ---
 <!-- Use the site's accessible, on-demand video dialog without loading outside posters. -->
 <button class="video-facade live-play" type="button" data-video-src={src}
-  aria-label={[play, title, detail].filter(Boolean).join(' ')}>
+  aria-label={[play, artist, title, detail].filter(Boolean).join(' ')}>
   <span class="play-icon" aria-hidden="true">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16l14-8Z"/></svg>
   </span>

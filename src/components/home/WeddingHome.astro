@@ -2,7 +2,6 @@
 import Arrow from './Arrow.astro';
 import Base from '../../layouts/Base.astro';
 import { getLocale, localize } from '../../i18n/ui';
-import LiveFilms from './LiveFilms.astro';
 import PlannerVoice from './PlannerVoice.astro';
 import RealWeddings from './RealWeddings.astro';
 import Credit from '../Credit.astro';
@@ -30,7 +29,7 @@ const services = [
   ['lighting', t('Lighting & Visuals','Iluminación y visuales'), '/epic-extras-1/lighting', 'amarena'],
   ['sparks', t('Special Effects','Efectos especiales'), '/epic-extras-1', 'amarena'],
   ['photo-booth', t('Photo Experiences','Cabinas de fotos'), '/south-florida-photo-booth-rental', 'romina'],
-  ['ceremony', t('Ceremony Production','Producción de ceremonia'), '/services/av-rentals', 'gc'],
+  ['ceremony', t('Ceremony Production','Producción de ceremonia'), '/the-experience', 'gc'],
 ] as const;
 const quotes = [
   { name:'Diana Rendon', source:'Google', quote:t('We had a mixed wedding (Mexican/Puerto Rican/American) with different traditions and he handled it like a pro, keeping the dance floor live all night.', 'Tuvimos una boda mixta (mexicana, puertorriqueña y estadounidense) con distintas tradiciones y la manejó como todo un profesional, manteniendo la pista llena toda la noche.') },
@@ -46,7 +45,11 @@ const quotes = [
     <div class="w-wrap">
       <p class="w-tag">{t('South Florida Wedding DJs & MCs','DJs y MCs de bodas en el sur de Florida')}</p>
       <h1>{es ? <>La mejor <br/>experiencia <br/><em>de bodas.</em></> : <>The ultimate <br/>wedding <br/><em>experience</em></>}</h1>
-      <p class="w-copy">{t('Choose your DJ and plan the music together. Our crew handles sound, lighting and timing with your planner, from your walk down the aisle to the last song.', 'Elige a tu DJ y planeen juntos la música. Nuestro equipo coordina el sonido, las luces y los tiempos con tu wedding planner, desde la ceremonia hasta la última canción.')}</p>
+      <p class="w-copy">
+        {t('Choose', 'Elige a')} <a href={L('/dj-drew-segura')}>Drew Segura</a> {t('or','o a')} <a href={L('/djatomic')}>DJ Atomic</a>.
+        {t('Plan the music with your DJ while the Xpress crew handles sound, lighting and timing with your planner.',
+          'Planea la música con tu DJ. El equipo de Xpress coordina el sonido, las luces y los tiempos con tu wedding planner.')}
+      </p>
       <div class="w-actions">
         <a class="home-btn primary" href="#availability">{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
         <a class="home-btn outline" href={L('/djs')}>{t('Discover Our Artists','Descubre a los artistas')}</a>
@@ -62,15 +65,6 @@ const quotes = [
 
   <div class="w-wrap">
     <div id="availability"><DateCheck /></div>
-    <section class="experience" aria-labelledby="experience-title">
-      <img src="/images/blog/anita-abia-briza/dance.webp" alt="" loading="lazy" />
-      <div>
-        <p class="w-tag">{t('Wedding films','Bodas en vivo')}</p>
-        <h2 id="experience-title">{es ? <>La experiencia <em>Xpress.</em></> : <>The Xpress <em>experience.</em></>}</h2>
-        <LiveFilms />
-      </div>
-      <Credit variant="overlay" {...creditFor('/images/blog/anita-abia-briza/dance.webp')} />
-    </section>
     <DJIntro />
     <section class="house-note">
       <div>
@@ -78,11 +72,11 @@ const quotes = [
         <h2>{es ? <>Tu DJ y <em>su equipo.</em></> : <>Your DJ and <em>the crew.</em></>}</h2>
       </div>
       <div>
-        <p>{t('Drew hosts in English and Spanish. Atomic brings his Saint Lucian roots to the mix. Tell us what gets each side of your family dancing and we’ll help you choose.',
-          'Drew anima en inglés y español. Atomic lleva sus raíces de Santa Lucía a la pista. Cuéntanos qué baila cada familia y te ayudamos a elegir.')}</p>
-        <p>{t('While your DJ is mixing, the Xpress crew checks in with your planner, gets the mic to the next person giving a toast and cues the lights for your first dance.',
-          'Mientras tu DJ mezcla, el equipo de Xpress coordina con tu wedding planner, prepara el micrófono para el brindis y sincroniza las luces con tu primer baile.')}</p>
-        <a href={L('/the-experience')}>{t('See how the night comes together','Descubre cómo preparamos tu boda')} <Arrow /></a>
+        <p>{t('At Zianny and Dominic’s wedding, it rained. The party moved under a tent. Drew took the decks while Ruben and Naqeeb ran production.',
+          'Llovió el día de la boda de Zianny y Dominic. La fiesta pasó a una carpa. Drew se encargó de la música y Ruben y Naqeeb de la producción.')}</p>
+        <p>{t('For the first dance, low clouds drifted under the chandeliers. Later that night, lasers cut through the same room.',
+          'En el primer baile, las nubes cubrieron la pista bajo las lámparas de cristal. Más tarde, los láseres cruzaban la misma carpa.')}</p>
+        <a href={L('/the-experience') + '#villa-toscana'}>{t('See the room before and after','Mira el antes y el después')} <Arrow /></a>
       </div>
     </section>
   </div>
@@ -94,7 +88,7 @@ const quotes = [
       <p>{t('A sax player steps onto the floor over your DJ’s mix. The lights follow. Our team works with your venue and planner to get the sound, lighting and timing right.', 'Un saxofonista se suma a la mezcla de tu DJ en plena pista. Las luces lo siguen. Nuestro equipo coordina el sonido, la iluminación y cada entrada con el lugar y tu wedding planner.')}</p>
       <div class="w-gallery">
         {services.map(([file,title,path,by]) => <figure class={'service-' + file}>
-          <a href={L(path)}>
+          <a href={L(path) + (file === 'ceremony' ? '#ceremony' : '')}>
             <img src={by ? '/images/home/' + file + '.webp' : '/images/sax-live-dance-floor.jpg'} loading="lazy" alt="" />
             <h3>{title} <Arrow /></h3>
           </a>
@@ -113,7 +107,7 @@ const quotes = [
       <div>
         <p class="w-tag">{t('Planning with Xpress','Planifica con Xpress')}</p>
         <h2>{es ? <>Tu música. <em>Cada detalle a tiempo.</em></> : <>Your music. <em>Every cue in place.</em></>}</h2>
-        <p>{t('Share your music and timeline in the Xpress DJs App. Your DJ builds the set around your taste. Our team coordinates the setup with your venue and cues your planner and photographer before the big moments.', 'Comparte tu música y tu itinerario en la app de Xpress DJs. Tu DJ prepara la mezcla a tu gusto. Nuestro equipo organiza el montaje con el lugar y avisa a tu planner y a tu fotógrafo antes de cada momento clave.')}</p>
+        <p>{t('Love the live version? Want to skip the long intro? Save the track and leave your DJ a note about exactly where to start.', '¿Prefieren la versión en vivo? ¿Quieren saltarse la intro? Guarden la canción y dejen una nota para que su DJ sepa en qué segundo empezar.')}</p>
         <ul>{features.map(item => <li>{item}</li>)}</ul>
         <a class="home-btn outline" href={L('/vibo')}>{t('Explore the App','Conoce la app')} <Arrow /></a>
       </div>
@@ -172,6 +166,8 @@ const quotes = [
   <script is:inline type="module" src="/js/xe-time-machine-boot.js"></script></>}
 </Base>
 <style>
+  .w-copy a { text-decoration:underline; text-underline-offset:4px; text-decoration-color:#f6c5edb3; }
+  .w-copy a:hover { text-decoration-color:currentColor; }
   .house-note { border-top:1px solid #e5dcd9; display:grid; grid-template-columns: .93fr 1.07fr; align-items:start; gap:6%; padding-block:clamp(46px,5vw,72px); }
   .house-note p+p { margin-top:14px; }
   .house-note a { display:inline-flex; align-items:center; gap:7px; margin-top:18px; font-size:.84rem; font-weight:650; color:var(--plum); }

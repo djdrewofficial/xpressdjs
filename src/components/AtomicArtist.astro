@@ -19,7 +19,10 @@ const es = locale === 'es';
 const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
 const request = t('Check Atomic’s availability', 'Consultar por Atomic');
-const dance = '/images/blog/anita-abia-briza/dance-circle.webp';
+const briza = [
+  { photo: '/images/blog/anita-abia-briza/toast.webp', alt: t('A guest raising the mic for a toast beside the bride', 'Una invitada brinda al micrófono junto a la novia') },
+  { photo: '/images/blog/anita-abia-briza/dance-circle.webp', alt: t('Friends circling the groom on the dance floor', 'Los amigos forman un círculo alrededor del novio en la pista') },
+];
 const heroCredit = creditFor('/images/heroes/dj-atomic-hero.jpg')!;
 ---
 
@@ -101,6 +104,7 @@ const heroCredit = creditFor('/images/heroes/dj-atomic-hero.jpg')!;
         <div>
           <p class="k">{t('Atomic on the mic', 'Atomic al micrófono')}</p>
           <h2>{es ? <>Antes de <em>su entrada.</em></> : <>Before he calls <em>your names.</em></>}</h2>
+          <p class="body">{t('Atomic checks how to pronounce each name with you ahead of time. He wants to get it right the first time your families hear you introduced as a married couple.', 'Antes de la boda, Atomic repasa con ustedes cómo se pronuncia cada nombre. Quiere decirlos bien la primera vez que sus familias los escuchen como recién casados.')}</p>
           <p class="body">{t('Atomic likes to keep your wedding party on the dance floor after he introduces them. While you’re waiting outside, he gets the rest of the room cheering.', 'A Atomic le gusta que el cortejo se quede en la pista después de presentarlo. Mientras ustedes esperan afuera, él anima a todos los invitados.')}</p>
           <p class="body">{t('Then he calls your names. You walk in to your closest friends already dancing, with a spot in the middle waiting for you.', 'Entonces anuncia sus nombres. Cuando entran, sus amigos ya están bailando y les han guardado un espacio en el centro.')}</p>
         </div>
@@ -110,15 +114,19 @@ const heroCredit = creditFor('/images/heroes/dj-atomic-hero.jpg')!;
         </div>
       </div>
       <div class="bay">
-        <figure>
-          <img src={dance} loading="lazy" width="1125" height="750" alt={t('Friends circling the groom at Briza on the Bay', 'Amigos alrededor del novio en Briza on the Bay')} />
-          <Credit variant="overlay" {...creditFor(dance)} />
-        </figure>
         <div>
-          <p class="k">{t('Real wedding in Miami', 'Boda real en Miami')}</p>
+          <p class="k">{t('Real wedding', 'Boda real')} · Briza on the Bay</p>
           <h2>Anita <em>&amp; Abia.</em></h2>
-          <p class="body">{t('At Briza on the Bay, guests sat along a flower-lined aisle for the vows. By the time Atomic had the room dancing, those same guests were shoulder to shoulder around the groom.', 'En Briza on the Bay, los invitados se sentaron junto al pasillo de flores para la ceremonia. Con Atomic en la cabina, esos mismos invitados terminaron bailando en círculo alrededor del novio.')}</p>
+        </div>
+        <div>
+          <p class="body">{t('A guest leaned in close to the bride for a toast. Later, the groom was in the middle of a dance circle. Take a look at that second photo and you’ll see why Atomic likes to plan speeches over dinner. Who’d want to stop that song?', 'Durante la cena, todos se acercaron para escuchar el brindis. Más tarde rodearon al novio en la pista. Por eso Atomic prefiere que los discursos se hagan durante la cena. Imagínate interrumpir ese baile para pasarle el micrófono a alguien.')}</p>
           <a class="article-link" href={L('/wedding-blog/anita-abia-briza-on-the-bay')}>{t('Read the wedding story', 'Lee la historia en inglés')} <i class="arrow"></i></a>
+        </div>
+        <div class="diptych">
+          {briza.map(({photo, alt}) => <figure>
+            <img src={photo} loading="lazy" width="1125" height="750" alt={alt} />
+            <Credit variant="overlay" {...creditFor(photo)} />
+          </figure>)}
         </div>
       </div>
       <div class="listeners">

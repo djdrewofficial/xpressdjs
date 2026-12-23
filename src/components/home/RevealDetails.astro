@@ -1,0 +1,9 @@
+<!-- Open a linked section on arrival and when navigating between anchors. -->
+<script>
+  function revealDetails() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  revealDetails();
+  window.addEventListener('hashchange', revealDetails);
+</script>

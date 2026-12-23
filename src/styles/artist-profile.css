@@ -9,7 +9,7 @@
 .artist-profile h1 { font-family:var(--serif); font-weight:400; text-wrap:balance; font-size:clamp(98px,10.8vw,154px); line-height:.88; letter-spacing:-.044em; margin:22px 0 30px -.036em; }
 .artist-profile h2 { font-family:var(--serif); font-weight:400; letter-spacing:-.037em; line-height:1.015; text-wrap:balance; font-size:clamp(40px,5.1vw,66px); }
 .artist-profile blockquote { font-family:var(--serif); font-weight:400; margin-bottom:22px; text-wrap:pretty; font-size:clamp(25px,2.55vw,34px); line-height:1.17; letter-spacing:-.024em; }
-.artist-profile em { font-weight:400; color:var(--pink); }
+.artist-profile em, .artist-profile :is(.sound,.livegallery,.book) em { font-weight:400; color:var(--pink); }
 .artist-profile .k { color:var(--pink); font:700 11px/1.4 var(--sans); letter-spacing:.18em; text-transform:uppercase; }
 .artist-profile .body { color:var(--text); font-size:15px; text-wrap:pretty; line-height:1.72; }
 .artist-profile .k+h2 { margin-top:15px; }
@@ -141,6 +141,7 @@ header.artist-profile:before { content:""; position:absolute; inset:0; z-index:-
 .artist-profile .listen span { font-size:12px; font-weight:550; padding-left:11px; border-left:1px solid #a887ae; }
 .artist-profile .listen:hover { background:#e7bce9; }
 .artist-profile .chart { font-size:12px; color:#ddcfe1; line-height:1.55; text-wrap:pretty; }
+.artist-profile .second-mix { order:7; display:inline-flex; align-items:center; justify-self:start; gap:10px; margin-top:14px; padding:6px 0; color:#f1c3ef; font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
 .artist-profile .chart strong { font-weight:650; color:white; }
 .artist-profile .planning { background:var(--light); color:var(--night); }
 .artist-profile .withdrew { display:grid; grid-template-columns:1.06fr 1fr; gap:7%; align-items:center; }

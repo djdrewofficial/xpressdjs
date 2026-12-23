@@ -92,22 +92,6 @@
 .w-quotes { display:grid; gap:18px; margin-top:42px; }
 .w-quotes blockquote,.w-ratings a { background:#fff; border:1px solid #efe9e5; box-shadow:0 3px 9px #3d274005; border-radius:17px; padding:29px 24px; }
 
-.experience { position:relative; isolation:isolate; border-radius:18px; background:var(--ink); color:white; margin-block:clamp(52px,6vw,82px); padding:clamp(30px,4vw,54px); min-height:clamp(370px,36vw,448px); display:flex; align-items:center; overflow:hidden; }
-.experience img,.experience::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
-.experience img { left:auto; width:79%; object-position:50% 38%; }
-.experience::before { content:""; background:linear-gradient(90deg,#120c1e 21%,#120c1ec2 40%,#120c1e14 72%),linear-gradient(transparent 30%,#120c1e99); z-index:-1; }
-.wedding-home .experience :is(.w-tag,em) { color:var(--pink); }
-.wedding-home .experience h2 { font-size:clamp(3rem,5vw,4.5rem); }
-.experience em { display:block; }
-.wedding-home .experience :focus-visible { outline-color:#ffe798; }
-@media(max-width:720px) {
-  .experience { margin-block:44px; padding:clamp(20px,5vw,32px); padding-top:clamp(180px,48vw,280px); }
-  .experience img { width:100%; height:76%; object-position:50% 30%; }
-  .experience::before { background:linear-gradient(transparent 16%,#120c1ebd 46%,#120c1e 76%); }
-  .experience .credit { top:12px; bottom:auto; right:12px; font-size:.59rem; }
-  .wedding-home .experience h2 { font-size:clamp(2.15rem,9vw,3.5rem); }
-}
-
 .w-app { background:#f4ebe4; }
 .w-columns { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:64px; }
 .w-app h2,.w-finale h2 { margin-bottom:21px; }

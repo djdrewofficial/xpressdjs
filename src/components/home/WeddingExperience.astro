@@ -7,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import Credit from '../Credit.astro';
 import Arrow from './Arrow.astro';
 import HomeNav from './HomeNav.astro';
+import RevealDetails from './RevealDetails.astro';
 import PlannerVoice from './PlannerVoice.astro';
 import LivePlay from './LivePlay.astro';
 import '../../styles/wedding-home.css';
@@ -33,7 +34,7 @@ const moments = [
     alt: t('Drew Segura at the mixer with his laptop', 'Drew Segura en la cabina con su mezcladora y su computadora'),
   },
   {
-    title: t('The walk down the aisle', 'La entrada a la ceremonia'),
+    id: 'ceremony', title: t('The walk down the aisle', 'La entrada a la ceremonia'),
     copy: t('Xpress coordinates setup with your venue. For an on-site ceremony, we test the officiant’s mic, play music as your guests arrive and take the cue from your planner for your walk down the aisle.',
       'Xpress coordina el montaje con el lugar. Si la ceremonia es allí mismo, probamos el micrófono del oficiante, ponemos música mientras llegan tus invitados y esperamos la señal de tu coordinador para tu entrada.'),
     photo: '/images/home/ceremony.webp',
@@ -154,11 +155,13 @@ const tent = [
       <h2>{es ? <>De la primera llamada <em>al último baile.</em></> : <>From the first call <em>to last call.</em></>}</h2>
       <div class="timeline">
         {moments.map((moment, i) => <>
-          <details name="wedding-day" open={i === 0}>
+          <details id={moment.id} name="wedding-day" open={i === 0}>
             <summary><span aria-hidden="true">0{i+1}</span>{moment.title}</summary>
             <div class="moment">
               <p>{moment.copy}</p>
               {moment.link && <a class="text-link" href={L(moment.path)}>{moment.link} <Arrow /></a>}
+              {i === 2 && <a class="text-link" href={L('/about-xpress-entertainment') + '#cues'}>{t('See a sample cue sheet','Ver un ejemplo de coordinación')} <Arrow /></a>}
+              {i === 3 && <a class="text-link" href={L('/pricing') + '#faq-contingency'}>{t('What happens if equipment fails?', '¿Qué pasa si falla el equipo?')} <Arrow /></a>}
             </div>
           </details>
           <figure>
@@ -169,7 +172,7 @@ const tent = [
       </div>
     </section>
 
-    <section class="rain">
+    <section class="rain" id="villa-toscana">
       <div class="w-wrap w-section">
         <p class="w-tag">{t('Real wedding', 'Boda real')} · Zianny &amp; Dominic</p>
         <div class="rain-intro">
@@ -209,6 +212,7 @@ const tent = [
       <Credit variant="overlay" {...creditFor('/images/heroes/services-hero.jpg')} />
     </section>
   </div>
+  <RevealDetails />
 </Base>
 
 <style>
@@ -275,6 +279,7 @@ const tent = [
   summary::after { content:"+"; color:var(--plum); font:400 1.4rem/1 var(--sans); }
   details[open] summary::after { content:"−"; }
   summary:hover, details[open] summary { color:var(--plum); }
+  .moment a + a { display:flex; width:fit-content; }
   .moment { padding:0 10px 22px 40px; }
   .moment .text-link { margin-top:7px; }
   .timeline figure { display:none; }

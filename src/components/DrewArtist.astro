@@ -13,6 +13,7 @@ const inquiry = inquiryFrom(Astro.url);
 const request = t('Check Drew’s availability', 'Consultar por Drew');
 const translation = es ? ' · Traducción del inglés' : '';
 const mix = 'https://www.mixcloud.com/djdrewofficial/dominican-x-afrobeats-wedding-live-set-2026-reggaeton-merengue-dembow-salsa-miami-wedding/';
+const latinMix = 'https://www.mixcloud.com/djdrewofficial/latin-music-quick-mix-salsa-merengue-dembow-reggaeton-latin-pop/';
 const films = [
   { id: drew.film, title: drew.venue, subtitle: t("Drew Segura · Live wedding film", "Drew Segura · Boda en vivo"), image: '/images/drew-newlyweds-dance-floor.jpg' },
   { id: drew.set, title: t("Live wedding set", "Set en vivo"), subtitle: drew[locale].mix, image: '/images/vibing-on-the-dance-floor.webp' },
@@ -85,7 +86,8 @@ const reels = [
         </div>
         <div>
           <p class="body">{t("I was obsessed with Guitar Hero on my PS2. Then my dad got me DJ Hero for Christmas. A little while later, he got me my first real DJ controller.", "Vivía pegado a mi PlayStation 2 jugando Guitar Hero. Una Navidad mi papá me regaló DJ Hero. Al poco tiempo me regaló mi primera controladora de verdad.")}</p>
-          <p class="body">{t("Birthdays and quinceañeras came first. In 2016, I graduated high school, DJed my first wedding and started Xpress out of a tiny office I rented inside a Pompano Beach banquet hall.", "Empecé con cumpleaños y quinceañeras. En 2016 me gradué de la secundaria, toqué en mi primera boda y fundé Xpress en una oficinita que alquilé dentro de un salón de fiestas en Pompano Beach.")}</p>
+          <p class="body">{t("My first DJ booth was my bedroom. I’d go live on YouNow and wonder if I was ever going to get anywhere. Then a little banquet hall in Pompano Beach hired me. Suddenly I could look up and see somebody’s family dancing together.", "Mi primera cabina fue mi cuarto. Transmitía en vivo por YouNow y me preguntaba si algún día iba a llegar a algo. Hasta que me contrataron en un salón de fiestas en Pompano Beach. De repente podía levantar la vista y ver a toda una familia bailando.")}</p>
+          <p class="body">{t("Birthdays and quinceañeras came first. In 2016, I graduated high school, DJed my first wedding and started Xpress out of a tiny office I rented in Pompano Beach.", "Empecé con cumpleaños y quinceañeras. En 2016 me gradué de la secundaria, toqué en mi primera boda y fundé Xpress en una oficinita que alquilé en Pompano Beach.")}</p>
           <p class="body">{t("A decade later, my team at Xpress plays more than 150 weddings a year. When you book me, I’m still the one sitting down with you to figure out which song your friends are going to lose it over.", "Diez años después, mi equipo en Xpress toca en más de 150 bodas al año. Cuando me contratan, sigo siendo yo quien se sienta con ustedes a descubrir con qué canción se van a volver locos sus amigos.")}</p>
         </div>
       </div>
@@ -108,12 +110,15 @@ const reels = [
         <p class="k">{t("Behind the decks", "En la cabina")}</p>
         <h2 id="sound-title">{t('Let the','Que siga')} <em>{t('salsa play.','la salsa.')}</em></h2>
         <p class="body">{t("I still play clubs, and I love a fast mix. I’ll fly through a few reggaeton tracks. But if your parents just found each other on the floor for a salsa, I’m going to let them finish that dance.", "Todavía toco en discotecas y me encanta mezclar rápido. Puedo pasar por varios temas de reguetón en un ratito. Pero si tus papás acaban de encontrarse en la pista para bailar una salsa, esa se la dejo completa.")}</p>
-        <p class="body">{t("Listen for “Salgo Pa la Calle” in this live set from a Miami wedding. The next track is an edit of “Baile Inolvidable” that takes us from reggaeton straight into salsa.", "Escucha lo que pasa después de “Salgo Pa la Calle” en este set que grabé en una boda en Miami. Entra una versión de “Baile Inolvidable” que nos lleva del reguetón directo a la salsa.")}</p>
+        <p class="body">{t("Listen for “Salgo Pa la Calle” in this live set from a Miami wedding. The next track is DJ OD’s edit of “Baile Inolvidable” that takes us from reggaeton straight into salsa.", "Escucha lo que pasa después de “Salgo Pa la Calle” en este set que grabé en una boda en Miami. Entra la versión de DJ OD de “Baile Inolvidable” que nos lleva del reguetón directo a la salsa.")}</p>
         <a class="listen" href={mix} target="_blank" rel="noopener">
           <svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M4 3.4c0-1.1 1-1.5 2-1l11 6.5c1 .6 1 1.6 0 2.2L6 17.6c-1 .6-2 .1-2-1z"/></svg>
           {t('Listen on Mixcloud','Escuchar en Mixcloud')} <span>30:53</span><i class="arrow"></i>
         </a>
-        <p class="chart">{t("This set peaked at", "Esta mezcla llegó al")} <strong>{t("No. 2", "puesto 2")}</strong> {t("on Mixcloud’s global merengue chart.", "en la lista mundial de merengue de Mixcloud.")}</p>
+        <p class="chart">{t("This 2026 wedding set peaked at", "Esta mezcla de boda de 2026 llegó al")} <strong>{t("No. 2", "puesto 2")}</strong> {t("on Mixcloud’s global merengue chart.", "en la lista mundial de merengue de Mixcloud.")}</p>
+        <a class="second-mix" href={latinMix} target="_blank" rel="noopener">
+          {t('Hear my Latin club mix on Mixcloud', 'Escucha mi mezcla latina de discoteca en Mixcloud')} <i class="arrow"></i>
+        </a>
       </div>
     </section>
 

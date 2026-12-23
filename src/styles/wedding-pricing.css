@@ -75,6 +75,10 @@
 .pricing-page summary::after { content:'+'; color:var(--plum); font:400 24px/1 var(--sans); }
 .pricing-page details[open] summary::after { content:'−'; }
 .pricing-page summary:hover { color:var(--plum); }
+.pricing-page .terms { margin:0 0 28px; max-width:78ch; }
+.pricing-page .terms p { font-size:.89rem; margin-bottom:9px; }
+.terms div { display:flex; flex-wrap:wrap; gap:4px 22px; }
+.terms a { display:inline-block; font-size:.82rem; padding:7px 0; font-weight:600; color:var(--plum); text-decoration:underline; text-underline-offset:4px; }
 .more-rates summary span { margin-left:auto; font-size:.84rem; color:var(--plum); font-weight:600; }
 .more-rates .supporting { display:grid; grid-template-columns:19% 1fr auto; align-items:baseline; border-top:1px solid var(--line); gap:20px; padding:14px 0; }
 .more-rates .supporting strong { font:400 1.32rem var(--serif); }

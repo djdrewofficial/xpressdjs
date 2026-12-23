@@ -1,0 +1,83 @@
+---
+import Page from './editorial/Page.astro';
+import Arrow from './home/Arrow.astro';
+import { language } from '../lib/editorial';
+import { additionalArtists, inquiryFrom } from '../lib/dj-lineup';
+
+interface Props { id: 'naqeeb' | 'phil' | 'rere' }
+const { id } = Astro.props;
+const { t, L, locale } = language(Astro.url);
+const artist = additionalArtists.find(dj => dj.id === id)!;
+const bio = {
+  naqeeb: t('Naqeeb grew up with West Indian music. Soca, chutney and dancehall are at the heart of his sets, with room for hip-hop and Latin favorites.',
+    'Naqeeb creció con la música del Caribe. La soca, el chutney y el dancehall son la base de sus mezclas, con espacio para el hip-hop y los éxitos latinos.'),
+  phil: t('Phil can welcome your guests in English, Spanish and Portuguese. His sets move from reggaeton to EDM, drawing on more than 12 years playing weddings and events.',
+    'Phil recibe a tus invitados en inglés, español y portugués. Pasa del reguetón a la electrónica con más de 12 años de experiencia en bodas y eventos.'),
+  rere: t('ReRe hosts in English and brings a background in journalism to the mic. After 15 years behind the decks, she’s as comfortable mixing R&B over cocktails as she is playing dembow after dinner.',
+    'ReRe anima en inglés y tiene formación en periodismo. Lleva más de 15 años en la cabina y se mueve con la misma soltura entre el R&B del cóctel y el dembow después de la cena.'),
+}[id];
+const links = [
+  ['djrere.com', 'https://djrere.com/'],
+  ['Instagram', 'https://instagram.com/DJReRe'],
+  ['YouTube', 'https://youtube.com/DjReRe7'],
+  ['Mixcloud', 'https://www.mixcloud.com/DJReRe/'],
+  ['SoundCloud', 'https://soundcloud.com/djrere7'],
+  ['Facebook', 'https://facebook.com/ReReTheDJ'],
+];
+---
+<Page title={artist.name + ' | Xpress Entertainment'} description={artist[locale]} image={artist.portrait}>
+  <header class="after-dark">
+    <div class="w-wrap guest">
+      <img src={artist.portrait} alt={artist.name} fetchpriority="high" />
+      <div class="identity">
+        <p class="w-tag">{id === 'naqeeb' ? t('DJ only', 'Solo DJ') : t('DJ & MC','DJ y MC')}</p>
+        <h1>{artist.name}</h1>
+      </div>
+      <div class="booking">
+        <p>{bio}</p>
+        <div class="price">
+          <strong>{t('From', 'Desde')} ${artist.rate}</strong>
+          <a href={L('/pricing') + '#more-rates'} class="feature-link">{t('See pricing', 'Ver precios')} <Arrow /></a>
+        </div>
+        {id === 'naqeeb' && <p class="mc">{t('An MC is separate. Bring your own or ask Xpress to add one.', 'El maestro de ceremonias se contrata aparte. Puedes traer el tuyo o pedirle uno a Xpress.')}</p>}
+        <a class="home-btn primary" href={inquiryFrom(Astro.url)}>{t('Check availability', 'Consultar disponibilidad')} <Arrow /></a>
+      </div>
+    </div>
+  </header>
+  <div class="w-wrap support">
+    <div>
+      <p class="w-tag">{t('Booking through Xpress', 'Reservas con Xpress')}</p>
+      <p>{t('Send us your date and venue. We’ll check', 'Envíanos la fecha y el lugar. Confirmamos la disponibilidad de')} {artist.name}{t('’s calendar and coordinate sound, lighting and setup with your venue.', ' y coordinamos el sonido, la iluminación y el montaje con el lugar.')}</p>
+      <a href={L('/djs')} class="feature-link">{t('Explore the roster', 'Ver todos los artistas')} <Arrow /></a>
+    </div>
+    {id === 'rere' && <div>
+      <p class="w-tag">{t('More from ReRe','Más de ReRe')}</p>
+      <div class="links">
+        {links.map(([name, url]) => <a class="feature-link" href={url} target="_blank" rel="noopener noreferrer">{name} <Arrow /></a>)}
+      </div>
+    </div>}
+  </div>
+</Page>
+<style>
+  .guest { display:grid; grid-template-columns:40% 1fr; gap:22px 8%; align-items:center; padding-block:clamp(130px,12vw,164px) 76px; }
+  .guest img { grid-row:span 2; width:100%; aspect-ratio:.89; object-fit:cover; object-position:50% 22%; border-radius:16px; }
+  .identity { align-self:end; }
+  .booking { align-self:start; }
+  .price { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:24px 0; padding-top:20px; border-top:1px solid #fff3; }
+  .price strong { font:400 1.62rem/1.16 var(--serif); }
+  .guest .booking .mc { font-size:.88rem; margin:-8px 0 22px; }
+  .support { display:flex; justify-content:space-between; gap:44px; padding-block:54px; }
+  .support p { max-width:53ch; }
+  .support p + a { margin-top:14px; }
+  .links { display:flex; flex-wrap:wrap; max-width:350px; gap:14px 20px; }
+  @media(max-width:720px) {
+    .guest { grid-template-columns:26% 1fr; gap:26px 6%; padding-block:112px 48px; }
+    .guest img { grid-row:auto; aspect-ratio:1; border-radius:50%; }
+    .identity { align-self:center; }
+    .identity h1 { font-size:clamp(2rem,9.85vw,3.65rem); }
+    .guest .identity .w-tag { margin-bottom:8px; }
+    .booking { grid-column:1/-1; }
+    .booking .home-btn { width:100%; }
+    .support { flex-direction:column; gap:36px; padding-block:40px; }
+  }
+</style>

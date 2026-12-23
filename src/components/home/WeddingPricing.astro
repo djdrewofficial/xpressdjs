@@ -2,6 +2,7 @@
 import RateInclusions from '../RateInclusions.astro';
 import Base from '../../layouts/Base.astro';
 import HomeNav from './HomeNav.astro';
+import RevealDetails from './RevealDetails.astro';
 import Arrow from './Arrow.astro';
 import LivePlay from './LivePlay.astro';
 import Credit from '../Credit.astro';
@@ -108,7 +109,16 @@ const schema = {
         <strong>{t('Ceremony coverage', 'Cobertura de la ceremonia')}</strong>
         {ceremony.note}
       </p>
-      <details class="more-rates">
+      <div class="terms">
+        <p>{t('Your agreement names your DJ and lists each service and the total. Review the cancellation terms, then sign and pay any required retainer to secure the date.', 'Tu contrato incluye el nombre del DJ, cada servicio y el total. Revisa las condiciones de cancelación. Para reservar la fecha, firma el contrato y paga el anticipo si corresponde.')}</p>
+        <p>{t('Xpress carries liability insurance, brings backup equipment and has arrangements with alternate DJs.', 'Xpress cuenta con seguro de responsabilidad civil, lleva equipo de respaldo y tiene acuerdos con DJs suplentes.')}</p>
+        <div>
+          <a href="#faq-reserve">{t('Booking terms','Condiciones de reserva')}</a>
+          <a href="#faq-insurance">{t('Proof of insurance','Certificado de seguro')}</a>
+          <a href="#faq-contingency">{t('Backup plan','Plan de respaldo')}</a>
+        </div>
+      </div>
+      <details class="more-rates" id="more-rates">
         <summary>{t('Additional artists', 'Más artistas')} <span>{from} {money(moreFrom)}</span></summary>
         {additionalArtists.map(dj => (
           <div class="supporting">
@@ -117,7 +127,7 @@ const schema = {
             <span>{from} {money(artistRate(dj))}</span>
           </div>
         ))}
-        <a class="text-action" href={L('/djs')}>{t('See the full roster','Ver todos los DJs')} <Arrow /></a>
+        <a class="text-action" href={L('/djs') + '#more-artists'}>{t('See the full roster','Ver todos los DJs')} <Arrow /></a>
       </details>
     </section>
 
@@ -197,16 +207,10 @@ const schema = {
       </div>
     </section>
   </div>
+  <RevealDetails />
 </Base>
 
 <script>
-  // Deep links from Epic Extras open the matching rate list.
-  function openRates() {
-    const list = document.getElementById(location.hash.slice(1));
-    if (list?.matches('details.production-group')) list.setAttribute('open', '');
-  }
-  openRates();
-  window.addEventListener('hashchange', openRates);
   document.querySelectorAll<HTMLInputElement>('.coverage-switch input').forEach(toggle => {
     const card = toggle.closest('article')!;
     const rates = card.querySelectorAll<HTMLElement>('.artist-rate [data-regular]');
@@ -223,11 +227,4 @@ const schema = {
     toggle.closest<HTMLElement>('.switch-control')!.hidden = false;
     showCoverage();
   });
-
-  function revealQuestion() {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target instanceof HTMLDetailsElement) target.open = true;
-  }
-  window.addEventListener('hashchange', revealQuestion);
-  revealQuestion();
 </script>

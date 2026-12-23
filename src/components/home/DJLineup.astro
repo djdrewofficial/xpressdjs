@@ -1,5 +1,5 @@
 ---
-import { getLocale, localize } from '../../i18n/ui';
+import { language } from '../../lib/editorial';
 import { exclusiveArtists, additionalArtists } from '../../lib/dj-lineup';
 import { creditFor } from '../../lib/credits';
 import Base from '../../layouts/Base.astro';
@@ -8,14 +8,11 @@ import Arrow from './Arrow.astro';
 import DJIntro from './DJIntro.astro';
 import DJPortrait from './DJPortrait.astro';
 import HomeNav from './HomeNav.astro';
-import LiveFilms from './LiveFilms.astro';
+import RevealDetails from './RevealDetails.astro';
 import LivePlay from './LivePlay.astro';
 import '../../styles/wedding-home.css';
 
-const locale = getLocale(Astro.url);
-const es = locale === 'es';
-const t = (en: string, spanish: string) => es ? spanish : en;
-const L = (path: string) => localize(path, locale);
+const { es, locale, t, L } = language(Astro.url);
 const hero = '/images/heroes/services-hero.jpg';
 ---
 <Base title={t('Wedding DJs & MCs in South Florida | Xpress Entertainment', 'DJs y MCs para bodas en el sur de Florida | Xpress Entertainment')}
@@ -29,17 +26,21 @@ const hero = '/images/heroes/services-hero.jpg';
         sizes="(max-width: 720px) 100vw, 78vw" alt="" fetchpriority="high" />
       <div class="w-wrap">
         <p class="w-tag">{t('South Florida Wedding DJs & MCs','DJs y MCs de bodas en el sur de Florida')}</p>
-        <h1>{es ? <>El talento<br/> detrás de <em>Xpress.</em></> : <>The talent<br/> behind <em>Xpress.</em></>}</h1>
-        <p class="film-label">{t('Watch the wedding films','Mira los videos de bodas')}</p>
-        <LiveFilms />
+        <h1>{es ? <>Dos DJs.<br/><em>Dos estilos.</em></> : <>Two DJs.<br/><em>Two sounds.</em></>}</h1>
+        <div id="live" role="group" aria-labelledby="set-title">
+          <p id="set-title" class="film-label">{t('Listen to the live sets', 'Escucha las mezclas en vivo')}</p>
+          <div class="sets">
+            {exclusiveArtists.map(dj => <LivePlay video={dj.set} title={dj.name} detail={dj[locale].mix} />)}
+          </div>
+        </div>
       </div>
       <Credit variant="overlay" {...creditFor(hero)} />
     </header>
 
     <div class="w-wrap roster">
       <DJIntro detailed />
-      <section class="additional" aria-labelledby="more-artists">
-        <h2 id="more-artists">{t('More artists','Más artistas')}</h2>
+      <details class="additional" id="more-artists">
+        <summary>{t('More artists','Más artistas')}</summary>
         <ul>
           {additionalArtists.map(dj => <li>
             <a href={L(dj.path)}>
@@ -51,38 +52,27 @@ const hero = '/images/heroes/services-hero.jpg';
             </a>
           </li>)}
         </ul>
-        <p class="included">
-          {t('Starting rates include cocktail hour, the reception and standard dance floor lighting.', 'Las tarifas iniciales incluyen el cóctel, la recepción y la iluminación básica de la pista.')}
-          <a href={L('/pricing')}>{t('See full pricing','Ver todos los precios')}</a>
-        </p>
-      </section>
+      </details>
+      <p class="included">
+        {t('Starting rates include cocktail hour, reception, uplighting and standard dance floor lighting.', 'Las tarifas iniciales incluyen el cóctel, la recepción, la iluminación ambiental y las luces básicas de la pista.')}
+        <a href={L('/pricing')}>{t('See full pricing','Ver todos los precios')}</a>
+      </p>
     </div>
 
-    <section class="live w-section" id="live">
+    <section class="house w-section">
       <div class="w-wrap w-columns">
         <figure>
-          <img src="/images/vibing-on-the-dance-floor.webp" loading="lazy" alt="" />
-          <Credit variant="overlay" {...creditFor('/images/vibing-on-the-dance-floor.jpg')} />
+          <img src="/images/blog/anita-abia-briza/dance.webp" loading="lazy"
+            alt={t('The dance floor at Anita and Abia’s wedding in Miami','La pista de baile en la boda de Anita y Abia en Miami')} />
+          <Credit variant="overlay" {...creditFor('/images/blog/anita-abia-briza/dance.webp')} />
         </figure>
         <div>
-          <p class="w-tag">{t('Recorded DJ sets','Sesiones grabadas en vivo')}</p>
-          <h2>Xpress <em>Live.</em></h2>
-          <div class="sets">
-            {exclusiveArtists.map(dj => <LivePlay video={dj.set} title={dj.name} detail={dj[locale].mix} />)}
-          </div>
+          <p class="w-tag">{t('Production by Xpress','Producción de Xpress')}</p>
+          <h2>{es ? <>Antes de abrir <em>las puertas.</em></> : <>Before the doors <em>swing open.</em></>}</h2>
+          <p>{t('You’ve picked the song. Your DJ knows the exact beat you want to walk in on. Out in the room, our crew checks the lights and makes sure your planner and photographer are ready.', 'Ya eligieron la canción. Su DJ sabe en qué parte quieren entrar. En el salón, nuestro equipo revisa las luces y confirma que su coordinador y su fotógrafo estén listos.')}</p>
+          <p>{t('Your planner gives the signal. Your MC calls your names. You get to hear everyone you love go wild.', 'Su coordinador da la señal. El maestro de ceremonias anuncia sus nombres. Y del otro lado de las puertas se escucha a toda su gente gritando de emoción.')}</p>
+          <a href={L('/about-xpress-entertainment') + '#crew'}>{t('Meet the Xpress crew','Conoce al equipo de Xpress')} <Arrow /></a>
         </div>
-      </div>
-    </section>
-
-    <section class="w-wrap house w-section">
-      <div>
-        <p class="w-tag">Xpress Entertainment</p>
-        <h2>{es ? <>El equipo detrás <em>de los artistas.</em></> : <>The house behind <em>the artists.</em></>}</h2>
-      </div>
-      <div>
-        <p>{t('You pick the artist. Xpress manages the booking, coordinates load-in with your venue and works through the timeline with your planner.', 'Tú eliges al artista. Xpress se encarga de la reserva, coordina el montaje con el lugar y repasa el itinerario con tu wedding planner.')}</p>
-        <p>{t('Our production team checks the microphones before your vows, sets the sound for the room and times the lighting and effects to your music. Your DJ can stay focused on the floor.', 'Nuestro equipo prueba los micrófonos antes de los votos, ajusta el sonido al espacio y sincroniza las luces y los efectos con tu música. Así tu DJ se concentra en la pista.')}</p>
-        <a href={L('/services')}>{t('Explore production services','Ver servicios de producción')} <Arrow /></a>
       </div>
     </section>
     <section class="lineup-book w-section">
@@ -97,6 +87,7 @@ const hero = '/images/heroes/services-hero.jpg';
       </div>
     </section>
   </div>
+  <RevealDetails />
 </Base>
 <style>
   .artists { background:#0e0a15; color:#fff; }
@@ -105,39 +96,39 @@ const hero = '/images/heroes/services-hero.jpg';
   .artists .w-wrap :is(.w-tag,em) { color:var(--pink); }
   .lineup-hero { position:relative; isolation:isolate; background:#0e0a15; padding:clamp(160px,13vw,202px) 0 clamp(72px,7vw,112px); }
   .stage { position:absolute; inset:0 0 0 auto; width:78%; height:100%; object-fit:cover; object-position:55% 43%; z-index:-2; }
-  .lineup-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#0e0a15 22%,#0e0a15c9 38%,#0e0a1505 72%),linear-gradient(#10091bf7,transparent 34%,transparent 47%,#0e0a15 100%); }
+  .lineup-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#0e0a15 22%,#0e0a15c9 38%,#0e0a1505 72%),linear-gradient(#10091bf7,transparent 34%,transparent 42%,#0e0a15cc 76%,#0e0a15 100%); }
   h1 { font-size:clamp(3.75rem,7.1vw,6.5rem); line-height:.99; letter-spacing:-.035em; }
   .lineup-hero .w-wrap .film-label { margin-top:42px; color:#f9ecfa; font-size:.67rem; text-transform:uppercase; font-weight:600; letter-spacing:.17em; }
-  .lineup-hero :global(.films) { margin-top:16px; }
-  .lineup-hero :global(.credit) { right:var(--edge); bottom:42px; }
-  .roster { padding-top:34px; }
-  .additional { padding:40px 0 clamp(52px,6vw,88px); border-top:1px solid #fff3; }
-  .additional h2 { font-size:clamp(2rem,3vw,2.5rem); }
-  ul { list-style:none; margin-top:18px; }
+  .sets { display:flex; flex-wrap:wrap; gap:24px 36px; margin-top:16px; }
+  .sets :global(.live-play) { text-shadow:0 1px 5px #10091b; }
+  .lineup-hero :global(.credit) { right:var(--edge); bottom:36px; }
+  .roster { padding-block:34px clamp(52px,6vw,80px); }
+  .additional { border-block:1px solid #fff3; }
+  .additional summary { padding:20px 0; cursor:pointer; display:flex; align-items:center; justify-content:space-between; font:400 1.6rem/1.25 var(--serif); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--pink); }
+  details[open] summary::after { content:"−"; }
+  ul { list-style:none; }
   li { border-bottom:1px solid #ffffff26; }
   li a { display:grid; grid-template-columns:auto 16% 1fr auto auto; gap:clamp(16px,2vw,26px); align-items:center; padding:19px 0; }
   li a:is(:hover,:focus-visible) h3 { color:var(--pink); }
   .additional li h3 { font-size:clamp(1.36rem,2.1vw,1.65rem); }
-  .additional li p, .additional .included { font-size:.84rem; }
+  .additional li p, .roster .included { font-size:.84rem; }
   .rate { font-size:.8rem; font-weight:600; white-space:nowrap; color:#e8cbec; }
   .included { margin-top:24px; }
   .included a, .house a { display:inline-block; font-weight:600; text-decoration:underline; text-underline-offset:4px; color:var(--pink); }
-  .live { background:#20132f; }
-  figure { position:relative; }
-  .live img { width:100%; aspect-ratio:1.32; object-fit:cover; border-radius:15px; }
-  .live h2 { font-size:clamp(3.2rem,5vw,4.5rem); }
-  .sets { border-top:1px solid #ffffff42; margin-top:30px; }
-  .sets :global(.live-play) { width:100%; border-radius:0; border-bottom:1px solid #ffffff42; padding:19px 0; gap:18px; font-size:1.04rem; }
-  .sets :global(small) { font-size:.84rem; }
-  .house { display:grid; grid-template-columns:.93fr 1fr; gap:8%; }
+  .house { background:#20132f; }
+  .house figure { position:relative; }
+  .house img { width:100%; aspect-ratio:1.08; object-fit:cover; border-radius:15px; }
+  .house h2 { margin-bottom:20px; }
   .house p + p { margin-block:16px 20px; }
   .house a { font-size:.86rem; }
   .lineup-book { text-align:center; background:radial-gradient(ellipse at 50% 120%,#482b58,#211431 74%); }
   .lineup-book .w-wrap p:not(.w-tag) { margin:22px auto 30px; max-width:56ch; }
   .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; }
   @media(max-width:940px) {
-    .live .w-columns { grid-template-columns:.92fr 1fr; gap:32px; }
-    .live img { aspect-ratio:1; }
+    .house .w-columns { grid-template-columns:.92fr 1fr; gap:32px; }
+    .house img { aspect-ratio:1; }
     .stage { object-position:62% 50%; }
   }
   @media(max-width:720px) {
@@ -155,9 +146,9 @@ const hero = '/images/heroes/services-hero.jpg';
     li h3 { align-self:end; }
     .rate { grid-column:2; grid-row:2; align-self:start; font-size:.76rem; }
     li a :global(svg) { grid-column:3; grid-row:1/3; }
-    .live .w-columns, .house { grid-template-columns:1fr; gap:25px; }
-    .live img { aspect-ratio:1.6; }
-    .sets { margin-top:24px; }
+    .house .w-columns { grid-template-columns:1fr; gap:25px; }
+    .house img { aspect-ratio:1.6; }
+    .sets { flex-direction:column; gap:16px; }
     .actions a { width:100%; }
     .lineup-book h2 { text-wrap:balance; }
   }

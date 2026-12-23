@@ -19,8 +19,8 @@ const L = (path: string) => localize(path, locale);
     {!detailed && <a class="artist-link all" href={L('/djs')}>{es ? 'Ver todos los artistas' : 'Explore All Artists'} <Arrow /></a>}
   </div>
   {detailed && <p class="exclusive-intro">{es
-    ? 'Solo puedes reservar a Drew y Atomic para tu boda a través de Xpress. Escucha cómo mezcla cada uno y cómo anima a los invitados.'
-    : 'Drew and Atomic book weddings exclusively through Xpress. Watch how each one mixes, hosts and brings your guests onto the floor.'}</p>}
+    ? 'Drew y Atomic tocan en bodas exclusivamente con Xpress. El nombre de tu DJ queda en el contrato y planeas la música directamente con él.'
+    : 'Drew and Atomic book weddings exclusively through Xpress. Your DJ’s name goes on your agreement. You plan the music together.'}</p>}
   <div class="duo">
     {exclusiveArtists.map(dj => {
       const image = '/images/heroes/dj-' + dj.id + '-hero';
@@ -33,20 +33,22 @@ const L = (path: string) => localize(path, locale);
             <div class="artist-caption">
               <p class="w-tag">{copy.role}</p>
               <h3>{dj.name}</h3>
-              {detailed
-                ? <LivePlay video={dj.film} title={es ? 'En vivo en ' + dj.venue : 'Live at ' + dj.venue} />
-                : <a class="artist-link" href={L(dj.path)}>{es ? 'Conoce a ' : 'Discover '}{dj.short} <Arrow /></a>}
+              <LivePlay video={dj.film} title={es ? 'Ver video de boda' : 'Watch wedding film'} detail={dj.venue} artist={dj.name} />
             </div>
           </div>
+          {!detailed && <>
+            <p class="signature">{copy.signature}</p>
+            <a class="artist-link" href={L(dj.path)}>{es ? 'Conoce a ' : 'Meet '}{dj.short} <Arrow /></a>
+          </>}
           {detailed && <>
             <p class="bio">{copy.bio}</p>
-            <blockquote>“{copy.quote}”<cite>{dj.reviewer} · <a href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2" target="_blank" rel="noopener noreferrer">Zola</a></cite></blockquote>
+            <blockquote>“{copy.quote}”<cite>{dj.reviewer} · <a href="https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2" target="_blank" rel="noopener noreferrer">Zola</a>{es && ' · Traducción del inglés'}</cite></blockquote>
             <div class="profile-line">
               <a class="artist-link" href={L(dj.path)}>{es ? 'Conoce a ' : 'Meet '}{dj.short} <Arrow /></a>
               <span class="rate">{es ? 'Desde' : 'From'} ${dj.rate}<small>{ceremonyLabel(dj, locale)}</small></span>
             </div>
             <a class="home-btn primary" href={L('/check-availability') + '?artist=' + dj.id}>
-              {es ? 'Consultar por ' : 'Inquire About '}{dj.short} <Arrow />
+              {es ? 'Consultar por ' : 'Check availability for '}{dj.short} <Arrow />
             </a>
           </>}
         </article>
@@ -68,12 +70,14 @@ const L = (path: string) => localize(path, locale);
   .artist-photo::before { content:""; z-index:-1; background:linear-gradient(#160e212e, transparent 32%,#120b1f70 55%,#10071af5 100%); }
   .artist-caption .w-tag { color:#f3c6f0; margin:0 0 6px; font-size:.64rem; letter-spacing:.16em; }
   .artist-caption h3 { font-size:clamp(2.5rem,4vw,3.55rem); line-height:1; margin-bottom:18px; }
-  .artist-photo .artist-link::after { content:""; position:absolute; inset:0; }
-  .artist-photo:has(.artist-link:is(:hover,:focus-visible)) img { transform:scale(1.04); }
+  .dj-intro:not(.detailed) { padding-top:clamp(48px,6vw,82px); }
+  .signature { margin:19px 0 12px; font-size:.94rem; max-width:47ch; }
+  .signature + .artist-link { color:var(--plum); margin-top:auto; padding:5px 0; }
+  .artist-photo:has(:global(.live-play:is(:hover,:focus-visible))) img { transform:scale(1.035); }
   .artist-photo :global(.credit) { right:12px; }
   .artist-photo :global(:focus-visible) { outline-color:#ffe798; }
   .detailed .artist-heading { margin-bottom:14px; }
-  .detailed .exclusive-intro { font-size:.91rem; color:#e2dbe9; margin-bottom:26px; }
+  .detailed .exclusive-intro { font-size:.91rem; color:#e2dbe9; max-width:72ch; margin-bottom:26px; }
   .detailed .artist-heading em { color:var(--pink); }
   .detailed .bio { font-size:.9rem; color:#e2dbe9; margin:24px 0; }
   blockquote { padding:0 12px 0 20px; border-left:2px solid #cb96cc; margin-bottom:26px; font:italic 1.34rem/1.32 var(--serif); color:#f6e9f5; }
@@ -97,6 +101,7 @@ const L = (path: string) => localize(path, locale);
     .dj-intro { display:flex; flex-direction:column; gap:24px; padding-bottom:52px; }
     .all { order:2; align-self:center; padding:8px; }
     .artist-photo { aspect-ratio:1.04; max-height:450px; }
+    .duo { gap:36px; }
     .detailed .duo { gap:48px; }
     .detailed .exclusive-intro { margin:-8px 0 0; }
     .artist-photo :global(.credit) { font-size:.58rem; }

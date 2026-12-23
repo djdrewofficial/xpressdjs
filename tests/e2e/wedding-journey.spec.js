@@ -121,3 +121,37 @@ test("Drew in Spanish has his story, media, translated reviews and correct rate"
   await expect(page.locator("#artist")).toHaveValue("drew");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
 });
+
+for (const lang of ["/", "/es/"]) {
+  test("Production, ceremony and planner links reveal the promised details " + lang, async ({page}) => {
+    await open(page, lang);
+    await page.locator(".service-ceremony a").first().click();
+    await expect(page.locator("#ceremony .moment")).toBeVisible();
+    await page.locator(".timeline summary").nth(2).click();
+    await page.locator('.moment a[href$="#cues"]').click();
+    await expect(page.locator('#cues li')).toHaveCount(4);
+    await page.locator('#cues a[href$="#faq-insurance"]').click();
+    await expect(page.locator("#faq-insurance p")).toBeVisible();
+    for (const hash of ["faq-reserve", "faq-contingency"]) {
+      await page.locator('.terms a[href="#'+hash+'"]').click();
+      await expect(page.locator('#'+hash+' p')).toBeVisible();
+    }
+    await open(page, lang + "djnaqeeb/");
+    await expect(page.locator(".mc")).toContainText(/MC|maestro de ceremonias/);
+    await page.locator(".price a").click();
+    await expect(page.locator(".more-rates .supporting:visible")).toHaveCount(3);
+    await page.locator(".more-rates a").click();
+    await expect(page.locator("#more-artists ul")).toBeVisible();
+  });
+
+  test("Both artists have their own story and media " + lang, async ({page}) => {
+    await open(page, lang + "dj-drew-segura/");
+    await expect(page.locator(".origin")).toContainText("YouNow");
+    await expect(page.locator(".second-mix")).toHaveAttribute("href", /mixcloud\.com\/djdrewofficial\/latin-music-quick-mix/);
+    await open(page, lang + "djatomic/");
+    await expect(page.locator(".diptych .credit a")).toHaveText(["Leo Photographer","Leo Photographer"]);
+    for (const file of ["toast","dance-circle"]) {
+      await expect(page.locator('.diptych img[src$="/'+file+'.webp"]')).toBeVisible();
+    }
+  });
+}
