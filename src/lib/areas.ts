@@ -4,20 +4,20 @@ export function areas(url:URL) {
   const {t}=language(url);
   return {
     miami:{
-      path:'/wedding-dj-miami', name:'Miami', hero:p.briza, photo:p.crowd,
+      path:'/wedding-dj-miami', name:'Miami', hero:p.briza, photo:'/images/blog/anita-abia-briza/toast.webp',
       title:t('Miami wedding DJs','DJs para bodas en Miami'), line:t('A wedding on','Una boda frente a'),accent:t('the bay.','la bahía.'),
       intro:t('Anita and Abia walked down an aisle lined with flowers at Briza on the Bay. Later, with DJ Atomic on the decks, a circle opened up around the groom.','Anita y Abia recorrieron un pasillo lleno de flores en Briza on the Bay. Más tarde, con DJ Atomic en la cabina, se abrió un círculo alrededor del novio.'),
       label:'Miami-Dade · Briza on the Bay',
       heading:t('From the toast','Del brindis'),end:t('to the dance circle.','a la pista.'),
       text:t('Atomic likes to work the toasts into dinner service with your planner. Once the tables are clear, he can go from R&B into soca and Afrobeats without stopping the set to call another speaker.','Atomic coordina los brindis con tu planner durante la cena. Al retirar los platos puede pasar del R&B a la soca y los afrobeats sin interrumpir la mezcla para anunciar otro discurso.'),
-      href:articles.briza,link:t('Read their wedding story','Lee su historia en inglés'),
+      href:articles.briza,link:t('Read their wedding story','Lee su historia'),
       questions:[
         [t('Can we have announcements in two languages?','¿Pueden hacer anuncios en dos idiomas?'),t('Drew hosts in English and Spanish. Tell him which introductions need both languages and who’s giving the toasts.','Drew anima en español e inglés. Cuéntale qué presentaciones necesitan ambos idiomas y quién hará los brindis.')],
         [t('What changes for a garden wedding?','¿Qué cambia en una boda en jardín?'),t('Send both layouts. At Villa Toscana Miami we’ve set up on the lawn and inside the Nuvola Tent when rain changed the plan. Speaker positions and lighting depend on the space.','Envíanos ambos planos. En Villa Toscana Miami hemos montado en el jardín y también dentro de la carpa Nuvola por lluvia. La ubicación de los altavoces y las luces depende del espacio.')],
       ],
     },
     broward:{
-      path:'/services/fort-lauderdale-wedding-dj',name:'Fort Lauderdale',hero:p.dancing,photo:p.dj,
+      path:'/services/fort-lauderdale-wedding-dj',name:'Fort Lauderdale',hero:p.drew,photo:p.dj,
       title:t('Fort Lauderdale wedding DJs','DJs para bodas en Fort Lauderdale'),line:t('From the beach','De la playa'),accent:t('to the ballroom.','al salón.'),
       intro:t('At a Fort Lauderdale beach wedding, the person in the last row should hear the vows over the surf. Indoors, your DJ has a very different room to play. We plan for both.','En una boda en la playa de Fort Lauderdale, hasta la última fila debe escuchar los votos por encima de las olas. En el salón, la acústica cambia. Preparamos el sonido para ambos espacios.'),
       label:'Broward County · Pompano Beach',

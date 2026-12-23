@@ -8,11 +8,13 @@ import {language,pictures as p} from '../../lib/editorial';
 const {es,t,L}=language(Astro.url);
 const posts=(await getCollection('blog')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
 const translations=new Map((await getCollection('blogEs')).map(post=>[post.slug,post]));
-const leads=posts.filter(post=>post.data.tag==='Real Weddings');
-const guides=posts.filter(post=>!leads.includes(post)).map(post=>({
-  slug:post.slug,tag:post.data.tag,translated:es && translations.has(post.slug),
-  data:es ? translations.get(post.slug)?.data ?? post.data : post.data,
-})).sort((a,b)=>Number(b.translated)-Number(a.translated));
+const localized=posts.map(({slug,data})=>{
+  const translation=es && translations.get(slug);
+  return {slug,tag:data.tag,data:translation ? translation.data : data,translated:Boolean(translation)};
+});
+const leads=localized.filter(post=>post.tag==='Real Weddings');
+const guides=localized.filter(post=>post.tag!=='Real Weddings')
+  .sort((a,b)=>Number(b.translated)-Number(a.translated));
 const categories=new Map([
  ['Music Tips',t('Music','Música')],['Planning',t('Planning','Planificación')],
  ['Wedding Tips',t('Wedding tips','Consejos')],['South Florida Wedding Venues',t('Venues','Lugares')],
@@ -29,11 +31,13 @@ const suffix=t('',' · En inglés');
         <a class="feature-link" href="#guides">{t('Wedding guides','Guías de bodas')} ↓</a>
       </div>
       <div class="ed-tiles">
-        {leads.map(({data,slug})=><Picture src={data.image!} alt={data.imageAlt} eager>
-          <a class="photo-link" href={L('/wedding-blog/'+slug)} hreflang="en">
-            <h2 lang="en">{data.title}</h2><span>{t('Read the story','Leer la historia')+suffix} <Arrow /></span>
-          </a>
-        </Picture>)}
+        {leads.map(({data,slug,translated},i)=><div>
+          <Picture src={data.image!} alt={data.imageAlt} eager={i<2} caption>
+            <a class="photo-link" href={L('/wedding-blog/'+slug)} hreflang={translated?'es':'en'}>
+              <h2 lang={translated?'es':'en'}>{data.title}</h2><span>{t('Read the story','Leer la historia')+(translated?'':suffix)} <Arrow /></span>
+            </a>
+          </Picture>
+        </div>)}
       </div>
     </div>
   </header>
@@ -83,11 +87,17 @@ const suffix=t('',' · En inglés');
   header { padding:136px 0 70px; }
   .masthead { display:flex; align-items:end; gap:18px; flex-wrap:wrap; justify-content:space-between; margin-bottom:36px; }
   .masthead a { padding-bottom:7px; }
+  header .ed-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ed-tiles :global(.credit-caption) { color:#e0d7e7; font-size:.7rem; line-height:1.55; letter-spacing:0; }
+  .ed-tiles :global(.credit-caption .second) { display:inline-block; margin-left:6px; }
+  .ed-tiles :global(.credit-caption a) { display:inline-flex; min-height:24px; align-items:center; }
+  .ed-tiles :global(.ed-photo) { aspect-ratio:1.25; }
+  .ed-tiles .photo-link { padding-bottom:23px; }
   .ed-tiles .photo-link h2 { font-size:clamp(1.65rem,2.2vw,2rem); }
   .ed-tiles .photo-link { background:linear-gradient(transparent 10%,#0e0716d1 72%,#0e0716f2); }
   .ed-tiles .photo-link:hover h2 { color:var(--pink); }
-  .ed-tiles span { display:flex; gap:6px; align-items:center; }
-  .ed-tiles :global(.ed-photo) { aspect-ratio:.78; }
+  @media(max-width:940px) { .ed-tiles :global(.ed-photo) { aspect-ratio:.98; } }
+  .ed-tiles .photo-link span { display:flex; gap:6px; align-items:center; }
   .finder:not([hidden]) { display:flex; gap:16px; align-items:end; flex-wrap:wrap; padding:30px 0; }
   label,output { font:600 .8rem var(--sans); }
   label { flex:1; min-width:min(100%,220px); }
@@ -102,6 +112,6 @@ const suffix=t('',' · En inglés');
   .guides h3 { font-size:1.52rem; }
   .guides a:hover { color:var(--plum); }
   @media(max-width:900px){ .guides { grid-template-columns:1fr 1fr; } }
-  @media(max-width:720px){ header { padding:105px 0 44px; } .masthead { margin-bottom:20px; } .ed-tiles :global(.ed-photo) { aspect-ratio:1.23; } }
+  @media(max-width:720px){ header .ed-tiles { grid-template-columns:1fr; } header { padding:105px 0 44px; } .masthead { margin-bottom:20px; } .ed-tiles :global(.ed-photo) { aspect-ratio:1.08; } }
   @media(max-width:530px){ .guides { grid-template-columns:1fr; } }
 </style>

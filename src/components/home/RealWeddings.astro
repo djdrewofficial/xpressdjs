@@ -1,5 +1,6 @@
 ---
 import { getLocale, localize } from '../../i18n/ui';
+import { articles } from '../../lib/editorial';
 import { creditFor } from '../../lib/credits';
 import Credit from '../Credit.astro';
 import Arrow from './Arrow.astro';
@@ -22,11 +23,11 @@ const stories = [
     copy: es ? 'Una pista al aire libre para 115 invitados. Chispas frías para el primer baile y un cañón de CO₂ en manos del novio para la fiesta.' : 'An open-air dance floor for 115. Cold sparks framed the first dance. Later, the groom took over the CO₂ cannon.',
   },
   {
-    couple: 'Zianny & Dominic', artist: 'Drew Segura', venue: 'Villa Toscana Miami',
-    path: '/wedding-blog/zianny-dominic-rainy-day-villa-toscana-wedding',
-    image: '/images/blog/zianny-dominic-villa-toscana/00-hero-first-dance-clouds-774.jpg',
-    alt: es ? 'Primer baile entre nubes bajo los candelabros de la carpa Nuvola' : 'The couple dancing on clouds beneath the Nuvola Tent chandeliers',
-    copy: es ? 'La lluvia llevó la recepción a la carpa Nuvola. La pareja bailó entre nubes bajo los candelabros y luego los láseres transformaron la pista.' : 'Rain moved the reception into the Nuvola Tent. Clouds rolled in for the first dance under the chandeliers. Then the lasers came on.',
+    couple: es ? 'Saxo en vivo' : 'Live sax', artist: 'Drew Segura', venue: 'Eastpointe Country Club',
+    path: articles.eastpointe,
+    image: '/images/eastpointe/live-sax.jpg',
+    alt: es ? 'El saxofonista frente a los novios en la pista de Eastpointe' : 'The newlyweds facing the saxophonist at Eastpointe',
+    copy: es ? 'Para su primer baile eligieron una versión especial de «Baby, I Love You». Para abrir la pista después de la cena, los novios eligieron el saxo en vivo.' : 'A custom cut of “Baby, I Love You” for their first dance. A live saxophonist to open the floor after dinner.',
   },
 ];
 ---
@@ -42,18 +43,23 @@ const stories = [
       <h3><a href={localize(story.path, locale)}>{story.couple} <Arrow /></a></h3>
       <p class="w-tag">{story.artist} · {story.venue}</p>
       <p>{story.copy}</p>
-      <span class="story-link">{es ? 'Leer la historia en inglés' : 'Read the wedding story'} <Arrow /></span>
+      <span class="story-link">{es ? 'Leer la historia' : 'Read the wedding story'} <Arrow /></span>
     </article>)}
   </div>
+  <a class="all-stories" href={localize('/wedding-blog',locale)}>{es ? 'Ver todas las bodas' : 'See all real weddings'} <Arrow /></a>
 </section>
 <style>
   .pair { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,2.5vw,34px); margin-top:34px; }
   article { position:relative; }
   figure { position:relative; border-radius:15px; overflow:hidden; }
   img { width:100%; aspect-ratio:1.5; object-fit:cover; transition:transform .6s var(--ease); }
+  .stories :global(.credit-overlay[data-pair]) { display:block; right:8px; bottom:8px; border-radius:8px; font-size:.6rem; text-align:right; }
+  .stories :global(.credit-overlay[data-pair] a) { display:inline-flex; align-items:center; min-height:24px; }
+  .stories :global(.credit-overlay .second) { display:block; }
   .pair h3 { font-size:clamp(1.4rem,2.16vw,1.85rem); margin:20px 0 10px; }
   a { display:flex; align-items:center; gap:12px; }
-  a::after { content:""; position:absolute; inset:0; }
+  .all-stories { margin:32px auto 0; color:var(--plum); font-size:.86rem; font-weight:650; width:fit-content; padding:6px 0; border-bottom:1px solid; }
+  h3 a::after { content:""; position:absolute; inset:0; }
   a:hover { color:var(--plum); }
   article:has(a:hover) img { transform:scale(1.04); }
   .pair .w-tag { font-size:.62rem; letter-spacing:.14em; margin-bottom:10px; }

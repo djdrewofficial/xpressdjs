@@ -2,7 +2,6 @@
 import {inquiryFrom} from '../../lib/dj-lineup';
 import Page from './Page.astro';
 import Hero from './Hero.astro';
-import Picture from './Picture.astro';
 import Close from './Close.astro';
 import Questions from './Questions.astro';
 import Arrow from '../home/Arrow.astro';
@@ -26,6 +25,15 @@ const rows=av ? [
  ['7:30 '+t('pm · Awards','p. m. · Premiación'),t('The MC checks names with your team. Each winner has a music cue, and the next presenter has a mic.','El presentador confirma los nombres. Cada ganador tiene su canción y el siguiente orador ya tiene micrófono.')],
  ['8:30 '+t('pm · Open floor','p. m. · Fiesta'),t('The stage lights come down, the dance floor lights come up and the DJ takes over.','Bajan las luces del escenario, se ilumina la pista y el DJ toma el control.')],
 ];
+const example=av ? [
+  [t('Moderator + three guests','Moderador y tres invitados'),t('Seat everyone where they’ll speak. Check each mic from the back row, then listen as two people trade answers.', 'Sienta a todos en su lugar. Prueba cada micrófono desde la última fila y escucha cómo suena el intercambio entre dos personas.')],
+  [t('First slide and video','Primera diapositiva y video'),t('Connect the presenter’s laptop. Play a few seconds of the actual clip through the room speakers and check the captions from the side seats.', 'Conecta la computadora del ponente. Reproduce unos segundos del video con los altavoces del salón y revisa los subtítulos desde los asientos laterales.')],
+  [t('Audience questions','Preguntas del público'),t('Assign someone to walk the spare mic down the aisle. Test it from both ends of the room before doors open.', 'Elige a alguien para llevar el micrófono por el pasillo. Pruébalo en ambos extremos del salón antes de abrir las puertas.')],
+] : [
+  [t('Before the reveal','Antes del anuncio'),t('The show caller checks that the winner’s slide is ready. The MC confirms the pronunciation and pauses after the category.', 'La persona que dirige el evento confirma que la diapositiva esté lista. El presentador repasa la pronunciación y hace una pausa después de la categoría.')],
+  [t('On the name','Al anunciar el nombre'),t('The slide changes and the DJ goes straight to the hook. The DJ watches the walk to the stage and keeps the music going through the handshake.', 'Cambia la diapositiva y el DJ entra directo al coro. Sigue con la mirada a quien recibe el premio y mantiene la música hasta el apretón de manos.')],
+  [t('At the lectern','En el atril'),t('The DJ fades the track, the technician opens the mic and the next presenter takes their place offstage.', 'El DJ baja la música, el técnico abre el micrófono y el siguiente presentador espera junto al escenario.')],
+];
 const faq=[
  [av?t('Can we rent a single item?','¿Podemos alquilar un solo equipo?'):t('How much does entertainment cost?','¿Cuánto cuesta el entretenimiento?'),av?t('Yes. Tell us what the hotel already supplies and what’s missing. We can quote the extra equipment separately.','Sí. Dinos qué incluye el hotel y qué falta. Podemos cotizar los equipos adicionales por separado.'):t('Corporate entertainment starts at $1,500. Hours, rooms, talent and production needs determine your quote.','El entretenimiento para empresas comienza en $1,500. La duración, los salones, los artistas y la producción determinan el precio final.')],
  [t('Can you provide proof of insurance?','¿Tienen certificado de seguro?'),t('Yes. Send your venue’s certificate instructions and the deadline for submitting it.','Sí. Envíanos los requisitos del lugar y la fecha límite de entrega.')],
@@ -42,8 +50,21 @@ const faq=[
       <h2>{av?t('In the','En el'):t('One night,','Una noche,')} <em>{av?t('room.','salón.'):t('three cues.','tres momentos.')}</em></h2>
       <div class="ed-rows">{rows.map(([a,b])=><div><span><strong>{a}</strong><small>{b}</small></span></div>)}</div>
     </div>
-    <Picture src={av?p.club:p.lighting} alt={t('Xpress event lighting','Iluminación de eventos de Xpress')} />
+    <aside class="after-dark cue-sheet">
+      <p class="w-tag">{av?t('Sample panel rehearsal','Ejemplo de ensayo para un panel'):t('Sample cue sheet · Awards','Ejemplo de guion técnico · Premios')}</p>
+      <h3>{av?t('Before doors open','Antes de abrir las puertas'):t('One award, from name to mic','Del anuncio al micrófono')}</h3>
+      <ol>{example.map(([title,step])=><li><strong>{title}</strong><p>{step}</p></li>)}</ol>
+      <a class="feature-link" href={href}>{av?t('Plan a sound check','Planear la prueba de sonido'):t('Plan your awards night','Planear tu premiación')} <Arrow /></a>
+    </aside>
   </section>
   <Questions items={faq} heading={t('For event planners','Para organizadores')} />
   <Close title={t('Send us','Envíanos')} accent={t('your brief.','tu agenda.')} {button} {href} {secondary} {link} />
 </Page>
+<style>
+  .cue-sheet { border-radius:16px; padding:clamp(24px,3.8vw,50px); }
+  .cue-sheet h3 { font:400 clamp(2rem,3vw,2.7rem)/1.06 var(--serif); }
+  .cue-sheet ol { margin:24px 0; list-style:decimal-leading-zero; padding-left:26px; }
+  .cue-sheet li { padding:14px 0 12px 8px; border-top:1px solid #ffffff30; }
+  .cue-sheet li::marker { color:var(--pink); font-weight:600; }
+  .cue-sheet li p { margin-top:5px; font-size:.88rem; }
+</style>

@@ -12,6 +12,13 @@ const gc = { name: 'GC Media Miami', href: 'https://www.gcmediamiami.com' };
 export const imageCredits: Record<string, Credit> = {
   '/images/eastpointe/sax.jpg': eastpointe,
   '/images/eastpointe/dance.jpg': eastpointe,
+  '/images/eastpointe/celebration.jpg': eastpointe,
+  '/images/eastpointe/first-dance.jpg': eastpointe,
+  '/images/eastpointe/floor.jpg': eastpointe,
+  '/images/eastpointe/live-sax.jpg': eastpointe,
+  '/images/eastpointe/room.jpg': eastpointe,
+  '/images/eastpointe/sax-set.jpg': eastpointe,
+  '/images/eastpointe/toast.jpg': eastpointe,
   '/images/blog/anita-abia-briza/aisle.webp': leo,
   '/images/blog/anita-abia-briza/vows.webp': leo,
   '/images/blog/anita-abia-briza/recessional.webp': leo,

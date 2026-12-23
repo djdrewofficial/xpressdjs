@@ -98,7 +98,7 @@ for (const lang of ["/", "/es/"]) {
     for (const credit of ["www.jupiterweddingphoto.com","kristinashleyphotography_"]) {
       await expect(page.locator('.ed-photo .credit a[href*="'+credit+'"]')).toHaveCount(2);
     }
-    await page.locator("#eastpointe .feature-link").click();
+    await page.locator("#eastpointe a[href$=\"#rates\"]").click();
     await expect(page.locator("#rates")).toContainText("$575");
     await page.locator('#rates a[href$="?service=sax"]').click();
     await expect(page.locator("#service")).toHaveValue("sax");
@@ -115,7 +115,7 @@ test("Drew in Spanish has his story, media, translated reviews and correct rate"
   await expect(page.locator("#sound .listen")).toHaveAttribute("href", /mixcloud\.com/);
   await expect(page.locator("#live .video-facade")).toHaveCount(4);
   await expect(page.locator("#live .reel")).toHaveCount(2);
-  await expect(page.locator(".post-link[hreflang=en]")).toHaveCount(2);
+  await expect(page.locator(".post-link[hreflang=es]")).toHaveCount(3);
   await expect(page.locator("#pricing .price")).toContainText("$2,750");
   await page.locator("#pricing .inquire").click();
   await expect(page.locator("#artist")).toHaveValue("drew");

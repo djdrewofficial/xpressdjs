@@ -51,7 +51,7 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator("#djs h3")).toHaveText(["Drew Segura", "DJ Atomic"]);
     await expect(page.locator(".w-copy a")).toHaveText(["Drew Segura", "DJ Atomic"]);
     await expect(page.locator("#djs .artist-photo .credit a")).toHaveCount(2);
-    await expect(page.locator(".stories .credit a")).toHaveText(["Leo Photographer", "GC Media Miami", "Mandy Rose Photography"]);
+    await expect(page.locator(".stories .credit a")).toHaveText(["Leo Photographer", "GC Media Miami", "Jupiter Wedding Photo", "@kristinashleyphotography_"]);
     await expect(page.locator("#djs .live-play")).toHaveCount(2);
     await expect(page.locator("#djs")).not.toContainText("$");
 

@@ -6,7 +6,7 @@ import Questions from './Questions.astro';
 import Close from './Close.astro';
 import Arrow from '../home/Arrow.astro';
 import LivePlay from '../home/LivePlay.astro';
-import {language} from '../../lib/editorial';
+import {articles, language} from '../../lib/editorial';
 import {areas} from '../../lib/areas';
 import {exclusiveArtists} from '../../lib/dj-lineup';
 import {ceremonyLabel} from '../../lib/wedding-pricing';
@@ -15,20 +15,58 @@ const {t,L,locale}=language(Astro.url);
 const all=areas(Astro.url);
 const d=all[Astro.props.kind];
 const palm=Astro.props.kind==='palm';
+const miami=Astro.props.kind==='miami';
+const broward=Astro.props.kind==='broward';
+const atomic=exclusiveArtists.find(a=>a.id==='atomic')!;
 ---
 <Page title={d.title+' | Xpress Entertainment'} description={d.intro} image={d.hero}>
-  <Hero tag={d.title} title={d.line} accent={d.accent} intro={d.intro} image={d.hero} belowNav={Astro.props.kind==='miami' || palm}
-    alt={palm ? t('Guests dancing at Eastpointe Country Club','Invitados bailando en Eastpointe Country Club') : ''}>
-    <a href={palm ? '#eastpointe' : '#artists'} class="feature-link">{palm ? t('A wedding at Eastpointe','Una boda en Eastpointe') : t('Watch the DJs','Ver a los DJs')} ↓</a>
+  <Hero tag={d.title} title={d.line} accent={d.accent} intro={d.intro} image={d.hero} belowNav={miami || palm || broward}
+    alt={palm ? t('Guests dancing at Eastpointe Country Club','Invitados bailando en Eastpointe Country Club')
+      : miami ? t('Anita and Abia walking up the aisle after their ceremony at Briza on the Bay','Anita y Abia salen de su ceremonia en Briza on the Bay')
+      : broward ? t('Drew on the mic during a wedding reception','Drew al micrófono en una recepción') : ''}>
+    <a href={palm ? '#eastpointe' : '#artists'} class="feature-link">{palm ? t('A wedding at Eastpointe','Una boda en Eastpointe') : miami ? t('Watch DJ Atomic','Ver a DJ Atomic') : broward ? t('Plan the transition','Planifica el traslado') : t('Watch the DJs','Ver a los DJs')} ↓</a>
   </Hero>
   <section id={palm ? 'eastpointe' : undefined} class:list={['w-wrap w-section ed-grid',{eastpointe:palm}]}>
-    <Picture src={d.photo} alt={palm ? t('The newlyweds holding hands beside the saxophonist','Los novios de la mano junto al saxofonista') : ''} />
+    <Picture src={d.photo} alt={palm ? t('The newlyweds holding hands beside the saxophonist','Los novios de la mano junto al saxofonista') : miami ? t('Friends gathered around a guest giving a toast at dinner','Amigos reunidos alrededor de una invitada que da un brindis durante la cena') : ''} />
     <div class="prose">
       <p class="w-tag">{d.label}</p><h2>{d.heading} <em>{d.end}</em></h2>
-      <p>{d.text}</p><a class="feature-link" href={L(d.href)+(palm ? '#rates' : '')}>{d.link} <Arrow /></a>
+      <p>{d.text}</p>
+      {palm && <a class="feature-link" href={L(articles.eastpointe)}>{t('Read the Eastpointe wedding story','Lee la historia de Eastpointe')} <Arrow /></a>}
+      <a class="feature-link" href={L(d.href)+(palm ? '#rates' : '')}>{d.link} <Arrow /></a>
     </div>
   </section>
-  {!palm && <section id="artists" class="after-dark">
+  {miami && <section id="artists" class="after-dark">
+    <div class="w-wrap w-section ed-grid flip">
+      <Picture src="/images/blog/anita-abia-briza/dance-circle.webp" alt={t('The groom dancing inside a circle of friends at Briza on the Bay','El novio bailando en el centro de un círculo de amigos en Briza on the Bay')} />
+      <div class="prose">
+        <p class="w-tag">DJ Atomic · Briza on the Bay</p>
+        <h2>{t('Give the groom','Abran paso')} <em>{t('some room.','al novio.')}</em></h2>
+        <p>{t('In one frame, Abia has the whole circle to himself. His friends are close enough to high-five him. If your friends are the kind to pull you into the middle, tell Atomic which song they’ll expect when it’s your turn.', 'En esta foto, Abia tiene el centro de la pista para él solo. Sus amigos están tan cerca que casi puede chocarles la mano. Si tus amigos son de los que te sacan al centro, cuéntale a Atomic qué canción van a pedir cuando te toque.')}</p>
+        <LivePlay video={atomic.film} title={t('Watch Atomic in Miami','Mira a Atomic en Miami')} detail={atomic.venue}/>
+        <a class="feature-link" href={L(atomic.path)}>{t('Meet DJ Atomic','Conoce a DJ Atomic')} <Arrow /></a>
+      </div>
+    </div>
+  </section>}
+  {broward && <section id="artists" class="after-dark">
+    <div class="w-wrap w-section">
+      <div class="chapter">
+        <div><p class="w-tag">{t('Sample plan · Fort Lauderdale','Ejemplo · Fort Lauderdale')}</p>
+          <h2>{t('The walk back','El regreso')} <em>{t('to the hotel.','al hotel.')}</em></h2>
+        </div>
+        <p>{t('Walk the route once with your planner. Time it from the last row of chairs to the bar, including the wait for the elevator. That’s how long your DJ needs to account for between the kiss and the first cocktail.', 'Recorran el camino con su planner. Midan cuánto tardan en llegar desde la última fila de sillas hasta el bar, incluida la espera del ascensor. Así el DJ sabrá cuánto tiempo hay entre el beso y el primer cóctel.')}</p>
+      </div>
+      <div class="ed-rows">{[
+        [t('On the sand','En la playa'),t('If you’re staying behind for portraits, have the officiant point guests toward the terrace before the recessional starts.', 'Si se quedan en la playa para las fotos, pídanle al oficiante que indique cómo llegar a la terraza antes de que suene la canción de salida.')],
+        [t('At the bar','En el bar'),t('Start the cocktail playlist before the first guests arrive. Ask the hotel which speakers cover the terrace and where the sound cuts off.', 'Pongan la música del cóctel antes de que llegue el primer invitado. Pregunten al hotel qué altavoces cubren la terraza y hasta dónde se escuchan.')],
+        [t('At the ballroom doors','A la entrada del salón'), t('Pick one person to signal the MC when you’re both in place. Save the opening beat of your entrance song for that signal.', 'Elijan a alguien para avisar al presentador cuando ambos estén listos. Reserven el primer golpe de su canción de entrada para esa señal.')],
+      ].map(([label,copy])=><div><span><strong>{label}</strong><small>{copy}</small></span></div>)}</div>
+      <div class="actions">
+        <a class="feature-link" href={L('/about-xpress-entertainment')+'#cues'}>{t('See a sample entrance cue sheet','Ver un ejemplo de la entrada')} <Arrow /></a>
+        <a class="feature-link" href={L('/djs')}>{t('Meet your DJs','Conoce a los DJs')} <Arrow /></a>
+      </div>
+    </div>
+  </section>}
+  {(Astro.props.kind==='inclusive'||Astro.props.kind==='south') && <section id="artists" class="after-dark">
     <div class="w-wrap w-section">
       <div class="chapter">
         <div><p class="w-tag">{t('Exclusively at Xpress','Exclusivos de Xpress')}</p>
@@ -51,6 +89,8 @@ const palm=Astro.props.kind==='palm';
 <style>
   .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   .area-links { display:flex; gap:20px 32px; flex-wrap:wrap; padding-block:40px; }
+  .prose :global(.live-play) { margin:24px 0; }
+  .prose .feature-link { display:flex; width:fit-content; }
   .ed-rows a { text-align:right; }
   @media(max-width:540px){ .ed-rows > div { flex-direction:column; align-items:start; gap:12px; } .ed-rows a { text-align:left; margin-left:48px; } }
 </style>

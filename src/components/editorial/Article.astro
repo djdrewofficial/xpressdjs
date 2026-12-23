@@ -1,6 +1,7 @@
 ---
 import type {CollectionEntry} from 'astro:content';
 import {getCollection} from 'astro:content';
+import {exclusiveArtists} from '../../lib/dj-lineup';
 import {language,articles} from '../../lib/editorial';
 import {withTrailingSlash} from '../../i18n/ui';
 import Page from './Page.astro';
@@ -23,7 +24,9 @@ const schema={
   mainEntityOfPage:new URL(withTrailingSlash(Astro.url.pathname),origin).href,
 };
 const path='/wedding-blog/'+post.slug;
-const artist=path===articles.briza?'atomic':path===articles.first||path===articles.rain?'drew':'';
+const artistId=path===articles.briza ? 'atomic'
+  : [articles.eastpointe,articles.first,articles.rain].includes(path) ? 'drew' : undefined;
+const artist=exclusiveArtists.find(a=>a.id===artistId);
 const other=(await getCollection(es?'blogEs':'blog')).filter(a=>a.slug!==post.slug)
   .sort((a,b)=>Number(b.data.tag===d.tag)-Number(a.data.tag===d.tag)||b.data.date.valueOf()-a.data.date.valueOf()).slice(0,2);
 ---
@@ -35,10 +38,10 @@ const other=(await getCollection(es?'blogEs':'blog')).filter(a=>a.slug!==post.sl
       <div class="w-wrap">
         <a class="feature-link" href={L('/wedding-blog')}>← {t('Wedding blog','Blog de bodas')}</a>
         <h1>{d.title}</h1>
-        <p>{d.tag} · <time datetime={d.date.toISOString()}>{fmt}</time> · {d.author}</p>
+        <p>{d.tag} · {artist && <><a href={L(artist.path)}>{artist.name}</a> · </>}<time datetime={d.date.toISOString()}>{fmt}</time> · {d.author}</p>
       </div>
     </header>
-    <div class="w-wrap"><Picture src={d.image!} alt={d.imageAlt} eager class="cover" focus={path===articles.briza?'50% 10%':'center'} /></div>
+    <div class="w-wrap"><Picture src={d.image!} alt={d.imageAlt} eager class="cover" focus={path===articles.briza?'50% 10%':path===articles.eastpointe?'50% 29%':'center'} /></div>
     <div class="article-copy"><slot /></div>
   </article>
   <section class="blush"><div class="w-wrap w-section">
@@ -46,12 +49,15 @@ const other=(await getCollection(es?'blogEs':'blog')).filter(a=>a.slug!==post.sl
     <h2>{t('Keep','Sigue')} <em>{t('reading.','leyendo.')}</em></h2>
     <div class="ed-rows">{other.map(a=><a href={L('/wedding-blog/'+a.slug)}><strong>{a.data.title}</strong><Arrow /></a>)}</div>
   </div></section>
-  {artist ? <Close title="Check" accent={artist==='atomic'?'Atomic’s date.':'Drew’s date.'} href={L('/check-availability')+'?artist='+artist}
-    button={artist==='atomic'?'Check Atomic’s availability':'Check Drew’s availability'} link={L(artist==='atomic'?'/djatomic':'/dj-drew-segura')} secondary={artist==='atomic'?'Meet Atomic':'Meet Drew'} /> : <Close />}
+  {artist ? <Close title={t('Check availability','Consulta la fecha')} accent={t('with ','con ')+artist.short+'.'}
+    href={L('/check-availability')+'?artist='+artist.id}
+    button={es ? 'Consultar por '+artist.short : 'Check '+artist.short+'’s availability'}
+    link={L(artist.path)} secondary={t('Meet ','Conoce a ')+artist.short} /> : <Close />}
 </Page>
 <style>
   header { padding:130px 0 min(15vw,195px); text-align:center; }
   header h1 { font-size:clamp(2.4rem,4.7vw,4.3rem); margin:22px auto; max-width:26ch; }
+  header p a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
   header p { font-size:.8rem; padding-bottom:32px; }
   article :global(.cover) { margin-top:max(-15vw,-195px); aspect-ratio:2.1; }
   .article-copy { width:min(89%,710px); margin:auto; padding:52px 0 74px; overflow-wrap:anywhere; }
@@ -61,7 +67,7 @@ const other=(await getCollection(es?'blogEs':'blog')).filter(a=>a.slug!==post.sl
   .article-copy :global(ul),.article-copy :global(ol) { padding-left:22px; }
   .article-copy :global(a) { color:#603888; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
   .article-copy :global(strong) { color:var(--ink); }
-  .article-copy :global(img) { width:100%; height:auto; margin-top:32px; border-radius:12px; }
+  .article-copy :global(img) { width:100%; height:auto; max-height:86vh; object-fit:contain; margin-top:32px; border-radius:12px; }
   .article-copy :global(p:has(img) + p > em:only-child) { display:block; font:500 .77rem/1.55 var(--sans); margin-top:-10px; }
   .article-copy :global(blockquote) { padding-left:24px; border-left:3px solid var(--plum); margin:28px 0; }
   @media(max-width:720px){ header { padding-top:102px; } article :global(.cover) { aspect-ratio:1.27; } .article-copy { padding-block:32px; } }

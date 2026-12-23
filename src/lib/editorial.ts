@@ -28,6 +28,7 @@ export const pictures = {
   content:'/images/heroes/content-creator-hero-1280.webp', entrance:'/images/couple-grand-entrance.jpg',
 };
 export const articles = {
+  eastpointe:'/wedding-blog/eastpointe-country-club-wedding-live-sax',
   rain:'/wedding-blog/zianny-dominic-rainy-day-villa-toscana-wedding',
   first:'/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj',
   briza:'/wedding-blog/anita-abia-briza-on-the-bay',

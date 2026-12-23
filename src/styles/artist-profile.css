@@ -99,7 +99,15 @@ header.artist-profile:before { content:""; position:absolute; inset:0; z-index:-
 .artist-profile .journal-head { display:flex; align-items:end; gap:20px; justify-content:space-between; margin-bottom:35px; }
 .artist-profile .journal-head .k { display:flex; align-items:center; gap:10px; }
 .artist-profile .journal-head h2 { font-size:clamp(43px,4.9vw,63px); }
-.artist-profile .posts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,40px); }
+.artist-profile .posts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2vw,30px); }
+.artist-profile .posts .credit-overlay[data-pair] { z-index:2; right:8px; bottom:8px; display:block; font-size:10px; padding:4px 8px; text-align:right; border-radius:8px; }
+.artist-profile .posts .credit-overlay .second { display:block; }
+.artist-profile .posts .credit-overlay a { text-decoration:underline; display:inline-flex; min-height:24px; align-items:center; }
+@media(min-width:721px) {
+  .artist-profile .posts .wedding figure { aspect-ratio:1.16; }
+  .artist-profile .posts .wedding h3 { font-size:clamp(25px,2.6vw,33px); }
+  .artist-profile .posts .wedding-date { flex-wrap:wrap; gap:4px; }
+}
 .artist-profile .wedding { position:relative; display:flex; flex-direction:column; align-items:flex-start; }
 .artist-profile .wedding figure { width:100%; aspect-ratio:1.57; background:#d9ccca; border-radius:14px; }
 .artist-profile .wedding img { object-position:50% 45%; transition:transform .4s; }
