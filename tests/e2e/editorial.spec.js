@@ -101,3 +101,66 @@ for (const lang of ["/","/es/"]) {
     await expect(page.locator(".ed-questions details[open] p")).toContainText(/Clouds|nubes/);
   });
 }
+
+for (const lang of ["/","/es/"]) {
+  const language=lang==="/"?"en":"es";
+  const domain="https://xpressdjs.com";
+  const guide="wedding-blog/how-much-does-a-wedding-dj-cost-south-florida/";
+  test("Pricing guide follows the selected language and DJ " + lang, async ({page})=>{
+    await visit(page,lang+"pricing/");
+    await page.locator('.terms a[href$="'+guide+'"]').click();
+    await expect(page.locator("html")).toHaveAttribute("lang",language);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content",domain+lang+guide);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href",domain+lang+guide);
+    await expect(page.locator('.trail a').last()).toHaveAttribute("href",lang+"wedding-blog/");
+    await expect(page.locator('.article-copy')).toContainText("$3,625");
+    await expect(page.locator('.article-copy')).toContainText("$3,375");
+    await expect(page.locator('.article-copy a[href$="?event=corporate"]')).toHaveAttribute("href",lang+"check-availability/?event=corporate");
+    await page.locator('.article-copy a[href$="?artist=atomic"]').click();
+    await expect(page.locator("#artist")).toHaveValue("atomic");
+    await expect(page.locator("html")).toHaveAttribute("lang",language);
+  });
+
+  test("Artist identities and article photos " + lang, async ({page})=>{
+    const schema=type=>page.locator('script[type="application/ld+json"]').evaluateAll((els,type)=>
+      els.map(el=>JSON.parse(el.textContent)).find(data=>data["@type"]===type),type);
+    for (const [slug,name] of [["djatomic/","DJ Atomic"],["dj-drew-segura/","Drew Segura"]]){
+      await visit(page,lang+slug);
+      const profile=await schema("ProfilePage");
+      expect(profile.inLanguage).toBe(language);
+      expect(profile.url).toBe(domain+lang+slug);
+      expect(profile.mainEntity.name).toBe(name);
+      expect(profile.mainEntity["@id"]).toBe(domain+"/"+slug+"#artist");
+      await page.locator('a.article-link[href*="wedding-blog/"]').filter({hasNotText:/All blog posts|Ver el blog/}).first().click();
+      await expect(page.locator(".article-copy")).toBeVisible();
+      expect((await schema("BlogPosting")).about["@id"]).toBe(profile.mainEntity["@id"]);
+      expect((await schema("BreadcrumbList")).itemListElement[1].item).toBe(domain+lang+"wedding-blog/");
+      const photos=page.locator(".article-copy img");
+      expect(await photos.count()).toBeGreaterThan(0);
+      expect(await photos.evaluateAll(images=>images.every(i=>i.width>0 && i.height>0 &&
+        Number(i.getAttribute("width"))>0 && Number(i.getAttribute("height"))>0 && i.loading==="lazy"))).toBe(true);
+    }
+    await visit(page,lang+"djphil/");
+    expect(await schema("ProfilePage")).toBeUndefined();
+  });
+}
+
+for (const lang of ["/","/es/"]) {
+  test("Guide photos keep their linked credits and booking choices " + lang, async ({page})=>{
+    for (const [slug,credits,choice] of [
+      ["dancing-on-the-clouds-first-dance-south-florida",["GC Media Miami","Mandy Rose Photography"],"service=dancing-on-the-clouds"],
+      ["multicultural-wedding-dj-south-florida",["Jupiter Wedding Photo","@kristinashleyphotography_","Leo Photographer"],"artist=recommend"]
+    ]) {
+      await visit(page,lang+"wedding-blog/"+slug+"/");
+      const article=page.locator(".article-copy");
+      await expect(article.locator("img")).toHaveCount(2);
+      const bylines=article.locator('p:has(img) + p em a[href^="https://"]');
+      expect(await bylines.allTextContents()).toEqual(credits);
+      for(const link of await bylines.all()) await expect(link).toBeVisible();
+      await article.locator('a[href$="?'+choice+'"]').click();
+      const [field,value]=choice.split("=");
+      await expect(page.locator("#"+field)).toHaveValue(value);
+      await expect(page.locator("html")).toHaveAttribute("lang",lang==="/"?"en":"es");
+    }
+  });
+}

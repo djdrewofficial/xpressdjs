@@ -534,13 +534,27 @@
     });
   }
 
+  // Analytics gets fixed categories only. Never serialize the inquiry or any contact fields.
+  function trackSavedInquiry(payload) {
+    if (!window.track || !payload) return;
+    var choice = payload.artist;
+    var group = choice === "drew" || choice === "atomic" || choice === "recommend"
+      ? choice : choice ? "additional" : "unspecified";
+    window.track("generate_lead", {
+      form: "check_availability",
+      language: cfg.locale === "es" ? "es" : "en",
+      event_group: isWeddingValue(payload.eventType) ? "wedding" : "other",
+      artist_choice: group,
+    });
+  }
+
   function onSaved(j) {
     inFlight = true; // stays locked — this inquiry is done
     var book = offerConsult(j, sentPayload);
+    try { trackSavedInquiry(sentPayload); } catch (e) {}
     sentPayload = null;
     clearEnteredFields();
     ssDel(DRAFT_KEY); ssDel(SID_KEY);
-    try { if (window.track) window.track("generate_lead", { form: "check_availability" }); } catch (e) {}
     form.hidden = true;
     if (stepper) stepper.hidden = true;
     var thanks = $("form-thanks");

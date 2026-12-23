@@ -23,5 +23,5 @@ test("the inquiry script does not put the contact object on the calendar URL", (
   assert.match(src, /d\.savedAt = Date\.now\(\)/);
   assert.doesNotMatch(src, /URLSearchParams\(contact\)/);
   assert.doesNotMatch(src, /frame\.src = prefilled/);
-  assert.match(src, /track\("generate_lead", \{ form: "check_availability" \}\)/);
+  assert.match(src, /track\("generate_lead", \{\s*form: "check_availability"/);
 });

@@ -323,3 +323,48 @@ test("switching language translates the booth without touching the visitor’s t
   await expect(page.locator("#booth")).toHaveValue("");
   await expect(page.locator("#notes")).toHaveValue("");
 });
+
+test("Only saved requests report an artist category, with no contact or free text", async ({page})=>{
+  const requests=await mockSubmission(page);
+  await page.goto("/es/check-availability/?artist=atomic");
+  await closeBanner(page);
+  await page.evaluate(()=>{
+    window.captured=[];
+    window.track=(event,fields)=>window.captured.push({event,fields});
+  });
+  await fillEvent(page);
+  await page.locator("#grp-relation input").first().check();
+  await page.locator("#notes").fill("private sample note");
+  await page.locator('[data-nav="next"]').click();
+  await fillContact(page);
+  const leads=()=>page.evaluate(()=>window.captured.filter(e=>e.event==="generate_lead"));
+  expect(await leads()).toEqual([]);
+  const preview=await page.locator("#staging-result").count();
+  await page.locator('[data-nav="next"]').click();
+  await expect(page.locator(preview?"#staging-result":"#form-success")).toBeVisible();
+  expect(requests).toHaveLength(preview?0:1);
+  expect(await leads()).toEqual(preview?[]:[{event:"generate_lead",fields:{
+    form:"check_availability",language:"es",event_group:"wedding",artist_choice:"atomic",
+  }}]);
+});
+
+test("Contact and availability clicks report categories without the destination or message", async ({page})=>{
+  await page.goto("/es/djatomic/");
+  const clicks=await page.evaluate(()=>{
+    const events=[];
+    window.track=(event,fields)=>events.push({event,fields});
+    const link=document.querySelector('a[href*="check-availability"][href*="artist=atomic"]');
+    link.addEventListener("click",e=>e.preventDefault());
+    link.href+="&notes=private";
+    link.click();
+    link.href="sms:+15555550178?body=private";
+    link.click();
+    link.href="https://example.org/check-availability/?artist=atomic";
+    link.click();
+    return events;
+  });
+  expect(clicks).toEqual([
+    {event:"availability_click",fields:{intent:"artist",language:"es"}},
+    {event:"contact_click",fields:{method:"text"}},
+  ]);
+});

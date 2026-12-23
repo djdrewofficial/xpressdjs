@@ -23,7 +23,7 @@ const [rateTitle, rateAccent] = ({
 const more=d.next.map(key=>all[key as Kind]);
 ---
 <Page title={d.name+t(' in South Florida',' en el sur de Florida')+' | Xpress Entertainment'} description={d.intro} image={d.hero}>
-  <Hero href={inquiryFrom(Astro.url)} tag={'Epic Extras · '+d.name} title={d.title} accent={d.accent} intro={d.intro} image={d.hero}
+  <Hero href={inquiryFrom(Astro.url)} tag={'Epic Extras · '+d.name} title={d.title} accent={d.accent} intro={d.intro} image={d.hero} alt={d.heroAlt}
     focus={kind==='co2'?'34% center':'center'} wide={kind==='clouds'||kind==='sparks'}>
     <a class="feature-link" href="#rates">{kind==='live' ? t('Sax & violin options','Opciones de saxo y violín') : d.rates.length===1 ? money(d.rates[0].price)+' · '+d.rates[0].name : d.rates.length ? t('Lighting rates','Ver tarifas') : t('Coverage','Cobertura')} ↓</a>
   </Hero>
@@ -43,7 +43,7 @@ const more=d.next.map(key=>all[key as Kind]);
     </div>
     <a class="feature-link" href={L(d.article)}>{t('Read Zianny and Dominic’s story','Lee la historia de Zianny y Dominic')} <Arrow /></a>
   </section> : 'photo' in d && <section class:list={['w-wrap w-section ed-grid',{eastpointe:kind==='live'}]}>
-    <Picture src={d.photo} alt={kind==='live' ? t('A saxophonist performing among guests at Eastpointe','Un saxofonista entre los invitados de Eastpointe') : kind==='content' ? t('The newlyweds walking into their reception','Los recién casados entran a la recepción') : d.label} />
+    <Picture src={d.photo} alt={d.photoAlt} />
     <div class="prose">
       <p class="w-tag">{d.label}</p>
       <h2>{d.heading} <em>{d.end}</em></h2>

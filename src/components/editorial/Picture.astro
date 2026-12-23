@@ -1,13 +1,17 @@
 ---
 import Credit from '../Credit.astro';
 import { creditFor } from '../../lib/credits';
+import { existsSync } from 'node:fs';
 interface Props { src:string; alt?:string; focus?:string; eager?:boolean; caption?:boolean; class?:string; }
 const {src, alt='', focus='50% 50%', eager, caption=false, class:cls} = Astro.props;
+// Reuse the optimized exports for full-size JPEG covers, keeping their original credits.
+const candidate=src.replace(/^(\/images\/heroes\/[^/]+)\.jpg$/, '$1-1280.webp');
+const displaySrc=candidate!==src && existsSync('public'+candidate) ? candidate : src;
 const credit=creditFor(src);
 if (!credit) throw new Error('Missing photo credit for '+src);
 ---
 <figure class:list={['ed-photo',cls]}>
-  <img {src} {alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" style={{objectPosition:focus}} />
+  <img src={displaySrc} {alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" style={{objectPosition:focus}} />
   {!caption && <Credit variant="overlay" {...credit} />}
   <slot />
 </figure>

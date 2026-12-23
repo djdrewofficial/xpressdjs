@@ -166,3 +166,26 @@ test("the mobile hero rotates automatically and pauses on swipe", async ({ page 
   await expect(credit).toHaveText("Romina Raggio Photography");
   await expect(hero.locator("[data-play]")).toHaveAttribute("aria-label", "Play slideshow");
 });
+
+test("Reduced motion loads one hero and keeps credits paired during rapid changes", async ({page})=>{
+  const photos=[];
+  await page.setViewportSize({width:390,height:844});
+  await page.route("**/images/home/*.webp",async route=>{
+    const file=route.request().url().split("/").pop();
+    photos.push(file);
+    if(file==="newlyweds.webp") await new Promise(resolve=>setTimeout(resolve,450));
+    await route.continue();
+  });
+  await page.goto("/");
+  const consent=page.locator(".consent-region");
+  if (await consent.isVisible()) await consent.locator("button").last().click();
+  const slides=page.locator(".w-slides");
+  await expect(slides.locator("img[src]")).toHaveCount(1);
+  expect(photos).not.toContain("newlyweds.webp");
+  await slides.locator('[data-change="1"]').dblclick();
+  const active=slides.locator('figure[aria-hidden="false"]');
+  await expect(active.locator(".credit a")).toHaveText("Romina Raggio Photography");
+  await page.waitForLoadState("networkidle");
+  await expect(active.locator("img")).toHaveAttribute("src","/images/home/dip.webp");
+  await expect(slides.locator("img[src]")).toHaveCount(3);
+});

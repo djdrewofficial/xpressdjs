@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { exclusiveArtists } from '../lib/dj-lineup';
 import { isStaging } from '../lib/staging';
 import StagingNotice from '../components/StagingNotice.astro';
 import Nav from '../components/Nav.astro';
@@ -27,6 +28,8 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site ?? 
 // Site-wide LocalBusiness structured data (helps Google's local pack,
 // knowledge panel, and rich results). Renders invisibly in <head>.
 const SITE_ORIGIN = Astro.site ? Astro.site.origin : 'https://xpressdjs.com';
+const canonical = SITE_ORIGIN + withTrailingSlash(Astro.url.pathname);
+const artist = exclusiveArtists.find(dj => dj.path === enPath);
 const altEn = SITE_ORIGIN + withTrailingSlash(enPath);
 const altEs = SITE_ORIGIN + withTrailingSlash(enPath === '/' ? '/es/' : '/es' + enPath);
 
@@ -96,8 +99,9 @@ const businessSchema = {
   founder: [
     {
       '@type': 'Person',
+      '@id': `${SITE_ORIGIN}/dj-drew-segura/#artist`,
       name: 'Drew Segura',
-      url: `${SITE_ORIGIN}/dj-drew-segura`,
+      url: `${SITE_ORIGIN}/dj-drew-segura/`,
       jobTitle: 'Co-owner, DJ and MC',
       knowsLanguage: ['en', 'es'],
       sameAs: [
@@ -152,6 +156,29 @@ const businessSchema = {
     'https://www.zola.com/wedding-vendors/wedding-bands-djs/xpress-djs--2',
   ],
 };
+
+// Both translations describe the same artist. Keep the profile page URL localized.
+const profile = artist && {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': canonical + '#profile',
+  url: canonical,
+  name: title,
+  inLanguage: locale,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': SITE_ORIGIN + artist.path + '/#artist',
+    name: artist.name,
+    image: ogImage,
+    url: canonical,
+    description: artist[locale].bio,
+    jobTitle: artist[locale].role,
+    affiliation: { '@id': businessSchema['@id'] },
+    ...(artist.id === 'drew'
+      ? { knowsLanguage: ['en', 'es'], sameAs: businessSchema.founder[0].sameAs }
+      : { sameAs: ['https://www.instagram.com/djatomicentertainment/'] }),
+  },
+};
 ---
 <!DOCTYPE html>
 <html lang={locale}>
@@ -163,7 +190,10 @@ const businessSchema = {
   <title>{isStaging ? '[Staging] ' : ''}{title}</title>
   <meta name="description" content={description} />
   {(isStaging || noindex) && <meta name="robots" content="noindex, nofollow" />}
-  {enPath !== '/404' && <link rel="canonical" href={Astro.url.href} />}
+  {enPath !== '/404' && <>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+  </>}
   {hasES(enPath) && (
     <>
       <link rel="alternate" hreflang="en" href={altEn} />
@@ -172,6 +202,8 @@ const businessSchema = {
     </>
   )}
   <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+  <meta property="og:site_name" content={businessSchema.name} />
+  {hasES(enPath) && <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_ES'} />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
@@ -185,6 +217,7 @@ const businessSchema = {
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap" /></noscript>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(businessSchema)} />
+  {profile && <script type="application/ld+json" is:inline set:html={JSON.stringify(profile).replace(/</g,'\\u003c')} />}
 
   <!-- Unified event helper + phone/text click tracking. Safe no-op when no
        analytics tags are loaded, so the rest of the site can call track()
@@ -196,10 +229,17 @@ const businessSchema = {
       try { if (window.clarity) window.clarity('event', name); } catch (e) {}
     };
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]');
+      var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
-      var href = a.getAttribute('href') || '';
-      window.track('contact_click', { method: href.indexOf('tel:') === 0 ? 'call' : 'text', link_url: href });
+      if (a.protocol === 'tel:' || a.protocol === 'sms:') {
+        window.track('contact_click', { method: a.protocol === 'tel:' ? 'call' : 'text' });
+      } else if (a.origin === location.origin && /^\/(es\/)?check-availability\/?$/.test(a.pathname)) {
+        // Record the type of link only. Never send the URL, query or visible text.
+        var params = new URLSearchParams(a.search);
+        var intent = params.has('artist') ? 'artist' : params.has('booth') ? 'booth'
+          : params.has('service') ? 'service' : params.has('event') ? 'event' : 'general';
+        window.track('availability_click', { intent: intent, language: document.documentElement.lang });
+      }
     }, true);
   </script>
 </head>

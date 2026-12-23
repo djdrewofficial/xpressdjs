@@ -3,12 +3,12 @@ import { getLocale } from '../../i18n/ui';
 import PhotoCredit from './PhotoCredit.astro';
 const es = getLocale(Astro.url) === 'es';
 const slides = [
-  ['first-dance', 'amarena', 'Newlyweds dancing beneath string lights and cold sparks at Villa Toscana Miami', 'Recién casados bailando bajo luces y chispas frías en Villa Toscana Miami'],
-  ['newlyweds', 'gc', 'Newlyweds sharing a laugh on the dance floor', 'Recién casados riendo en la pista de baile'],
-  ['dip', 'romina', 'A dip in the middle of the ballroom', 'Los novios bailando en el centro del salón'],
-  ['string-lights', 'amarena', 'Two grooms dancing under the lights at Villa Toscana', 'Los novios bailando bajo las luces de Villa Toscana'],
-  ['toast', 'schau', 'Guests raising a toast on the dance floor', 'Invitados brindando en la pista'],
-  ['send-off', 'schau', 'The couple leaving through an arch of sparklers', 'La pareja despidiéndose bajo un arco de bengalas'],
+  ['first-dance', 1024, 683, 'amarena', 'Newlyweds dancing beneath string lights and cold sparks at Villa Toscana Miami', 'Recién casados bailando bajo luces y chispas frías en Villa Toscana Miami'],
+  ['newlyweds', 1700, 1133, 'gc', 'Newlyweds sharing a laugh on the dance floor', 'Recién casados riendo en la pista de baile'],
+  ['dip', 1700, 1134, 'romina', 'A dip in the middle of the ballroom', 'Los novios bailando en el centro del salón'],
+  ['string-lights', 1024, 683, 'amarena', 'Two grooms dancing under the lights at Villa Toscana', 'Los novios bailando bajo las luces de Villa Toscana'],
+  ['toast', 1024, 683, 'schau', 'Guests raising a toast on the dance floor', 'Invitados brindando en la pista'],
+  ['send-off', 1024, 683, 'schau', 'The couple leaving through an arch of sparklers', 'La pareja despidiéndose bajo un arco de bengalas'],
 ] as const;
 ---
 <section class="w-slides" aria-label={es ? 'Fotos de bodas' : 'Wedding photos'} aria-roledescription={es ? 'carrusel' : 'carousel'}>
@@ -24,9 +24,10 @@ const slides = [
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
     </button>
   </div>
-  {slides.map(([file,by,en,sp], i) => (
+  {slides.map(([file,width,height,by,en,sp], i) => (
     <figure aria-hidden={i !== 0 ? 'true' : 'false'} inert={i !== 0}>
-      <img class="w-scene" data-photo={file} src={'/images/home/' + file + '.webp'} alt={es ? sp : en} width="1024" height="683" fetchpriority={i === 0 ? 'high' : 'low'} />
+      <img class="w-scene" data-photo={file} src={i === 0 ? '/images/home/' + file + '.webp' : undefined}
+        data-src={i > 0 ? '/images/home/' + file + '.webp' : undefined} alt={es ? sp : en} {width} {height} fetchpriority={i === 0 ? 'high' : 'low'} />
       <PhotoCredit by={by}/>
     </figure>
   ))}
@@ -45,12 +46,29 @@ const slides = [
   let playing = !motion.matches;
   let visible = false;
   let timer: number;
+  let preloadTimer: number;
+  let requested = active;
+  let revision = 0;
+  function load(index: number) {
+    const img = slides[index].querySelector('img')!;
+    if (img.dataset.src) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    return img;
+  }
   const twoDigits = (n: number) => String(n).padStart(2, '0');
 
   function schedule() {
     clearTimeout(timer);
+    clearTimeout(preloadTimer);
     if (visible && playing && !document.hidden) {
+      // Only warm the next slide, after the page has had time to load.
+      preloadTimer = window.setTimeout(() => load((active + 1) % slides.length), 3000);
       timer = window.setTimeout(() => move(1), 5500);
+    } else {
+      revision++;
+      requested = active;
     }
   }
   function setPlaying(next: boolean) {
@@ -62,16 +80,30 @@ const slides = [
     counter.setAttribute('aria-live', playing ? 'off' : 'polite');
     schedule();
   }
-  function move(delta: number) {
+  async function move(delta: number) {
+    const attempt = ++revision;
+    requested = (requested + delta + slides.length) % slides.length;
+    const img = load(requested);
+    try {
+      await img.decode();
+    } catch {
+      if (attempt === revision) {
+        requested = active;
+        setPlaying(false);
+      }
+      return;
+    }
+    // A newer gesture or a pause takes precedence over a slow image.
+    if (attempt !== revision) return;
     slides[active].inert = true;
     slides[active].setAttribute('aria-hidden','true');
-    active = (active + delta + slides.length) % slides.length;
+    active = requested;
     slides[active].inert = false;
     slides[active].setAttribute('aria-hidden','false');
     counter.value = twoDigits(active+1) + ' / ' + twoDigits(slides.length);
     schedule();
   }
-  function manual(delta: number) { setPlaying(false); move(delta); }
+  function manual(delta: number) { if (playing) setPlaying(false); move(delta); }
 
   controls.hidden = false;
   setPlaying(playing);
@@ -86,7 +118,7 @@ const slides = [
     manual(event.key === 'ArrowLeft' ? -1 : 1);
   });
   carousel.addEventListener('focusin', e => {
-    if (e.target !== toggle) setPlaying(false);
+    if (playing && e.target !== toggle) setPlaying(false);
   });
   let startX = 0, startY = 0;
   hero.addEventListener('touchstart', e => {

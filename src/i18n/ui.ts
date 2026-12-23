@@ -47,6 +47,7 @@ export const translated = new Set<string>([
   '/delete-account',
   '/terms-of-service',
   '/wedding-blog',
+  '/wedding-blog/how-much-does-a-wedding-dj-cost-south-florida',
   '/wedding-blog/eastpointe-country-club-wedding-live-sax',
   '/wedding-blog/anita-abia-briza-on-the-bay',
   '/wedding-blog/saman-alejandro-villa-toscana-miami-wedding-dj',

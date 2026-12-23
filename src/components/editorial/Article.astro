@@ -15,30 +15,46 @@ const d=post.data;
 const {t,L,locale,es}=language(Astro.url);
 const fmt=d.date.toLocaleDateString(es?'es-US':'en-US',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const origin=Astro.site || 'https://xpressdjs.com';
+const path='/wedding-blog/'+post.slug;
+const artistId=path===articles.briza ? 'atomic'
+  : [articles.eastpointe,articles.first,articles.rain].includes(path) ? 'drew' : undefined;
+const artist=exclusiveArtists.find(a=>a.id===artistId);
+const crumbs = [
+  {name:t('Home','Inicio'),href:L('/')},
+  {name:t('Wedding blog','Blog de bodas'),href:L('/wedding-blog')},
+];
+const breadcrumb = {
+  '@context':'https://schema.org','@type':'BreadcrumbList',
+  itemListElement:[
+    ...crumbs.map(({name,href},i)=>({'@type':'ListItem',position:i+1,name,item:new URL(href,origin).href})),
+    {'@type':'ListItem',position:3,name:d.title},
+  ],
+};
 const schema={
   '@context':'https://schema.org','@type':'BlogPosting',headline:d.title,description:d.description,
   datePublished:d.date.toISOString(),dateModified:d.updated?.toISOString(),inLanguage:locale,
   image:d.image && new URL(d.image,origin).href,
   author:{'@type':'Organization',name:d.author},
-  publisher:{'@type':'Organization',name:'Xpress Entertainment',logo:{'@type':'ImageObject',url:new URL('/logo.svg',origin).href}},
+  ...(artist && { about: { '@type':'Person', '@id':new URL(artist.path+'/#artist',origin).href, name:artist.name } }),
+  publisher:{'@type':'Organization','@id':new URL('/#business',origin).href,name:'Xpress Entertainment',logo:{'@type':'ImageObject',url:new URL('/logo.svg',origin).href}},
   mainEntityOfPage:new URL(withTrailingSlash(Astro.url.pathname),origin).href,
 };
-const path='/wedding-blog/'+post.slug;
-const artistId=path===articles.briza ? 'atomic'
-  : [articles.eastpointe,articles.first,articles.rain].includes(path) ? 'drew' : undefined;
-const artist=exclusiveArtists.find(a=>a.id===artistId);
 const other=(await getCollection(es?'blogEs':'blog')).filter(a=>a.slug!==post.slug)
   .sort((a,b)=>Number(b.data.tag===d.tag)-Number(a.data.tag===d.tag)||b.data.date.valueOf()-a.data.date.valueOf()).slice(0,2);
 ---
 <Page title={d.title+' | Xpress Entertainment'} description={d.description} image={d.image!} article>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumb).replace(/</g,'\\u003c')} />
   <FaqSchema items={d.faqs ?? []} />
   <article>
     <header class="after-dark">
+      <nav class="w-wrap trail" aria-label={t('Breadcrumbs','Ruta de navegación')}>
+        {crumbs.map(({name,href},i)=><>{i>0 && <span aria-hidden="true">/</span>}<a href={href}>{name}</a></>)}
+        {artist && <><span aria-hidden="true">/</span> <span>{d.tag}</span></>}
+      </nav>
       <div class="w-wrap">
-        <a class="feature-link" href={L('/wedding-blog')}>← {t('Wedding blog','Blog de bodas')}</a>
         <h1>{d.title}</h1>
-        <p>{d.tag} · {artist && <><a href={L(artist.path)}>{artist.name}</a> · </>}<time datetime={d.date.toISOString()}>{fmt}</time> · {d.author}</p>
+        <p>{!artist && d.tag+' · '}{artist && <><a href={L(artist.path)}>{artist.name}</a> · </>}<time datetime={d.date.toISOString()}>{fmt}</time> · {d.author}</p>
       </div>
     </header>
     <div class="w-wrap"><Picture src={d.image!} alt={d.imageAlt} eager class="cover" focus={path===articles.briza?'50% 10%':path===articles.eastpointe?'50% 29%':'center'} /></div>
@@ -55,6 +71,11 @@ const other=(await getCollection(es?'blogEs':'blog')).filter(a=>a.slug!==post.sl
     link={L(artist.path)} secondary={t('Meet ','Conoce a ')+artist.short} /> : <Close />}
 </Page>
 <style>
+  article { position:relative; }
+  .trail { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; color:#dfc5ee; font:600 .8rem/1.5 var(--sans); }
+  .trail a { display:inline-flex; align-items:center; min-height:30px; }
+  .trail span { align-self:center; }
+  .trail a:hover { text-decoration:underline; }
   header { padding:130px 0 min(15vw,195px); text-align:center; }
   header h1 { font-size:clamp(2.4rem,4.7vw,4.3rem); margin:22px auto; max-width:26ch; }
   header p a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
