@@ -1,5 +1,7 @@
 # Inquiry → consultation launch runbook
 
+> Historical rollout for the original inquiry form. For the redesigned site use [the current release checks](staging.md#highlevel-release-checks). The branch, rollback target and calendar instructions below belong to the original rollout.
+
 Prepared 2026-10-03. Branch `lead-flow-preview` → `main`. Pages project `xpress`, account `61a7f997240f29b8ad5ac9524458c9ac`.
 
 ## Production resources (prepared, idle until launch)

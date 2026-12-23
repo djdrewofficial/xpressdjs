@@ -270,7 +270,7 @@ for (const lang of ["/", "/es/"]) {
   });
 
   for (const av of [true,false]) {
-    test("service in recap and CRM notes without requesting a DJ " + lang + (av ? " AV" : " station"), async ({page}) => {
+    test("service-only quotes preserve comments and the no-DJ choice " + lang + (av ? " AV" : " station"), async ({page}) => {
       const requests = await mockSubmission(page);
       await page.goto(form + (av ? "?event=corporate&service=av" : "?booth=keychain"));
       await closeBanner(page);
@@ -302,9 +302,17 @@ for (const lang of ["/", "/es/"]) {
       await expect(result.locator("[data-recap]")).toContainText(selected);
       await expect(page.locator(".consult-next:visible, #booking-embed iframe")).toHaveCount(0);
       expect(requests).toHaveLength(staging ? 0 : 1);
-      const notes = staging ? await page.locator("#preview-notes").textContent() : requests[0].notes;
-      expect(notes).toContain(selected+"\nNo DJ needed\n"+(av ? "Organization: Example Co\n" : "")+"Test note");
-      if (!staging) expect(requests[0]).toMatchObject({artist:"", venueCity:"Miami",venuePending:true,guestsPending:true});
+      if (staging) {
+        await expect(page.locator("#preview-dj")).toHaveText("No DJ needed");
+        await expect(page.locator("#preview-details")).toHaveText(av ? "AV rentals and production Example Co" : "Keychain station add-on");
+        await expect(page.locator("#preview-notes")).toHaveText("Test note");
+      } else {
+        expect(requests[0]).toMatchObject({
+          artist:"none", service:av ? "av" : "", booth:av ? "" : "station",
+          organization:av ? "Example Co" : "", notes:"Test note",
+          venueCity:"Miami", venuePending:true, guestsPending:true,
+        });
+      }
     });
   }
 }

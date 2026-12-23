@@ -114,7 +114,7 @@
   function fieldCode(el) {
     if (el.disabled) return "";
     var v = (el.value || "").trim();
-    if (el.id === "notes" && inquiryNotes().length > el.maxLength) return "notes_too_long";
+    if (el.id === "notes" && v.length > el.maxLength) return "notes_too_long";
     if (el.id === "smsConsent") return wantsSms() && !el.checked ? "consent_required_for_sms" : "";
     if (el.type === "radio") {
       if (!el.required || radioVal(el.name)) return "";
@@ -378,17 +378,7 @@
     return [booth, service].filter(function (el) { return el.value; })
       .map(function (el) { return el.selectedOptions[0].text; });
   }
-  // Keep the existing HighLevel note mapping. Only compose the selected labels
-  // at submit time, so editing a comment never erases or duplicates a service.
-  function inquiryNotes() {
-    var lines = [], selected = interests();
-    if (selected.length) lines.push((es ? "Me interesa: " : "Interested in: ") + selected.join(" · "));
-    if (artist.value === "none") lines.push("No DJ needed");
-    var company = $("organization");
-    if (!company.disabled && company.value.trim()) lines.push("Organization: " + company.value.trim());
-    if ($("notes").value.trim()) lines.push($("notes").value.trim());
-    return lines.join("\n");
-  }
+  // Keep the visitor's own words separate from structured quote details.
   function buildPayload() {
     var tsEl = cfg.turnstileKey ? form.querySelector('[name="cf-turnstile-response"]') : null;
     var val = function (id) { var el = $(id); return el && !el.disabled ? el.value : ""; };
@@ -412,11 +402,14 @@
       guestsPending: $("guests").disabled,
       guests: $("guests").disabled ? "" : val("guests"),
       relation: radioVal("relation"),
-      artist: artist.value === "none" ? "" : val("artist"),
+      artist: val("artist"),
+      service: val("service"),
+      booth: val("booth"),
+      organization: val("organization").trim(),
       ceremony: !ceremony.disabled && ceremony.checked,
       venueName: $("venueName").disabled ? "" : val("venueName").trim(),
       venueCity: val("venueCity").trim(),
-      notes: inquiryNotes(),
+      notes: val("notes").trim(),
       turnstileToken: tsEl ? tsEl.value : "",
       // Attribution: the page the visitor came from before the form.
       sourcePage: document.referrer || "",
@@ -447,7 +440,11 @@
     if (testResult) {
       inFlight = true;
       var payload = buildPayload();
-      $("preview-dj").textContent = cfg.previewDjNames[payload.artist];
+      $("preview-dj").textContent = payload.artist === "none" ? "No DJ needed" : cfg.previewDjNames[payload.artist];
+      var details = [cfg.previewOptions.booths[payload.booth], cfg.previewOptions.services[payload.service],
+        payload.organization].filter(Boolean).join("\n");
+      $("preview-details").textContent = details;
+      $("preview-details").parentElement.hidden = !details;
       $("preview-relation").textContent = payload.relation;
       $("preview-relation").parentElement.hidden = !payload.relation;
       $("preview-notes").textContent = payload.notes;
@@ -539,7 +536,7 @@
     if (!window.track || !payload) return;
     var choice = payload.artist;
     var group = choice === "drew" || choice === "atomic" || choice === "recommend"
-      ? choice : choice ? "additional" : "unspecified";
+      ? choice : choice === "none" ? "none" : choice ? "additional" : "unspecified";
     window.track("generate_lead", {
       form: "check_availability",
       language: cfg.locale === "es" ? "es" : "en",

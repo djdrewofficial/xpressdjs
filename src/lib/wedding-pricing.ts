@@ -1,3 +1,4 @@
+import { inquiryOptions } from '../../lib/lead/choices.js';
 import { artistRate, ceremonyPrice, rateWithCeremony } from '../../lib/dj-choices.js';
 import type { Locale } from '../i18n/ui';
 import { additionalArtists, exclusiveArtists } from './dj-lineup';
@@ -26,6 +27,7 @@ interface Service {
 // Keep the visible rates and offer markup in sync.
 export function weddingPricing(locale: Locale) {
   const t = (en: string, es: string) => locale === 'es' ? es : en;
+  const options = inquiryOptions(locale);
   const lighting = '/epic-extras-1/lighting';
   const photoBooth = '/south-florida-photo-booth-rental';
   const services = {
@@ -34,23 +36,23 @@ export function weddingPricing(locale: Locale) {
       note: t('For ceremonies at your reception venue. We provide 30 minutes of prelude music, ceremony music, speakers and a mic for your officiant.', 'Para ceremonias en el mismo lugar que la recepción. Incluye 30 minutos de música previa, la música de la ceremonia, altavoces y un micrófono para el oficiante.'),
     },
     violin: {
-      name: t('Cocktail hour violinist', 'Violinista para el cóctel'), price: 575, path: '/epic-extras-1/live-musicians',
+      name: options.services.violin, price: 575, path: '/epic-extras-1/live-musicians',
       note: t('One hour of live violin. Ask us about sax or violin for the ceremony or dinner.', 'Una hora de violín en vivo. Pregúntanos por saxofón o violín para la ceremonia o la cena.'),
     },
     hora: {
-      name: 'Hora Loca', price: 1650, path: '/epic-extras-1/hora-loca',
+      name: options.services['hora-loca'], price: 1650, path: '/epic-extras-1/hora-loca',
       note: t('A 45-minute show with two entertainers, an LED robot on stilts and photos at the end.', '45 minutos de show con dos animadores, un robot LED en zancos y fotos al final.'),
     },
     clouds: {
-      name: t('Dancing on the Clouds', 'Bailando en las Nubes'), price: 450, path: '/epic-extras-1/dancing-on-the-clouds',
+      name: options.services['dancing-on-the-clouds'], price: 450, path: '/epic-extras-1/dancing-on-the-clouds',
       note: t('One use, usually for your first dance.', 'Un uso, normalmente para el primer baile.'),
     },
     sparks: {
-      name: t('Cold sparks', 'Chispas frías'), price: 450, path: '/epic-extras-1/cold-sparks',
+      name: options.services['cold-sparks'], price: 450, path: '/epic-extras-1/cold-sparks',
       note: t('Two machines. Requires venue approval.', 'Dos máquinas. Requiere autorización del lugar.'),
     },
     co2: {
-      name: t('CO₂ gun or cannon', 'Pistola o cañón de CO₂'), price: 375, path: '/epic-extras-1/co2-cannon',
+      name: options.services['co2-cannon'], price: 375, path: '/epic-extras-1/co2-cannon',
       note: t('Includes one tank.', 'Incluye un tanque.'),
     },
     monogram: {
@@ -66,19 +68,19 @@ export function weddingPricing(locale: Locale) {
       note: t('Two overhead lasers timed to the music.', 'Dos láseres elevados al ritmo de la música.'),
     },
     lux: {
-      name: t('Lux Photo Booth', 'Cabina Lux'), price: 875, path: photoBooth,
+      name: options.booths.lux, price: 875, path: photoBooth,
       note: t('Four hours with a Canon DSLR, attendant, backdrop, custom 2×6 or 4×6 prints and phone sharing.', 'Cuatro horas con cámara Canon DSLR, asistente, fondo, impresiones personalizadas de 2×6 o 4×6 y envío al celular.'),
     },
     glam: {
-      name: t('Glam Black & White Booth', 'Cabina Glam en blanco y negro'), price: 1200, path: '/glam-booth',
+      name: options.booths.glam, price: 1200, path: '/glam-booth',
       note: t('Four hours of black and white portraits with 4×6 prints and your monogram.', 'Cuatro horas de retratos en blanco y negro con impresiones de 4×6 y tu monograma.'),
     },
     roaming: {
-      name: t('Roaming Booth', 'Cabina móvil'), price: 750, path: photoBooth,
+      name: options.booths.roaming, price: 750, path: photoBooth,
       note: t('Four hours. An attendant takes photos and sends them by text or email.', 'Cuatro horas. Un asistente toma fotos y las envía por mensaje o correo electrónico.'),
     },
     cocktail: {
-      name: t('Roaming Booth at cocktail hour', 'Cabina móvil para el cóctel'), price: 350, path: photoBooth,
+      name: options.booths.cocktail, price: 350, path: photoBooth,
       note: t('Mobile photos during cocktail hour only.', 'Fotos itinerantes solo durante el cóctel.'),
     },
     keychain: {
@@ -86,11 +88,11 @@ export function weddingPricing(locale: Locale) {
       note: t('Four hours with 50 custom photo keychains.', 'Cuatro horas con 50 llaveros personalizados con foto.'),
     },
     station: {
-      name: t('Keychain station add-on', 'Estación de llaveros adicional'), price: 795, minimum: true, path: '/keychain-photo-booth-station',
+      name: options.booths.station, price: 795, minimum: true, path: '/keychain-photo-booth-station',
       note: t('Add assembly to a photo booth. We’ll confirm the quantity and final price in your quote.', 'Agrega el montaje de llaveros a una cabina. Confirmaremos la cantidad y el precio final en tu cotización.'),
     },
     ai: {
-      name: t('AI Photo Booth', 'Cabina de fotos con IA'), price: 1500, minimum: true,
+      name: options.booths.ai, price: 1500, minimum: true,
       note: t('Four hours of themed portraits made with AI.', 'Cuatro horas de retratos temáticos creados con IA.'),
     },
   } satisfies Record<string, Service>;

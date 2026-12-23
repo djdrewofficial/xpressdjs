@@ -272,3 +272,36 @@ test("a dead save is revived by the visitor's next Submit", async () => {
   assert.equal(r.status, 200);
   assert.equal(jobRow(e, saveJobId(p.submissionId)).status, "delivered");
 });
+
+test("the scheduled Worker recovers a Spanish DJ request with original quote and add-ons", async () => {
+  const e = env();
+  mock.behavior.upsert = "fail";
+  const p = wedding({ inquiryVersion: 2, locale: "es", artist: "atomic", ceremony: true,
+    booth: "lux", service: "sax", relation: "I'm getting married", notes: "Nuestra canción favorita",
+    preferredMethod: "Email", smsConsent: false, commLanguage: "Spanish" });
+  assert.equal((await post(p, e)).status, 502);
+  assert.equal(alerts().length, 0);
+  mock.behavior.upsert = "ok";
+  mock.behavior.upsertNew = false;
+  mock.behavior.alert = "503";
+  await cron(e, BACKOFF_MS[0] + 2000);
+  assert.equal(fieldValue(upserts().at(-1).body, "cc2O0FKUVGXIciPlBFvm"), "DJ Atomic");
+  assert.equal(inquiryNotes().length, 1);
+  assert.equal(alerts().length, 1);
+  mock.behavior.alert = "ok";
+  await cron(e, BACKOFF_MS[0] * 2 + 5000);
+  const a = mock.received[0];
+  assert.equal(mock.received.length, 1);
+  assert.equal(a.attempt, 2);
+  assert.equal(a.deliveryId, alerts()[0].body.deliveryId);
+  assert.equal(a.requestSummary, "DJ Atomic · From $2,750 · On-site ceremony requested · Lux Photo Booth · Live saxophone");
+  assert.equal(a.notes, p.notes);
+  assert.equal(a.smsConsentThisSubmission, "No");
+  assert.equal(a.formLanguage, "es");
+  assert.equal(a.relation, p.relation);
+  assert.equal((await post(p, e)).body.replay, true);
+  assert.equal(inquiryNotes().length, 1);
+  assert.equal(upserts().length, 2);
+  assert.equal(alerts().length, 2);
+  assert.ok(jobRows(e).every(row=>row.status==="delivered"));
+});

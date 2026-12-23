@@ -489,3 +489,83 @@ test("neutral wedding role and service details reach the pinned HighLevel text f
   assert.equal(fieldValue(contact, "wRyrPFfvHjgfJvu0x32G"), data.notes);
   assert.equal(alerts()[0].body.requestedDj, "No preference yet");
 });
+
+test("service-only quotes never overwrite a returning contact's DJ or booking comments", async () => {
+  const e = env();
+  mock.behavior.upsertNew = false;
+  const data = wedding({ inquiryVersion: 2, locale: "es", eventType: "Corporate Event",
+    artist: "none", booth: "glam", service: "av", organization: "Sample Company",
+    notes: "", venuePending: true, venueName: "", venueCity: "Miami", guestsPending: true, guests: "",
+    smsConsent: false, preferredMethod: "Email", ceremony: true });
+  const response = await post(data, e);
+  assert.equal(response.status, 200);
+  assert.equal(response.body.bookConsult, false);
+  const fields = resolveFields(PINNED_FIELDS);
+  for (const slot of ["requestedDj", "notes", "smsConsent", "venueName", "guests", "relation"]) {
+    assert.equal(fieldValue(upserts()[0].body, fields[slot].id), undefined, slot);
+  }
+  const text = notes()[0].body.body;
+  for (const line of ["No DJ needed", "Service: AV rentals and production",
+    "Photo booth: Glam Black & White Booth", "Organization: Sample Company"]) {
+    assert.ok(text.includes(line), line);
+  }
+  const a = alerts()[0].body;
+  assert.equal(a.requestedDj, "");
+  assert.equal(a.djRequirement, "No DJ needed");
+  assert.equal(a.venueSummary, "Still choosing, Miami");
+  assert.equal(a.guestSummary, "Undecided");
+  assert.equal(a.startingRate, "");
+  assert.equal(a.ceremonyCoverage, "");
+  assert.equal(a.notes, "");
+  assert.equal(a.requestSummary, "No DJ needed · Glam Black & White Booth · AV rentals and production · Sample Company");
+  assert.equal(sourcePuts().length, 0);
+});
+
+test("booth and service IDs are checked server-side and never count against the comment limit", async () => {
+  const p = wedding({ inquiryVersion: 2, booth: "station", artist: "none", organization: "stale",
+    service: "cold-sparks", notes: "x".repeat(2000), requestedDj: "DJ Atomic", startingRate: "$50" });
+  assert.equal((await post(p, env())).status, 200);
+  const alert = alerts()[0].body;
+  assert.equal(alert.organization, "");
+  assert.equal(alert.service, "Cold sparks");
+  assert.equal(alert.booth, "Keychain station add-on");
+  assert.equal(alert.djRequirement, "No DJ needed");
+  assert.equal(alert.startingRate, "");
+  assert.equal(alert.notes, p.notes);
+  assert.equal(fieldValue(upserts()[0].body, resolveFields(PINNED_FIELDS).notes.id), p.notes);
+  for (const change of [{ service:"__proto__" }, { booth:"constructor" }, { service: ["av"] },
+    { service:"", booth:"" }, { notes:p.notes+"x" }, { eventType:"Corporate Event", organization:"a".repeat(121) }]) {
+    assert.equal((await post({ ...p, ...change }, env())).status, 422);
+  }
+  assert.equal(upserts().length, 1);
+});
+
+test("SMS checkbox order cannot change the permission a visitor grants", () => {
+  const sms = resolveFields(PINNED_FIELDS).smsConsent;
+  const option = sms.picklistOptions[0];
+  const changed = { ...sms, picklistOptions: ["Different permission", option] };
+  const optedIn = buildCustomFields({ smsConsent: true }, { smsConsent: changed });
+  assert.deepEqual(fieldValue(optedIn, sms.id), [option]);
+  for (const bad of [{ ...sms, picklistOptions: ["Different permission"] },
+    { ...sms, dataType: "TEXT" }, { ...sms, id: "different-field" }]) {
+    const result = buildCustomFields({ smsConsent: true }, { smsConsent: bad });
+    assert.equal(fieldValue(result, bad.id), undefined);
+    assert.ok(result.skipped.includes("smsConsent"));
+  }
+});
+
+test("a changed HighLevel dropdown keeps the lead and flags the mapping for the team", async () => {
+  const field = META.customFields.find(f => f.id === djFieldId);
+  const original = field.picklistOptions;
+  try {
+    field.picklistOptions = ["Different option"];
+    const r = await post(wedding({ inquiryVersion:2, artist:"atomic" }), env());
+    assert.equal(r.status, 200);
+    assert.equal(fieldValue(upserts()[0].body, djFieldId), undefined);
+    assert.match(notes()[0].body.body, /Requested DJ: DJ Atomic/);
+    assert.match(alerts()[0].body.mappingWarning, /requestedDj/);
+    assert.equal(alerts()[0].body.requestedDj, "DJ Atomic");
+  } finally {
+    field.picklistOptions = original;
+  }
+});

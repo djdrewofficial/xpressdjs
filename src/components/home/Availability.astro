@@ -8,6 +8,7 @@ import { getLocale, localize } from '../../i18n/ui';
 import { isStaging } from '../../lib/staging';
 import { site } from '../../lib/site';
 import { creditFor } from '../../lib/credits';
+import { inquiryOptions } from '../../../lib/lead/choices.js';
 import { weddingPricing } from '../../lib/wedding-pricing';
 import { exclusiveArtists } from '../../lib/dj-lineup';
 import { consentText, eventTypeOther, relations, inquiryCopy } from '../../lib/inquiry';
@@ -20,20 +21,7 @@ const locale = getLocale(Astro.url);
 const es = locale === 'es';
 const t = (en: string, spanish: string) => es ? spanish : en;
 const L = (path: string) => localize(path, locale);
-const { booths, services } = weddingPricing(locale);
-const boothOptions = { any: t('Help me choose a booth', 'Ayúdame a elegir cabina'),
-  ...Object.fromEntries(Object.entries(booths).map(([id,b]) => [id,b.name])),
-  keychain: t('Keychain Booth + station', 'Cabina con llaveros'),
-};
-const serviceOptions = {
-  lighting: t('Wedding lighting','Iluminación de boda'),
-  'cold-sparks': services.sparks.name, 'dancing-on-the-clouds': services.clouds.name,
-  'co2-cannon': services.co2.name, 'hora-loca': services.hora.name,
-  'live-musicians': t('Live musicians','Músicos en vivo'),
-  sax: t('Live saxophone','Saxofón en vivo'), violin: services.violin.name,
-  content: t('Wedding content creator','Creación de contenido para bodas'),
-  av: t('AV rentals and production','Servicios audiovisuales'),
-};
+const { booths: boothOptions, services: serviceOptions } = inquiryOptions(locale);
 const legacyBoothNames = Object.fromEntries((['en','es'] as const).flatMap(lang =>
   Object.entries(weddingPricing(lang).booths).map(([id,b]) => [b.name,id])));
 const leadCfg = {
@@ -42,6 +30,7 @@ const leadCfg = {
   turnstileKey: isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '',
   bookingUrl: isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5',
   weddingAliases: WEDDING_ALIASES, otherAliases: OTHER_PARENT_ALIASES,
+  previewOptions: isStaging ? inquiryOptions('en') : undefined,
   previewDjNames: isStaging ? Object.fromEntries(Object.entries(djChoices).map(([id, dj]) => [id, dj.name])) : undefined,
   i18n: inquiryCopy[locale],
 };
@@ -236,12 +225,16 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
             <h2>{es ? <>Gracias por <em>escribirnos.</em></> : <>Thanks for <em>reaching out.</em></>}</h2>
             <div class="q-recap" data-recap></div>
             {isStaging && <p class="q-note crm-preview">
-              <span>{t('HighLevel preview', 'Vista previa de HighLevel')} · <span lang="en">Requested DJ</span></span>
+              <span>{t('HighLevel preview', 'Vista previa de HighLevel')} · <span>{t('DJ request','Solicitud de DJ')}</span></span>
               <strong id="preview-dj" lang="en"></strong>
             </p>}
             {isStaging && <p class="q-note crm-preview" hidden>
               <span>{t('Wedding role','Relación con la boda')}</span>
               <strong id="preview-relation" lang="en"></strong>
+            </p>}
+            {isStaging && <p class="q-note crm-preview" hidden>
+              <span>{t('Inquiry details','Detalles de la solicitud')}</span>
+              <strong id="preview-details" lang="en"></strong>
             </p>}
             {isStaging && <p class="q-note crm-preview" hidden>
               <span>{t('Booking comments','Comentarios de la solicitud')}</span>

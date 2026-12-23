@@ -106,11 +106,16 @@ saved, a later submit with the same ID changes nothing.
 | `eventType` | `Wedding` \| `Corporate Event` \| `Other` | |
 | `eventTypeOther`, `eventTypeLabel` | string | subtype for Other; label = subtype or eventType |
 | `eventDate` | `YYYY-MM-DD` | never in the past (Eastern time) |
-| `guests` | string (integer) | 1–5000 |
+| `guests` | string | 1–5000 or empty when undecided |
 | `startTime`, `endTime` | string | empty on the two-step form, normalized `h:mm AM/PM` on the original form |
 | `venueName`, `venueCity` | string | |
 | `relation` | string | required for weddings, otherwise `""` |
-| `requestedDj` | string | English Requested DJ option for this submission, empty for clients that omit the artist field |
+| `requestedDj` | string | English dropdown value. Empty for explicit no-DJ requests and older clients that omit the artist field |
+| `djRequirement` | string | This submission’s DJ preference, including “No DJ needed” |
+| `booth`, `service`, `organization` | string | Selected English quote labels and corporate organization. Empty when absent |
+| `requestSummary` | string | This inquiry’s DJ requirement, starting rate, ceremony, booth, extra and company where applicable |
+| `venueSummary`, `guestSummary` | string | Display values including “Still choosing” and “Undecided” for pending details |
+| `mappingWarning` | string | Empty on success. Otherwise lists fields skipped during contact mapping for manual follow-up |
 | `startingRate` | string | Wedding starting rate including selected same-venue ceremony coverage, e.g. `$2,750`. Empty when no wedding rate applies |
 | `ceremonyCoverage` | string | On-site ceremony included, On-site ceremony requested, No ceremony selected, or empty when inapplicable |
 | `partnerA*`, `partnerB*` | string | Empty for two-step inquiries. Retained for older submissions |
@@ -124,11 +129,12 @@ saved, a later submit with the same ID changes nothing.
 Both languages send an artist ID. The server uses the English options in
 `lib/dj-choices.js` for the **Requested DJ** contact dropdown
 (`contact.requested_dj`, field ID `cc2O0FKUVGXIciPlBFvm`). An explicit empty
-choice maps to “No preference yet”. An omitted artist leaves the CRM field
-untouched. The form never assigns a DJ. It ignores partner names and event
+choice maps to “No preference yet”. An omitted artist or an explicit “No DJ needed”
+selection leaves this field untouched. A service-only request keeps its own DJ requirement
+on the inquiry note and the alert. No extra dropdown option is required. The form never assigns a DJ. It ignores partner names and event
 times from older two-step tabs, preserving stored values on returning contacts.
 
-Use `{{inboundWebhookRequest.requestedDj}}` for internal alerts so a later
+Use `{{inboundWebhookRequest.requestSummary}}` for internal alerts so a later
 inquiry from the same contact cannot change the DJ shown on an earlier alert.
 The website also records the preference, rate and ceremony coverage in the
 inquiry note. No extra fields are appended to Booking Comments.
@@ -166,6 +172,14 @@ inquiry note. No extra fields are appended to Booking Comments.
   "venueCity": "Coral Gables",
   "relation": "I'm A Bride!",
   "requestedDj": "DJ Atomic",
+  "djRequirement": "DJ Atomic",
+  "booth": "Lux Photo Booth",
+  "service": "Live saxophone",
+  "organization": "",
+  "requestSummary": "DJ Atomic · From $2,750 · On-site ceremony requested · Lux Photo Booth · Live saxophone",
+  "venueSummary": "Sample Venue Ballroom, Coral Gables",
+  "guestSummary": "180",
+  "mappingWarning": "",
   "startingRate": "$2,750",
   "ceremonyCoverage": "On-site ceremony requested",
   "partnerAFirstName": "",
@@ -180,10 +194,11 @@ inquiry note. No extra fields are appended to Booking Comments.
 }
 ```
 
-## The new HighLevel workflow ("Website Inquiry — Completed Alert")
+## HighLevel workflow (Website Completed Inquiry Alerts)
 
-1. **Trigger:** Inbound Webhook (new URL → store it as `LEAD_ALERT_WEBHOOK_URL`). Send the sample above
-   to it once so HighLevel can show the keys for mapping.
+1. Confirm the existing Inbound Webhook matches the website's completed inquiry workflow.
+   Verify sample mapping in a test workflow with outbound steps disabled. A successful webhook response
+   confirms receipt only. Check the email and in-app action results separately.
 2. **Find Contact by exact Contact ID** = `{{inboundWebhookRequest.contactId}}` (configured 2026-10-03).
    Found → steps 3–4. Not found → exception email. **No Create/Update Contact action, and no field mapping
    of inquiry data** — the website already saved those fields.
@@ -192,7 +207,10 @@ inquiry note. No extra fields are appended to Booking Comments.
    If/Else: field **equals** `{{inboundWebhookRequest.submissionId}}` → **End**. Otherwise → *Update
    Contact Field* (that single field only) = `{{inboundWebhookRequest.submissionId}}`, then continue.
 4. **Assign** to Andrew Segura; **internal email + in-app notification** using the payload keys
-   (name, requested DJ, event date/type, venue, guest count, wedding role, preferred method, `contactUrl`).
+   (name, event date/type, `requestSummary`, `venueSummary`, `guestSummary`, wedding role, preferred
+   language and method, `mappingWarning`, `contactUrl` and `submissionId`). Omit timing and partner lines.
+   Use the values captured for this event. Keep current live template fields until
+   the new payload has been verified. Jobs queued by older releases may lack these additional keys.
 5. **Do not** add the old hot-lead / `lead complete - ready to book` tag, touch DND, or write
    `smsConsentThisSubmission` into SMS Consent.
 

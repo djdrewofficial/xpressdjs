@@ -190,4 +190,4 @@
 @media (max-width:800px) {
   .cover-scene[data-scene=production] svg { height:100%; opacity:.62; }
 }
-.inquiry #preview-notes { white-space:pre-line; overflow-wrap:anywhere; min-width:0; }
+.inquiry #preview-details,.inquiry #preview-notes { white-space:pre-line; overflow-wrap:anywhere; min-width:0; }
