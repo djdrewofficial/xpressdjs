@@ -11,6 +11,7 @@ import SlideShow from './SlideShow.astro';
 import DJIntro from './DJIntro.astro';
 import HomeNav from './HomeNav.astro';
 import DateCheck from './DateCheck.astro';
+import AppScreens from './AppScreens.astro';
 import PhotoCredit from './PhotoCredit.astro';
 import '../../styles/wedding-home.css';
 
@@ -102,7 +103,7 @@ const quotes = [
   <RealWeddings />
   <PlannerVoice />
 
-  <section class="w-app w-section">
+  <section class="w-app w-section" id="planning-app">
     <div class="w-wrap w-columns">
       <div>
         <p class="w-tag">{t('Planning with Xpress','Planifica con Xpress')}</p>
@@ -111,19 +112,7 @@ const quotes = [
         <ul>{features.map(item => <li>{item}</li>)}</ul>
         <a class="home-btn outline" href={L('/vibo')}>{t('Explore the App','Conoce la app')} <Arrow /></a>
       </div>
-      <figure class="w-phones">
-        <img src="/images/home/party.webp" loading="lazy" alt="" />
-        <div class="w-screen" aria-hidden="true">
-          <div class="w-notch"></div>
-          <b>‹ &nbsp; {t('Timeline','Itinerario')}</b>
-          <strong>{t('Reception','Recepción')}</strong>
-          {[[t('Grand entrance','Entrada'),'6:00 PM'],[t('First dance','Primer baile'),'6:10 PM'],[t('Toasts','Brindis'),'6:30 PM'],[t('Dancing','Baile'),'7:00 PM']].map(([name,time]) =>
-            <div><span><svg viewBox="0 0 24 24" width="62%" stroke="white" stroke-width="2" fill="none"><path d="M10 17V6l11-3v12M10 17a4 3 0 1 1-8 0 4 3 0 1 1 8 0ZM21 15a4 3 0 1 1-8 0 4 3 0 1 1 8 0Z"/></svg></span><span>{name}<small>{time}</small></span><i>›</i></div>)}
-          <strong>+ {t('Add music','Agregar música')}</strong>
-        </div>
-        <img class="w-phone" src="/images/vibo-timeline-iphone.webp" alt={t('Wedding timeline in the Xpress DJs App','Itinerario de la boda en la app de Xpress DJs')} loading="lazy" />
-        <PhotoCredit by="schau" />
-      </figure>
+      <AppScreens />
     </div>
   </section>
 

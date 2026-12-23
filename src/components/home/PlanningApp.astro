@@ -4,6 +4,7 @@ import HomeNav from './HomeNav.astro';
 import Arrow from './Arrow.astro';
 import Credit from '../Credit.astro';
 import { getLocale,localize } from '../../i18n/ui';
+import { screens } from '../../lib/app-screens';
 import { creditFor } from '../../lib/credits';
 import '../../styles/wedding-home.css';
 import '../../styles/wedding-features.css';
@@ -16,14 +17,6 @@ const apple = 'https://apps.apple.com/us/app/xpress-entertainment/id6788780432';
 const google = 'https://play.google.com/store/apps/details?id=com.xpressentertainment.client';
 const portal = 'https://xos.xpressdjs.com/portal';
 const photo = '/images/blog/saman-alejandro-villa-toscana/05-first-dance-clouds-close-858.webp';
-// Xpress Entertainment's published iPhone screenshots. Keep one export per screen.
-const screens = {
-  welcome: '/images/app/01-welcome.webp',
-  music: '/images/app/03-music.webp',
-  questions: '/images/app/04-planning-questions.webp',
-  timeline: '/images/app/05-timeline.webp',
-  dance: '/images/app/06-first-dance.webp',
-};
 const tour = [
   { label:t('Music','Música'), img:screens.music,
     alt:t('Music screen with Add music, Import playlist, Must Play and Do Not Play','Pantalla de música con opciones para importar listas, marcar favoritas y excluir canciones'),

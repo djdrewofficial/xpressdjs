@@ -3,6 +3,30 @@ import { test, expect } from "@playwright/test";
 test.use({ reducedMotion: "reduce" });
 
 for (const path of ["/", "/es/"]) {
+  test("real Music and Timeline screenshots open at full size on " + path, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    const consent = page.locator(".consent-region");
+    if (await consent.isVisible()) await consent.locator("button").last().click();
+    const section = page.locator("#planning-app");
+    await expect(section.locator(".credit a")).toHaveText("@theschauphotography");
+    await expect(section.locator(".home-btn")).toHaveAttribute("href", path + "vibo/");
+    const viewer = page.locator("#app-preview");
+    for (const file of ["03-music", "05-timeline"]) {
+      const src = "/images/app/" + file + ".webp";
+      const preview = section.locator('a[href="' + src + '"]');
+      await expect(preview.locator("img")).toHaveAttribute("src", src);
+      await preview.click();
+      await expect(viewer).toBeVisible();
+      await expect(viewer.locator("img")).toHaveAttribute("src", src);
+      await expect(viewer.locator("img")).toBeInViewport({ ratio: 0.99 });
+      if (file === "03-music") await page.keyboard.press("Escape");
+      else await viewer.locator("button").click();
+      await expect(viewer).toBeHidden();
+      await expect(preview).toBeFocused();
+    }
+  });
+
   test(`wedding photos and the date handoff on ${path}`, async ({ page }) => {
     await page.goto(path);
     const consent = page.locator(".consent-region");

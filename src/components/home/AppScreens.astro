@@ -1,0 +1,79 @@
+---
+import { screens } from '../../lib/app-screens';
+import { language } from '../../lib/editorial';
+import PhotoCredit from './PhotoCredit.astro';
+
+const { t } = language(Astro.url);
+const previews = [
+  {
+    name: 'music',
+    src: screens.music,
+    label: t('Enlarge the Music screen', 'Ampliar la pantalla de música'),
+    alt: t('Xpress DJs App music suggestions, must-plays and songs to skip', 'Sugerencias, canciones imprescindibles y temas para evitar en la app de Xpress DJs'),
+  },
+  {
+    name: 'timeline',
+    src: screens.timeline,
+    label: t('Enlarge the Timeline screen', 'Ampliar la pantalla del itinerario'),
+    alt: t('Xpress DJs App wedding timeline from getting ready to the grand entrance', 'Itinerario en la app de Xpress DJs desde los preparativos hasta la gran entrada'),
+  },
+];
+---
+<figure class="w-phones">
+  <img class="party" src="/images/home/party.webp" loading="lazy" alt="" />
+  {previews.map(({name, src, label, alt}) => (
+    <a class={name} href={src} aria-label={label} aria-haspopup="dialog">
+      <img src={src} width="459" height="998" alt={alt} loading="lazy" />
+    </a>
+  ))}
+  <PhotoCredit by="schau" />
+</figure>
+<dialog id="app-preview" aria-label={t('Xpress DJs App screenshot','Captura de la app de Xpress DJs')}>
+  <form method="dialog">
+    <button aria-label={t('Close screenshot','Cerrar captura')} autofocus>×</button>
+  </form>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#app-preview');
+  if (viewer?.showModal) {
+    document.querySelectorAll<HTMLAnchorElement>('.w-phones > a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = link.querySelector('img')!.cloneNode() as HTMLImageElement;
+        image.loading = 'eager';
+        viewer.append(image);
+        viewer.showModal();
+      });
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => viewer.querySelector('img')?.remove());
+  }
+</script>
+
+<style>
+  .w-phones { width:100%; max-width:520px; justify-self:center; position:relative; aspect-ratio:1.06; container-type:inline-size; }
+  .party { width:100%; height:100%; position:absolute; object-fit:cover; border-radius:22px; filter:brightness(.65); }
+  .w-phones > a { display:block; position:absolute; width:37%; cursor:zoom-in; }
+  .w-phones > a,.w-phones > a img { border-radius:15% / 7%; }
+  .w-phones > a img { width:100%; height:auto; display:block; background:#111; border:1.05cqw solid #100f12;
+    box-shadow:0 0 0 1px #978d9a,0 0 0 2px #261c2b,0 14px 25px #0f041d61; }
+  .music { top:4%; left:10.5%; transform:rotate(-4deg); }
+  .timeline { top:12%; right:10.5%; transform:rotate(4deg); }
+  .w-phones :global(.credit-overlay) { right:auto; left:10px; bottom:10px; }
+  @media (max-width:450px) {
+    .w-phones { aspect-ratio:1; }
+    .timeline { top:8%; }
+  }
+  @container (max-width:410px) {
+    .w-phones :global(.credit-overlay) { font-size:.58rem; left:7px; bottom:6px; }
+  }
+  #app-preview { position:fixed; inset:0; margin:auto; background:none; border:none; overflow:visible; }
+  #app-preview::backdrop { background:#0d0619e6; }
+  #app-preview :global(img) { display:block; width:auto; height:auto; max-width:92vw; max-height:calc(100dvh - 92px); border-radius:6% / 3%; }
+  #app-preview button { position:absolute; top:-44px; right:-6px; width:44px; height:44px; background:none; border:0; color:white; font:32px/1 var(--sans); cursor:pointer; }
+  :global(html:has(#app-preview[open])) { overflow:hidden; }
+</style>
