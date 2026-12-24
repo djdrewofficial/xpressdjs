@@ -38,6 +38,10 @@ for (const path of ["/", "/es/"]) {
     await expect(page.locator(".backstage + #catalog")).toBeVisible();
     await expect(page.locator("#catalog .production-group dt")).toHaveCount(16);
     await expect(page.locator("#catalog .credit a")).toHaveCount(3);
+    const from = path === "/" ? "From" : "Desde";
+    await expect(page.locator("#booths dl > div").filter({hasText:"Lux"})).toContainText(from + " $970");
+    await expect(page.locator("#booths dl > div").filter({hasText:"Glam"})).toContainText(from + " $1,670");
+    await expect(page.locator("#faq-booth p")).toContainText("$970");
     await page.locator(".more-rates summary").click();
     await expect(page.locator(".supporting:visible")).toHaveCount(3);
     for (const id of ["drew", "atomic", "recommend"]) {

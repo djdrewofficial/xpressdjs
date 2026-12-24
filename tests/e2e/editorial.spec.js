@@ -34,6 +34,7 @@ for (const lang of ["/","/es/"]) {
   test("Booth galleries and inquiry preferences " + lang, async ({page})=>{
     for (const [path,key] of [["glam-booth","glam"],["keychain-photo-booth-station","keychain"]]){
       await visit(page,lang+path+"/");
+      if(key==="glam") await expect(page.locator('.feature-link[href="#details"]')).toContainText("$1,670");
       if(key==="keychain"){
         const choice=page.locator('.sample input').nth(2);
         await choice.check();
@@ -113,8 +114,8 @@ for (const lang of ["/","/es/"]) {
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content",domain+lang+guide);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href",domain+lang+guide);
     await expect(page.locator('.trail a').last()).toHaveAttribute("href",lang+"wedding-blog/");
-    await expect(page.locator('.article-copy')).toContainText("$3,625");
-    await expect(page.locator('.article-copy')).toContainText("$3,375");
+    await expect(page.locator('.article-copy')).toContainText("$3,720");
+    await expect(page.locator('.article-copy')).toContainText("$3,470");
     await expect(page.locator('.article-copy a[href$="?event=corporate"]')).toHaveAttribute("href",lang+"check-availability/?event=corporate");
     await page.locator('.article-copy a[href$="?artist=atomic"]').click();
     await expect(page.locator("#artist")).toHaveValue("atomic");

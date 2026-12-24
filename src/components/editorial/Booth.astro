@@ -46,7 +46,7 @@ const details=glam ? [
         <p class="leadtext">{intro}</p>
         <div class="actions">
           <a class="home-btn primary" href={href}>{t('Check Your Date','Consulta tu fecha')} <Arrow /></a>
-          <a class="feature-link" href="#details">{!glam && t('From ','Desde ')}{money(item.price)} · {t('4 hours','4 horas')} ↓</a>
+          <a class="feature-link" href="#details">{item.minimum && t('From ','Desde ')}{money(item.price)} · {t('4 hours','4 horas')} ↓</a>
         </div>
       </div>
       {glam ? <figure class="prints">

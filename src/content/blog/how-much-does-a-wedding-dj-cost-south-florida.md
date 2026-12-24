@@ -2,7 +2,7 @@
 title: How Much Does a Wedding DJ Cost in South Florida?
 description: "South Florida wedding DJs start at $1,950 at Xpress. Compare Drew and Atomic’s rates with ceremony sound, lighting and a photo booth."
 date: 2026-11-20
-updated: 2026-12-23
+updated: 2026-12-24
 tag: Planning
 author: Xpress Entertainment
 image: /images/heroes/pricing-hero.jpg
@@ -11,7 +11,7 @@ faqs:
   - q: How much does a wedding DJ cost in South Florida?
     a: At Xpress Entertainment, wedding DJs start at $1,950. Drew Segura starts at $2,750 including on-site ceremony sound. DJ Atomic starts at $2,500, or $2,750 with on-site ceremony sound.
   - q: Do you offer wedding DJ and photo booth packages in South Florida?
-    a: Yes. You can add any photo booth to your DJ in the same booking agreement. The Lux Photo-Booth is $875 for 4 hours.
+    a: Yes. You can add any photo booth to your DJ in the same booking agreement. Four hours with the Lux Photo Booth start at $970.
   - q: Is lighting included?
     a: Drew and Atomic both include up to 25 uplights around the room and wash lights for the dance floor. A club-style show with moving lights is an optional $750 upgrade.
   - q: How much is a DJ for a corporate event?
@@ -54,10 +54,10 @@ Drew and Atomic both include up to 25 [uplights](/epic-extras-1/lighting/) aroun
 
 ## Wedding DJ and photo booth packages in South Florida
 
-Add a four-hour Lux booth to Drew’s starting rate and the total starts at **$3,625**. With Atomic, the same booth brings the starting price to **$3,375** for cocktail hour and reception, or **$3,625** with an hour of on-site ceremony sound.
+Add a four-hour Lux booth to Drew’s starting rate and the total starts at **$3,720**. With Atomic, the same booth brings the starting price to **$3,470** for cocktail hour and reception, or **$3,720** with an hour of on-site ceremony sound.
 
-- **[Lux Photo-Booth](/south-florida-photo-booth-rental/)**, $875 for 4 hours. Canon DSLR, instant prints, sharing to guests' phones and an attendant.
-- **[Glam Black & White Booth](/glam-booth/)**, $1,200 for 4 hours. Black and white portraits with instant 4x6 prints and your monogram.
+- **[Lux Photo-Booth](/south-florida-photo-booth-rental/)**, from $970 for 4 hours. Canon DSLR, instant prints, sharing to guests' phones and an attendant.
+- **[Glam Black & White Booth](/glam-booth/)**, from $1,670 for 4 hours. Black and white portraits with instant 4x6 prints and your monogram.
 - **[Roaming Booth](/south-florida-photo-booth-rental/)**, $750 for 4 hours, or $350 for cocktail hour. An attendant walks around and guests get photos by text or email.
 - **[Keychain Booth](/keychain-photo-booth-station/)**, from $1,500 for 4 hours. The Lux experience plus 50 custom keychains.
 - **[Keychain station add-on](/check-availability/?booth=station)**, from $795. Ask which booths qualify and how many pieces your quote includes.
@@ -81,7 +81,7 @@ Corporate events are priced differently from weddings. We quote each one on its 
 At Xpress Entertainment, wedding DJs start at $1,950. Drew Segura starts at $2,750 including on-site ceremony sound. DJ Atomic starts at $2,500, or $2,750 with on-site ceremony sound.
 
 **Do you offer wedding DJ and photo booth packages in South Florida?**
-Yes. You can add any photo booth to your DJ in the same booking agreement. The Lux Photo-Booth is $875 for 4 hours.
+Yes. You can add any photo booth to your DJ in the same booking agreement. Four hours with the Lux Photo Booth start at $970.
 
 **Is lighting included?**
 Drew and Atomic both include up to 25 uplights around the room and wash lights for the dance floor. A club-style show with moving lights is an optional $750 upgrade.

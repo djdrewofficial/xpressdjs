@@ -2,6 +2,7 @@
 title: "¿Cuánto cuesta un DJ para bodas en el sur de Florida?"
 description: "En Xpress las tarifas de DJ para bodas empiezan en $1,950. Compara a Drew y Atomic con sonido para la ceremonia, iluminación y cabina de fotos."
 date: 2026-12-23
+updated: 2026-12-24
 tag: Planificación
 author: Xpress Entertainment
 image: /images/heroes/pricing-hero.jpg
@@ -10,7 +11,7 @@ faqs:
   - q: ¿Cuánto cuesta un DJ para bodas en el sur de Florida?
     a: En Xpress las tarifas empiezan en $1,950. Con una hora de sonido para la ceremonia en el lugar de la recepción, Drew y Atomic tienen la misma tarifa inicial de $2,750.
   - q: ¿Podemos contratar al DJ y la cabina de fotos juntos?
-    a: Sí. Podemos incluir ambos servicios en un solo contrato. La cabina Lux cuesta $875 por cuatro horas.
+    a: Sí. Podemos incluir ambos servicios en un solo contrato. Cuatro horas de cabina Lux cuestan desde $970.
   - q: ¿Qué luces están incluidas?
     a: Drew y Atomic incluyen hasta 25 luces ambientales y luces wash para la pista. El espectáculo de luces móviles cuesta $750 adicionales.
   - q: ¿Cuánto cuesta un DJ para un evento de empresa?
@@ -49,9 +50,9 @@ Ambas tarifas incluyen hasta 25 luces ambientales y luces wash para la pista. [M
 
 ## ¿Cuánto suma una cabina de fotos?
 
-Con la cabina Lux durante cuatro horas, la tarifa de Drew empieza en **$3,625**. Con Atomic, el cóctel, la recepción y la cabina empiezan en **$3,375**. Si añaden la ceremonia en el mismo lugar, el total empieza en **$3,625**.
+Con la cabina Lux durante cuatro horas, la tarifa de Drew empieza en **$3,720**. Con Atomic, el cóctel, la recepción y la cabina empiezan en **$3,470**. Si añaden la ceremonia en el mismo lugar, el total empieza en **$3,720**.
 
-La [cabina Lux](/es/south-florida-photo-booth-rental/) cuesta $875. La [Glam en blanco y negro](/es/glam-booth/) cuesta $1,200. La cabina móvil cuesta $750 por cuatro horas o $350 durante el cóctel. La de inteligencia artificial empieza en $1,500 por cuatro horas.
+Por cuatro horas, la [cabina Lux](/es/south-florida-photo-booth-rental/) empieza en $970 y la [Glam en blanco y negro](/es/glam-booth/) en $1,670. La cabina móvil cuesta $750 por cuatro horas o $350 durante el cóctel. La de inteligencia artificial empieza en $1,500 por cuatro horas.
 
 La [cabina con llaveros](/es/keychain-photo-booth-station/) empieza en $1,500 por cuatro horas con 50 llaveros. Si ya tienen cabina, la estación adicional empieza en $795. [Consulten qué cabinas califican y cuántos llaveros incluye la cotización](/es/check-availability/?booth=station).
 
@@ -65,7 +66,7 @@ La [cabina con llaveros](/es/keychain-photo-booth-station/) empieza en $1,500 po
 En Xpress las tarifas empiezan en $1,950. Con una hora de sonido para la ceremonia en el lugar de la recepción, Drew y Atomic tienen la misma tarifa inicial de $2,750.
 
 **¿Podemos contratar al DJ y la cabina de fotos juntos?**
-Sí. Podemos incluir ambos servicios en un solo contrato. La cabina Lux cuesta $875 por cuatro horas.
+Sí. Podemos incluir ambos servicios en un solo contrato. Cuatro horas de cabina Lux cuestan desde $970.
 
 **¿Qué luces están incluidas?**
 Drew y Atomic incluyen hasta 25 luces ambientales y luces wash para la pista. El espectáculo de luces móviles cuesta $750 adicionales.

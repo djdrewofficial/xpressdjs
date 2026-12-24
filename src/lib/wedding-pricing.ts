@@ -68,11 +68,11 @@ export function weddingPricing(locale: Locale) {
       note: t('Two overhead lasers timed to the music.', 'Dos láseres elevados al ritmo de la música.'),
     },
     lux: {
-      name: options.booths.lux, price: 875, path: photoBooth,
+      name: options.booths.lux, price: 970, minimum: true, path: photoBooth,
       note: t('Four hours with a Canon DSLR, attendant, backdrop, custom 2×6 or 4×6 prints and phone sharing.', 'Cuatro horas con cámara Canon DSLR, asistente, fondo, impresiones personalizadas de 2×6 o 4×6 y envío al celular.'),
     },
     glam: {
-      name: options.booths.glam, price: 1200, path: '/glam-booth',
+      name: options.booths.glam, price: 1670, minimum: true, path: '/glam-booth',
       note: t('Four hours of black and white portraits with 4×6 prints and your monogram.', 'Cuatro horas de retratos en blanco y negro con impresiones de 4×6 y tu monograma.'),
     },
     roaming: {
@@ -135,8 +135,8 @@ export function weddingPricing(locale: Locale) {
     },
     {
       id: 'faq-booth', q: t('Can we book a booth with our DJ?', '¿Podemos reservar una cabina con el DJ?'),
-      a: t(`Yes. Your DJ and photo booth go on one agreement. The Lux booth includes an attendant and instant prints for ${money(services.lux.price)} for four hours.`,
-        `Sí. El DJ y la cabina van en un solo contrato. La cabina Lux incluye un asistente e impresiones al instante por ${money(services.lux.price)} por cuatro horas.`),
+      a: t(`Yes. Your DJ and photo booth go on one agreement. Four hours with the Lux booth start at ${money(services.lux.price)}, including an attendant and instant prints.`,
+        `Sí. El DJ y la cabina van en un solo contrato. Cuatro horas de cabina Lux cuestan desde ${money(services.lux.price)} e incluyen un asistente e impresiones al instante.`),
     },
     {
       id: 'faq-reserve', q: t('What secures our date?', '¿Cómo se reserva la fecha?'),
@@ -169,7 +169,7 @@ export function weddingPricing(locale: Locale) {
           `Incluye una hora de cóctel, cuatro horas de recepción, ${standardLighting.es}. La cobertura de ceremonia es de una hora en el lugar de la recepción.`),
     })),
     ...additionalArtists.map(artist => offer(artist.name, artistRate(artist), true)),
-    ...groups.flatMap(g => g.items.map(item => offer(item.name, item.price, item.minimum))),
+    ...groups.flatMap(g => g.items.map(item => ({ ...offer(item.name, item.price, item.minimum), description: item.note }))),
   ];
   return { groups, faqs, offers, booths, services, ceremony: services.ceremony };
 }

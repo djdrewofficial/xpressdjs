@@ -35,8 +35,8 @@ for (const lang of ["/", "/es/"]) {
 
   test("Booth examples, prices and editable inquiry " + lang, async ({page}) => {
     await open(page,booths);
-    await expect(page.locator("#lux strong")).toContainText("$875");
-    await expect(page.locator("#glam strong")).toContainText("$1,200");
+    await expect(page.locator("#lux strong")).toContainText("$970");
+    await expect(page.locator("#glam strong")).toContainText("$1,670");
     await expect(page.locator("[id^=gsrc-] img")).toHaveCount(44);
     for (const tile of await page.locator(".gallery-card").all()) {
       await tile.click();
