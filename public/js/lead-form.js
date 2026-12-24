@@ -39,6 +39,17 @@
   var current = 0;
   var inFlight = false;
 
+  // Only a local test runner can open a connected rehearsal. The public
+  // preview (including any link opened directly) remains entirely local.
+  var rehearsalOrigin = "http://127.0.0.1:39173";
+  var rehearsal = location.origin === "https://staging.xpress.pages.dev" &&
+    $("staging-result") && window.opener && location.hash === "#inquiry-rehearsal" &&
+    document.referrer === rehearsalOrigin + "/";
+  if (rehearsal) {
+    form.querySelector(".q-note").textContent =
+      "Private HighLevel test. Use only sample details. No messages or bookings.";
+  }
+
   // ---- Session storage (best-effort; private mode may throw) ----------------
   var SID_KEY = "xe-lead-sid", DRAFT_KEY = "xe-lead-draft";
   function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -440,6 +451,28 @@
     if (testResult) {
       inFlight = true;
       var payload = buildPayload();
+      if (rehearsal) {
+        // Only the local runner can receive this fixed sample. It verifies
+        // the test name and supplies the matching ID. Never pass a referrer.
+        if (payload.smsConsent || payload.preferredMethod !== "Email" ||
+            payload.email !== "sample@example.com" || payload.phone !== "3055550199" ||
+            payload.venueName !== "Sample Ballroom" || payload.venueCity !== "Coral Gables" ||
+            payload.notes !== "STAGING TEST - no outreach or booking.") {
+          inFlight = false;
+          showError("Use the private runner’s sample details with email preference and no SMS permission.");
+          return;
+        }
+        var sample = {};
+        ["submissionId", "inquiryVersion", "locale", "firstName", "lastName", "phone", "email",
+          "venueName", "venueCity", "notes", "eventType", "relation",
+          "artist", "ceremony", "booth", "service", "commLanguage", "preferredMethod",
+          "smsConsent", "eventDate", "guests", "venuePending", "guestsPending"].forEach(function (key) {
+          sample[key] = payload[key];
+        });
+        window.opener.postMessage({ type: "xpress-inquiry-rehearsal", sample: sample }, rehearsalOrigin);
+        testResult.querySelector(".test-receipt").textContent =
+          "Test form complete. Check the private runner for HighLevel receipt. No booking was made.";
+      }
       $("preview-dj").textContent = payload.artist === "none" ? "No DJ needed" : cfg.previewDjNames[payload.artist];
       var details = [cfg.previewOptions.booths[payload.booth], cfg.previewOptions.services[payload.service],
         payload.organization].filter(Boolean).join("\n");
