@@ -11,7 +11,9 @@ import { creditFor } from '../../lib/credits';
 import { inquiryOptions } from '../../../lib/lead/choices.js';
 import { weddingPricing } from '../../lib/wedding-pricing';
 import { exclusiveArtists } from '../../lib/dj-lineup';
-import { consentText, eventTypeOther, relations, inquiryCopy } from '../../lib/inquiry';
+import { consentText } from '../../../lib/lead/sms-consent.js';
+import { consultUrl } from '../../../lib/lead/booking-url.js';
+import { eventTypeOther, relations, inquiryCopy } from '../../lib/inquiry';
 import { djChoices } from '../../../lib/dj-choices.js';
 import { WEDDING_ALIASES, OTHER_PARENT_ALIASES } from '../../../lib/lead/event-type.js';
 import '../../styles/wedding-home.css';
@@ -28,7 +30,7 @@ const leadCfg = {
   legacyBoothNames,
   locale, consentText: consentText[locale],
   turnstileKey: isStaging ? '' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '',
-  bookingUrl: isStaging ? '' : 'https://api.leadconnectorhq.com/widget/booking/VusY7T1D0DLoYTQ1uNJ5',
+  bookingUrl: isStaging ? '' : consultUrl,
   weddingAliases: WEDDING_ALIASES, otherAliases: OTHER_PARENT_ALIASES,
   previewOptions: isStaging ? inquiryOptions('en') : undefined,
   previewDjNames: isStaging ? Object.fromEntries(Object.entries(djChoices).map(([id, dj]) => [id, dj.name])) : undefined,
@@ -185,8 +187,9 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
             </div>
             <div class="q-row">
               <div class="q-field"><label for="email">{t('Email','Email')}</label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" required /></div>
-              <div class="q-field"><label for="phone">{t('Phone','Teléfono')}</label><input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" required /></div>
+              <div class="q-field"><label for="phone">{t('Phone','Teléfono')}</label><input type="tel" id="phone" name="phone" aria-describedby="phone-hint" maxlength="40" autocomplete="tel" required /></div>
             </div>
+            <p id="phone-hint" class="q-note">{t('Entering your number alone doesn’t sign you up for texts.', 'Ingresar tu número por sí solo no te suscribe a los SMS.')}</p>
             <div class="q-row q-prefs">
               <fieldset>
                 <legend>{t('Preferred language','Idioma preferido')}<span class="q-sr">{t(' for communication',' de comunicación')}</span></legend>
@@ -206,7 +209,7 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
               <input type="checkbox" id="smsConsent" name="smsConsent" autocomplete="off" />
               <span>{consentText[locale]}</span>
             </label>
-            <p class="q-legal">{t('By submitting, you agree to our ', 'Al enviar, aceptas nuestra ')}<a href={L('/privacy-policy')}>{t('Privacy Policy','Política de Privacidad')}</a>{t(' and ',' y los ')}<a href={L('/terms-of-service')}>{t('Terms of Service','Términos de Servicio')}</a>. {t('Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.', 'La frecuencia de mensajes varía. Pueden aplicar tarifas de mensajes y datos. Responde STOP para cancelar o HELP para ayuda.')}</p>
+            <p class="q-legal">{t('By submitting, you agree to our ', 'Al enviar, aceptas nuestra ')}<a href={L('/privacy-policy')}>{t('Privacy Policy','Política de Privacidad')}</a>{t(' and ',' y los ')}<a href={L('/terms-of-service')}>{t('Terms of Service','Términos de Servicio')}</a>.</p>
             {leadCfg.turnstileKey && <div class="cf-turnstile" data-sitekey={leadCfg.turnstileKey} data-theme="light"></div>}
           </div>
           <p id="form-error" class="form-error" aria-live="polite"></p>
@@ -240,16 +243,24 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
               <span>{t('Booking comments','Comentarios de la solicitud')}</span>
               <strong id="preview-notes"></strong>
             </p>}
+            {isStaging && <p class="q-note crm-preview">
+              <span>{t('Reply preference', 'Preferencia de contacto')}</span>
+              <strong id="preview-contact" lang="en"></strong>
+            </p>}
+            {isStaging && <p class="q-note crm-preview">
+              <span>{t('SMS consent for this inquiry', 'Consentimiento de SMS para esta consulta')}</span>
+              <strong id="preview-sms" lang="en"></strong>
+            </p>}
             {isStaging && <p class="test-receipt">{t('Test complete. No inquiry was sent or booking made.', 'Prueba completada. No se envió ninguna solicitud ni se hizo una reserva.')}</p>}
-            <p>{t('Our team will follow up with availability and pricing. Your date stays open until you book.', 'Te contactaremos para confirmar disponibilidad y precios. Tu fecha queda libre hasta que reserves.')}</p>
+            {!isStaging && <p>{t('Our team will follow up with availability and pricing. Your date stays open until you book.', 'Te contactaremos para confirmar disponibilidad y precios. Tu fecha queda libre hasta que reserves.')}</p>}
             {id !== 'form-thanks' && <div class="consult-next">
               <h3>{t('Let’s talk about your wedding','Hablemos de tu boda')}</h3>
-              <p>{t('Pick a time for a 20-minute Google Meet. Tell us about your guests and what you have in mind.', 'Elige una videollamada de 20 minutos para hablar del lugar y tus invitados.')}</p>
+              <p>{t('Pick a time for a 20-minute Google Meet. Tell us about your guests and what you have in mind.', 'Elige una hora para hablar de tus invitados y de tus planes en una videollamada de 20 minutos por Google Meet.')}</p>
               {isStaging ? <p class="q-note">{t('The live consultation calendar is disabled on staging.', 'El calendario de consultas está desactivado en pruebas.')}</p> : <>
                 <p class="q-note">{t('Enter your contact details in the calendar to confirm the call. A consultation doesn’t reserve your wedding date.', 'Ingresa tus datos en el calendario para confirmar la llamada. La consulta no reserva tu fecha de boda.')}</p>
                 <div id="booking-embed" class="booking-embed"></div>
                 <p id="booking-slow" hidden>{t('The calendar is taking longer than expected.', 'El calendario está tardando en cargar.')}</p>
-                <a class="booking-fallback" href="/consult" target="_blank" rel="noopener">{t('Open the calendar in a new tab', 'Abrir el calendario en otra pestaña')} <Arrow /></a>
+                <a class="booking-fallback" href={L('/consult')} target="_blank" rel="noopener noreferrer">{t('Open the calendar in a new tab', 'Abrir el calendario en otra pestaña')} <Arrow /></a>
               </>}
             </div>}
             <div class="q-explore">
@@ -274,5 +285,5 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
   </aside>
   {leadCfg.turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <script is:inline define:vars={{ leadCfg }}>window.__leadCfg = leadCfg;</script>
-  <script is:inline src="/js/lead-form.js"></script>
+  <script is:inline src="/js/lead-form.js?v=20261228"></script>
 </Base>

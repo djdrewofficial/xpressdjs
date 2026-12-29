@@ -157,3 +157,13 @@ test("worker without config logs and does nothing", async () => {
   await worker.scheduled({}, { LEADS_DB: undefined }, {});
   assert.equal(mock.calls.length, 0);
 });
+
+test("a queued alert retry also refuses the legacy contact-write route", async () => {
+  const { e, job, db } = await savedWithFailingAlert("503");
+  const calls = mock.calls.length;
+  e.LEAD_ALERT_WEBHOOK_URL = e.GHL_WEBHOOK_URL;
+  await processDueJobs(db, e, { now: () => job.next_attempt_at + 1 });
+  assert.equal(mock.calls.length, calls);
+  assert.equal(alertJob(e).status, "pending");
+  assert.equal(alertJob(e).last_outcome, "not_configured");
+});

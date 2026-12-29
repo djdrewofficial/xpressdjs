@@ -44,3 +44,39 @@ code `preview`. The custom hostname would need a separate Cloudflare mapping.
    and note in HighLevel, the alert run, both internal notifications and the correct calendar behavior.
    Check retry counts without exposing customer details. A public readiness check alone cannot
    verify the token’s scopes, CRM field definitions or notification delivery.
+
+## Inquiry and consultation rehearsal
+
+The public staging confirmation shows the selected language, reply method and
+this inquiry's SMS choice in the CRM's English labels. The old private runner
+bridge has been removed. Sample contact details stay in the tab. Never add a
+webhook address or CRM token to a client build. Keep live calendars, real email,
+texts, app alerts and lead agents disconnected during a silent rehearsal.
+
+Run `tests/e2e/consultation.spec.js` against both local builds using Playwright.
+The test intercepts the API and calendar requests. It checks both languages,
+email, SMS opt-in, invalid and unmatched save responses, a slow calendar, and
+the Spanish backup page. The preview variant checks that the booking iframe
+and lead requests stay absent. The normal build exercises the booking handoff
+with a stand-in for the external widget. Neither creates a real appointment.
+
+Before an approved release:
+
+- The website owns the contact save and inquiry note. Keep both test-only
+  actions disabled in the staff alert draft. Never enable all actions at once.
+  Verify staff recipients, forwarding rules, ownership and contact lookup by ID.
+  Keep the agent inbox out of both success and exception paths.
+- For both Pages and the retry Worker, select the same reviewed staff alert
+  endpoint. The route check rejects a matching legacy S1 endpoint if configured
+  and a mismatched HighLevel location. It cannot identify the recipients behind
+  a valid URL. A draft may accept a sample even when nothing executes.
+- A form submission, calendar view or reschedule link click cannot mark a
+  consultation booked. Verify a confirmed video appointment, staff booking,
+  reschedule and cancellation in an isolated calendar before trusting reminders.
+- Check the latest inquiry preference, applicable consent and channel DND before
+  any future reminders or cancellations. A saved historic opt-in alone is
+  insufficient. A retry must keep its original inquiry and delivery IDs.
+  A second inquiry must have a new ID even when the contact matches.
+- Keep real appointments and outbound tests separate from the preview. Confirm
+  one current meeting link, correct time zone and language, no duplicate
+  confirmations, and no reminders for old times or cancelled appointments.

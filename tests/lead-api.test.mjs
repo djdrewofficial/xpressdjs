@@ -88,7 +88,7 @@ test("complete inquiry: contact saved synchronously, then note → source → al
   assert.equal(sub.status, "saved");
   assert.equal(sub.lead_json, null, "stored inquiry wiped once saved");
   assert.equal(sub.sms_consent, 1);
-  assert.match(sub.consent_text, /^I consent/);
+  assert.equal(sub.consent_text, p.consentText);
   assert.equal(sub.preferred_method, "SMS");
   const jobs = jobRows(e);
   assert.deepEqual(jobs.map((j) => [j.kind, j.status, j.payload]), [
@@ -569,3 +569,66 @@ test("a changed HighLevel dropdown keeps the lead and flags the mapping for the 
     field.picklistOptions = original;
   }
 });
+
+test("completed inquiries refuse an S1 contact-write destination or the wrong location", async () => {
+  for (const url of [OLD_S1_WEBHOOK, OLD_S1_WEBHOOK + "/?v=1",
+    "https://services.leadconnectorhq.com/hooks/other/website/example",
+    "http://external.example/alert"]) {
+    const e = env({ LEAD_ALERT_WEBHOOK_URL: url, ALLOW_HTTP_ALERT_WEBHOOK: "1" });
+    assert.equal((await get(e)).body.checks.alertWebhook, false);
+    assert.equal((await post(wedding(), e)).status, 503);
+    assert.equal(mock.calls.length, 0);
+  }
+  const e = env({ LEAD_ALERT_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/loc_1/website/example" });
+  assert.equal((await get(e)).body.checks.alertWebhook, true);
+});
+
+for (const locale of ["en", "es"]) {
+  test("two-step " + locale + " SMS permission must match the form wording and an affirmative choice", async () => {
+    const p = wedding({ inquiryVersion: 2, locale });
+    const wrongLanguage = wedding({ locale: locale === "es" ? "en" : "es" });
+    for (const change of [{ smsConsent: "true" }, { smsConsent: false }, { consentText: "" },
+      { consentText: "unchecked" }, { consentText: wrongLanguage.consentText }]) {
+      const result = await post({ ...p, ...change }, env());
+      assert.equal(result.status, 422);
+      assert.equal(result.body.errors[0].field, "smsConsent");
+    }
+    assert.equal(mock.calls.length, 0);
+    const e = env();
+    assert.equal((await post(p, e)).status, 200);
+    assert.ok(notes()[0].body.body.includes(p.consentText));
+    assert.equal(alerts()[0].body.smsConsentThisSubmission, "Yes");
+    assert.equal(e.LEADS_DB.raw.prepare("SELECT consent_text FROM lead_submissions").get().consent_text, p.consentText);
+  });
+
+  test("returning " + locale + " wedding switches from SMS to email and DJs without inheriting consent", async () => {
+    const e = env();
+    const ids = resolveFields(PINNED_FIELDS);
+    mock.behavior.contactId = "TEST_CONTACT";
+    const p = wedding({ inquiryVersion: 2, locale, artist: "atomic", commLanguage: locale === "es" ? "Spanish" : "English" });
+    assert.equal((await post(p, e)).body.bookConsult, true);
+    mock.behavior.upsertNew = false;
+    // Simulate a stale tab submitting the old checked value with the new email preference.
+    const second = { ...p, submissionId: wedding().submissionId, artist: "drew", preferredMethod: "Email" };
+    assert.equal((await post(second, e)).body.bookConsult, true);
+    assert.equal((await post(second, e)).body.replay, true);
+    assert.equal(notes().length, 2);
+    assert.equal(upserts().length, 2);
+    assert.deepEqual(alerts().map(a => [a.body.contactId, a.body.requestedDj, a.body.preferredMethod,
+      a.body.smsConsentThisSubmission, a.body.deliveryId]), [
+      ["TEST_CONTACT", "DJ Atomic", "SMS", "Yes", p.submissionId + ":alert"],
+      ["TEST_CONTACT", "Drew Segura", "Email", "No", second.submissionId + ":alert"],
+    ]);
+    const first = upserts()[0].body, last = upserts()[1].body;
+    assert.ok(fieldValue(first, ids.smsConsent.id));
+    assert.equal(fieldValue(last, ids.smsConsent.id), undefined);
+    assert.equal(fieldValue(last, ids.preferredMethod.id), "Email");
+    assert.match(notes()[1].body.body, /SMS consent: box NOT ticked/);
+    const row = e.LEADS_DB.raw.prepare("SELECT sms_consent, consent_text FROM lead_submissions WHERE id=?").get(second.submissionId);
+    assert.deepEqual({ ...row }, { sms_consent: 0, consent_text: null });
+    for (const body of [first, last]) {
+      for (const key of ["assignedTo","dnd","dndSettings","tags"]) assert.ok(!(key in body));
+    }
+    assert.ok(mock.calls.every(c => c.url === ALERT_URL || /\/(customFields|contacts\/upsert|contacts\/TEST_CONTACT(\/notes)?)$/.test(new URL(c.url).pathname)));
+  });
+}

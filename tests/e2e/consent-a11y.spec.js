@@ -156,7 +156,7 @@ test("network failure is announced and the calendar URL does not carry contact d
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ ok: true, bookConsult: true }),
+      body: JSON.stringify({ ok: true, saved: true, submissionId: sent.submissionId, bookConsult: true }),
     });
   });
 
@@ -522,7 +522,11 @@ test("inquiry at 320 CSS pixels does not widen the scrollport", async ({ page })
 
 test("axe finds no serious or critical violations on home and inquiry", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Decline" }).click();
+  if (await page.locator(".staging").count()) {
+    await expect(page.getByRole("button", { name: "Decline" })).toHaveCount(0);
+  } else {
+    await page.getByRole("button", { name: "Decline" }).click();
+  }
   const home = await new AxeBuilder({ page }).analyze();
   const homeBad = home.violations.filter((item) => item.impact === "serious" || item.impact === "critical");
   expect(homeBad, JSON.stringify(homeBad, null, 2)).toEqual([]);

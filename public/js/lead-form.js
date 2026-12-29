@@ -39,17 +39,6 @@
   var current = 0;
   var inFlight = false;
 
-  // Only a local test runner can open a connected rehearsal. The public
-  // preview (including any link opened directly) remains entirely local.
-  var rehearsalOrigin = "http://127.0.0.1:39173";
-  var rehearsal = location.origin === "https://staging.xpress.pages.dev" &&
-    $("staging-result") && window.opener && location.hash === "#inquiry-rehearsal" &&
-    document.referrer === rehearsalOrigin + "/";
-  if (rehearsal) {
-    form.querySelector(".q-note").textContent =
-      "Private HighLevel test. Use only sample details. No messages or bookings.";
-  }
-
   // ---- Session storage (best-effort; private mode may throw) ----------------
   var SID_KEY = "xe-lead-sid", DRAFT_KEY = "xe-lead-draft";
   function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -149,10 +138,11 @@
     el.setCustomValidity(code ? (E[code] || E.invalid || "Please check this field.") : "");
     if (code) {
       el.setAttribute("aria-invalid", "true");
-      if (errEl) el.setAttribute("aria-describedby", "form-error");
+      if (errEl) el.setAttribute("aria-describedby", el.id === "phone" ? "form-error phone-hint" : "form-error");
     } else {
       el.removeAttribute("aria-invalid");
-      if (el.getAttribute("aria-describedby") === "form-error") el.removeAttribute("aria-describedby");
+      if (el.id === "phone") el.setAttribute("aria-describedby", "phone-hint");
+      else if (el.getAttribute("aria-describedby") === "form-error") el.removeAttribute("aria-describedby");
     }
   }
 
@@ -183,9 +173,7 @@
         flag(r, "");
       });
     } else {
-      el.setCustomValidity("");
-      el.removeAttribute("aria-invalid");
-      if (el.getAttribute("aria-describedby") === "form-error") el.removeAttribute("aria-describedby");
+      flag(el, "");
     }
     if (el.name === "preferredMethod" && $("smsConsent")) {
       if ($("smsConsent").hasAttribute("aria-invalid")) hideError();
@@ -393,7 +381,7 @@
   function buildPayload() {
     var tsEl = cfg.turnstileKey ? form.querySelector('[name="cf-turnstile-response"]') : null;
     var val = function (id) { var el = $(id); return el && !el.disabled ? el.value : ""; };
-    var consent = !!($("smsConsent") && $("smsConsent").checked);
+    var consent = wantsSms() && !$("smsConsent").disabled && $("smsConsent").checked;
     return {
       inquiryVersion: 2,
       submissionId: submissionId,
@@ -451,28 +439,8 @@
     if (testResult) {
       inFlight = true;
       var payload = buildPayload();
-      if (rehearsal) {
-        // Only the local runner can receive this fixed sample. It verifies
-        // the test name and supplies the matching ID. Never pass a referrer.
-        if (payload.smsConsent || payload.preferredMethod !== "Email" ||
-            payload.email !== "sample@example.com" || payload.phone !== "3055550199" ||
-            payload.venueName !== "Sample Ballroom" || payload.venueCity !== "Coral Gables" ||
-            payload.notes !== "STAGING TEST - no outreach or booking.") {
-          inFlight = false;
-          showError("Use the private runner’s sample details with email preference and no SMS permission.");
-          return;
-        }
-        var sample = {};
-        ["submissionId", "inquiryVersion", "locale", "firstName", "lastName", "phone", "email",
-          "venueName", "venueCity", "notes", "eventType", "relation",
-          "artist", "ceremony", "booth", "service", "commLanguage", "preferredMethod",
-          "smsConsent", "eventDate", "guests", "venuePending", "guestsPending"].forEach(function (key) {
-          sample[key] = payload[key];
-        });
-        window.opener.postMessage({ type: "xpress-inquiry-rehearsal", sample: sample }, rehearsalOrigin);
-        testResult.querySelector(".test-receipt").textContent =
-          "Test form complete. Check the private runner for HighLevel receipt. No booking was made.";
-      }
+      $("preview-contact").textContent = payload.commLanguage + " · " + payload.preferredMethod;
+      $("preview-sms").textContent = payload.smsConsent ? "Yes" : "No";
       $("preview-dj").textContent = payload.artist === "none" ? "No DJ needed" : cfg.previewDjNames[payload.artist];
       var details = [cfg.previewOptions.booths[payload.booth], cfg.previewOptions.services[payload.service],
         payload.organization].filter(Boolean).join("\n");
@@ -512,7 +480,8 @@
         return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j || {} }; });
       })
       .then(function (res) {
-        if (res.j.ok === true) return onSaved(res.j);
+        if (res.status === 200 && res.j.ok === true && res.j.saved === true &&
+            res.j.submissionId === sentPayload.submissionId) return onSaved(res.j);
         // Same submission already being saved by an earlier request: wait, ask again.
         if (res.j.code === "in_progress" && n < 5) {
           return setTimeout(function () { attempt(n + 1); }, 2500);
@@ -628,6 +597,7 @@
       window.clarity("stop");
     } catch (e) {}
     var frame = document.createElement("iframe");
+    frame.referrerPolicy = "no-referrer";
     frame.src = bookingFrameSrc(cfg.bookingUrl);
     frame.id = widgetId + "_" + Date.now();
     frame.title = t.calendarTitle || "Book a consultation";
@@ -640,6 +610,7 @@
     // always visible; this extra notice covers a calendar that never loads.
     setTimeout(function () { if (!loaded && slow) slow.hidden = false; }, 15000);
     var s = document.createElement("script");
+    s.referrerPolicy = "no-referrer";
     s.src = "https://link.msgsndr.com/js/form_embed.js";
     s.async = true;
     document.body.appendChild(s);

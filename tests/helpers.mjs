@@ -1,5 +1,6 @@
 // Shared mocks for the lead tests. HighLevel, the alert webhook and Turnstile
 // are MOCKED; D1 is real SQLite via node:sqlite behind a D1-shaped wrapper.
+import { consentText } from "../lib/lead/sms-consent.js";
 import fs from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { onRequestPost, onRequestGet } from "../functions/api/lead.js";
@@ -112,7 +113,7 @@ export function wedding(over = {}) {
     submissionId: sid(), locale: "en",
     firstName: "Ana", lastName: "Lopez", email: "Ana@Example.com", phone: "(954) 555-1234",
     commLanguage: "English", preferredMethod: "SMS", smsConsent: true,
-    consentText: "I consent to receive SMS notifications from Xpress Entertainment…",
+    consentText: consentText[over.locale === "es" ? "es" : "en"],
     eventType: "Wedding", eventTypeOther: "", eventDate: futureDate(), guests: "150",
     startTime: "6pm", endTime: "11:30 PM",
     relation: "I'm A Bride!", partner1First: "Ana", partner1Last: "Lopez", partner2First: "Ben", partner2Last: "Cruz",

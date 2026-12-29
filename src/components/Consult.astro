@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { isStaging } from '../lib/staging';
+import { getLocale } from '../i18n/ui';
+import { consultUrl } from '../../lib/lead/booking-url.js';
+const es = getLocale(Astro.url) === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
+const title = t('Book a video consultation', 'Agenda una videollamada');
+---
+<Base title={title + ' | Xpress Entertainment'} noReplay
+  description={t('Talk with Drew about your music, DJ options and pricing in a 20-minute Google Meet.', 'Habla con Drew sobre música, opciones de DJ y precios en una videollamada de 20 minutos por Google Meet.')}>
+  <section class="pad bg-ink" style="padding-top:130px;">
+    <div class="wrap">
+      <div class="sec-head reveal" style="max-width:760px;">
+        <span class="eyebrow">{t('20 minutes', '20 minutos')} · Google Meet</span>
+        <h1 class="h-xl">{t('Talk with Drew.', 'Habla con Drew.')}</h1>
+        <p class="lead">{t('Tell Drew about your crowd and the music you love. He’ll walk you through the DJs, pricing and what’s included.', 'Cuéntale a Drew cómo son tus invitados y qué música te gusta. Te explicará las opciones de DJ, los precios y qué incluye cada tarifa.')}</p>
+        <p class="lead">{t('Your call is booked when the calendar confirms your time. The call doesn’t reserve your wedding date.', 'Tu cita queda agendada cuando el calendario confirma la hora. La videollamada no reserva la fecha de tu boda.')}</p>
+      </div>
+      {isStaging ? <p class="lead">{t('Booking is disabled on staging.', 'Las reservas están desactivadas en esta vista previa.')}</p> : (
+        <div class="booking-embed">
+          <iframe title={title} src={consultUrl} referrerpolicy="no-referrer" scrolling="no" id={consultUrl.split('/').pop() + '_1779909572365'}></iframe>
+        </div>
+      )}
+    </div>
+  </section>
+  {!isStaging && <script is:inline src="https://link.msgsndr.com/js/form_embed.js" referrerpolicy="no-referrer"></script>}
+</Base>
+<style>
+  .booking-embed { margin-top:30px; border-radius:var(--radius); overflow:hidden; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.35); }
+  .booking-embed iframe { display:block; width:100%; min-height:780px; border:0; }
+</style>

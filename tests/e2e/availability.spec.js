@@ -8,7 +8,7 @@ async function mockSubmission(page) {
   await page.route("https://link.msgsndr.com/**", r => r.fulfill({ body: "" }));
   await page.route("**/api/lead", r => {
     requests.push(r.request().postDataJSON());
-    return r.fulfill({ json: { ok: true, bookConsult: true } });
+    return r.fulfill({ json: { ok: true, saved: true, submissionId: requests.at(-1).submissionId, bookConsult: true } });
   });
   return requests;
 }

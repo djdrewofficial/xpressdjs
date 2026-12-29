@@ -96,7 +96,8 @@
 .inquiry #form-error.is-on { color:#a71028; border:1px solid #d4465e; font-size:.83rem; }
 .inquiry .lead-success { scroll-margin-top:20px; }
 .inquiry .crm-preview { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; }
-.inquiry .crm-preview strong { color:var(--plum); }
+.inquiry .crm-preview strong { color:var(--plum); overflow-wrap:anywhere; }
+.inquiry form #phone-hint { text-align:left; margin:-5px 0 18px; font-size:.8rem; }
 .inquiry .lead-success p.test-receipt { margin-block:12px; font-weight:600; color:#603c71; font-size:.9rem; }
 .consult-next { margin-top:26px; padding-top:24px; border-top:1px solid var(--rule); }
 .inquiry .consult-next h3 { margin:0 0 10px; font-size:1.72rem; }

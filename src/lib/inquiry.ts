@@ -1,9 +1,4 @@
 // CRM values stay in English in both languages.
-export const consentText = {
-  en: "I consent to receive SMS notifications from Xpress Entertainment regarding my inquiries, bookings, and promotional offers. Message and data rates may apply. I understand that I can opt out at any time by replying 'STOP' to any message.",
-  es: "Doy mi consentimiento para recibir notificaciones por SMS de Xpress Entertainment sobre mis consultas, reservas y ofertas promocionales. Pueden aplicar tarifas de mensajes y datos. Entiendo que puedo cancelar en cualquier momento respondiendo 'STOP' a cualquier mensaje."
-};
-
 export const eventTypeOther = [
   ['Banquet','Banquete'],['Bar Mitzvah','Bar Mitzvá'],['Bat Mitzvah','Bat Mitzvá'],['Birthday Party','Fiesta de Cumpleaños'],
   ['Class Reunion','Reunión de Egresados'],['Community Celebration','Celebración Comunitaria'],

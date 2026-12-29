@@ -10,7 +10,7 @@ import {
 const SITE = 'https://xpressdjs.com';
 
 // Unlisted/private pages to keep out of the sitemap.
-const exclude = new Set(['/photobooth-templates']);
+const exclude = new Set(['/photobooth-templates', '/consult']);
 
 const loc = (path: string) => SITE + withTrailingSlash(path);
 
