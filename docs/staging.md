@@ -80,3 +80,47 @@ Before an approved release:
 - Keep real appointments and outbound tests separate from the preview. Confirm
   one current meeting link, correct time zone and language, no duplicate
   confirmations, and no reminders for old times or cancelled appointments.
+
+## Video consultation texts in HighLevel
+
+Both staging copies are drafts. Leave each SMS action disabled, even in a
+draft. The copies use the real video calendar trigger, so never publish them
+for a rehearsal. Switch test copies to an isolated calendar first. Verify
+calendar notifications, other triggers and integrations are silent before
+creating an appointment. Keep Camila disconnected.
+
+The confirmation and cancellation checks precede the language split. A fresh
+check follows each 24-hour and one-hour wait in each language. Each check
+requires all of the following.
+
+- Preferred Method of Communication is SMS.
+- SMS Consent includes the existing Xpress opt-in.
+- DND enabled channels does not include SMS.
+- The enrollment is for the contact, with guest status false.
+- The contact has a phone number.
+
+The fallback branch ends. Leave native STOP and DND restrictions in place.
+The builder exposes contact fields. It cannot compare an appointment to the
+website submission ID or inspect a carrier STOP directly in these branches.
+Before enabling texts, verify the exact inquiry, phone, current permission
+and suppression status at each send. Hold uncertain matches. Test a change
+to email and a STOP during each wait, staff and customer bookings, reschedules,
+cancellations and duplicate triggers. Retire overlapping triggers in a
+coordinated cutover and account for existing enrollments.
+
+## Retrying two inquiries from one person
+
+Pages and the scheduled Worker share the save logic. While one save holds
+a lease, a matching phone or email must wait. Once a newer inquiry is
+confirmed, the save transaction marks older outstanding jobs with matching
+normalized contact details. A match on both phone and email records the old
+inquiry as history with a warning, preserving the newer contact preferences.
+A partial match or changed payload goes to manual review in the failed
+save queue with outcome `identity_review`. Review those records within the
+30-day retention window. Use a fresh submission for a new choice. A retry
+must never relabel the original opt-in as newly given.
+
+Deploy the matching Worker before Pages at an approved release. Keep sends off
+while draining older jobs. The retry protection covers jobs marked by this
+release. It cannot cancel a remote write already in flight or verify changes
+made outside the website.

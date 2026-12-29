@@ -305,3 +305,106 @@ test("the scheduled Worker recovers a Spanish DJ request with original quote and
   assert.equal(alerts().length, 2);
   assert.ok(jobRows(e).every(row=>row.status==="delivered"));
 });
+
+for (const locale of ["en", "es"]) {
+  test(locale + " delayed SMS save after an email inquiry never restores the old contact fields", async () => {
+    const e = env();
+    mock.behavior.contactId = "TEST_CONTACT";
+    mock.behavior.upsert = "fail";
+    const base = { inquiryVersion: 2, locale, commLanguage: locale === "es" ? "Spanish" : "English" };
+    const first = wedding({ ...base, artist: "atomic" });
+    assert.equal((await post(first, e)).status, 502);
+    mock.behavior.upsert = "ok";
+    const newer = wedding({ ...base, artist: "drew", preferredMethod: "Email", smsConsent: false,
+      phone: "+1 954 555 1234", email: "ana@example.com" });
+    assert.equal((await post(newer, e)).status, 200);
+    mock.behavior.upsertNew = false;
+    if (locale === "en") await cron(e, BACKOFF_MS[0] + 1000);
+    else assert.equal((await post(first, e)).status, 200);
+    assert.equal(upserts().length, 2, "old job records its history without updating the newer contact");
+    assert.equal(fieldValue(upserts().at(-1).body, "Yjxw1LNsWSTP7F8H1sJY"), "Email");
+    assert.equal(fieldValue(upserts().at(-1).body, "cc2O0FKUVGXIciPlBFvm"), "Drew Segura");
+    assert.equal(subRow(e, first.submissionId).sms_consent, 1);
+    assert.equal(subRow(e, newer.submissionId).sms_consent, 0);
+    assert.equal(inquiryNotes().length, 2);
+    assert.match(inquiryNotes().at(-1).body.body, /newer inquiry/);
+    assert.equal(alerts().length, 2);
+    assert.equal(alerts().at(-1).body.contactId, "TEST_CONTACT");
+    assert.equal(alerts().at(-1).body.submissionId, first.submissionId);
+    assert.match(alerts().at(-1).body.mappingWarning, /newer inquiry/);
+    assert.ok(jobRows(e).every(j => j.status === "delivered" && !j.payload));
+  });
+}
+
+test("partial identity matches hold an old save for review without merging contacts", async () => {
+  for (const difference of [{ email: "another@example.com" }, { phone: "3055550135" }]) {
+    const e = env();
+    const old = wedding({ inquiryVersion: 2 });
+    mock.behavior.upsert = "fail";
+    await post(old, e);
+    mock.behavior.upsert = "ok";
+    await post(wedding({ inquiryVersion: 2, preferredMethod: "Email", smsConsent: false, ...difference }), e);
+    const before = mock.calls.length;
+    await cron(e, BACKOFF_MS[0] + 1000);
+    assert.equal(mock.calls.length, before);
+    assert.equal(jobRow(e, saveJobId(old.submissionId)).last_outcome, "identity_review");
+    assert.equal(subRow(e, old.submissionId).contact_id, null);
+    assert.ok(subRow(e, old.submissionId).lead_json);
+  }
+});
+
+test("an unrelated newer inquiry cannot block a retry", async () => {
+  const e = env();
+  const old = wedding();
+  mock.behavior.upsert = "fail";
+  await post(old, e);
+  mock.behavior.upsert = "ok";
+  await post(wedding({ email: "another@example.com", phone: "3055550135" }), e);
+  await cron(e, BACKOFF_MS[0] + 1000);
+  assert.equal(upserts().length, 3);
+  assert.equal(inquiryNotes().length, 2);
+  assert.notEqual(alerts()[0].body.contactId, alerts()[1].body.contactId);
+});
+
+test("the same phone or email cannot have overlapping unexpired save leases", async () => {
+  const e = env();
+  mock.behavior.upsert = "fail";
+  const p = wedding(), newer = wedding({ preferredMethod: "Email", smsConsent: false });
+  await post(p, e);
+  const job = await claimJob(wrapDb(e.LEADS_DB), saveJobId(p.submissionId), Date.now(), { ignoreSchedule: true });
+  assert.ok(job);
+  mock.behavior.upsert = "ok";
+  assert.equal((await post(newer, e)).status, 409);
+  assert.equal(upserts().length, 1);
+  assert.equal((await post(wedding({ email: "another@example.com", phone: "3055550135" }), e)).status, 200);
+  await cron(e, LEASE_MS + 1000);
+  assert.equal(fieldValue(upserts().at(-1).body, "Yjxw1LNsWSTP7F8H1sJY"), "Email");
+  assert.equal(subRow(e, newer.submissionId).status, "saved");
+});
+
+test("same-ID replay cannot refresh the original SMS consent timestamp", async () => {
+  const e = env();
+  const old = wedding({ inquiryVersion: 2 });
+  mock.behavior.upsert = "fail";
+  await post(old, e);
+  const before = subRow(e, old.submissionId);
+  mock.behavior.upsert = "ok";
+  await post(old, e);
+  const after = subRow(e, old.submissionId);
+  assert.equal(after.consent_at, before.consent_at);
+  assert.equal(after.submitted_at, before.submitted_at);
+  assert.equal(alerts()[0].body.consentCapturedAt, before.consent_at);
+});
+
+test("a changed retry cannot attach the new answers to a prior match", async () => {
+  const e = env();
+  const old = wedding({ inquiryVersion: 2 });
+  mock.behavior.upsert = "fail";
+  await post(old, e);
+  mock.behavior.upsert = "ok";
+  await post(wedding({ inquiryVersion: 2, preferredMethod: "Email", smsConsent: false }), e);
+  const before = mock.calls.length;
+  assert.equal((await post({ ...old, email: "another@example.com" }, e)).status, 502);
+  assert.equal(mock.calls.length, before);
+  assert.equal(jobRow(e, saveJobId(old.submissionId)).last_outcome, "identity_review");
+});
