@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { isSearchPage } from '../lib/search';
 import { getCollection } from 'astro:content';
 import { translated, withTrailingSlash } from '../i18n/ui';
 import {
@@ -9,16 +10,13 @@ import {
 
 const SITE = 'https://xpressdjs.com';
 
-// Unlisted/private pages to keep out of the sitemap.
-const exclude = new Set(['/photobooth-templates', '/consult']);
-
 const loc = (path: string) => SITE + withTrailingSlash(path);
 
 const BLOG_EN = /^\/wedding-blog\/([^/]+)\/$/;
 const BLOG_ES = /^\/es\/wedding-blog\/([^/]+)\/$/;
 
 export const GET: APIRoute = async () => {
-  const routes = Array.from(translated).filter((r) => !exclude.has(r));
+  const routes = Array.from(translated).filter(isSearchPage);
   const emitted = new Set<string>();
   const blocks: string[] = [];
 

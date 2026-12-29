@@ -251,6 +251,18 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
               <span>{t('SMS consent for this inquiry', 'Consentimiento de SMS para esta consulta')}</span>
               <strong id="preview-sms" lang="en"></strong>
             </p>}
+            {isStaging && <p class="q-note crm-preview" hidden>
+              <span>{t('How you found us', 'Cómo nos encontraste')}</span>
+              <strong id="preview-campaign" dir="ltr"></strong>
+            </p>}
+            {isStaging && <p class="q-note crm-preview" hidden>
+              <span>{t('First page visited', 'Primera página que visitaste')}</span>
+              <strong id="preview-landing" dir="ltr"></strong>
+            </p>}
+            {isStaging && <p class="q-note crm-preview" hidden>
+              <span>{t('Last article viewed', 'Último artículo que leíste')}</span>
+              <strong id="preview-article" dir="ltr"></strong>
+            </p>}
             {isStaging && <p class="test-receipt">{t('Test complete. No inquiry was sent or booking made.', 'Prueba completada. No se envió ninguna solicitud ni se hizo una reserva.')}</p>}
             {!isStaging && <p>{t('Our team will follow up with availability and pricing. Your date stays open until you book.', 'Te contactaremos para confirmar disponibilidad y precios. Tu fecha queda libre hasta que reserves.')}</p>}
             {id !== 'form-thanks' && <div class="consult-next">
@@ -285,5 +297,5 @@ const steps = [t('Your event', 'Tu evento'), t('Your details', 'Tus datos')];
   </aside>
   {leadCfg.turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <script is:inline define:vars={{ leadCfg }}>window.__leadCfg = leadCfg;</script>
-  <script is:inline src="/js/lead-form.js?v=20261228"></script>
+  <script is:inline src="/js/lead-form.js?v=20261229"></script>
 </Base>

@@ -410,8 +410,8 @@
       venueCity: val("venueCity").trim(),
       notes: val("notes").trim(),
       turnstileToken: tsEl ? tsEl.value : "",
-      // Attribution: the page the visitor came from before the form.
-      sourcePage: document.referrer || "",
+      // Only approved campaign labels and public paths, after analytics consent.
+      ...(window.xeInquiryContext ? window.xeInquiryContext() : {}),
     };
   }
 
@@ -439,6 +439,15 @@
     if (testResult) {
       inFlight = true;
       var payload = buildPayload();
+      if (payload.attribution) {
+        var visit = payload.attribution;
+        var campaign = [visit.source, visit.medium, visit.campaign, visit.content].filter(Boolean).join(" · ");
+        [["campaign", campaign], ["landing", visit.landing], ["article", visit.article]].forEach(function (pair) {
+          var row = $("preview-" + pair[0]);
+          row.textContent = pair[1];
+          row.parentElement.hidden = !pair[1];
+        });
+      }
       $("preview-contact").textContent = payload.commLanguage + " · " + payload.preferredMethod;
       $("preview-sms").textContent = payload.smsConsent ? "Yes" : "No";
       $("preview-dj").textContent = payload.artist === "none" ? "No DJ needed" : cfg.previewDjNames[payload.artist];
@@ -470,7 +479,11 @@
   var sentPayload = null;
 
   function attempt(n) {
-    sentPayload = buildPayload();
+    if (!n) sentPayload = buildPayload();
+    else if (sentPayload.attribution && !(window.xeInquiryContext && window.xeInquiryContext().attribution)) {
+      delete sentPayload.attribution;
+      delete sentPayload.sourcePage;
+    }
     fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -550,7 +563,7 @@
   function onSaved(j) {
     inFlight = true; // stays locked — this inquiry is done
     var book = offerConsult(j, sentPayload);
-    try { trackSavedInquiry(sentPayload); } catch (e) {}
+    try { if (!j.replay) trackSavedInquiry(sentPayload); } catch (e) {}
     sentPayload = null;
     clearEnteredFields();
     ssDel(DRAFT_KEY); ssDel(SID_KEY);
@@ -560,6 +573,7 @@
     var ok = $("form-success");
     if (book && ok) {
       consultAllowed = true;
+      try { if (!j.replay && window.track) window.track("consult_offered", { language: cfg.locale }); } catch (e) {}
       if (thanks) thanks.hidden = true;
       ok.hidden = false;
       loadCalendar();

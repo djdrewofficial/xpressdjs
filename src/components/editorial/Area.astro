@@ -18,8 +18,20 @@ const palm=Astro.props.kind==='palm';
 const miami=Astro.props.kind==='miami';
 const broward=Astro.props.kind==='broward';
 const atomic=exclusiveArtists.find(a=>a.id==='atomic')!;
+const drew=exclusiveArtists.find(a=>a.id==='drew')!;
+const origin=Astro.site!;
+const service={
+  '@context':'https://schema.org', '@type':'Service',
+  name:d.title, description:d.description, url:new URL(L(d.path),origin).href,
+  serviceType:t('Wedding DJ and MC','DJ y maestro de ceremonias para bodas'),
+  provider:{'@id':new URL('/#business',origin).href},
+  areaServed: miami || broward
+    ? {'@type':'City', name:d.name, containedInPlace:{'@type':'State', name:'Florida'}}
+    : palm ? {'@type':'AdministrativeArea',name:'Palm Beach County, Florida'} : 'South Florida',
+};
 ---
-<Page title={d.title+' | Xpress Entertainment'} description={d.intro} image={d.hero}>
+<Page title={d.title+' | Xpress Entertainment'} description={d.description} image={d.hero}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(service).replace(/</g,'\\u003c')} />
   <Hero tag={d.title} title={d.line} accent={d.accent} intro={d.intro} image={d.hero} belowNav={miami || palm || broward}
     alt={palm ? t('Guests dancing at Eastpointe Country Club','Invitados bailando en Eastpointe Country Club')
       : miami ? t('Anita and Abia walking up the aisle after their ceremony at Briza on the Bay','Anita y Abia salen de su ceremonia en Briza on the Bay')
@@ -32,6 +44,7 @@ const atomic=exclusiveArtists.find(a=>a.id==='atomic')!;
       <p class="w-tag">{d.label}</p><h2>{d.heading} <em>{d.end}</em></h2>
       <p>{d.text}</p>
       {palm && <a class="feature-link" href={L(articles.eastpointe)}>{t('Read the Eastpointe wedding story','Lee la historia de Eastpointe')} <Arrow /></a>}
+      {(broward || palm) && <a class="feature-link" href={L(drew.path)}>{t('Meet Drew Segura','Conoce a Drew Segura')} <Arrow /></a>}
       <a class="feature-link" href={L(d.href)+(palm ? '#rates' : '')}>{d.link} <Arrow /></a>
     </div>
   </section>

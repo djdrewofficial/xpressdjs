@@ -1,3 +1,5 @@
+import { createAttribution } from "./attribution.js";
+import { publicPath } from "../../lib/lead/attribution.js";
 import {
   HOLD_KEY,
   STORAGE_KEY,
@@ -176,6 +178,7 @@ export function bootConsent() {
   let replayInjected = false;
   let lastFocus = null;
   let memoryChoice = undecided();
+  const visit = createAttribution(() => shouldLoadAnalytics(memoryChoice) && shouldLoadAnalytics(readBootChoice()));
 
   const region = element("div", { class: "consent-region", role: "region", "aria-label": s.bannerTitle });
   const copy = element("p", { class: "consent-copy" });
@@ -238,7 +241,25 @@ export function bootConsent() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", cfg.ga4);
+    const page = publicPath(location.pathname);
+    const fields = window.xeDimensions();
+    const campaign = {};
+    // Limit GA campaign overrides to a tagged entry page. The sanitized
+    // location below deliberately excludes the original query string.
+    if (page && page === fields.landing_path && new URLSearchParams(location.search).has("utm_source")
+        && !["direct", "referral"].includes(fields.entry_source)) {
+      campaign.campaign_source = fields.entry_source;
+      if (fields.entry_medium) campaign.campaign_medium = fields.entry_medium;
+      if (fields.entry_campaign) campaign.campaign_name = fields.entry_campaign;
+      if (fields.entry_content) campaign.campaign_content = fields.entry_content;
+    }
+    window.gtag("config", cfg.ga4, {
+      send_page_view: !!page,
+      page_location: location.origin + (page || "/"),
+      page_referrer: window.xeInquiryContext().sourcePage || "",
+      ...campaign,
+      ...fields,
+    });
   }
 
   function loadReplay() {
@@ -256,7 +277,10 @@ export function bootConsent() {
 
   function applyLoads(choice) {
     memoryChoice = choice;
-    if (shouldLoadAnalytics(choice)) loadAnalytics();
+    if (shouldLoadAnalytics(choice)) {
+      visit.start();
+      loadAnalytics();
+    } else visit.clear();
     if (shouldLoadReplay(choice, cfg.replay)) loadReplay();
   }
 
@@ -353,7 +377,7 @@ export function bootConsent() {
       persisted: bootChoice,
       replayPageEnabled: cfg.replay !== false,
     });
-    if (!next.analytics) clearCookies(isMeasurementCookie);
+    if (!next.analytics) { visit.clear(); clearCookies(isMeasurementCookie); }
     if (!next.replay) {
       clearCookies(isReplayCookie);
       try { sessionStorage.removeItem("_cltk"); } catch { /* ignore */ }
@@ -384,15 +408,14 @@ export function bootConsent() {
   }
 
   function reconcile() {
-    const choice = readBootChoice();
-    if (!choice) return;
+    const choice = readBootChoice() || undecided();
     const plan = withdrawalPlan({
       injected: injectedState(),
       next: choice,
       persisted: choice,
       replayPageEnabled: cfg.replay !== false,
     });
-    if (!choice.analytics) clearCookies(isMeasurementCookie);
+    if (!choice.analytics) { visit.clear(); clearCookies(isMeasurementCookie); }
     if (!choice.replay) {
       clearCookies(isReplayCookie);
       try { sessionStorage.removeItem("_cltk"); } catch { /* ignore */ }

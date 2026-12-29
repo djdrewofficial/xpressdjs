@@ -4,6 +4,7 @@ export function areas(url:URL) {
   const {t}=language(url);
   return {
     miami:{
+      description:t('Watch DJ Atomic at Briza on the Bay and explore bilingual hosting with Drew Segura. Compare Miami wedding DJ rates and check your date.', 'Mira a DJ Atomic en Briza on the Bay y conoce a Drew Segura, DJ y MC bilingüe. Compara tarifas para bodas en Miami y consulta tu fecha.'),
       path:'/wedding-dj-miami', name:'Miami', hero:p.briza, photo:'/images/blog/anita-abia-briza/toast.webp',
       title:t('Miami wedding DJs','DJs para bodas en Miami'), line:t('A wedding on','Una boda frente a'),accent:t('the bay.','la bahía.'),
       intro:t('Anita and Abia walked down an aisle lined with flowers at Briza on the Bay. Later, with DJ Atomic on the decks, a circle opened up around the groom.','Anita y Abia recorrieron un pasillo lleno de flores en Briza on the Bay. Más tarde, con DJ Atomic en la cabina, se abrió un círculo alrededor del novio.'),
@@ -17,6 +18,7 @@ export function areas(url:URL) {
       ],
     },
     broward:{
+      description:t('Plan sound for a Fort Lauderdale beach ceremony and music for your ballroom reception. Meet Drew Segura and DJ Atomic and compare wedding DJ rates.', 'Del sonido para la ceremonia en la playa a la música en el salón, planea tu boda en Fort Lauderdale con Xpress. Conoce a los DJs y compara tarifas.'),
       path:'/services/fort-lauderdale-wedding-dj',name:'Fort Lauderdale',hero:p.drew,photo:p.dj,
       title:t('Fort Lauderdale wedding DJs','DJs para bodas en Fort Lauderdale'),line:t('From the beach','De la playa'),accent:t('to the ballroom.','al salón.'),
       intro:t('At a Fort Lauderdale beach wedding, the person in the last row should hear the vows over the surf. Indoors, your DJ has a very different room to play. We plan for both.','En una boda en la playa de Fort Lauderdale, hasta la última fila debe escuchar los votos por encima de las olas. En el salón, la acústica cambia. Preparamos el sonido para ambos espacios.'),
@@ -30,6 +32,7 @@ export function areas(url:URL) {
       ],
     },
     palm:{
+      description:t('See how live sax opened the dance floor at Eastpointe Country Club. Explore Palm Beach wedding DJs, lighting and live musicians with Xpress.', 'Mira cómo abrió la pista un saxofonista en Eastpointe Country Club. Descubre DJs para bodas en Palm Beach, iluminación y música en vivo con Xpress.'),
       path:'/palm-beach-wedding-dj',name:'Palm Beach',hero:'/images/eastpointe/dance.jpg',photo:'/images/eastpointe/sax.jpg',
       title:t('Palm Beach wedding DJs','DJs para bodas en Palm Beach'),line:t('From dinner','De la cena'),accent:t('to the dance floor.','a la pista.'),
       intro:t('Who’s the first person you want out of their seat? Tell Drew or Atomic the song they’ll come running for. The Xpress team works with your planner on the timing, the lighting and the sound in each room.','¿A quién quieren ver primero en la pista? Cuéntenle a Drew o a Atomic qué canción lo haría levantarse de la mesa. El equipo de Xpress coordina los tiempos, las luces y el sonido de cada salón con su wedding planner.'),
@@ -43,6 +46,7 @@ export function areas(url:URL) {
       ],
     },
     inclusive:{
+      description:t('Plan an LGBTQ+ wedding in South Florida with Xpress. Choose how your DJ introduces you, hear live sets and check availability for your date.', 'Planeen su boda LGBTQ+ en el sur de Florida con Xpress. Elijan cómo quieren que los presenten, escuchen a los DJs y consulten su fecha.'),
       path:'/lgbtq-wedding-dj-south-florida',name:t('LGBTQ+ weddings','Bodas LGBTQ+'),hero:p.inclusive,photo:p.brides,
       title:t('LGBTQ+ wedding DJs in South Florida','DJs para bodas LGBTQ+ en el sur de Florida'),line:t('How should we','¿Cómo quieren'),accent:t('introduce you?','que les presentemos?'),
       intro:t('Two first names. One shared last name. Or the opening bars of the song you both love, with no announcement at all. You decide what the room hears when those doors open.','Dos nombres. Un apellido en común. O los primeros acordes de su canción favorita, sin decir una palabra. Ustedes deciden qué se escucha al abrir las puertas.'),
@@ -55,8 +59,9 @@ export function areas(url:URL) {
       ],
     },
     south:{
+      description:t('Plan your wedding music from Miami to Palm Beach. Compare ceremony sound, bilingual hosting and reception coverage with Xpress Entertainment.', 'Planea la música de tu boda de Miami a Palm Beach con Xpress. Compara las opciones de sonido para la ceremonia, animación bilingüe y recepción.'),
       path:'/services/djs',name:t('South Florida','Sur de Florida'),hero:p.guests,photo:p.entrance,
-      title:t('South Florida wedding DJs & MCs','DJs y maestros de ceremonia en el sur de Florida'),line:t('Two families.','Dos familias.'),accent:t('One dance floor.','Una pista.'),
+      title:t('South Florida wedding DJ services','Servicios de DJ para bodas en el sur de Florida'),line:t('Two families.','Dos familias.'),accent:t('One dance floor.','Una pista.'),
       intro:t('From Miami to Palm Beach, the first question we ask about the music is who’s coming. The song that gets your cousins out of their seats might be the one your parents taught you.','De Miami a Palm Beach, lo primero que preguntamos al hablar de música es quién viene. La canción que pone a bailar a tus primos puede ser la que te enseñaron tus padres.'),
       label:t('Planning with your DJ','La música con tu DJ'),heading:t('Start with','Empieza con'),end:t('the family songs.','las canciones de casa.'),
       text:t('Send us the version you grew up with, the part everyone sings and the songs to leave out. In the Xpress DJs app you can save the exact tracks for the entrance and first dance, then give your DJ room to read the crowd.','Cuéntanos qué versión escuchabas en casa, qué parte cantan todos y qué canciones prefieres evitar. Guarda los temas exactos para la entrada y el primer baile en la app de Xpress DJs. Tu DJ irá leyendo al público en la pista.'),

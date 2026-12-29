@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { exclusiveArtists } from '../lib/dj-lineup';
+import { isSearchPage } from '../lib/search';
 import { isStaging } from '../lib/staging';
 import StagingNotice from '../components/StagingNotice.astro';
 import Nav from '../components/Nav.astro';
@@ -21,6 +22,8 @@ const {
 
 const locale = getLocale(Astro.url);
 const enPath = toEnPath(Astro.url.pathname);
+const searchable = !noindex && isSearchPage(enPath);
+const alternate = searchable && hasES(enPath);
 // Social scrapers need an absolute URL. Resolve relative paths against the
 // site domain; pass-through any already-absolute URL.
 const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site ?? Astro.url).href;
@@ -51,7 +54,7 @@ const consentCopy = locale === 'es'
       dialogTitle: 'Personalizar cookies',
       dialogBody: 'Estas casillas siguen sin marcar hasta que guardas una elección. Aceptar en la barra permite juntas la analítica y la grabación de sesiones. El formulario de consulta no carga la grabación de sesiones.',
       analyticsLabel: 'Analítica',
-      analyticsHint: 'Carga Google Analytics 4 y PromptWatch.',
+      analyticsHint: 'Carga Google Analytics 4 y PromptWatch. Guarda la campaña y las páginas consultadas con tu solicitud.',
       replayLabel: 'Grabación de sesiones',
       replayHint: 'Carga Microsoft Clarity. En el formulario de consulta no se carga, aunque la permitas en otras páginas.',
       save: 'Guardar',
@@ -67,7 +70,7 @@ const consentCopy = locale === 'es'
       dialogTitle: 'Customize cookies',
       dialogBody: 'These boxes stay unchecked until you save a choice. Agree on the bar allows analytics and session replay together. The inquiry form does not load session replay.',
       analyticsLabel: 'Analytics',
-      analyticsHint: 'Loads Google Analytics 4 and PromptWatch.',
+      analyticsHint: 'Loads Google Analytics 4 and PromptWatch. Saves campaign and page details with your inquiry.',
       replayLabel: 'Session replay',
       replayHint: 'Loads Microsoft Clarity. The inquiry form does not load it, even when it is allowed on other pages.',
       save: 'Save choices',
@@ -157,6 +160,18 @@ const businessSchema = {
   ],
 };
 
+const roster = enPath === '/djs' && {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  name: locale === 'es' ? 'DJs exclusivos de Xpress' : 'Exclusive Xpress wedding DJs',
+  itemListOrder: 'https://schema.org/ItemListUnordered',
+  itemListElement: exclusiveArtists.map((dj, index) => ({
+    '@type': 'ListItem', position: index + 1,
+    item: {
+      '@type': 'Person', '@id': SITE_ORIGIN + dj.path + '/#artist',
+      name: dj.name, url: SITE_ORIGIN + (locale === 'es' ? '/es' : '') + dj.path + '/',
+    },
+  })),
+};
 // Both translations describe the same artist. Keep the profile page URL localized.
 const profile = artist && {
   '@context': 'https://schema.org',
@@ -189,21 +204,21 @@ const profile = artist && {
   <link rel="apple-touch-icon" href="/favicon.png" />
   <title>{isStaging ? '[Staging] ' : ''}{title}</title>
   <meta name="description" content={description} />
-  {(isStaging || noindex) && <meta name="robots" content="noindex, nofollow" />}
+  {(isStaging || !searchable) && <meta name="robots" content={isStaging || noindex ? "noindex, nofollow" : "noindex, follow"} />}
   {enPath !== '/404' && <>
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
   </>}
-  {hasES(enPath) && (
+  {alternate && (
     <>
       <link rel="alternate" hreflang="en" href={altEn} />
       <link rel="alternate" hreflang="es" href={altEs} />
       <link rel="alternate" hreflang="x-default" href={altEn} />
     </>
   )}
-  <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+  <meta property="og:locale" content={locale === 'es' ? 'es_US' : 'en_US'} />
   <meta property="og:site_name" content={businessSchema.name} />
-  {hasES(enPath) && <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_ES'} />}
+  {alternate && <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_US'} />}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
@@ -217,6 +232,7 @@ const profile = artist && {
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap" /></noscript>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(businessSchema)} />
+  {roster && <script type="application/ld+json" is:inline set:html={JSON.stringify(roster)} />}
   {profile && <script type="application/ld+json" is:inline set:html={JSON.stringify(profile).replace(/</g,'\\u003c')} />}
 
   <!-- Unified event helper + phone/text click tracking. Safe no-op when no
@@ -225,12 +241,27 @@ const profile = artist && {
        src/scripts/consent-ui.js only after an explicit allow choice. -->
   <script is:inline>
     window.track = function (name, params) {
-      try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {}
+      try {
+        if (window.gtag && window.xeDimensions) {
+          var fields = window.xeDimensions();
+          if (fields.entry_source) window.gtag('event', name, Object.assign({}, fields, params));
+        }
+      } catch (e) {}
       try { if (window.clarity) window.clarity('event', name); } catch (e) {}
     };
+    document.addEventListener('submit', function (e) {
+      if (e.target.matches('form.date-check')) {
+        window.track('availability_click', { intent: 'date_check', language: document.documentElement.lang });
+      }
+    }, true);
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
+      if (a.origin === location.origin && /^\/(es\/)?(dj-drew-segura|djatomic)\/?$/.test(a.pathname)) {
+        window.track('artist_profile_click', {
+          artist: a.pathname.includes('djatomic') ? 'atomic' : 'drew', language: document.documentElement.lang
+        });
+      }
       if (a.protocol === 'tel:' || a.protocol === 'sms:') {
         window.track('contact_click', { method: a.protocol === 'tel:' ? 'call' : 'text' });
       } else if (a.origin === location.origin && /^\/(es\/)?check-availability\/?$/.test(a.pathname)) {

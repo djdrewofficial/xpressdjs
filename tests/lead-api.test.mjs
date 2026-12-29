@@ -54,7 +54,7 @@ test("GET /api/lead readiness: booleans publicly, outbox counts only with the to
 // ---- complete submission ------------------------------------------------------------
 test("complete inquiry: contact saved synchronously, then note → source → alert; old S1 webhook never called", async () => {
   const e = env();
-  const p = wedding();
+  const p = wedding({attribution:{allowed:true, landing:"/wedding-dj-miami/", source:"google", medium:"organic"}});
   const r = await post(p, e);
   assert.equal(r.status, 200);
   assert.deepEqual(r.body, { ok: true, submissionId: p.submissionId, saved: true, replay: false, bookConsult: true });
@@ -632,3 +632,33 @@ for (const locale of ["en", "es"]) {
     assert.ok(mock.calls.every(c => c.url === ALERT_URL || /\/(customFields|contacts\/upsert|contacts\/TEST_CONTACT(\/notes)?)$/.test(new URL(c.url).pathname)));
   });
 }
+
+test("campaign is saved on a single note, never copied to contact preferences or the alert contract", async () => {
+  const e=env();
+  const lead=wedding({sourcePage:"https://xpressdjs.com/es/pricing/?notes=secret", attribution:{
+    allowed:true, landing:"/djatomic/", source:"instagram", medium:"paid_social", campaign:"miami-weddings",
+    content:"reel-01", article:"anita-abia-briza-on-the-bay", venue:"user input",artist:"atomic",
+  }});
+  assert.equal((await post(lead,e)).body.saved,true);
+  const note=notes()[0].body.body;
+  assert.match(note,/First visit in tab: instagram \/ paid_social/);
+  assert.match(note,/Campaign: miami-weddings/);
+  assert.match(note,/Article venue: briza-on-the-bay/);
+  assert.equal(alerts()[0].body.sourcePage,"https://xpressdjs.com/es/pricing/");
+  assert.doesNotMatch(JSON.stringify(mock.calls),/secret|user input/);
+  assert.doesNotMatch(JSON.stringify([upserts(),alerts()]),/miami-weddings/);
+  const again=await post({...lead,attribution:undefined,sourcePage:""},e);
+  assert.equal(again.body.replay,true);
+  assert.equal(again.body.bookConsult,true);
+  assert.equal(notes().length,1);
+  assert.equal((await post({...lead,venueCity:"Changed"},e)).body.bookConsult,false);
+});
+
+test("unsolicited context and external referrer data cannot enter an inquiry",async()=>{
+  const p=wedding({sourcePage:"https://xpressdjs.com/pricing/?secret=abc",
+    attribution:{allowed:false,landing:"/pricing/",source:"instagram",campaign:"weddings"}});
+  assert.equal((await post(p,env())).body.saved,true);
+  assert.doesNotMatch(notes()[0].body.body,/pricing|First visit|instagram/i);
+  assert.equal(alerts()[0].body.sourcePage,"");
+  assert.equal(sourcePuts()[0].body.source,"Website — Check Availability");
+});

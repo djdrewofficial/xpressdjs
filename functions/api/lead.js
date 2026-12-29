@@ -33,6 +33,7 @@
 import { validateLead, isWeddingEvent } from "../../lib/lead/validate.js";
 import { createStore, sha256Hex, saveJobId } from "../../lib/lead/store.js";
 import { claimJob, runSaveJob, processSubmissionJobs, outboxStats } from "../../lib/lead/jobs.js";
+import { sourceLabel } from "../../lib/lead/attribution.js";
 import { configChecks } from "../../lib/lead/config.js";
 
 const TIMEOUT_MS = 10000;
@@ -93,6 +94,10 @@ export async function onRequestPost(context) {
   const { ok, errors, lead } = validateLead(data);
   if (!ok) return json({ ok: false, code: "validation", errors }, 422);
 
+  // A changed referral or a withdrawn analytics choice on retry does not
+  // change which inquiry was saved. Keep the historical hash for old clients.
+  const { attribution, ...fields } = lead;
+  const requestHash = () => sha256Hex(JSON.stringify({ ...fields, sourcePage: "" }));
   const store = createStore(env.LEADS_DB);
   const db = store.db;
   const id = lead.submissionId;
@@ -111,7 +116,11 @@ export async function onRequestPost(context) {
     if (!confirmed) return true;
     const savedRow = await store.get(id);
     if (!savedRow || !savedRow.payload_hash) return false;
-    return (await sha256Hex(JSON.stringify(lead))) === savedRow.payload_hash;
+    if ((await requestHash()) === savedRow.payload_hash) return true;
+    // Pre-attribution builds hashed the unfiltered referrer. Use it only for
+    // comparison with an old digest, never for storing or forwarding.
+    const legacy = { ...fields, sourcePage: String(data.sourcePage ?? "").trim().slice(0, 500) };
+    return (await sha256Hex(JSON.stringify(legacy))) === savedRow.payload_hash;
   };
   const saved = async (replay, confirmed = false) => json({
     ok: true, submissionId: id, saved: true, replay, bookConsult: await offerConsult(confirmed),
@@ -144,7 +153,7 @@ export async function onRequestPost(context) {
   try {
     await store.intake(id, {
       lead,
-      hash: await sha256Hex(JSON.stringify(lead)),
+      hash: await requestHash(),
       source: sourceLabel(lead.sourcePage),
       submittedAt: new Date().toISOString(),
     });
@@ -191,30 +200,6 @@ async function verifyTurnstile(secret, token, request) {
   } catch {
     return "error";
   }
-}
-
-// Turn the referring page into a friendly CRM source label so leads can be
-// split by where they came from (e.g. the A/V Rentals page vs. a wedding page).
-// Falls back to the generic label when the referrer is missing/off-site.
-function sourceLabel(ref) {
-  const base = "Website — Check Availability";
-  if (!ref) return base;
-  let path;
-  try { path = new URL(String(ref)).pathname; } catch { return base; }
-  const map = [
-    ["/services/av-rentals", "Website — A/V Rentals"],
-    ["/services/fort-lauderdale-wedding-dj", "Website — Fort Lauderdale Wedding DJ"],
-    ["/wedding-dj-miami", "Website — Miami Wedding DJ"],
-    ["/south-florida-photo-booth-rental", "Website — Photo Booth"],
-    ["/glam-booth", "Website — Photo Booth"],
-    ["/epic-extras-1", "Website — Epic Extras"],
-    ["/pricing", "Website — Pricing"],
-    ["/wedding-blog", "Website — Blog"],
-  ];
-  for (const [needle, label] of map) {
-    if (path.indexOf(needle) !== -1) return label;
-  }
-  return base;
 }
 
 function json(obj, status = 200) {

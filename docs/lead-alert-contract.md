@@ -98,7 +98,7 @@ saved, a later submit with the same ID changes nothing.
 | `locationId` | string | `tRQqRP2zGXszbRBr9wU3` |
 | `contactUrl` | string | `https://app.gohighlevel.com/v2/location/<loc>/contacts/detail/<contactId>` (verify the domain matches your white-label app URL) |
 | `submittedAt` | ISO-8601 UTC | when the website saved the inquiry |
-| `source`, `sourcePage` | string | e.g. `Website — Miami Wedding DJ`, referring URL |
+| `source`, `sourcePage` | string | e.g. `Website — Miami Wedding DJ`, approved previous Xpress page without query or fragment. Defaults to `Website — Check Availability` and an empty URL without analytics consent or a recognized page. |
 | `formLanguage` | `en` \| `es` | which page version was used |
 | `firstName`, `lastName`, `email`, `phone` | string | email lower-cased, phone E.164 |
 | `preferredLanguage` | `English` \| `Spanish` | |
